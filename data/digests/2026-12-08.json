@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-08",
+  "conference": null,
+  "generated_at": 1796806983333,
+  "digest": {
+    "top_line": "POSEIDON IPD (N=4781): adverse feature count prognostic (OS HR 1.25) but no AFC×HT interaction with PORT (OS 0.93, 0.79-1.10; MFS 0.88, 0.77-1.01).",
+    "tldr": "Post-RP adverse pathology does not reliably select pts for HT with PORT: POSEIDON IPD shows it is prognostic, not predictive, though MFS interaction p=0.08 leaves modest modification open. Nickols' talk points the same way: absolute risk, matched biologic dose and PET-guided targeting, with predictive biomarkers rather than risk group, to personalize ADT. Prostate carried the day.",
+    "sites": [
+      {
+        "disease_site": "prostate",
+        "intro": "Both items bear on ADT selection with RT: IPD data on post-RP adverse pathology, and a talk arguing absolute risk and biomarkers over risk group.",
+        "studies": [
+          {
+            "name": "POSEIDON IPD: adverse feature count and HT benefit with postoperative RT",
+            "tldr": "OS interaction HR 0.93 (0.79-1.10), MFS 0.88 (0.77-1.01): adverse pathology was prognostic but did not modify HT benefit with PORT, N=4781.",
+            "details": [
+              "🔍 IPD meta-analysis of 5 randomized phase 3 PORT ± HT trials (POSEIDON), N=4781",
+              "🔍 Median f/u 9.14 yr (IQR 9.04-9.20); 95.1% of the 5026-pt cohort had complete AFC + PSA",
+              "🔍 AFC (0-4) = GG4-5 + SVI + PSM + ECE, defined a priori; pre-PORT PSA modelled separately",
+              {
+                "text": "📊 AFC prognostic effect and AFC×HT interaction (one-stage model)",
+                "table": {
+                  "columns": [
+                    "Analysis",
+                    "OS",
+                    "MFS"
+                  ],
+                  "rows": [
+                    [
+                      "AFC prognostic HR",
+                      "1.25 (1.16-1.36), p<0.001",
+                      "1.29 (1.20-1.38), p<0.001"
+                    ],
+                    [
+                      "AFC×HT interaction HR, continuous",
+                      "0.93 (0.79-1.10), p=0.4",
+                      "0.88 (0.77-1.01), p=0.08"
+                    ],
+                    [
+                      "AFC×HT categorical, global p",
+                      "0.43",
+                      "0.22"
+                    ],
+                    [
+                      "AFC2×HT, SVI or GG4-5 + PSA ≤0.5 (n=869)",
+                      "0.76 (0.33-1.77), p=0.5",
+                      "0.74 (0.37-1.48), p=0.4"
+                    ]
+                  ]
+                }
+              },
+              {
+                "text": "💊 HT added to PORT varied by trial",
+                "subdetails": [
+                  "RTOG 9601: 24-month bicalutamide",
+                  "GETUG-16: 6-month goserelin",
+                  "RADICALS-HD 2-way: 6-month LHRHa",
+                  "RADICALS-HD 3-way: 24-month LHRHa",
+                  "RTOG 0534/SPPORT: 4-6 month ADT ± pelvic RT"
+                ]
+              },
+              "🔗 Builds on primary POSEIDON: limited OS/MFS gain from HT when pre-RT PSA ≤0.5 ng/ml",
+              "⚠️ MFS interaction p=0.08, CI 0.77-1.01: cannot exclude modest effect modification",
+              "⚠️ SVI/GG4-5 cohort at PSA ≤0.5 gave CIs 0.33-1.77 (OS) and 0.37-1.48 (MFS): uninformative",
+              "⚠️ AFC=4 in only n=60 across both RADICALS randomizations; high-burden cell sparse",
+              "⚠️ Printed arm counts (555 PORT, 702 PORT+HT) do not reconcile with n=869"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.eururo.2026.07.013",
+            "tweet_ids": [
+              1000000294
+            ],
+            "slug": "poseidon-afc-ht-ipd",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Null interaction tests, underpowered to exclude effect modification: MFS p=0.08, restricted-score CIs span 0.33-1.77. No interaction does not mean no benefit difference.",
+              "audience": "Post-RP recurrent prostate cancer for PORT, pre-RT PSA ≤0.5 ng/ml"
+            },
+            "significance": "The cohort clinicians actually debate, PSA ≤0.5 with SVI or GG4-5 (n=869), gave interaction CIs of 0.33-1.77 (OS) and 0.37-1.48 (MFS): uninformative, not reassuring. Adverse pathology at low pre-RT PSA cannot by itself justify adding HT to PORT, but these data cannot exclude benefit there either.",
+            "monday_clinic": "In post-prostatectomy pts planned for PORT with pre-RT PSA ≤0.5 ng/ml, this questions adding HT on the strength of GG4-5, SVI, PSM or ECE alone; it does not settle HT agent or duration.",
+            "primary_endpoint": {
+              "name": "Overall survival (AFC×HT interaction)",
+              "klass": "overall-survival",
+              "stat_value": "Interaction HR 0.93",
+              "stat_detail": "95% CI 0.79-1.10, p=0.4; AFC did not modify OS benefit of HT"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "IPD meta-analysis of **5 randomized phase 3 trials** of PORT ± HT (POSEIDON), RADICALS-HD treated as two strata. One-stage mixed-effects Cox model with trial-specific slopes; two-stage REML pooling as sensitivity. Median f/u **9.14 yr**."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "**4781** of 5026 pts (95.1%) with complete AFC and pre-PORT PSA, complete-case. Restricted cohort: **SVI or GG4-5 with PSA ≤0.5 ng/ml**, n=869."
+              },
+              {
+                "label": "Regimen",
+                "body": "HT ranged from **24-month bicalutamide** (RTOG 9601) and 6- or 24-month LHRHa (RADICALS-HD) to 6-month goserelin (GETUG-16) and **4-6 month ADT** (RTOG 0534/SPPORT)."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Postoperative prostate bed RT; SPPORT added a **± pelvic RT** randomization. Dose and fractionation not reported in source text."
+              },
+              {
+                "label": "Endpoints",
+                "body": "**Primary:** OS. Secondary: MFS (distant metastasis or death). AFC tested as continuous, categorical (0-1, 2-3, 4) and as restricted AFC2 (GG4-5 + SVI)."
+              },
+              {
+                "label": "Results",
+                "body": "AFC was **prognostic but not predictive**: no significant AFC×HT interaction for OS or MFS on any coding, and two-stage results matched."
+              },
+              {
+                "label": "vs leading data",
+                "body": "The primary POSEIDON analysis found **limited OS and MFS benefit** from HT at pre-RT PSA ≤0.5 ng/ml. This analysis finds no adverse-pathology subgroup that rescues that benefit."
+              },
+              {
+                "label": "Applies to",
+                "body": "Represents post-prostatectomy pts receiving PORT ± HT in these 5 trials, read for pre-RT PSA ≤0.5 ng/ml. Does not represent the choice of HT agent or duration, which varied from 4 to 24 months."
+              },
+              {
+                "label": "Limitations",
+                "body": "Pooled HT spans bicalutamide and LHRHa across very different durations, which could dilute a duration-dependent signal. Higher-AFC pts clustered in the RADICALS 3-way randomization, with AFC=4 in only **n=60**. Sparse within-trial cells were excluded from two-stage pooling for near separation."
+              },
+              {
+                "label": "Discussion",
+                "body": "Adverse features mark **higher absolute risk, not greater relative HT response**. With a constant relative effect, absolute gain still rises with baseline risk, so the open question is magnitude, not selection by pathology."
+              }
+            ],
+            "interpretation": "The distinction this analysis draws is between a feature that predicts a worse course and one that predicts response to the added drug. Each additional adverse feature raised the hazard of death (HR 1.25) and of metastasis or death (HR 1.29), yet the treatment-by-feature interaction for OS sat at 0.93 with an interval spanning 1. In post-prostatectomy practice those two properties are routinely conflated: SVI or GG4-5 on the specimen is read as a reason to intensify, when the more defensible reading is that it identifies pts at higher absolute risk whose relative benefit from HT is, on these data, no different from anyone else's. Absolute gain still scales with baseline risk under a constant relative effect, a point the paper's framing leaves for the reader to weigh.\n\nThe weakness is the one every interaction analysis carries. A null interaction test does not demonstrate homogeneity, and the MFS estimate (0.88, interval 0.77-1.01, p=0.08) is the kind of result a larger dataset could tip either way. Its point estimate sits below 1, which under conventional coding leans toward more MFS benefit with more adverse features, the direction clinicians already assume. In the subgroup that matters most clinically, SVI or GG4-5 with PSA ≤0.5, the intervals (0.33-1.77 for OS, 0.37-1.48 for MFS) are wide enough that 'no significant interaction' carries almost no information. Some within-trial estimates in that subgroup were dropped for near-complete separation, which shows how thin those cells are, and the printed arm counts do not reconcile with the stated subgroup size.\n\nThe pooled HT exposure is also not one intervention. RTOG 9601 gave 24-month bicalutamide, GETUG-16 6-month goserelin, RADICALS-HD contributed separate 6-month and 24-month LHRHa comparisons, and SPPORT added 4-6 months of ADT with or without pelvic nodal RT. If adverse pathology selects pts who need longer or more complete androgen suppression, a model pooling short and long courses would dilute exactly that signal, and each trial-level estimate is too small to find it alone. Imbalance compounds this: higher-AFC pts were more often on the RADICALS 3-way randomization, and AFC=4 appeared in only 60 pts across both RADICALS strata. The one-stage model with trial-specific slopes, and a concordant two-stage result, do guard against aggregation bias, which is the methodological strength here.\n\nFor a radiation oncologist planning PORT at a pre-RT PSA ≤0.5 ng/ml, the practical read is that adverse pathology alone is a weak argument for adding HT. The primary POSEIDON analysis already found limited OS and MFS gain in that setting, and this analysis finds no pathological subgroup that rescues it. It does not settle agent or duration, and it says nothing about pts staged with imaging the source does not describe. What would overturn it is a duration-specific or feature-specific effect hidden by pooling, most plausibly behind the MFS trend, which is where a confirmatory look in larger or newer datasets should aim.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "The cohort clinicians actually debate, PSA ≤0.5 with SVI or GG4-5 (n=869), gave interaction CIs of 0.33-1.77 (OS) and 0.37-1.48 (MFS): uninformative, not reassuring. Adverse pathology at low pre-RT PSA cannot by itself justify adding HT to PORT, but these data cannot exclude benefit there either."
+            },
+            "open_questions": [
+              "Does 24-month HT carry AFC-dependent benefit masked by pooling short courses?",
+              "Is the MFS interaction trend (p=0.08) real in larger datasets?",
+              "Does AFC predict HT benefit in PSMA PET-staged pts?"
+            ],
+            "consort": null,
+            "modality": "combined",
+            "intent": "curative",
+            "methodology": "meta-analysis",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT04242017",
+                "brief_title": "Long-term Better Than Short-term ADT With Salvage RT",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2",
+                  "PHASE3"
+                ],
+                "enrollment_count": 394,
+                "primary_completion_date": "2026-02",
+                "brief_summary": "A randomized, multicenter, prospective PHASE II trial to assess the effect of short- versus long-term adjuvant ADT with high dose salvage radiotherapy on distant metastasis free survival in case of biochemical relapse (BR) after radical prostatectomy.",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "Triptoreline",
+                    "type": "DRUG"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* History of histologically proven prostate cancer, treated with RP and ePLND. All patients have to be pN0. The minimal template for ePLND is defined as the removal of the external iliac, internal iliac and obturator nodes (standard template). Removal of the presacral and…",
+                "answers_question": "Does 24-month HT carry AFC-dependent benefit masked by pooling short courses?",
+                "relevance_phrase": "randomizes short vs long ADT with salvage RT post-RP, DMFS"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "salvage radiotherapy androgen deprivation prostate",
+                "PSMA PET salvage radiotherapy"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 32,
+              "fetched_at": "2026-12-09T09:02:17.849Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 294
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "Radiotherapy for Prostate Cancer (Nickols, PCF-VA talk)",
+            "tldr": "RT intensity should follow absolute risk, matched biologic dose and PET-guided targeting, with predictive biomarkers, not risk group, as the route to personalizing ADT and dose.",
+            "details": [
+              {
+                "text": "📊 Speaker's framework by setting",
+                "table": {
+                  "columns": [
+                    "Setting",
+                    "Trials cited",
+                    "Speaker's read"
+                  ],
+                  "rows": [
+                    [
+                      "Locally advanced, on lifelong ADT",
+                      "NCIC, SPCG",
+                      "Adding RT improved OS and prostate cancer death"
+                    ],
+                    [
+                      "Definitive RT ± ADT",
+                      "MARCAP IPD",
+                      "ADT helps across risk groups; use where absolute risk is high"
+                    ],
+                    [
+                      "Whole-prostate dose escalation",
+                      "Meta-analysis",
+                      "Improves recurrence-free survival, probably not MFS or OS"
+                    ],
+                    [
+                      "ARSI intensification, very high risk",
+                      "STAMPEDE; ENZARAD (abstract)",
+                      "Abiraterone: MFS and OS benefit; ENZARAD no MFS benefit, possible node-positive signal"
+                    ],
+                    [
+                      "Fractionation",
+                      "HYPO-RT-PC, PACE-B, PACE-C, NRG GU005, SHARP",
+                      "Equivalent control when biologic dose matched; higher BED added toxicity, not control"
+                    ],
+                    [
+                      "Focal boost",
+                      "FLAME",
+                      "Better control without higher toxicity"
+                    ],
+                    [
+                      "Post-RP",
+                      "RADICALS, RAVES, GETUG",
+                      "Early salvage equals adjuvant, less overtreatment"
+                    ],
+                    [
+                      "Local failure after RT",
+                      "Meta-analysis of 150 studies",
+                      "Similar control across options; HDR brachy and SBRT may edge toxicity"
+                    ],
+                    [
+                      "Salvage imaging",
+                      "EMPIRE-1, PSMAiSRT, EMPIRE-2",
+                      "PET-guided SRT improved event-free survival"
+                    ],
+                    [
+                      "Metastatic, treat the primary",
+                      "HORRAD, STAMPEDE Arm H, PEACE-1",
+                      "OS benefit (Arm H); rPFS benefit in low-burden (PEACE-1)"
+                    ],
+                    [
+                      "Oligorecurrence",
+                      "Phase 2 MDT trials, ARTO",
+                      "PFS benefit, OS hint; well tolerated"
+                    ]
+                  ]
+                }
+              },
+              {
+                "text": "📊 MARCAP IPD on ADT with definitive RT",
+                "subdetails": [
+                  "Any ADT vs none added to RT: HR 0.83",
+                  "Extending ADT after RT adds benefit; extending it before RT does not",
+                  "No treatment-effect interaction by NCCN risk group"
+                ]
+              },
+              "🔍 Absolute, not relative, benefit gates ADT; favorable intermediate-risk gain too small, active surveillance reasonable",
+              {
+                "text": "📐 SBRT dose signals",
+                "subdetails": [
+                  "NRG GU005: 36.25 Gy arm, less toxicity than moderate hypofx, hint of lower DFS",
+                  "SHARP pooled phase 2 data: 40 Gy/5 fx probably better than lower doses"
+                ]
+              },
+              "📐 MIRAGE: PTV margin 4 to 2 mm cut irradiated tissue 30%, lowered G2 GU and GI toxicity",
+              {
+                "text": "📊 Salvage RT + ADT: OS gain by pre-SRT PSA (MARCAP meta-analysis)",
+                "table": {
+                  "columns": [
+                    "Pre-SRT PSA",
+                    "Speaker's read on OS benefit from ADT"
+                  ],
+                  "rows": [
+                    [
+                      "<0.5",
+                      "Probably little"
+                    ],
+                    [
+                      ">1",
+                      "Benefit likely"
+                    ]
+                  ]
+                }
+              },
+              "💊 EMBARK (high-risk BCR): leuprolide + enzalutamide showed OS advantage vs leuprolide alone",
+              "⚠️ About half of EMBARK-like pts would be M1 on PSMA PET; benefit in PSMA-negative pts untested",
+              "⚠️ Most cited trials predate PSMA PET, MRI-targeted biopsy and Gleason revisions; effect sizes may not transfer"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              1000000293
+            ],
+            "slug": "nickols-prostate-rt-talk",
+            "significance": "The SBRT dose detail is the actionable RT read: NRG GU005's 36.25 Gy arm hinted at lower DFS, while SHARP pooled phase 2 data favor 40 Gy/5 fx. MIRAGE cut PTV margin from 4 to 2 mm, reducing irradiated tissue by 30% and G2 GU and GI toxicity, a margin choice that transfers with adequate motion management.",
+            "monday_clinic": "In post-RP pts with a rising PSA, this synthesis supports early salvage RT over adjuvant RT and questions an OS gain from adding ADT when pre-SRT PSA is below 0.5; it does not extend to PSA above 1, where ADT benefit is more likely.",
+            "primary_endpoint": null,
+            "analysis_sections": [
+              {
+                "label": "Radiotherapy",
+                "body": "Options spanned conventional, moderate hypofractionation and **SBRT (5 fractions)**, focal intraprostatic boost (**FLAME**), and margin reduction (**MIRAGE, 4 to 2 mm**). For salvage, PET-guided target expansion or boost (**EMPIRE-1, PSMAiSRT**) improved event-free survival."
+              },
+              {
+                "label": "vs leading data",
+                "body": "The talk anchors on MARCAP IPD for ADT (**HR 0.83**), STAMPEDE for abiraterone intensification, PACE-B and NRG GU005 for SBRT, and RADICALS, RAVES and GETUG for early salvage. In metastatic disease, STAMPEDE Arm H (**OS HR 0.68, then 0.64**) and PEACE-1 support treating the primary."
+              },
+              {
+                "label": "Applies to",
+                "body": "Represents pts with prostate cancer from localized disease through biochemical recurrence, metastatic disease treated at the primary, and oligorecurrence. Does not represent PSMA-staged populations, which most cited trials predate, or mCRPC beyond the MDT trials."
+              },
+              {
+                "label": "Discussion",
+                "body": "Risk group is **prognostic, not predictive** of ADT benefit, so the talk argues only a predictive marker can personalize therapy. That claim currently rests on **post hoc** PORTOS analyses and an unpublished PAM50 luminal B result."
+              }
+            ],
+            "interpretation": "The talk is a tour of prostate RT organized around one idea that does real work: relative and absolute benefit are different questions. The MARCAP individual-patient data show ADT adds to RT with a broadly similar hazard ratio across NCCN risk groups, so risk group tells a reader whom to treat, not who will respond. That framing justifies omitting ADT in favorable intermediate-risk disease while escalating in the very-high-risk STAMPEDE population, and it sets up the closing argument: if risk groups cannot predict benefit, only a predictive marker can personalize therapy.\n\nThe weakest joint in the structure is time. Almost every efficacy estimate on the slides comes from trials that enrolled before PSMA PET, MRI-targeted biopsy and the Gleason revisions, which the speaker names openly. Stage migration cuts both ways. A pt who would now be node-positive or M1 on PSMA PET may have been a high-risk localized pt on NCIC or SPCG, so part of the RT survival benefit in those trials may reflect treatment of then-occult regional disease. In the other direction, the talk notes that about half of an EMBARK-like cohort would be M1 by PSMA PET, which leaves open whether a PSMA-negative high-risk BCR pt carries the same absolute benefit from enzalutamide intensification. No data presented answer either question.\n\nOn fractionation, the claim that hypofractionation is equivalent once biologic dose is matched is the most defensible point in the talk, because it explains why some trials saw added toxicity without added control. The SBRT dose point is less settled. The NRG GU005 signal toward lower DFS at 36.25 Gy and the SHARP preference for 40 Gy rest on a cross-trial dose comparison and pooled phase 2 data, not a randomized dose question. PACE-C has not reported final results, so SBRT in high-risk disease still rests partly on extrapolation from intermediate-risk data.\n\nFor local failure after RT, the meta-analysis conclusion that no salvage modality has shown superior control is the honest read, but the suggestion that HDR brachytherapy and SBRT carry less toxicity comes from series where modality follows institution and referral pattern. The post-RP story is cleaner: RADICALS, RAVES and GETUG converge on early salvage, and the PSA gradient for adding ADT to salvage RT is the most directly usable threshold in the talk.\n\nIn the metastatic setting the talk is appropriately graded. STAMPEDE Arm H gives randomized OS data for treating the primary, PEACE-1 supports an rPFS gain in low-burden disease, and MDT has PFS data with only an OS hint. The biomarker section is where enthusiasm runs ahead of evidence. PORTOS was applied post hoc to SAKK 09/10 and RTOG 0126, and the PAM50 luminal B apalutamide result is unpublished. The ongoing NRG GUIDANCE and PREDICT-RT trials use a prognostic Decipher score to de-intensify or intensify, so even their success would show that prognostic stratification works, not that a marker predicts benefit from a specific therapy. A prospective test of a predictive marker against a randomized treatment choice is what the closing argument needs and does not yet have.",
+            "relevant_specialties": [
+              "radonc",
+              "medonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Dose and volume carry the RT read: SHARP pooled data favor 40 Gy/5 fx, NRG GU005's 36.25 Gy arm hinted at lower DFS, and MIRAGE's 4 to 2 mm margin cut lowered G2 GU and GI toxicity. FLAME-style focal boost improved control without higher toxicity.",
+              "medonc": "ADT relative benefit is constant across NCCN risk groups, so absolute risk gates intensification, and extending ADT after RT beats extending it before. In high-risk BCR, EMBARK showed an OS advantage for leuprolide plus enzalutamide, but about half of EMBARK-like pts are M1 on PSMA PET."
+            },
+            "open_questions": [
+              "Does EMBARK-style intensification benefit PSMA-negative high-risk BCR?",
+              "Does MDT improve OS in oligorecurrent prostate cancer?",
+              "Can PORTOS or PAM50 prospectively guide RT dose or ADT?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": null,
+            "content_type": "presentation",
+            "discussed_trials": [
+              "NCIC",
+              "SPCG",
+              "STAMPEDE",
+              "ENZARAD",
+              "ATLAS",
+              "ALADDIN",
+              "RTOG 0521",
+              "HYPO-RT-PC"
+            ],
+            "presentation": {
+              "speaker": "Nicholas Nickols",
+              "summary": "The speaker surveyed RT across the prostate cancer continuum, from definitive to metastatic disease. The central framework is absolute risk: ADT benefit is similar in relative terms across NCCN risk groups, so intensification is justified where baseline metastatic risk is high and not in favorable intermediate-risk disease. The talk argued that shorter courses match conventional control when biologic dose is matched, that focal boost and tighter margins improve the therapeutic ratio, and that early salvage replaces adjuvant RT after prostatectomy. It closed on predictive biomarkers (PORTOS, PAM50 luminal B, an AI ADT biomarker) as the route to personalizing dose and ADT.",
+              "critique": [
+                "Most efficacy estimates come from trials enrolled before PSMA PET, MRI-targeted biopsy and Gleason revisions, so applying their absolute benefits to PSMA-staged pts is extrapolation the talk acknowledges but cannot resolve.",
+                "The salvage-after-RT read rests on a meta-analysis of 150 published studies, largely small non-randomized series where modality tracks institution and referral, so the toxicity edge for HDR brachy and SBRT is unproven.",
+                "MDT benefit leans on pooled phase 2 data (472 patients), mostly metachronous oligorecurrence; an OS hint and the ARTO update do not establish OS benefit, and VA STARPORT has not reported.",
+                "The predictive-biomarker close outruns its evidence: PORTOS was applied post hoc to SAKK 09/10 and RTOG 0126, the PAM50 apalutamide result is unpublished, and NRG GUIDANCE and PREDICT-RT stratify on a prognostic score."
+              ]
+            },
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "darolutamide biochemical recurrence prostate",
+                "metastasis-directed therapy prostate",
+                "genomic classifier prostate radiotherapy"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 40,
+              "fetched_at": "2026-12-09T09:02:31.453Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 293
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      }
+    ],
+    "meta": {
+      "clusters_total": 2,
+      "studies_analyzed": 2,
+      "dropped": [],
+      "ocr_available": true
+    }
+  },
+  "bookmarks": [],
+  "papers": [
+    {
+      "id": 294,
+      "pmid": "42521517",
+      "doi": "10.1016/j.eururo.2026.07.013",
+      "pmc_id": "PMC13602305",
+      "title": "Influence of Adverse Pathologic Features on Potential Benefit of Hormone Therapy Use with Postoperative Radiotherapy in Recurrent Prostate Cancer: An Individual Patient Data Meta-analysis.",
+      "authors": [
+        "Kishan",
+        "Sun",
+        "Parker",
+        "Sargos",
+        "Sydes",
+        "Chabaud",
+        "Brihoum",
+        "Supiot",
+        "Latorzeff",
+        "Guerif",
+        "Kalbasi",
+        "Steinberg",
+        "Valle",
+        "Taparra",
+        "Farrell",
+        "Shoag",
+        "Garcia",
+        "Brown",
+        "Rettig",
+        "Singer",
+        "Baclig",
+        "Reiter",
+        "Eggener",
+        "Brisbane",
+        "Roy",
+        "Jia",
+        "Ma",
+        "Nickols",
+        "Efstathiou",
+        "Dignam",
+        "Seiferheld",
+        "Pollack",
+        "Sandler",
+        "Nguyen",
+        "Pommier",
+        "Spratt"
+      ],
+      "journal": "European urology",
+      "pub_date": "2026-12",
+      "abstract": "BACKGROUND AND OBJECTIVE: A recent individual patient data (IPD) meta-analysis of randomized trials found a limited overall survival (OS) and metastasis-free survival (MFS) benefit to the addition of hormonal therapy (HT) to postoperative radiotherapy for prostate cancer in patients with pre-radiotherapy prostate-specific antigen (PSA) &#x2264;0.5&#xa0;ng/ml. We evaluated whether the OS and MFS benefits of adding HT might be significantly modified by an increasing count of adverse pathological features (adverse feature count [AFC]).\n\nMETHODS: We obtained IPD from five randomized phase 3 trials of postoperative radiotherapy&#xa0;&#xb1;&#xa0;HT. AFC was prospectively defined as the sum (0-4) of grade group 4-5 disease, seminal vesicle invasion, positive surgical margins, and extracapsular extension. Intention-to-treat one-stage meta-analytical models were used. We also evaluated the interaction of the benefit of HT with a restricted score comprising only GG4-5 and seminal vesicle invasion (range 0-2), as a pre-specified sensitivity analysis.\n\nKEY FINDINGS AND LIMITATIONS: We included IPD from 4781 patients with a median follow-up of 9.1&#xa0;yr. AFC was independently prognostic for OS and MFS. However, AFC did not significantly modify the OS benefit of HT (interaction hazard ratio [HR], 0.93; 95% confidence interval [CI], 0.79-1.10; p&#xa0;=&#xa0;0.4) or MFS benefit (interaction HR, 0.88; 95% CI, 0.77-1.01; p&#xa0;=&#xa0;0.08). Results were similar when AFC was analyzed categorically and in high-risk subsets, and when the restricted AFC score was used.\n\nCONCLUSIONS AND CLINICAL IMPLICATIONS: Overall, the data suggest that although adverse pathological features are prognostic, they do not appear predictive of HT benefit after postoperative radiotherapy, which is relevant for patients with a PSA &#x2264;0.5&#xa0;ng/ml before radiation.",
+      "pdf_path": null,
+      "source_url": null,
+      "note": null,
+      "resolved_from_review": false
+    },
+    {
+      "id": 293,
+      "pmid": null,
+      "doi": null,
+      "pmc_id": null,
+      "title": "Radiotherapy for Prostate Cancer - Nicholas Nickols",
+      "authors": [],
+      "journal": "UroToday",
+      "pub_date": null,
+      "abstract": "UroToday - GU OncToday brings coverage of the clinically relevant content needed to stay at the forefront of the dynamic field of GU oncology and urology.",
+      "pdf_path": null,
+      "source_url": "https://www.urotoday.com/video-lectures/pcf-va-medical-education-program/video/5898-radiotherapy-for-prostate-cancer-nicholas-nickols.html",
+      "note": "https://www.urotoday.com/video-lectures/pcf-va-medical-education-program/video/5898-radiotherapy-for-prostate-cancer-nicholas-nickols.html?mtm_campaign=Nickols_SocialVideo_ID5898",
+      "resolved_from_review": false
+    }
+  ]
+}
