@@ -54,6 +54,7 @@ import { renderObsidian, obsidianNoteName, staleObsidianNotes } from '../src/lib
 import { archiveTweetImages, isMediaArchiveEnabled } from '../src/lib/tweet-media-archive.ts';
 import { markFigureSourcedDetails } from '../src/lib/source-tier.ts';
 import { lostPublishedStudies, publishRegressionMessage } from '../src/lib/publish-regression.ts';
+import { redactContacts } from '../src/lib/redact.ts';
 import {
   loadOverrides,
   applyOverrides,
@@ -513,7 +514,8 @@ function buildArtifact(
       text: b.tweet_text!,
       html: b.tweet_html,
       image_urls: parseImageUrls(b.image_urls),
-      image_ocr_texts: parseOcrEntries(b.image_ocr_texts).map((e) => e.text),
+      // Contact details on a slide are not republished (redact.ts).
+      image_ocr_texts: parseOcrEntries(b.image_ocr_texts).map((e) => redactContacts(e.text)),
       note: b.notes,
       fetched_via: b.fetched_via,
       conference_slug: b.conference_slug,
