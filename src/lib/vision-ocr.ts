@@ -84,6 +84,9 @@ export function isOcrAvailable(): boolean {
 // returns an OcrEntry containing text + bytes-hash + OCR_VERSION.
 // On any failure (network, binary, decode), entry.text is '' and entry.hash
 // is '' (so re-attempts on next build aren't blocked by a fake cache hit).
+// Set once a Vision run succeeds in this process (later runs are warm).
+let visionWarm = false;
+
 export async function ocrImageUrl(
   url: string,
   opts: { fetchImpl?: typeof fetch; timeoutMs?: number } = {},
@@ -115,7 +118,12 @@ export async function ocrImageUrl(
     console.log(`  [ocr:vision] Apple Vision OCR on image ${url}`);
   }
   const fetchImpl = opts.fetchImpl ?? fetch;
-  const timeoutMs = opts.timeoutMs ?? 10_000;
+  // Vision's first run in a process after the Mac wakes takes ~40 s (model
+  // load), and the 1am launchd job runs at Nice 10 with low-priority I/O. A
+  // 10 s cap made every image time out from 2026-11-02 on: 0/4 slides read on
+  // the Florence APBI post. 2 minutes for the first image of a run, 1 minute
+  // after that.
+  const timeoutMs = opts.timeoutMs ?? (visionWarm ? 60_000 : 120_000);
   const tmpPath = join(tmpdir(), `oncbrain-ocr-${randomBytes(8).toString('hex')}.bin`);
 
   try {
@@ -139,6 +147,7 @@ export async function ocrImageUrl(
     writeFileSync(tmpPath, buffer);
 
     const text = await runBinary(tmpPath, timeoutMs);
+    visionWarm = true;
     return {
       entry: { text: text.trim(), hash, version: OCR_VERSION },
       status: 'ok',
@@ -174,12 +183,13 @@ export async function ocrFile(
   if (!process.env.VITEST) {
     console.log(`  [ocr:vision] Apple Vision OCR on file ${filePath}`);
   }
-  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const timeoutMs = opts.timeoutMs ?? (visionWarm ? 60_000 : 120_000);
   try {
     const { readFileSync } = await import('node:fs');
     const buffer = readFileSync(filePath);
     const hash = createHash('sha256').update(buffer).digest('hex');
     const text = await runBinary(filePath, timeoutMs);
+    visionWarm = true;
     return {
       entry: { text: text.trim(), hash, version: OCR_VERSION },
       status: 'ok',
