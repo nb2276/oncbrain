@@ -45,7 +45,8 @@
     "cron:install": "bash scripts/launchd/install.sh",
     "cron:uninstall": "bash scripts/launchd/uninstall.sh",
     "cron:doctor": "bash scripts/cron-doctor.sh",
-    "cron:test": "bash scripts/daily-build.sh && echo '---LOG TAIL---' && tail -30 ~/Library/Logs/oncbrain-cron.log"
+    "cron:test": "bash scripts/daily-build.sh && echo '---LOG TAIL---' && tail -30 ~/Library/Logs/oncbrain-cron.log",
+    "audit:nightly": "tsx build/nightly-audit.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.96.0",
