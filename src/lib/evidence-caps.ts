@@ -17,7 +17,8 @@ import { isSecondHand, type SourceBasis } from './source-basis.ts';
 type Soc = 'practice-changing' | 'challenges-soc' | 'confirmatory' | 'early-signal' | 'methodologically-limited' | 'consensus' | 'unclear';
 
 const EVIDENCE: Record<MethodologyTag, RegExp> = {
-  'phase-3-rct': /\bphase[\s-]*(?:3|iii)\b/i,
+  // Slide OCR reads "III" as "Ill" or "lll" (Wait or Treat).
+  'phase-3-rct': /\bphase[\s-]*(?:3|iii|ill|lll|iil|lil)\b/i,
   'phase-2-trial': /\bphase[\s-]*(?:2|ii)\b/i,
   'phase-1': /\bphase[\s-]*(?:1|i)\b|\bdose[- ]escalation\b/i,
   'meta-analysis': /(?<!without\s(?:a\s)?)\bmeta-?analys[ie]s\b|\bpooled analys[ie]s\b|\bindividual (?:patient|participant)[- ]data\b/i,

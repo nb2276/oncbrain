@@ -558,14 +558,30 @@ const EXCLUSION_WORDS = new RegExp(
     // A model's own conditions: narrow phrasings only ("holds only when",
     // "the model also needs"), never a bare "only" or "needs".
     '(?:holds?|valid|applies|apply) only (?:when|if|to|for)', '(?:only|solely) (?:apply|applies|hold|holds) (?:to|for|when|if)', '(?:the model|it) (?:also )?(?:needs|requires)',
+    // Guideline scope and contraindication sentences (Fable r2 C1.6).
+    'not intended (?:to (?:address|cover|apply|be used|guide)|for)', '(?:is|are) not (?:routinely )?recommended', 'not routinely recommended',
+    '(?:relative|absolute) contraindications?', 'contraindicat\\w*', 'should not be (?:used|offered|considered|treated)',
+    '(?:beyond|outside) (?:the|this) scope', 'not within (?:the|this) scope',
   ].map((w) => `\\b${w.replace(/ /g, '\\s+')}\\b`).join('|'),
   'i',
 );
+// A patient's history or state, not an endpoint: "Prior pneumonitis",
+// "Inadequate organ function", "Local recurrence after prior RT" (Codex 17,
+// Fable r2 B17).
+const PATIENT_HISTORY = /^\s*(?:prior|previous|history\s+of|pre-?existing|active|inadequate|poor|impaired|insufficient|abnormal|reduced|uncontrolled|severe)\b|\b(?:after|on|following|despite)\s+(?:prior|previous)\b|\bprior\s+(?:rt|radiotherapy|radiation|therapy|treatment|surgery|irradiation)\b/i;
+// A guideline's scope sentence governs the list after it: "This guideline is
+// not intended to address surgical management, ..., or bladder preservation
+// techniques that do not include RT" (Fable r2 C1.6).
+const SCOPE_HEAD = /\bnot\s+intended\s+to\s+(?:address|cover)\b|\b(?:beyond|outside)\s+(?:the|this)\s+scope\b|\b(?:does|do)\s+not\s+(?:address|cover)\b/i;
 // A core exclusion: an "Applies to" line may not cite one.
 const CORE_EXCLUSION = /\bexclu\w*|\bineligib\w*|\bnot\s+(?:eligible|included|enrolled)\b|\bleft\s+out\b|\bomitted\b/i;
 // A "Not yet" quote anchor must say the thing is missing or immature.
 const NOT_YET_WORDS = new RegExp(
   [
+    // Fable r2 C1.6: guideline and modelling wording for what is not known.
+    '(?:has|have)\\s+yet\\s+to\\s+be', 'yet\\s+to\\s+be', 'remains?\\s+to\\s+be', 'remains?\\s+(?:unclear|unknown|uncertain|unproven|undefined|to)',
+    'there\\s+(?:are|is|were|was)\\s+no\\s+(?:\\w+\\s+){0,3}(?:data|evidence|trials?|studies)', 'no\\s+(?:\\w+\\s+){0,2}(?:data|evidence)\\s+(?:on|for|exist|are|is)',
+    'will\\s+not\\s+(?:separate|address|assess|evaluate|include|distinguish)', 'not\\s+separate', 'awaited', 'await(?:s|ing)?',
     'not\\s+(?:\\w+\\s+){0,2}(?:yet|reported|mature|available|assessed|evaluated|analy[sz]ed|modell?ed|recorded|collected|examined|studied|included|used|defined|known|established|incorporated|considered|sufficient|adequate|captured|quantified|explored|investigated|tested|specified|address|addressed)',
     'precluded',
     'immature', 'pending', 'ongoing', 'unavailable', 'insufficient', 'unclear', 'incomplete', 'unknown', 'uncertain',
@@ -909,7 +925,7 @@ export function exclusionFailure(
     if (!flatSrc.includes(r.toLowerCase())) return `range ${m[0]} is built, not printed`;
   }
   // "Prior pneumonitis" is a patient history, not an endpoint (Codex 17).
-  if (line === 'not_for' && ENDPOINT.test(item.text) && !/^\s*(?:prior|previous|history\s+of|pre-?existing|active)\b/i.test(item.text)) return 'an endpoint is not a patient exclusion';
+  if (line === 'not_for' && ENDPOINT.test(item.text) && !PATIENT_HISTORY.test(item.text)) return 'an endpoint is not a patient exclusion';
   if (a && (a.kind === 'quote' || a.kind === 'scope')) {
     // The anchor's own sentence, and within it the anchor's own clause (gate
     // review rounds 4-5: a look-back crossed sentences, and "aged 18 or older
@@ -976,6 +992,11 @@ export function exclusionFailure(
       if (directed.length === 0) return `"${item.text}" runs the other way from its anchor clause`;
       if (line === 'not_for') {
         const ok = directed.some((c) => {
+          // A scope head earlier in the same sentence governs this list item,
+          // when no inclusion word sits between them.
+          const head = SCOPE_HEAD.exec(c.sentence);
+          const at = normText(c.sentence).toLowerCase().indexOf(normText(c.unit).toLowerCase().trim().slice(0, 40));
+          if (head && at > head.index && !/\b(?:includ\w*|eligible|enroll?ed|recommend\w*)\b/i.test(c.sentence.slice(head.index + head[0].length, Math.max(at, head.index + head[0].length)))) return true;
           const m = statesExclusion(c.unit);
           if (!m) return false;
           // "Studies of patients with ONLY glioma ... were excluded" does not

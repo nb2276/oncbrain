@@ -150,3 +150,43 @@ describe('Fable r2 D4: the primary endpoint', () => {
     expect(groundCardBrief(b('Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT.', ['Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT']), o).brief?.share_line).not.toBeNull();
   });
 });
+
+import { exclusionFailure } from '../src/lib/card-brief.ts';
+import { checkMethodology } from '../src/lib/evidence-caps.ts';
+
+describe('Fable r2 D6: guideline scope, contraindications, Not yet wording, patient history', () => {
+  const o = (src: string) => ({ ctx: makeGroundCtx(src), numberCheck: () => null, sourceText: src, designBrief: null, sourceBasis: 'full_text' }) as never;
+  const bladder = 'This guideline is not intended to address surgical management of MIBC, specific details regarding systemic therapy, or bladder preservation techniques that do not include RT. The key outcomes of interest are oncologic results.';
+  it('a scope head governs its list; an included item is not excluded', () => {
+    expect(exclusionFailure('not_for', { text: 'Surgical management of MIBC', anchor: { kind: 'scope', span: 'This guideline is not intended to address surgical management of MIBC' } }, o(bladder))).toBeNull();
+    expect(exclusionFailure('not_for', { text: 'Bladder preservation techniques without RT', anchor: { kind: 'scope', span: 'bladder preservation techniques that do not include RT' } }, o(bladder))).toBeNull();
+    const incl = 'This guideline is not intended to address surgery. It includes patients receiving trimodality therapy.';
+    expect(exclusionFailure('not_for', { text: 'Trimodality therapy', anchor: { kind: 'scope', span: 'It includes patients receiving trimodality therapy' } }, o(incl))).not.toBeNull();
+  });
+  it('contraindication and "not routinely recommended" state an exclusion', () => {
+    const src = 'A relative contraindication for primary prostate SBRT includes active inflammatory bowel disease. SBRT is not routinely recommended for patients with the need of a pelvic nodal irradiation.';
+    expect(exclusionFailure('not_for', { text: 'Active inflammatory bowel disease', anchor: { kind: 'quote', span: 'A relative contraindication for primary prostate SBRT includes active inflammatory bowel disease' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_for', { text: 'Pts who need pelvic nodal irradiation', anchor: { kind: 'quote', span: 'SBRT is not routinely recommended for patients with the need of a pelvic nodal irradiation' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_for', { text: 'Pelvic nodal irradiation', anchor: { kind: 'quote', span: 'SBRT is recommended for patients with the need of a pelvic nodal irradiation' } }, o('SBRT is recommended for patients with the need of a pelvic nodal irradiation.'))).not.toBeNull();
+  });
+  it('Not yet: "has yet to be", "remains to be", "there are no ... data"; a mature item is not', () => {
+    const src = 'Its impact on clinical outcomes has yet to be shown. The clinical benefit of adaptive RT remains to be proven. There are no comparative prospective data using chemo-IO with TMT. Overall survival was mature.';
+    expect(exclusionFailure('not_yet', { text: 'Clinical outcomes of motion tracking', anchor: { kind: 'quote', span: 'Its impact on clinical outcomes has yet to be shown' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_yet', { text: 'Clinical benefit of adaptive RT', anchor: { kind: 'quote', span: 'The clinical benefit of adaptive RT remains to be proven' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_yet', { text: 'Comparative prospective data on chemo-IO with TMT', anchor: { kind: 'quote', span: 'There are no comparative prospective data using chemo-IO with TMT' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_yet', { text: 'Overall survival', anchor: { kind: 'quote', span: 'Overall survival was mature' } }, o(src))).not.toBeNull();
+  });
+  it('a patient history with an endpoint word is a patient exclusion; a bare endpoint is not', () => {
+    const src = 'Patients with inadequate organ function were excluded. Patients with local recurrence after prior RT were excluded. Biochemical failure was excluded from the analysis.';
+    expect(exclusionFailure('not_for', { text: 'Inadequate organ function', anchor: { kind: 'quote', span: 'Patients with inadequate organ function were excluded' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_for', { text: 'Local recurrence after prior RT', anchor: { kind: 'quote', span: 'Patients with local recurrence after prior RT were excluded' } }, o(src))).toBeNull();
+    expect(exclusionFailure('not_for', { text: 'Biochemical failure', anchor: { kind: 'quote', span: 'Biochemical failure was excluded from the analysis' } }, o(src))).toMatch(/endpoint/);
+  });
+});
+
+describe('Fable r2 C1.5: slide OCR design statements', () => {
+  it('"Phase-Ill Randomized" is phase 3; a prior trial is not', () => {
+    expect(checkMethodology('phase-3-rct', 'Results of a Phase-Ill Randomized Controlled\nTrial', '').methodology).toBe('phase-3-rct');
+    expect(checkMethodology('phase-3-rct', 'Unlike the prior randomized phase 3 trial, this study was a retrospective case series.', '').methodology).toBeNull();
+  });
+});
