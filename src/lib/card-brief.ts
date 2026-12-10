@@ -1668,13 +1668,23 @@ export function isEligibilityContext(item: string, span: string, ctx: GroundCtx)
   if (ctxs.length === 0) return false;
   const lines = ctx.sourceLines.split('\n');
   const needle = normText(span).toLowerCase().replace(/[.?!;,:\s]+$/, '');
+  // The nearest heading above the anchor (a short line with no full stop)
+  // decides: "Key eligibility" yes, "Results" no.
   let headingAbove = false;
   for (let i = 0; i < lines.length; i++) {
     if (!lines[i]!.toLowerCase().includes(needle)) continue;
-    headingAbove = lines.slice(Math.max(0, i - 6), i + 1).some((l) => ELIGIBILITY_HEADING.test(l));
+    for (let j = i - 1; j >= Math.max(0, i - 8); j--) {
+      const l = lines[j]!.trim();
+      if (!l) continue;
+      const isHeading = l.split(/\s+/).length <= 5 && !/[.;]$/.test(l) && /^[A-Z]/.test(l);
+      if (isHeading && (ELIGIBILITY_HEADING.test(l) || /^(?:results?|outcomes?|discussion|conclusions?|methods?|background|safety|efficacy|endpoints?)\b/i.test(l))) {
+        headingAbove = ELIGIBILITY_HEADING.test(l);
+        break;
+      }
+    }
     break;
   }
-  const itemCore = (normText(item).toLowerCase().match(/[a-z][a-z-]{3,}/g) ?? []).filter((w) => !FILLER.has(w) && !/^(?:over|above|under|below|than|higher|more|less)$/.test(w));
+  const itemCore = (normText(item).toLowerCase().match(/[a-z][a-z-]{2,}/g) ?? []).filter((w) => !FILLER.has(w) && !/^(?:over|above|under|below|than|higher|more|less)$/.test(w));
   return ctxs.some((c) => {
     const rest = c.sentence.toLowerCase().replace(needle, ' ');
     const restatesItem = itemCore.length > 0 && itemCore.every((w) => rest.includes(w.replace(/s$/, '')));
