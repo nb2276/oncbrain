@@ -17,15 +17,15 @@ import { isSecondHand, type SourceBasis } from './source-basis.ts';
 type Soc = 'practice-changing' | 'challenges-soc' | 'confirmatory' | 'early-signal' | 'methodologically-limited' | 'consensus' | 'unclear';
 
 const EVIDENCE: Record<MethodologyTag, RegExp> = {
-  'phase-3-rct': /\bphase\s*(?:3|iii)\b|\bphase-?3\b/i,
-  'phase-2-trial': /\bphase\s*(?:2|ii)\b|\bphase-?2\b/i,
-  'phase-1': /\bphase\s*(?:1|i)\b|\bphase-?1\b|\bdose[- ]escalation\b/i,
+  'phase-3-rct': /\bphase[\s-]*(?:3|iii)\b/i,
+  'phase-2-trial': /\bphase[\s-]*(?:2|ii)\b/i,
+  'phase-1': /\bphase[\s-]*(?:1|i)\b|\bdose[- ]escalation\b/i,
   'meta-analysis': /(?<!without\s(?:a\s)?)\bmeta-?analys[ie]s\b|\bpooled analys[ie]s\b|\bindividual (?:patient|participant)[- ]data\b/i,
   'consensus-guideline': /\bguideline|\bconsensus\b|\bdelphi\b|\brecommendations?\b|\bpractice parameter\b/i,
   retrospective: /\bretrospective|\bchart review\b/i,
   'real-world-evidence': /\breal[- ]world\b|\bregistry\b|\bclaims\b|\bdatabase\b|\bSEER\b|\bNCDB\b|\bpopulation[- ]based\b/i,
 };
-const RANDOM = /\brandomi[sz](?:ed|ation)\b|\brandomly assigned\b|\brandom assignment\b/i;
+const RANDOM = /\brandomi[sz](?:ed|ation)\b|\brandomly assigned\b|\brandom assignment\b|\bRCT\b/i;
 
 export type MethodologyCheck = { methodology: MethodologyTag | null; perPost: boolean; note: string | null };
 
@@ -38,14 +38,23 @@ export function checkMethodology(tag: MethodologyTag | null | undefined, evidenc
   if (!tag) return { methodology: null, perPost: false, note: null };
   const re = EVIDENCE[tag];
   if (!re) return { methodology: tag, perPost: false, note: null };
-  // The statement must be about THIS report: a sentence about a prior, other
-  // or future trial does not count (Codex method review 5).
-  const OTHER = /\b(?:prior|previous|earlier|unlike|in contrast|compared with|other|ongoing|future|planned|should|would|could|reference|landmark)\b/i;
-  // Soft PDF line breaks join first ("randomized,\nphase 3 trial"); a blank
-  // line still separates paragraphs (Codex v0.66 r3).
-  const sentences = (t: string) => t.replace(/([^\n])\n(?!\n)/g, '$1 ').split(/(?<=[.!?])\s+|\n{2,}/).filter(Boolean);
-  const ok = (t: string) =>
-    sentences(t).some((s) => re.test(s) && !OTHER.test(s) && (tag !== 'phase-3-rct' || RANDOM.test(s) || /^(?:title:)/i.test(s.trim())));
+  // The statement must be about THIS report: a design phrase right after
+  // "prior", "unlike", "compared with" ... describes another trial (Codex
+  // method review 5). Only the 50 characters before the phrase count, so a
+  // slide line "No prior brain radiotherapy" elsewhere does not (Fable r2).
+  const OTHER_NEAR = /\b(?:prior|previous|earlier|unlike|in\s+contrast\s+to|compared\s+with|other|ongoing|future|planned|reference)\b[^.;\n]{0,50}$/i;
+  // Soft PDF line breaks join first ("randomized,\nphase 3 trial").
+  const flat = (t: string) => t.replace(/([^\n])\n(?!\n)/g, '$1 ');
+  const ok = (t: string) => {
+    const f = flat(t);
+    for (const m of f.matchAll(new RegExp(re.source, 'gi'))) {
+      if (OTHER_NEAR.test(f.slice(Math.max(0, m.index! - 60), m.index!))) continue;
+      if (tag !== 'phase-3-rct') return true;
+      // "Randomised" within the neighbouring 300 characters, or in the title.
+      if (RANDOM.test(f.slice(Math.max(0, m.index! - 300), m.index! + 300)) || /^title:.*\brandomi[sz]ed\b/im.test(t)) return true;
+    }
+    return false;
+  };
   if (ok(evidence)) return { methodology: tag, perPost: false, note: null };
   if (ok(postText)) return { methodology: tag, perPost: true, note: `methodology ${tag} is printed only in post text: shown "per the post"` };
   return { methodology: null, perPost: false, note: `methodology ${tag} withheld: no source prints it` };
