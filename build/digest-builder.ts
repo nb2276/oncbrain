@@ -992,7 +992,8 @@ export async function buildOneDate(
   // date that is already published, ANY Phase 2 drop fails the build before the
   // write; the cron queues the date and the next window retries it.
   // REBUILD_ALLOW_DROPS=1 overrides for a deliberate partial publish.
-  const realDrops = droppedStudies.filter((d) => !/presentation names a speaker/.test(d.reason ?? ''));
+  // A curator suppression is recorded as a drop too; it is intended.
+  const realDrops = droppedStudies.filter((d) => !/presentation names a speaker|suppressed via override/.test(d.reason ?? ''));
   if (realDrops.length > 0 && readPublishedStudies(args, date).length > 0 && process.env.REBUILD_ALLOW_DROPS !== '1') {
     throw new Error(
       `${date}: ${realDrops.length} study agent(s) failed (${realDrops.map((d) => `${d.slug}: ${d.reason}`).join('; ')}). ` +
