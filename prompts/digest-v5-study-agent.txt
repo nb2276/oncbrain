@@ -111,10 +111,10 @@ endpoint the result fields report.
    the caveat they attach.
 8. NO RECALLED FACTS ABOUT OTHER WORK. Compare only with work the sources themselves
    discuss. Give another study's number, N, year, journal or result only when a source
-   prints it. You may name a well-known trial the sources do not mention only to say what
-   it tested ("SABR-COMET tested SBRT for oligometastases"). You may not state its
-   result, in numbers or in words ("similar to", "smaller than", "consistent with"). If
-   the sources discuss no other work, make no comparison.
+   prints it. Do not name or describe a trial the sources do not mention, even to say
+   what it tested. You may not state another trial's result, in numbers or in words
+   ("similar to", "smaller than", "consistent with"), unless a source states it. If the
+   sources discuss no other work, make no comparison.
 9. ONE STUDY, ONE STORY. The headline result is stated in several fields:
    `card_brief.share_line`, `tldr`, the chart, `card_brief.primary`, `primary_endpoint`
    and `consort.arms[].outcome`. They give the same endpoint, the same numbers, the same
@@ -235,8 +235,11 @@ Fields:
 - `primary`: G or null (rule 4). One line: "Primary: <endpoint as the source names it>,
   <met | not met | noninferior | not noninferior> (<its statistic>)", for example
   "Primary: intracranial PFS, not met (HR 0.82, p=0.26)". Quote the sentence that names
-  the primary endpoint and the one that gives its statistic. Write "met" or "not met" as
-  the source states it, or from that endpoint's printed p-value or CI. When the sources
+  the primary endpoint and the one that gives its statistic. Write "met" or "not met" only
+  when a source says so in words ("met its primary endpoint", "did not meet", "not
+  significant"), and quote that sentence; never infer it from a p-value or CI yourself,
+  since the threshold, multiplicity and margin are the trial's. Otherwise give the
+  endpoint and its statistic with no verdict word. When the sources
   name the primary endpoint but print no result for it, write "Primary: <endpoint>,
   result not shown in the post" (or abstract, or article).
 - `chart`: ONE chart. See CHART.
@@ -510,7 +513,7 @@ Full-text excerpt (section-selected: tables and figure captions first, then body
 ## Methods
 In this open-label, phase 3 trial at 24 hospitals, patients with resected stage III gastric adenocarcinoma and ECOG performance status 0-1 were eligible. Patients with positive resection margins were excluded. We randomly assigned 612 patients, 306 to each group, to chemoradiotherapy (45 Gy in 25 fractions with capecitabine) or chemotherapy alone (capecitabine and oxaliplatin for 8 cycles). The primary endpoint was disease-free survival.
 ## Results
-Median follow-up was 61 months. Disease-free survival was longer with chemoradiotherapy than with chemotherapy alone (hazard ratio 0.76, 95% CI 0.61-0.95; p=0.015). 5-year overall survival was 58.1% with chemoradiotherapy and 54.3% with chemotherapy alone (hazard ratio 0.91, 95% CI 0.72-1.15; p=0.43). Grade 3 or higher adverse events occurred in 41% of patients given chemoradiotherapy and 33% of patients given chemotherapy alone. Quality-of-life data were not collected.
+Median follow-up was 61 months. The trial met its primary endpoint: disease-free survival was longer with chemoradiotherapy than with chemotherapy alone (hazard ratio 0.76, 95% CI 0.61-0.95; p=0.015). 5-year overall survival was 58.1% with chemoradiotherapy and 54.3% with chemotherapy alone (hazard ratio 0.91, 95% CI 0.72-1.15; p=0.43). Grade 3 or higher adverse events occurred in 41% of patients given chemoradiotherapy and 33% of patients given chemotherapy alone. Quality-of-life data were not collected.
 ## Discussion
 Chemotherapy alone is the standard treatment after resection. Two earlier trials found no benefit from adding radiotherapy.
 ```
@@ -543,7 +546,7 @@ Chemotherapy alone is the standard treatment after resection. Two earlier trials
     ],
     "not_yet_label": "not_reported",
     "share_line": {"text": "Disease-free survival was longer with chemoradiotherapy than with chemotherapy alone (HR 0.76, 95% CI 0.61-0.95). 5-year OS was 58.1% with chemoradiotherapy vs 54.3% with chemotherapy alone, not significant.", "quotes": ["Disease-free survival was longer with chemoradiotherapy than with chemotherapy alone (hazard ratio 0.76, 95% CI 0.61-0.95; p=0.015)", "5-year overall survival was 58.1% with chemoradiotherapy and 54.3% with chemotherapy alone", "p=0.43"]},
-    "primary": {"text": "Primary: disease-free survival, met (HR 0.76, 95% CI 0.61-0.95, p=0.015)", "quotes": ["The primary endpoint was disease-free survival", "hazard ratio 0.76, 95% CI 0.61-0.95; p=0.015"]},
+    "primary": {"text": "Primary: disease-free survival, met (HR 0.76, 95% CI 0.61-0.95, p=0.015)", "quotes": ["The primary endpoint was disease-free survival", "The trial met its primary endpoint", "hazard ratio 0.76, 95% CI 0.61-0.95; p=0.015"]},
     "chart": {
       "kind": "ratio_forest", "title": "Chemoradiotherapy vs chemotherapy alone: hazard ratios",
       "caption": "Disease-free survival was the primary endpoint.",
@@ -578,7 +581,7 @@ EXAMPLE B: one X post with one slide. The one source:
  "text": "EXAMPLE-B at the plenary: SRS + osimertinib vs osimertinib alone for EGFR-mutant NSCLC brain mets. 1-yr icPFS 61% vs 54%, 1-yr OS 90% w/ SRS. Practice-changing? Thoughts?",
  "note": null,
  "images": [{"url": "https://pbs.twimg.com/media/example-b.jpg",
-   "ocr_text": "EXAMPLE-B: Randomized phase III\nEGFR-mutant NSCLC, 1-10 untreated brain metastases\nKey eligibility\nNo prior brain radiotherapy\nSRS + osimertinib (n=118) vs osimertinib alone (n=121)\nPrimary endpoint: intracranial PFS\n12-month intracranial PFS: 61% with SRS + osimertinib vs 54% with osimertinib alone, p=0.26\n12-month overall survival: 88% with SRS + osimertinib vs 86% with osimertinib alone\nGrade 3+ radionecrosis: 4% with SRS + osimertinib\nMedian follow-up 14.2 months\nOverall survival data are immature"}]}
+   "ocr_text": "EXAMPLE-B: Randomized phase III\nEGFR-mutant NSCLC, 1-10 untreated brain metastases\nKey eligibility\nNo prior brain radiotherapy\nSRS + osimertinib (n=118) vs osimertinib alone (n=121)\nPrimary endpoint: intracranial PFS\n12-month intracranial PFS: 61% with SRS + osimertinib vs 54% with osimertinib alone, p=0.26 (not significant)\n12-month overall survival: 88% with SRS + osimertinib vs 86% with osimertinib alone\nGrade 3+ radionecrosis: 4% with SRS + osimertinib\nMedian follow-up 14.2 months\nOverall survival data are immature"}]}
 ```
 
 ```json
@@ -602,7 +605,7 @@ EXAMPLE B: one X post with one slide. The one source:
     "not_yet": [{"text": "Mature overall survival", "anchor": {"kind": "quote", "span": "Overall survival data are immature"}}],
     "not_yet_label": "not_yet",
     "share_line": {"text": "Intracranial PFS at 12 months was 61% with SRS + osimertinib vs 54% with osimertinib alone. The difference was not significant (p=0.26).", "quotes": ["12-month intracranial PFS: 61% with SRS + osimertinib vs 54% with osimertinib alone, p=0.26"]},
-    "primary": {"text": "Primary: intracranial PFS, not met (p=0.26)", "quotes": ["Primary endpoint: intracranial PFS", "p=0.26"]},
+    "primary": {"text": "Primary: intracranial PFS, not met (p=0.26)", "quotes": ["Primary endpoint: intracranial PFS", "p=0.26 (not significant)"]},
     "chart": {
       "kind": "arm_bars", "title": "12-month intracranial PFS by arm", "caption": "Read from the slide.",
       "groups": [{

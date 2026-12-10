@@ -390,9 +390,12 @@ describe('withhold policy', () => {
 
   it('labels are built, never written by the model', () => {
     expect(evidenceLabel('early-signal', 'trial').label).toBe('Early follow-up');
-    expect(evidenceLabel('early-signal', 'audit').label).toBe('Small study');
+    expect(evidenceLabel('early-signal', 'audit').label).toBe('Early signal');
+    expect(evidenceLabel('early-signal', 'trial', 'post_slides').label).toBe('Not yet published');
+    expect(evidenceLabel('early-signal', 'modelling').label).toBe('Model estimate');
+    expect(evidenceLabel('consensus', 'consensus', 'full_text', 'consensus-guideline').label).toBe('Guideline');
     expect(evidenceLabel('methodologically-limited', 'cohort').label).toBe('Weak design');
-    expect(evidenceLabel('consensus', 'consensus').label).toBe('Expert opinion');
+    expect(evidenceLabel('consensus', 'consensus').label).toBe('Expert consensus');
     expect(evidenceLabel(null, 'methods').label).toBe('Methods paper');
     expect(evidenceLabel('confirmatory', 'editorial').label).toBe('Commentary');
     // one pair for every study kind (holdout graders)

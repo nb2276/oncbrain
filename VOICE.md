@@ -81,7 +81,6 @@ These rules bind every PROSE field: `tldr`, the `card_brief` sentences
 | does not extend to | does not apply to |
 | footing, framing, paradigm, waypoint, ceiling | say the specific thing |
 | temper, argues, hinges on, rests on | lowers confidence, suggests, depends on, is based on |
-| hard to attribute to | probably not caused by |
 | remains / stays open, is not settled | is not known |
 
 "Early signal" as the verdict label is fine. "Signal" as a synonym for a result
@@ -192,7 +191,7 @@ single-institution retrospective; PBS cohort selection bias plausible (proton
 pts may carry lower baseline reconstruction risk)."
 
 ✅ Good (decomposed into separate bullets):
-- "⚠️ Design not specified in source; likely single-institution retrospective"
+- "⚠️ Design not specified in source"
 - "⚠️ Selection bias plausible: proton pts may carry lower baseline reconstruction risk"
 
 ## Source-type pills

@@ -43,12 +43,12 @@ const link = buildPaperLink({
 // verdict said.
 const ev = study.record_mismatch === true
   ? { label: 'Unclear', tone: 'unclear' }
-  : evidenceLabel(study.verdict?.soc_implication ?? null, brief.card_kind);
+  : evidenceLabel(study.verdict?.soc_implication ?? null, brief.card_kind, study.source_basis ?? null, study.methodology ?? null);
 const reason = gText(brief.label_reason);
 
 const methodLabelBase = study.methodology ? getTagDefinition('methodology', study.methodology)?.label ?? null : null;
 // v0.66: a design tag only a poster states is shown as theirs (evidence-caps.ts).
-const methodLabel = methodLabelBase && study.methodology_per_post ? `${methodLabelBase} (per the post)` : methodLabelBase;
+const methodLabel = methodLabelBase && study.methodology_per_post ? `${methodLabelBase} (per the ${study.methodology_per_article ? 'article' : 'post'})` : methodLabelBase;
 const topic = brief.card_kind === 'editorial'
   ? brief.topic_subject
   : [methodLabel, brief.topic_subject].filter(Boolean).join(' · ') || null;

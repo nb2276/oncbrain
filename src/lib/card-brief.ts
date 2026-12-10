@@ -671,6 +671,12 @@ const spell = (w: string) => w.toLowerCase().replace(/our/g, 'or').replace(/ae/g
  * "Central tumours" matched "tumors larger than 5 cm" (gate review round 5).
  */
 function itemRelatesTo(item: string, text: string, loose = false): boolean {
+  const { hit, total } = itemRelateScore(item, text, loose);
+  // A Not-yet item names a missing outcome; one shared word is enough there.
+  return hit >= 1 && (loose || hit * 2 > total);
+}
+
+function itemRelateScore(item: string, text: string, loose = false): { hit: number; total: number } {
   const t = normText(text);
   const tl = t.toLowerCase();
   const tWords = (t.match(/[A-Za-z][A-Za-z]*/g) ?? []).map(spell);
@@ -699,7 +705,9 @@ function itemRelatesTo(item: string, text: string, loose = false): boolean {
   for (const lab of labelTokens(it)) checks.push(new RegExp(`(?<![\\w.])${escapeRe(lab.toLowerCase())}`).test(tl));
   // An item made only of setting words ("RION risk after prior RT" has RION;
   // "Prior RT to the region" has nothing) is checked on those words in loose mode.
-  if (loose && checks.filter(Boolean).length === 0) {
+  // An item made only of history and setting words ("Prior radiotherapy") is
+  // checked on those words, for Not for too (Codex method review 17).
+  if ((loose || checks.length === 0) && checks.filter(Boolean).length === 0) {
     for (const w of it.match(/[A-Za-z][A-Za-z]*/g) ?? []) {
       const lw = spell(w);
       if (!GENERIC.has(lw) && !GENERIC.has(w.toLowerCase())) continue;
@@ -707,9 +715,7 @@ function itemRelatesTo(item: string, text: string, loose = false): boolean {
       checks.push(new RegExp(`\\b${alt}`).test(tl.replace(/our/g, 'or')));
     }
   }
-  const hit = checks.filter(Boolean).length;
-  // A Not-yet item names a missing outcome; one shared word is enough there.
-  return hit >= 1 && (loose || hit * 2 > checks.length);
+  return { hit: checks.filter(Boolean).length, total: checks.length };
 }
 
 const PATIENTS = /\b(?:[Pp]atients?|[Mm]en|[Ww]omen|[Pp]ts|N1|M1|[Ss]tage)\b/;
@@ -841,7 +847,13 @@ export function exclusionFailure(
       !anchorContexts(a.span, ctx).every((c) => statesExclusion(c.unit)) &&
       isEligibilityContext(item.text, a.span, ctx) &&
       anchorLineTails(a.span, ctx).some((t) => isComplementOf(item.text, t))
-    ) return null;
+    ) {
+      // Shown as the source's own criterion, never a derived value ("ECOG 2
+      // or higher" from "ECOG 0-1" prints a number the source does not;
+      // Codex method review 9). groundCardBrief rewrites the text.
+      (item as ExclusionItem & { complement_of?: string }).complement_of = normText(a.span).replace(/[.;,:]+$/, '');
+      return null;
+    }
     // A patient line (fits / not_for) is about who was studied. Its anchor,
     // quote or scope, may not come from a result sentence: Codex passed
     // "Before prostatectomy" as Not covered by re-labelling the Delphi result
@@ -887,7 +899,8 @@ export function exclusionFailure(
     const r = m[0].replace(/\s*-\s*/g, '-');
     if (!flatSrc.includes(r.toLowerCase())) return `range ${m[0]} is built, not printed`;
   }
-  if (line === 'not_for' && ENDPOINT.test(item.text)) return 'an endpoint is not a patient exclusion';
+  // "Prior pneumonitis" is a patient history, not an endpoint (Codex 17).
+  if (line === 'not_for' && ENDPOINT.test(item.text) && !/^\s*(?:prior|previous|history\s+of|pre-?existing|active)\b/i.test(item.text)) return 'an endpoint is not a patient exclusion';
   if (a && (a.kind === 'quote' || a.kind === 'scope')) {
     // The anchor's own sentence, and within it the anchor's own clause (gate
     // review rounds 4-5: a look-back crossed sentences, and "aged 18 or older
@@ -897,12 +910,35 @@ export function exclusionFailure(
     if (ctxs.length === 0) return `anchor not in sources: "${a.span}"`;
     if (line === 'not_yet') {
       if (!ctxs.some((c) => itemRelatesTo(item.text, c.sentence, true))) return `"${item.text}" shares no word with its anchor sentence`;
-      if (a.kind === 'quote' && !ctxs.some((c) => NOT_YET_WORDS.test(c.sentence))) return 'a "Not yet" quote must say the item is missing or immature';
+      // The missing-word and the item share ONE clause: "PFS was not reported;
+      // OS was mature" does not make OS missing (Codex method review 8).
+      // The clause that best matches the item must be the one saying it is
+      // missing: "PFS was not reported; OS was mature" is about OS in clause 2.
+      if (a.kind === 'quote' && !ctxs.some((c) => {
+        const cls = clausesOf(c.sentence).map((cl) => c.sentence.slice(cl.s, cl.e));
+        const scored = cls.map((t) => {
+          const r = itemRelateScore(item.text, t, true);
+          return { t, score: r.total > 0 ? r.hit / r.total : 0 };
+        });
+        const best = Math.max(...scored.map((x) => x.score));
+        return best > 0 && scored.some((x) => x.score === best && NOT_YET_WORDS.test(x.t));
+      })) return 'a "Not yet" quote must say, in the clause about the item, that it is missing or immature';
     } else {
       // The exact inverse of an eligibility line is a stated exclusion:
       // "No positive lateral lymph node" -> "Positive lateral lymph nodes",
       // "Completely asymptomatic BM" -> "Symptomatic BM", "Age 18-75 years" ->
       // "Age over 75" (six-card evaluation: Not for emptied on 4 of 6 cards).
+      // Applies to may not contradict a qualifier its anchor states
+      // ("Metastatic" vs "localized ... were eligible"; Codex method review 8).
+      if (line === 'fits') {
+        for (const [x, y] of OPPOSITE_QUALIFIERS) {
+          for (const [mine, theirs] of [[x, y], [y, x]] as const) {
+            if (mine.test(item.text) && ctxs.every((c) => theirs.test(c.sentence) && !mine.test(c.sentence))) {
+              return `"${item.text}" contradicts its anchor ("${c0(ctxs).match(theirs)?.[0]}")`;
+            }
+          }
+        }
+      }
       // Not for: most of the item's own words; Applies to: at least one.
       const related = ctxs.filter((c) => itemRelatesTo(item.text, c.unit, line === 'fits'));
       if (related.length === 0) return `"${item.text}" is not what its anchor clause is about`;
@@ -1328,6 +1364,16 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     // A "primary" claim must name an endpoint the sources call primary.
     if (!why && key === 'primary' && !sourceStatesPrimary(o.sourceText)) why = 'the sources never say which endpoint was primary';
     if (!why && key === 'primary') why = primaryEndpointMismatch(gText(g).replace(/^primary\s*:?\s*/i, '').split(/[,(;]/)[0], o.sourceText);
+    // "Met" / "not met" is the source's adjudication, never inferred from a p
+    // value (Codex method review 7).
+    if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(g))) {
+      const said = ((g as G).quotes ?? []).map((q) => normText(wideSentenceOf(q, o.ctx) ?? q)).join(' | ');
+      const notMet = /\bnot\s+met|failed|negative/i.test(gText(g));
+      const ok = notMet
+        ? /\bnot\s+met|did\s+not\s+(?:meet|reach|achieve)|failed|negative|not\s+(?:statistically\s+)?significant|no\s+significant/i.test(said)
+        : /\bmet\b|\bachieved|\breached|\bpositive\b|\bsignificant(?:ly)?\s+(?:improv|reduc|prolong|longer|better)|\bsuperior|\bnon-?inferior/i.test(said) && !/\bnot\s+met|did\s+not\s+(?:meet|reach)/i.test(said);
+      if (!ok) why = `"${notMet ? 'not met' : 'met'}" is not stated by its quotes`;
+    }
     if (why) {
       notes.push(`${key} withheld: ${why}`);
       out[key] = null;
@@ -1341,11 +1387,19 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
   }
 
   const keepItems = (line: 'fits' | 'not_for' | 'not_yet', items: ExclusionItem[]) =>
-    items.filter((it) => {
-      const why = exclusionFailure(line, it, o);
-      if (why) notes.push(`${line} "${it.text}" withheld: ${why}`);
-      return !why;
-    });
+    items
+      .map((it) => ({ ...it }))
+      .filter((it) => {
+        const why = exclusionFailure(line, it, o);
+        if (why) notes.push(`${line} "${it.text}" withheld: ${why}`);
+        return !why;
+      })
+      .map((it) => {
+        const c = (it as ExclusionItem & { complement_of?: string }).complement_of;
+        if (!c) return it;
+        const { complement_of: _drop, ...rest } = it as ExclusionItem & { complement_of?: string };
+        return { ...rest, text: `Outside “${c}”` };
+      });
   out.fits = keepItems('fits', brief.fits);
   out.not_for = keepItems('not_for', brief.not_for);
   out.not_for_status =
@@ -1512,8 +1566,17 @@ export type EvidenceLabel = { label: string; tone: string };
  * result to grade. Early signal splits by kind: a trial or cohort reads "Early
  * follow-up"; an audit, pooled or modelling paper reads "Small study".
  */
-export function evidenceLabel(soc: string | null | undefined, kind: CardKind): EvidenceLabel {
+export function evidenceLabel(soc: string | null | undefined, kind: CardKind, basis?: SourceBasis | null, methodology?: string | null): EvidenceLabel {
   if (kind === 'methods') return { label: 'Methods paper', tone: 'none' };
+  // v0.66 (Codex method review 19): say WHY a label is cautious. Access
+  // (posts, news), model estimates and pooled data are not "early follow-up"
+  // or a "small study"; an evidence-based guideline is not "expert opinion".
+  if (soc === 'early-signal' && (basis === 'post' || basis === 'post_slides' || basis === 'news' || basis === 'title_only')) {
+    return { label: 'Not yet published', tone: soc };
+  }
+  if (soc === 'early-signal' && kind === 'modelling') return { label: 'Model estimate', tone: soc };
+  if (soc === 'early-signal' && kind === 'pooled') return { label: 'Pooled data', tone: soc };
+  if (soc === 'consensus' && methodology === 'consensus-guideline') return { label: 'Guideline', tone: soc };
   if (kind === 'editorial') return { label: 'Commentary', tone: 'none' };
   switch (soc) {
     case 'practice-changing':
@@ -1523,11 +1586,11 @@ export function evidenceLabel(soc: string | null | undefined, kind: CardKind): E
     case 'confirmatory':
       return { label: 'Confirms practice', tone: soc };
     case 'early-signal':
-      return { label: kind === 'trial' || kind === 'cohort' ? 'Early follow-up' : 'Small study', tone: soc };
+      return { label: kind === 'trial' || kind === 'cohort' ? 'Early follow-up' : 'Early signal', tone: soc };
     case 'methodologically-limited':
       return { label: 'Weak design', tone: soc };
     case 'consensus':
-      return { label: 'Expert opinion', tone: soc };
+      return { label: 'Expert consensus', tone: soc };
     case 'unclear':
       return { label: 'Unclear', tone: soc };
     default:
@@ -1650,6 +1713,15 @@ function anchorLineTails(span: string, ctx: GroundCtx): string[] {
   }
   return out;
 }
+
+const OPPOSITE_QUALIFIERS: Array<[RegExp, RegExp]> = [
+  [/(?<!non-?)\bmetastatic\b|\bstage\s+iv\b|\bm1\b/i, /\blocali[sz]ed\b|\bnon-?metastatic\b|\bm0\b|\bearly[- ]stage\b/i],
+  [/\bnode-?positive\b|\bn\+|\bpn\+/i, /\bnode-?negative\b|\bn0\b|\bpn0\b/i],
+  [/\bhigh[- ]risk\b/i, /\blow[- ]risk\b/i],
+  [/\brecurrent\b|\brelapsed\b/i, /\bnewly\s+diagnosed\b|\bde\s+novo\b|\btreatment[- ]na[iï]ve\b/i],
+  [/\bcastration[- ]resistant\b|\bcrpc\b/i, /\bcastration[- ]sensitive\b|\bhormone[- ]sensitive\b|\bcspc\b|\bhspc\b/i],
+];
+const c0 = (ctxs: Array<{ sentence: string }>) => ctxs[0]?.sentence ?? '';
 
 const NEG_PREFIX = /^(?:a|non-?|un|in|im)(?=[a-z]{4,})/;
 /**

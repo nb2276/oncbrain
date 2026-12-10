@@ -27,7 +27,7 @@ import { deriveSlug } from './slug.ts';
 import { stripUngroundedPrimaryClaims, primaryEndpointMismatch } from './primary-claim.ts';
 import { parseDesignBrief, groundDesignBrief, fillArmsFromConsort, stripDesignBriefQuotes, readDesignBrief, type DesignBriefLike } from './design-brief.ts';
 import { parseCardBrief, groundCardBrief, cardDataText, stripCardBriefQuotes, type CardBrief } from './card-brief.ts';
-import { makeGroundCtx } from './grounded-text.ts';
+import { makeGroundCtx, numbersIn } from './grounded-text.ts';
 import { consortIsCoherent } from './consort.ts';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -78,8 +78,8 @@ import { isOcrAvailable, isSafeImageUrl } from './vision-ocr.ts';
 import { buildAssociationGraph, renderGroupsForPrompt } from './source-association.ts';
 import { isPreprintSource, clampPreprintVerdict } from './preprint.ts';
 import { basisLabel, basisScope, postBasis, studyBasis, absenceClaimsAllowed, type SourceBasis } from './source-basis.ts';
-import { checkMethodology, capVerdict } from './evidence-caps.ts';
-import { gateStudyProse, gateText, type ProseStudy } from './prose-gate.ts';
+import { checkMethodology, capVerdict, isNewsText } from './evidence-caps.ts';
+import { gateStudyProse, gateText, attributionCheck, type ProseStudy } from './prose-gate.ts';
 import { normalizeItemDecimals, normalizeDecimalSeparators } from './decimal-separator.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -408,6 +408,7 @@ export type DigestStudy = {
   source_basis?: import('./source-basis.ts').SourceBasis;
   source_slides?: number;
   methodology_per_post?: boolean;
+  methodology_per_article?: boolean;
   arms_withheld?: boolean;
   // v0.8.1: unresolved questions this study raises, rendered as a separated
   // block under the study card. Phase 2 (study agent) owns these now; older
@@ -1300,13 +1301,14 @@ export async function buildDigest(
     entry.study.source_basis = basis;
     entry.study.source_slides = slides > 0 ? slides : undefined;
     if (entry.study.content_type === 'presentation') continue;
-    const isDoc = (t: DigestInputTweet) => /^\[(?:PAPER|SLIDE)/.test(t.text);
+    const isDoc = (t: DigestInputTweet) => /^\[(?:PAPER|SLIDE)/.test(t.text) && !isNewsText(t.text);
     const evidence = st.map((t) => (isDoc(t) ? t.text : (t.image_ocr_texts ?? []).join('\n'))).join('\n');
     const postText = st.filter((t) => !isDoc(t)).map((t) => t.text).join('\n');
     const mc = checkMethodology(entry.study.methodology ?? null, evidence, postText);
     if (mc.note) console.warn(`  [phase2:${entry.cluster.slug}] ${mc.note}`);
     entry.study.methodology = mc.methodology;
     entry.study.methodology_per_post = mc.perPost || undefined;
+    if (mc.perPost && st.some((t) => isNewsText(t.text))) entry.study.methodology_per_article = true;
     const cap = capVerdict(entry.study.verdict?.soc_implication, mc.methodology, basis);
     if (cap && entry.study.verdict) {
       console.warn(`  [phase2:${entry.cluster.slug}] verdict capped: ${entry.study.verdict.soc_implication} -> ${cap.soc} (${cap.rationale})`);
@@ -1345,7 +1347,9 @@ export async function buildDigest(
   for (const entry of successful) {
     if (entry.study.content_type === 'presentation') continue;
     const studyTweets = entry.cluster.tweet_ids.map((id) => tweetById.get(id)).filter((t): t is DigestInputTweet => Boolean(t));
-    const notes = gateStudyProse(entry.study as unknown as ProseStudy, sourceNumberCheck(studyTweets));
+    const numCheck = sourceNumberCheck(studyTweets);
+    const attr = attributionCheck(studySourceText(studyTweets), [entry.study.name, entry.cluster.name, entry.cluster.slug.toUpperCase()]);
+    const notes = gateStudyProse(entry.study as unknown as ProseStudy, (s) => numCheck(s) ?? attr(s));
     for (const n of notes) console.warn(`  [phase2:${entry.cluster.slug}] prose ${n}`);
     const src = studyTweets.map((t) => [t.text, ...(t.image_ocr_texts ?? [])].join('\n')).join('\n');
     const w = withholdUngroundedComparators(entry.study as Parameters<typeof withholdUngroundedComparators>[0], src);
@@ -1575,6 +1579,21 @@ export async function buildDigest(
   const gatedTop = gateText(synthesis.top_line, dayCheck);
   const gatedTldr = gateText(synthesis.tldr, dayCheck);
   for (const f of [...gatedTop.failed, ...gatedTldr.failed]) console.warn(`  [phase3] withheld a sentence with ${f}`);
+  // Site intros and site questions are Phase 3 text too (Codex review 14).
+  for (const site of sitesWithSourceIds) {
+    if (site.intro) {
+      const g = gateText(site.intro, dayCheck);
+      for (const f of g.failed) console.warn(`  [phase3] site ${site.disease_site} intro: withheld a sentence with ${f}`);
+      site.intro = g.text.trim() || null;
+    }
+    if (Array.isArray(site.open_questions)) {
+      const qs = site.open_questions.map((q) => gateText(q, dayCheck)).filter((g) => {
+        for (const f of g.failed) console.warn(`  [phase3] site ${site.disease_site} question: withheld ${f}`);
+        return g.text.trim();
+      });
+      site.open_questions = qs.length > 0 ? qs.map((g) => g.text) : null;
+    }
+  }
   synthesis.top_line = gatedTop.text.trim() || firstCard?.card_brief?.share_line?.text || firstCard?.tldr || synthesis.top_line.replace(/\d[\d.,%]*/g, '').trim();
   synthesis.tldr = gatedTldr.text.trim() || synthesis.top_line;
 
@@ -2175,6 +2194,16 @@ export function validatePrimaryEndpoint(
     if (slug) console.warn(`  [phase2:${slug}] primary_endpoint dropped: "${bad}" not verified in source`);
     return { ...study, primary_endpoint: null };
   }
+  // v0.66 (Codex method review 7): the confidence LEVEL is shown only when a
+  // source prints it; an unprinted "95% CI" becomes "CI".
+  const srcText = tweets.map((t) => [t.text, ...(t.image_ocr_texts ?? [])].join(' ')).join(' ');
+  const relabel = (x: string | null | undefined) =>
+    typeof x === 'string'
+      ? x.replace(/\b(\d{2}(?:\.\d)?)\s*%\s*CI\b/gi, (m, lvl: string) => (new RegExp(`\\b${lvl.replace('.', '\\.')}\\s*%\\s*(?:CI|confidence)`, 'i').test(srcText) ? m : 'CI'))
+      : x;
+  if (ep.stat_detail && relabel(ep.stat_detail) !== ep.stat_detail) {
+    return { ...study, primary_endpoint: { ...ep, stat_detail: relabel(ep.stat_detail) ?? null } };
+  }
   return study;
 }
 
@@ -2197,7 +2226,10 @@ export function validateDesignBrief(
   notesOut?.push(...grounded.notes.map((n) => `design_brief ${n}`));
   // v0.65: an arm with no n takes it from a coherent CONSORT flow, when every
   // CONSORT count is also a source number (design-brief.ts).
-  const brief = fillArmsFromConsort(grounded.brief, study.consort, consortIsCoherent(study.consort), numberCheck);
+  // v0.66 (Codex method review 4): no refill of arm counts from the CONSORT
+  // flow; the flow turned source percentages into "randomised" counts. An arm
+  // without a quoted n shows no n.
+  const brief = grounded.brief;
   // v0.66: arms the gate refused render as unknown, never as an empty space.
   const hadArms = Array.isArray((study.design_brief as { arms?: unknown[] }).arms) && ((study.design_brief as { arms?: unknown[] }).arms ?? []).length > 0;
   const armsWithheld = hadArms && (!brief || (brief.arms ?? []).length === 0);
@@ -2377,6 +2409,9 @@ export function sourceNumberCheck(tweets: DigestInputTweet[]): (prose: string) =
   const fragments = collectStudySourceFragments(tweets).map(normalizeDecimalSeparators);
   const tokenRe = /\d+\.\d+|\.\d+|\d+/g;
   const sourceTokens = new Set((fragments.join(' ').match(tokenRe) ?? []).map(normalizeNumericToken));
+  // "five fractions" in the source vouches for "5 fractions" in prose (Codex
+  // method review 18): the same spelled-number reading the card gate uses.
+  for (const n of numbersIn(fragments.join(' '))) sourceTokens.add(normalizeNumericToken(String(n)));
   const sourcePairs = new Set<string>();
   for (const frag of fragments) {
     for (const key of sourceAdjacentNumberPairs(frag)) sourcePairs.add(key);

@@ -131,3 +131,43 @@ export function gateStudyProse(study: ProseStudy, check: ProseCheck): string[] {
   }
   return notes;
 }
+
+const NOT_TRIALS = new Set([
+  'SBRT', 'SABR', 'IMRT', 'VMAT', 'IGRT', 'PSMA', 'ECOG', 'NCCN', 'ASTRO', 'ASCO', 'ESMO', 'ESTRO', 'AACR', 'CTCAE', 'EQD2', 'HER2', 'EGFR',
+  'PD-L1', 'PD-1', 'CTLA-4', 'TNM', 'MRI', 'PET-CT', 'PSMA-PET', 'FDG-PET', 'QOL', 'EPIC', 'IPSS', 'IPSS-R', 'EORTC', 'RTOG', 'NRG', 'SWOG', 'ADT', 'GU', 'GI',
+  'HPV', 'MSI-H', 'MSS', 'BRCA', 'BRCA1', 'BRCA2', 'NSCLC', 'SCLC', 'HCC', 'CRPC', 'HSPC', 'MCRPC', 'MHSPC', 'NMIBC', 'MIBC', 'COVID-19', 'SARS-COV-2', 'WHO', 'FDA', 'EMA',
+  'NICE', 'AJCC', 'UICC', 'FIGO', 'ISUP', 'GG4-5', 'T1-T2', 'T3-T4', 'N0-N1', 'IPD', 'RCT', 'RCTS', 'HR', 'OR', 'CI', 'IQR', 'NTCP', 'TCP', 'LQ', 'BED', 'ORR', 'PFS', 'OS', 'DFS', 'MFS', 'LC',
+]);
+const TRIAL_TOKEN = /\b[A-Z][A-Za-z0-9]*(?:-[A-Z0-9][A-Za-z0-9]*)+\b|\b[A-Z]{4,}[0-9]*\b/g;
+
+/**
+ * v0.66 (Codex method review 13): a trial named in prose must be one the
+ * sources name, and a number stated with it must share a source sentence with
+ * that name. "SABR-COMET reported HR 0.62" from "Our study reports HR 0.62"
+ * passed the comparator gate, even with SABR-COMET absent from every source.
+ * The card's own trial (its name, its slug words) is exempt.
+ */
+export function attributionCheck(sourceText: string, ownNames: string[]): ProseCheck {
+  const src = sourceText.replace(/\s+/g, ' ');
+  const srcLower = src.toLowerCase();
+  const sentences = src.split(/(?<=[.!?;])\s+|␞/).map((s) => s.toLowerCase());
+  const own = new Set(ownNames.flatMap((n) => (n.match(TRIAL_TOKEN) ?? []).map((t) => t.toUpperCase())));
+  return (sentence: string) => {
+    for (const tok of sentence.match(TRIAL_TOKEN) ?? []) {
+      const up = tok.toUpperCase();
+      if (NOT_TRIALS.has(up) || own.has(up) || /^(?:T|N|M|G|V|D)\d/.test(up) || /\d{4}$/.test(up)) continue;
+      const trialish = /-|\d/.test(tok) || new RegExp(`${tok}\\s+(?:trial|study|showed|reported|found)|(?:trial|study)\\s+${tok}`, 'i').test(sentence);
+      if (!trialish) continue;
+      const t = tok.toLowerCase();
+      if (!srcLower.includes(t)) return `${tok} (no source names it)`;
+      const nums = sentence.match(/\d+(?:\.\d+)?/g) ?? [];
+      if (nums.length === 0) continue;
+      const withTok = sentences.filter((s) => s.includes(t));
+      for (const n of nums) {
+        if (tok.includes(n)) continue;
+        if (!withTok.some((s) => new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d])`).test(s))) return `${n} beside ${tok} (no source sentence gives ${tok} that number)`;
+      }
+    }
+    return null;
+  };
+}

@@ -20,9 +20,9 @@ const EVIDENCE: Record<MethodologyTag, RegExp> = {
   'phase-3-rct': /\bphase\s*(?:3|iii)\b|\bphase-?3\b/i,
   'phase-2-trial': /\bphase\s*(?:2|ii)\b|\bphase-?2\b/i,
   'phase-1': /\bphase\s*(?:1|i)\b|\bphase-?1\b|\bdose[- ]escalation\b/i,
-  'meta-analysis': /\bmeta-?analys[ie]s\b|\bpooled analys[ie]s\b|\bindividual (?:patient|participant)[- ]data\b|\bsystematic review\b/i,
+  'meta-analysis': /(?<!without\s(?:a\s)?)\bmeta-?analys[ie]s\b|\bpooled analys[ie]s\b|\bindividual (?:patient|participant)[- ]data\b/i,
   'consensus-guideline': /\bguideline|\bconsensus\b|\bdelphi\b|\brecommendations?\b|\bpractice parameter\b/i,
-  retrospective: /\bretrospective|\bregistry\b|\bdatabase\b|\bcohort\b|\bchart review\b|\bSEER\b|\bNCDB\b|\bsingle[- ](?:institution|cent(?:re|er))\b/i,
+  retrospective: /\bretrospective|\bchart review\b/i,
   'real-world-evidence': /\breal[- ]world\b|\bregistry\b|\bclaims\b|\bdatabase\b|\bSEER\b|\bNCDB\b|\bpopulation[- ]based\b/i,
 };
 const RANDOM = /\brandomi[sz](?:ed|ation)\b|\brandomly assigned\b|\brandom assignment\b/i;
@@ -38,7 +38,12 @@ export function checkMethodology(tag: MethodologyTag | null | undefined, evidenc
   if (!tag) return { methodology: null, perPost: false, note: null };
   const re = EVIDENCE[tag];
   if (!re) return { methodology: tag, perPost: false, note: null };
-  const ok = (t: string) => re.test(t) && (tag !== 'phase-3-rct' || RANDOM.test(t));
+  // The statement must be about THIS report: a sentence about a prior, other
+  // or future trial does not count (Codex method review 5).
+  const OTHER = /\b(?:prior|previous|earlier|unlike|in contrast|compared with|other|ongoing|future|planned|should|would|could|reference|landmark)\b/i;
+  const sentences = (t: string) => t.split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
+  const ok = (t: string) =>
+    sentences(t).some((s) => re.test(s) && !OTHER.test(s) && (tag !== 'phase-3-rct' || RANDOM.test(s) || /^(?:title:)/i.test(s.trim())));
   if (ok(evidence)) return { methodology: tag, perPost: false, note: null };
   if (ok(postText)) return { methodology: tag, perPost: true, note: `methodology ${tag} is printed only in post text: shown "per the post"` };
   return { methodology: null, perPost: false, note: `methodology ${tag} withheld: no source prints it` };
@@ -71,4 +76,9 @@ export function capVerdict(soc: Soc | null | undefined, methodology: Methodology
     return { soc: 'early-signal', rationale: 'Not a prospective comparative trial; verdict capped at early signal.' };
   }
   return null;
+}
+
+/** A news article's text is a journalist's account: its design words are attributed, like a post's. */
+export function isNewsText(t: string): boolean {
+  return /^Source basis: News article$/m.test(t);
 }

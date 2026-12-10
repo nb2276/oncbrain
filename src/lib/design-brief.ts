@@ -33,7 +33,7 @@
 // A failed arm withholds EVERY arm: half a comparison reads as a single-arm
 // study, which is a misstatement, where no arms line is only a gap.
 
-import { armFailure as meaningArmFailureRaw } from './meaning-gate.ts';
+import { armFailure as meaningArmFailureRaw, unitFailure as meaningUnitFailure } from './meaning-gate.ts';
 import { getTagDefinition } from './tags.ts';
 import { gFailure, gText, normText, numbersIn, parseG, stripG, type G, type GroundCtx } from './grounded-text.ts';
 
@@ -314,7 +314,30 @@ export function groundDesignBrief(
       size = null;
     }
   }
+  // v0.66 (Codex method review 4): each count in the size line keeps its noun
+  // ("60 lesions" is not "60 patients", "24 months" is not "24 hospitals").
+  if (size && ctx) {
+    const uf = meaningUnitFailure(size, [ctx.sourceLines]);
+    if (uf) {
+      notes.push(`size withheld: ${uf}`);
+      size = null;
+    }
+  }
   let arms: Array<DesignArm | string> = brief.arms;
+  // A v1 free-text arm may use only words the sources print: "Protons" and
+  // "Carbon ions" cannot come from a photon-only paper.
+  if (ctx && arms.length > 0 && arms.every((x) => typeof x === 'string')) {
+    const srcWords = new Set((ctx.source.match(/[a-z][a-z-]{3,}/g) ?? []).map((w) => w.slice(0, 4)));
+    const PLAIN = new Set(['alone', 'plus', 'versus', 'only', 'with', 'without', 'group', 'standard', 'control', 'usual', 'arms', 'then', 'after', 'before', 'followed']);
+    for (const a of arms as string[]) {
+      const missing = (normText(a).toLowerCase().match(/[a-z][a-z-]{4,}/g) ?? []).find((w) => !PLAIN.has(w) && !srcWords.has(w.slice(0, 4)));
+      if (missing) {
+        notes.push(`arms withheld: "${missing}" in arm "${a}" is not in the sources`);
+        arms = [];
+        break;
+      }
+    }
+  }
   let head = brief.arms_head ?? null;
   for (const arm of normalizeArms(arms)) {
     const why = armFailure(arm, numberCheck, sourceText, ctx);
@@ -345,6 +368,13 @@ export function groundDesignBrief(
         break;
       }
       const nq = a.n && typeof a.n !== 'string' ? a.n : null;
+      // A lesion count is not a count of randomised or enrolled people.
+      if (nq && a.n_label && /^(?:randomi[sz]ed|enrolled|patients)$/i.test(a.n_label) && (nq.quotes ?? []).some((q) => new RegExp(`(?<![\\d.])${escapeNum(nq.text)}\\s*(?:tumou?rs?|lesions?|metastases|mets|nodules?|targets?)\\b`, 'i').test(normText(q)))) {
+        notes.push(`arms withheld: ${a.name} n ${nq.text} counts lesions, not ${a.n_label} patients`);
+        arms = [];
+        head = null;
+        break;
+      }
       const swap = nq ? meaningArmFailure(nq.text, nq.quotes ?? [], norm.map((x) => ({ name: x.name, aliases: x.aliases })), a.name) : null;
       if (swap) {
         notes.push(`arms withheld: ${a.name} n: ${swap}`);
@@ -505,3 +535,5 @@ function meaningArmFailure(nText: string, quotes: string[], arms: Array<{ name: 
   // Contradiction only: an n is often printed per group ("306 to each group").
   return meaningArmFailureRaw(`${own} ${nText}`, quotes, arms, false);
 }
+
+const escapeNum = (n: string) => n.replace(/[^\d.]/g, '').replace('.', '\\.');

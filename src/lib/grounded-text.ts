@@ -435,7 +435,10 @@ export function gFailure(g: G | string | null | undefined, ctx: GroundCtx): stri
     const n = m[1]!.replace(/\.0+$/, '');
     const unit = m[2]!.toLowerCase();
     const re = new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?:\\.0+)?\\s*-?\\s*${UNIT_SOURCE[unit] ?? unit}`, 'i');
-    if (!re.test(qflat)) return `${m[0].trim()} in "${item.text}" is not printed with its unit in its quote`;
+    // A table prints the unit once in its header ("Local control (%)"); a
+    // value quoted with that header keeps it (Codex method review 18).
+    const headerUnit = unit === '%' && /\(\s*%\s*\)|\b%\s*\)|,\s*%\b/.test(qflat) && new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d.])`).test(qflat);
+    if (!re.test(qflat) && !headerUnit) return `${m[0].trim()} in "${item.text}" is not printed with its unit in its quote`;
   }
   // A range on the card is a range in the quote: never built from two
   // separate numbers ("PSA 0.3-0.5").

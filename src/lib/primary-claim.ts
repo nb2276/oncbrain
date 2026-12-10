@@ -77,7 +77,16 @@ export function primaryEndpointMismatch(name: string | null | undefined, sourceT
 }
 
 export function sourceStatesPrimary(sourceText: string): boolean {
-  return SOURCE_STATES_PRIMARY.test(sourceText);
+  // "No primary endpoint was specified" states that there is none (Codex 6).
+  const re = new RegExp(SOURCE_STATES_PRIMARY.source, 'gi');
+  for (const m of sourceText.matchAll(re)) {
+    const before = sourceText.slice(Math.max(0, m.index! - 24), m.index!);
+    const after = sourceText.slice(m.index! + m[0].length, m.index! + m[0].length + 40);
+    if (/\b(?:no|not|without|neither)\s+(?:\w+\s+){0,2}$/i.test(before)) continue;
+    if (/^\s*(?:was|were|is)\s+not\s+(?:specified|stated|reported|defined|pre-?specified)/i.test(after)) continue;
+    return true;
+  }
+  return false;
 }
 
 const keepCase = (match: string, replacement: string) =>
