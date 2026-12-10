@@ -48,7 +48,7 @@ import {
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
 import { armFailure, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
-import { sourceStatesPrimary, primaryEndpointMismatch } from './primary-claim.ts';
+import { sourceStatesPrimary, primaryEndpointMismatch, statedPrimaryPhrases, epKeys } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -1381,7 +1381,22 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const ok = notMet
         ? /\bnot\s+met|did\s+not\s+(?:meet|reach|achieve)|failed|negative|not\s+(?:statistically\s+)?significant|no\s+significant/i.test(said)
         : /\bmet\b|\bachieved|\breached|\bpositive\b|\bsignificant(?:ly)?\s+(?:improv|reduc|prolong|longer|better)|\bsuperior|\bnon-?inferior/i.test(said) && !/\bnot\s+met|did\s+not\s+(?:meet|reach)/i.test(said);
-      if (!ok) why = `"${notMet ? 'not met' : 'met'}" is not stated by its quotes`;
+      if (!ok) {
+        // Fable r2 C1.10: the word goes, the line stays ("Primary: MDADI at
+        // 12 months, not met (diff +3.9, p=0.326)" keeps its endpoint and
+        // statistic). The stripped line is checked again.
+        const stripped = gText(g)
+          .replace(/,?\s*\b(?:not\s+met|met|achieved|failed|positive|negative)\b\s*(?=\(|,|;|$)/i, ' ')
+          .replace(/\s+([,;)])/g, '$1')
+          .replace(/\(\s+/g, '(')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+        const g2 = { ...(g as G), text: stripped };
+        if (stripped !== gText(g) && !/\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(stripped) && groundedFailure(g2, o) === null) {
+          notes.push(`primary: "${notMet ? 'not met' : 'met'}" removed, not stated by its quotes`);
+          out.primary = g2;
+        } else why = `"${notMet ? 'not met' : 'met'}" is not stated by its quotes`;
+      }
     }
     if (why) {
       notes.push(`${key} withheld: ${why}`);
@@ -1455,9 +1470,19 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     out.chart = { kind: 'abstain', reason: 'No chart: a charted value could not be matched to its source.' };
   }
 
+  const leadsWithSecondary = (text: string): string | null => {
+    if (!sourceStatesPrimary(o.sourceText)) return null;
+    const stated = new Set(statedPrimaryPhrases(o.sourceText).flatMap((p) => [...epKeys(p)]));
+    const first = epKeys(dataText(text).split(/(?<=[.;])\s/)[0] ?? '');
+    if (stated.size === 0 || first.size === 0 || [...first].some((k) => stated.has(k))) return null;
+    return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
+  };
   if (out.share_line) {
     const why =
       groundedFailure(out.share_line, o) ??
+      // Fable r2 C2.2: the Result line leads with the endpoint the sources
+      // call primary (Wait or Treat led with a secondary result).
+      leadsWithSecondary(out.share_line.text) ??
       // Bound against the ORIGINAL chart, so a value from a dropped group still
       // has to sit beside its own arm (gate review round 4).
       bindingFailure(originalChart, out.share_line.text, o.designBrief?.arms ?? []) ??
@@ -1508,7 +1533,8 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       nonSigFailure(o.tldr, keptQuotes(out)) ??
       // ... and for its arms: a TL;DR that reverses the kept items' arms is
       // not a Result line (Fable r2 C2.3, Codex 1 variant).
-      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx);
+      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx) ??
+      leadsWithSecondary(o.tldr);
     out.result_from_tldr = why === null;
     if (why && !out.share_line) notes.push(`no Result line: share line withheld and the TL;DR failed (${why})`);
   }

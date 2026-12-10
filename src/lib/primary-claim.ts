@@ -44,20 +44,23 @@ export function statedPrimaryPhrases(sourceText: string): string[] {
 }
 
 const EP_WORDS: Array<[RegExp, string]> = [
-  [/\bicpfs\b|\bintracranial\s+(?:pfs|progression)/i, 'icpfs'],
+  [/\bicpfs\b|\bintracranial\s+(?:pfs|progression[\s-]+free)/i, 'icpfs'],
+  // Cumulative incidence of intracranial progression (death competing) is
+  // not icPFS (Fable r2 C2.2, Wait or Treat).
+  [/\bintracranial\s+progression\b(?![\s-]+free)|\bcumulative\s+incidence\s+of\s+(?:intracranial|cns|brain)/i, 'icprog'],
   [/\bos\b|\boverall\s+survival\b/i, 'os'],
   [/\brpfs\b|\bradiographic\s+progression/i, 'rpfs'],
   [/\bmpfs\b|\bmetastatic\s+progression/i, 'mpfs'],
   [/(?<![a-z])pfs\b(?<!icpfs)(?<!rpfs)(?<!mpfs)|(?<!radiographic\s)(?<!intracranial\s)\bprogression[\s-]+free\b/i, 'pfs'],
   [/\bdfs\b|\bdisease[\s-]+free\b/i, 'dfs'],
-  [/\brfs\b|\brecurrence[\s-]+free\b/i, 'rfs'],
+  [/\b(?:lr|lrr|l)?rfs\b|\brecurrence[\s-]+free\b/i, 'rfs'],
   [/\bmfs\b|\bmetastasis[\s-]+free\b/i, 'mfs'],
   [/\bpcr\b|\bcomplete\s+(?:pathologic\w*\s+)?response\b/i, 'pcr'],
   [/\blocal\s+control\b|\blc\b/i, 'lc'],
   [/\btoxicit|\badverse\s+events?\b|\bctcae\b/i, 'tox'],
   [/\bquality\s+of\s+life\b|\bqol\b|\bepic\b/i, 'qol'],
 ];
-const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x)).map(([, k]) => k));
+export const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x)).map(([, k]) => k));
 
 /**
  * Does the card's primary endpoint name match an endpoint the sources call
@@ -76,7 +79,44 @@ export function primaryEndpointMismatch(name: string | null | undefined, sourceT
   return `the card's primary endpoint "${name}" is not the one the sources call primary ("${phrases[0]}")`;
 }
 
+/**
+ * v0.66 (Fable r2 C2.2): the headline statistic belongs to the endpoint the
+ * card names. The nearest endpoint word printed before the statistic (within
+ * 800 characters of the same source) must be that endpoint. Abstains when the
+ * statistic or any endpoint word is not found.
+ */
+export function primaryStatMismatch(ep: { name?: string | null; stat_value?: string | null } | null | undefined, sourceText: string): string | null {
+  if (!ep?.name || !ep.stat_value) return null;
+  const mine = epKeys(ep.name);
+  if (mine.size === 0) return null;
+  const v = /\d+\.\d+|\d+/.exec(ep.stat_value)?.[0];
+  if (!v) return null;
+  const re = new RegExp(`(?<![\\d.])${v.replace('.', '\\.')}(?![\\d])`, 'g');
+  let seen = false;
+  for (const frag of sourceText.split('␞')) {
+    for (const m of frag.matchAll(re)) {
+      seen = true;
+      const back = frag.slice(Math.max(0, m.index! - 800), m.index!);
+      // The LAST endpoint word before the value.
+      let last: { at: number; key: string } | null = null;
+      for (const [r, k] of EP_WORDS) {
+        for (const h of back.matchAll(new RegExp(r.source, 'gi'))) if (!last || h.index! > last.at) last = { at: h.index!, key: k };
+      }
+      // A generic "progression-free survival" label over a qualified PFS card
+      // (a KM axis printing "Progression-free Survival" for rPFS) agrees.
+      if (!last || mine.has(last.key) || (last.key === 'pfs' && ['rpfs', 'mpfs', 'icpfs'].some((k) => mine.has(k)))) return null;
+    }
+  }
+  return seen ? `its statistic ${v} is printed under another endpoint, not "${ep.name}"` : null;
+}
+
 export function sourceStatesPrimary(sourceText: string): boolean {
+  // A slide list ("Endpoints / Primary / • Intracranial PFS") states it too
+  // (Fable r2 C1.4): the line after "Primary" names a known endpoint.
+  const t = sourceText.replace(/[•·▪●]/g, ' ');
+  for (const m of t.matchAll(/(?:^|\n)\s*primary(?:\s+(?:end\s?-?points?|outcomes?|objectives?))?\s*:?\s*\n\s*([^\n]{3,60})/gi)) {
+    if (epKeys(m[1]!).size > 0) return true;
+  }
   // "No primary endpoint was specified" states that there is none (Codex 6).
   const re = new RegExp(SOURCE_STATES_PRIMARY.source, 'gi');
   for (const m of sourceText.matchAll(re)) {

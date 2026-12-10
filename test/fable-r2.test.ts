@@ -125,3 +125,28 @@ describe('Fable r2 C2.9: a non-significant ratio is not a gain', () => {
     expect(groundedFailure({ text: 'SBRT reduced local failure (HR 0.50, 95% CI 0.30-0.80).', quotes: ['Local failure HR 0.50 (95% CI 0.30-0.80), p=0.004'] }, o)).toBeNull();
   });
 });
+
+import { sourceStatesPrimary, primaryStatMismatch } from '../src/lib/primary-claim.ts';
+import { groundCardBrief, type CardBrief } from '../src/lib/card-brief.ts';
+
+describe('Fable r2 D4: the primary endpoint', () => {
+  it('a slide list states the primary; a tumour heading does not', () => {
+    expect(sourceStatesPrimary('Endpoints\nPrimary\n• Intracranial PFS\nSecondary\n• OS')).toBe(true);
+    expect(sourceStatesPrimary('Site of\nprimary\nlung 40%')).toBe(false);
+    expect(sourceStatesPrimary('Primary\nTumour size 3 cm')).toBe(false);
+  });
+  it('the headline statistic sits under its own endpoint (Wait or Treat)', () => {
+    const src = 'Intracranial PFS\nUpfront RT 18.2 months vs 14.8 months\nHR 0.82 (0.61-1.10)\n␞\nCumulative incidence of intracranial progression\nUpfront RT 21.7% Delayed RT 50%\n0.35 (0.21, 0.59)';
+    expect(primaryStatMismatch({ name: 'Intracranial PFS', stat_value: 'Sub-HR 0.35' }, src)).toMatch(/another endpoint/);
+    expect(primaryStatMismatch({ name: 'Intracranial PFS', stat_value: 'HR 0.82' }, src)).toBeNull();
+    // A KM axis printing generic "Progression-free survival" for rPFS agrees.
+    expect(primaryStatMismatch({ name: 'radiographic progression-free survival', stat_value: 'HR 0.48' }, 'Progression-free Survival (95% CI)\nHR 0.48')).toBeNull();
+  });
+  it('the Result line leads with the primary endpoint', () => {
+    const src = 'Endpoints\nPrimary\n• Intracranial PFS\nThe 2-year intracranial progression was 21.7% with Upfront RT vs 50% with Delayed RT. Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT.';
+    const o = { ctx: makeGroundCtx(src), numberCheck: () => null, sourceText: src, designBrief: { size: null, arms: [{ name: 'Upfront RT', aliases: [], regimen: null, n: null, n_label: null }, { name: 'Delayed RT', aliases: [], regimen: null, n: null, n_label: null }] } } as never;
+    const b = (text: string, quotes: string[]) => ({ card_kind: 'trial', question: null, who: null, fits: [], not_for: [], not_yet: [], chart: { kind: 'abstain', reason: 'x' }, share_line: { text, quotes }, folds: { more: [], sure: [], compare: [], methods: [] } }) as unknown as CardBrief;
+    expect(groundCardBrief(b('2-yr intracranial progression was 21.7% with Upfront RT vs 50% with Delayed RT.', ['The 2-year intracranial progression was 21.7% with Upfront RT vs 50% with Delayed RT']), o).brief?.share_line ?? null).toBeNull();
+    expect(groundCardBrief(b('Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT.', ['Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT']), o).brief?.share_line).not.toBeNull();
+  });
+});

@@ -58,7 +58,10 @@ describe('Codex method review v0.66', () => {
     const src = 'The primary endpoint was overall survival. The primary endpoint was not met (p=0.20).';
     const brief = (text: string, quotes: string[]) =>
       ({ card_kind: 'trial', question: null, who: null, primary: { text, quotes }, fits: [], not_for: [], not_yet: [], chart: { kind: 'abstain', reason: 'x' }, share_line: null, folds: { more: [], sure: [], compare: [], methods: [] } }) as unknown as CardBrief;
-    expect(groundCardBrief(brief('Primary: overall survival, met (p=0.20)', ['The primary endpoint was overall survival', 'p=0.20']), opts(src)).brief?.primary ?? null).toBeNull();
+    // Fable r2 C1.10: the unsupported word is removed and the line kept.
+    const met = groundCardBrief(brief('Primary: overall survival, met (p=0.20)', ['The primary endpoint was overall survival', 'p=0.20']), opts(src));
+    expect(met.brief?.primary?.text ?? '').not.toMatch(/\bmet\b/);
+    expect(met.notes.join('\n')).toMatch(/"met" removed/);
     expect(groundCardBrief(brief('Primary: overall survival, not met (p=0.20)', ['The primary endpoint was overall survival', 'The primary endpoint was not met (p=0.20)']), opts(src)).brief?.primary?.text).toMatch(/not met/);
   });
   it('8: Applies to cannot contradict its anchor; Not yet binds to its own clause', () => {

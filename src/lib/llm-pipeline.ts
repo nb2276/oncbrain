@@ -24,7 +24,7 @@
 // export continue to work without conditional logic.
 
 import { deriveSlug } from './slug.ts';
-import { stripUngroundedPrimaryClaims, primaryEndpointMismatch } from './primary-claim.ts';
+import { stripUngroundedPrimaryClaims, primaryEndpointMismatch, primaryStatMismatch } from './primary-claim.ts';
 import { parseDesignBrief, groundDesignBrief, fillArmsFromConsort, stripDesignBriefQuotes, readDesignBrief, type DesignBriefLike } from './design-brief.ts';
 import { parseCardBrief, groundCardBrief, cardDataText, stripCardBriefQuotes, type CardBrief } from './card-brief.ts';
 import { makeGroundCtx, numbersIn } from './grounded-text.ts';
@@ -1513,7 +1513,7 @@ export async function buildDigest(
       }
       // v0.66: the headlined primary endpoint must be the one the sources call
       // primary (Wait or Treat headlined a secondary result).
-      const pm = primaryEndpointMismatch(study.primary_endpoint?.name, src);
+      const pm = primaryEndpointMismatch(study.primary_endpoint?.name, src) ?? primaryStatMismatch(study.primary_endpoint, src);
       if (pm) {
         console.warn(`  [grounding] ${study.slug ?? study.name}: primary_endpoint withheld: ${pm}`);
         study.primary_endpoint = null;
