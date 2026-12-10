@@ -56,7 +56,7 @@ describe('VOICE.md + {{VOICE}} substitution', () => {
     // Banned word from VOICE.md surfaces in the assembled prompt.
     expect(out).toContain('delve');
     // Phase-specific structural marker still present (we only replaced VOICE).
-    expect(out).toContain('═══ DEPTH ═══');
+    expect(out).toContain('═══ HARD RULES');
   });
 
   it('VOICE.md itself contains no em dashes (eats its own dogfood)', () => {

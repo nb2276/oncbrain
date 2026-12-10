@@ -11,6 +11,6 @@ When RT is in play, prioritize:
 - **RT-attributable toxicity.** Separate toxicity added by RT from systemic toxicity. Late effects (GU/GI/pneumonitis/fibrosis/second malignancy) matter as much as acute.
 - **The RT decision the trial changes.** Name the decision: omission vs addition, dose escalation vs de-escalation, elective nodal coverage, hypofractionation non-inferiority, or sequencing (neoadjuvant / adjuvant / definitive / salvage), even when the trial's primary endpoint is about something else.
 
-In the `tldr` and the first bullets, lead with the radiation finding when RT is the reader's actionable question, even if it was a secondary or subgroup result and the primary endpoint was systemic or negative. A subgroup RT finding that is hypothesis-generating should be surfaced prominently AND flagged as hypothesis-generating (⚠️), not buried.
+Lead `significance` and the first fold (`card_brief.folds.more`) with the radiation finding when RT is the reader's actionable question, even if it was a secondary or subgroup result. The result fields (`tldr`, the Result line, the primary line, the chart) still report the stated primary endpoint first, met or not. A subgroup RT finding that is hypothesis-generating should be surfaced prominently AND flagged as hypothesis-generating (⚠️), not buried.
 
 Write the finding as a plain sentence. Do not label it ("the RT read is", "the RT-relevant read"): say what RT did and by how much.
