@@ -975,6 +975,8 @@ describe('Codex v0.66 review', () => {
     const o = { ctx: makeGroundCtx('Key eligibility\nM0 on PSMA PET'), numberCheck: () => null } as unknown as Parameters<typeof exclusionFailure>[2];
     const nf = (t: string) => exclusionFailure('not_for', { text: t, anchor: { kind: 'scope', span: 'M0 on PSMA PET' } }, o);
     expect(nf('M1 disease')).toBeNull();
+    expect(nf('M1 patients')).toBeNull();
+    expect(nf('Metastatic patients')).toBeNull();
     expect(nf('M1 disease or prior pelvic RT')).not.toBeNull();
     expect(nf('M1 disease or ECOG 2 or higher')).not.toBeNull();
   });

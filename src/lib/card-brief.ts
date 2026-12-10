@@ -1695,7 +1695,7 @@ export function isComplementOf(item: string, anchor: string): boolean {
   // RT" adds an unsourced exclusion (Codex v0.66 review).
   for (const [neg0, pos] of STAGE_TOGGLE) {
     if (!neg0.test(anchor) || !pos.test(item) || neg0.test(item)) continue;
-    const leftover = (normText(item).toLowerCase().replace(new RegExp(pos.source, 'gi'), ' ').match(/[a-z0-9][a-z0-9-]*/g) ?? []).filter(
+    const leftover = (normText(item).toLowerCase().replace(new RegExp(pos.source, 'gi'), ' ').match(/[a-z0-9][a-z0-9-]*/g) ?? []).map((w) => spell(w).replace(/s$/, '')).filter(
       (w) => !FILLER.has(w) && !/^(?:on|at|by|staging|stage|imaging|pet|ct|mri|psma|psma-pet|scan|baseline)$/.test(w),
     );
     if (leftover.length === 0) return true;
