@@ -1351,7 +1351,11 @@ export async function buildDigest(
     if (entry.study.content_type === 'presentation') continue;
     const studyTweets = entry.cluster.tweet_ids.map((id) => tweetById.get(id)).filter((t): t is DigestInputTweet => Boolean(t));
     const numCheck = sourceNumberCheck(studyTweets);
-    const attr = attributionCheck(studySourceText(studyTweets), [entry.study.name, entry.cluster.name, entry.cluster.slug.toUpperCase()]);
+    // The study's own arm names are its own, not other trials (Fable r2 C1.7).
+    const armNamesOwn = [...((entry.study.design_brief as { arms?: unknown[] } | null)?.arms ?? []), ...(entry.study.arms_check ?? [])].flatMap((a) =>
+      typeof a === 'string' ? [a] : a && typeof a === 'object' ? [String((a as { name?: unknown }).name ?? ''), ...((a as { aliases?: unknown[] }).aliases ?? []).map(String)] : [],
+    );
+    const attr = attributionCheck(studySourceText(studyTweets), [entry.study.name, entry.cluster.name, entry.cluster.slug.toUpperCase(), ...armNamesOwn]);
     const notes = gateStudyProse(entry.study as unknown as ProseStudy, (s) => numCheck(s) ?? attr(s));
     for (const n of notes) console.warn(`  [phase2:${entry.cluster.slug}] prose ${n}`);
     const src = studyTweets.map((t) => [t.text, ...(t.image_ocr_texts ?? [])].join('\n')).join('\n');

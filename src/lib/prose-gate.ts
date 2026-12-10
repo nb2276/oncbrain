@@ -12,6 +12,8 @@
 // A failing sentence is removed; a field left empty becomes null. The TL;DR is
 // never left empty: it falls back to the grounded Result line, then the name.
 
+import { namedTrialsIn } from './comparator-grounding.ts';
+
 export type ProseCheck = (text: string) => string | null;
 
 type Detail = string | { text?: string; subdetails?: string[]; [k: string]: unknown };
@@ -160,14 +162,33 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
       // Only identified trial names: a cue word beside it, or an all-capitals
       // hyphenated acronym. Isotopes (Iridium-192, Lu-177), instruments
       // (QLQ-C30, EQ-5D) and techniques (DO-IMRT) are not trials (Codex r3).
-      const cue = new RegExp(`${tok}\\s+(?:trial|study|showed|reported|found|demonstrated|met)|(?:trial|study)\\s+${tok}`, 'i').test(sentence);
+      // Fable r2 C1.7: only what the comparator gate treats as a trial name
+      // (a 3+ capital lead, not an endpoint, statistic, modality, stage or
+      // roman numeral): never "Sub-HR", "Iridium-192", "I-III", "Fine-Gray",
+      // "DS-GPA", "HA-WBRT", "T-DM1", nor the study's own arm names.
+      // And only where a sentence calls it one: the prose ("SABR-COMET
+      // reported ...") or a source ("the PACE-B trial"). PMRT, ALND, IBTR and
+      // AAPM are capitals, not trials (corpus: 592 of 6892 sentences flagged
+      // before this rule).
       const isotope = /^[A-Z][a-z]?-\d{1,3}$|^[A-Z][a-z]+-\d{2,3}$/.test(tok);
-      const capsAcronym = /^[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(tok) && /[A-Z]{3,}/.test(tok);
-      const trialish = !isotope && !INSTRUMENTS.has(up) && (cue || capsAcronym);
-      if (!trialish) continue;
+      if (isotope || INSTRUMENTS.has(up) || namedTrialsIn(tok).length === 0) continue;
+      const e = tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const cue = new RegExp(`\\b${e}(?:'s)?\\s+(?:\\w+\\s+){0,1}(?:trials?|study|showed|reported|found|demonstrated|met|enrolled|randomi[sz]ed|investigators)\\b|\\b(?:trials?|study)\\s+(?:\\w+\\s+)?${e}\\b`, 'i').test(sentence);
       const t = tok.toLowerCase();
-      if (!srcLower.includes(t)) return `${tok} (no source names it)`;
-      const nums = sentence.match(/\d+(?:\.\d+)?/g) ?? [];
+      if (!srcLower.includes(t)) {
+        if (cue) return `${tok} (no source names it)`;
+        continue;
+      }
+      const srcCue = new RegExp(`\\b${e.toLowerCase()}\\b[^.]{0,60}\\b(?:trials?|study|randomi[sz]ed|phase\\s*(?:[123]|i{1,3}))\\b|\\b(?:trials?|study|randomi[sz]ed)\\b[^.]{0,40}\\b${e.toLowerCase()}\\b`).test(srcLower);
+      if (!cue && !srcCue) continue;
+      // Numbers in the trial name's own clause only, never a year or a digit
+      // inside a name ("Z11", "B-51", "GU005").
+      const at = sentence.indexOf(tok);
+      const cuts = [...sentence.matchAll(/;|,(?!\d)|:\s|\(|\)|\bwhile\b|\bwhereas\b|\band\b/g)].map((m) => m.index!);
+      const cs = Math.max(0, ...cuts.filter((c) => c < at));
+      const ce = Math.min(sentence.length, ...cuts.filter((c) => c > at + tok.length));
+      const clause = sentence.slice(cs, ce);
+      const nums = [...clause.matchAll(/(?<![\w.]|[A-Za-z]-)\d+(?:\.\d+)?(?![\w])/g)].map((m) => m[0]).filter((n) => !/^(?:19|20)\d\d$/.test(n));
       if (nums.length === 0) continue;
       const withTok = sentences.filter((s) => s.includes(t));
       for (const n of nums) {

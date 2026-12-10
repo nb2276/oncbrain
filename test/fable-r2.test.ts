@@ -190,3 +190,18 @@ describe('Fable r2 C1.5: slide OCR design statements', () => {
     expect(checkMethodology('phase-3-rct', 'Unlike the prior randomized phase 3 trial, this study was a retrospective case series.', '').methodology).toBeNull();
   });
 });
+
+import { attributionCheck } from '../src/lib/prose-gate.ts';
+
+describe('Fable r2 D7: attribution only for trial names', () => {
+  const src = 'Our trial: sub-HR 0.35 for intracranial progression. Ir-192 delivered 52 Gy. Stage I-III disease. HA-WBRT 30 Gy in 10 fractions. DS-GPA 2.5. SABR-COMET reported HR 0.57.';
+  const c = attributionCheck(src, ['WAIT-OR-TREAT', 'PPN-SBRT']);
+  it('statistics, isotopes, stages, techniques, scales and arm names are not trials', () => {
+    for (const s of ['Sub-HR 0.35 for intracranial progression.', 'Ir-192 delivered 52 Gy.', 'Stage I-III disease in 40%.', 'HA-WBRT gave 30 Gy in 10 fractions.', 'DS-GPA was 2.5.', 'PPN-SBRT gave 52 Gy.', 'Fine-Gray sub-HR 0.35.']) expect(c(s)).toBeNull();
+  });
+  it('a trial named with a number it does not own is refused; its own number is kept', () => {
+    expect(c('SABR-COMET reported HR 0.35.')).toMatch(/SABR-COMET/);
+    expect(c('ORIOLE-II showed a benefit.')).toMatch(/ORIOLE-II/);
+    expect(c('SABR-COMET reported HR 0.57.')).toBeNull();
+  });
+});
