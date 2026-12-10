@@ -180,6 +180,7 @@ export type DigestStudy = {
   source_basis?: 'full_text' | 'abstract' | 'meeting_abstract' | 'news' | 'post_slides' | 'post' | 'title_only';
   source_slides?: number;
   methodology_per_post?: boolean;
+  arms_withheld?: boolean;
   // v0.8.1: per-study open questions (Phase 2). Older artifacts carry these at
   // the site level (DigestSite.open_questions); renderers fall back to that.
   open_questions?: string[] | null;

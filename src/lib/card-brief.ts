@@ -48,6 +48,7 @@ import {
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
 import { armFailure, unitFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
+import { sourceStatesPrimary, primaryEndpointMismatch } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -123,6 +124,13 @@ export type CardBrief = {
   question: string | null;
   key_point: string | null;
   who: G | null;
+  /** v0.66: the endpoint the sources call primary and whether it was met,
+   *  in one quoted line ("Primary: intracranial PFS, not met (HR 0.82, p=0.26)"). */
+  primary?: G | null;
+  /** v0.66: median follow-up, quoted. */
+  follow_up?: G | null;
+  /** v0.66: the headline safety finding (grade 3 or higher), quoted. */
+  safety?: G | null;
   /** Set when the gate withheld the model's Who line, so the card can say
    *  "unknown" instead of showing nothing (missing data renders as unknown). */
   who_withheld?: boolean;
@@ -382,6 +390,9 @@ export function parseCardBrief(raw: unknown): CardBrief | null {
     question: question && words(question) <= 16 && question.endsWith('?') ? question : null,
     key_point: keyPoint && words(keyPoint) <= 26 ? keyPoint : null,
     who: o.who ? parseG(o.who, 200) : null,
+    primary: o.primary ? parseG(o.primary, 240) : null,
+    follow_up: o.follow_up ? parseG(o.follow_up, 120) : null,
+    safety: o.safety ? parseG(o.safety, 240) : null,
     who_withheld: o.who_withheld === true,
     // Set by the build (groundCardBrief), read back from a stored artifact.
     result_from_tldr: o.result_from_tldr === true,
@@ -1301,6 +1312,19 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     }
   }
   if (out.card_kind !== 'methods') out.key_point = null;
+  // v0.66: the Primary, Follow-up and Safety rows are quoted items like Who.
+  for (const key of ['primary', 'follow_up', 'safety'] as const) {
+    const g = out[key] ?? null;
+    if (!g) continue;
+    let why = groundedFailure(g, o);
+    // A "primary" claim must name an endpoint the sources call primary.
+    if (!why && key === 'primary' && !sourceStatesPrimary(o.sourceText)) why = 'the sources never say which endpoint was primary';
+    if (!why && key === 'primary') why = primaryEndpointMismatch(gText(g).replace(/^primary\s*:?\s*/i, '').split(/[,(;]/)[0], o.sourceText);
+    if (why) {
+      notes.push(`${key} withheld: ${why}`);
+      out[key] = null;
+    }
+  }
   const who = groundedFailure(out.who, o);
   if (who) {
     notes.push(`who withheld: ${who}`);
@@ -1453,6 +1477,9 @@ export function stripCardBriefQuotes(brief: CardBrief | null | undefined): CardB
     ...brief,
     label_reason: stripG(brief.label_reason),
     who: stripG(brief.who),
+    primary: stripG(brief.primary ?? null),
+    follow_up: stripG(brief.follow_up ?? null),
+    safety: stripG(brief.safety ?? null),
     fits: items(brief.fits),
     not_for: items(brief.not_for),
     not_yet: items(brief.not_yet),
@@ -1561,6 +1588,9 @@ export function cardBriefTexts(brief: CardBrief | null | undefined): string[] {
   push(brief.question);
   push(brief.key_point);
   push(brief.who);
+  push(brief.primary ?? null);
+  push(brief.follow_up ?? null);
+  push(brief.safety ?? null);
   for (const it of [...(brief.fits ?? []), ...(brief.not_for ?? []), ...(brief.not_yet ?? [])]) push(it.text);
   push(brief.share_line);
   for (const key of ['more', 'sure', 'compare', 'methods'] as const) for (const g of brief.folds?.[key] ?? []) push(g);

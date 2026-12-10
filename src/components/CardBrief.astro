@@ -130,6 +130,9 @@ const copyText = link ? `${shareLine} ${link.href}` : shareLine;
   {onFileTitle && <p class="cb-row cb-onfile"><span class="cb-k">On file</span> Title only: “{onFileTitle}”</p>}
   {brief.key_point && <p class="cb-row cb-key"><span class="cb-k">Key point</span> <span set:html={unbreakableHtml(brief.key_point)} /></p>}
 
+  {arms.length === 0 && study.arms_withheld && (
+    <p class="cb-row cb-arms-inline cb-unknown"><span class="cb-k">{armsKey}</span> <span class="cb-mu">Unknown: the arms could not be checked against the source.</span></p>
+  )}
   {arms.length > 0 && !hasRegimens && (
     <p class="cb-row cb-arms-inline">
       <span class="cb-k">{armsKey}</span>
@@ -171,6 +174,10 @@ const copyText = link ? `${shareLine} ${link.href}` : shareLine;
     <p class="cb-row cb-who cb-unknown"><span class="cb-k">{brief.card_kind === 'consensus' ? 'Panel' : 'Who'}</span> <span class="cb-mu">Unknown: the population line could not be checked against the source.</span></p>
   )}
 
+  {brief.follow_up && (
+    <p class="cb-row cb-fu"><span class="cb-k">Follow-up</span> <span set:html={unbreakableHtml(gText(brief.follow_up))} /></p>
+  )}
+
   {showExclusions && brief.fits.length > 0 && (
     <p class="cb-row cb-fit"><span class="cb-k"><i aria-hidden="true">✓</i> {labels.fits}</span> <span set:html={join(brief.fits)} /></p>
   )}
@@ -189,7 +196,16 @@ const copyText = link ? `${shareLine} ${link.href}` : shareLine;
   {(gText(brief.share_line) || (brief.result_from_tldr && study.tldr)) && (
     <p class="cb-row cb-result"><span class="cb-k">Result</span> <span set:html={unbreakableHtml(gText(brief.share_line) || study.tldr)} /></p>
   )}
+  {/* v0.66: the stated primary endpoint and whether it was met, then the
+      headline safety finding (Fable method review: the first appraisal
+      question, and the Wait or Treat error). */}
+  {brief.primary && (
+    <p class="cb-row cb-primary"><span class="cb-k">Primary</span> <span set:html={unbreakableHtml(gText(brief.primary).replace(/^primary\s*:?\s*/i, ''))} /></p>
+  )}
   <CardChart chart={brief.chart} armOrder={armOrder} cardKind={brief.card_kind} uid={uid} copyText={copyText} />
+  {brief.safety && (
+    <p class="cb-row cb-safety"><span class="cb-k">Safety</span> <span set:html={unbreakableHtml(gText(brief.safety))} /></p>
+  )}
 
   {brief.not_yet.length > 0 && (
     <p class="cb-row cb-ny"><span class="cb-k"><i aria-hidden="true">○</i> {notYetLabelText(brief.not_yet_label, postOnly, study.source_basis ?? null)}</span> <span set:html={join(brief.not_yet)} /></p>

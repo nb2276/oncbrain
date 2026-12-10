@@ -408,6 +408,7 @@ export type DigestStudy = {
   source_basis?: import('./source-basis.ts').SourceBasis;
   source_slides?: number;
   methodology_per_post?: boolean;
+  arms_withheld?: boolean;
   // v0.8.1: unresolved questions this study raises, rendered as a separated
   // block under the study card. Phase 2 (study agent) owns these now; older
   // artifacts carry them at the site level (DigestSite.open_questions), which
@@ -2105,7 +2106,10 @@ export function validateDesignBrief(
   // v0.65: an arm with no n takes it from a coherent CONSORT flow, when every
   // CONSORT count is also a source number (design-brief.ts).
   const brief = fillArmsFromConsort(grounded.brief, study.consort, consortIsCoherent(study.consort), numberCheck);
-  return { ...study, design_brief: brief };
+  // v0.66: arms the gate refused render as unknown, never as an empty space.
+  const hadArms = Array.isArray((study.design_brief as { arms?: unknown[] }).arms) && ((study.design_brief as { arms?: unknown[] }).arms ?? []).length > 0;
+  const armsWithheld = hadArms && (!brief || (brief.arms ?? []).length === 0);
+  return { ...study, design_brief: brief, arms_withheld: armsWithheld || undefined };
 }
 
 // The text every card-head gate reads: curator notes plus each source's text
