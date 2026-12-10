@@ -178,7 +178,7 @@ export function spelledToDigits(text: string): string {
 // The only words `size` may use. Everything else (a design word, an adjective,
 // a result) makes the size line fail. Numbers are checked separately.
 const SIZE_WORDS = new Set([
-  'n', 'pts', 'patients', 'participants', 'men', 'women', 'children', 'adults', 'people',
+  'n', 'pt', 'patient', 'pts', 'patients', 'participants', 'rct', 'rcts', 'men', 'women', 'children', 'adults', 'people',
   'centre', 'centres', 'center', 'centers', 'hospital', 'hospitals', 'site', 'sites',
   'institution', 'institutions', 'country', 'countries', 'series', 'studies', 'trials',
   'cohorts', 'lesions', 'tumours', 'tumors', 'metastases', 'mets', 'experts', 'panellists',

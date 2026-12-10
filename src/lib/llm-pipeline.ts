@@ -1897,6 +1897,8 @@ async function runStudyAgent(
     ...(cluster.content_type === 'presentation' && t.author_name && FIRST_PERSON_TALK.test(t.text)
       ? { author_name: t.author_name }
       : {}),
+    // v0.66: every source carries its basis (papers also print it in text).
+    source_basis: basisLabel(t.basis ?? postBasis((t.image_urls ?? []).length)),
     text: t.text,
     note: t.note ?? null,
     images: (t.image_urls ?? []).map((url, idx) => ({
