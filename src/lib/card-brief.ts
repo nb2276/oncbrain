@@ -45,6 +45,7 @@ import {
   cardNumbers,
   labelTokens,
 } from './grounded-text.ts';
+import { basisScope, type SourceBasis } from './source-basis.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -419,6 +420,8 @@ export type CardGroundOptions = {
   designBrief?: DesignBrief | null;
   /** Build-stamped registry records + discussed trials (ROADS exception). */
   registry?: { related: RegistryRecord[]; discussed: string[] };
+  /** v0.66: what the study rests on; an "absent" anchor needs full text. */
+  sourceBasis?: SourceBasis | null;
   /** The study TL;DR: shown as the Result when the share line is withheld,
    *  only if it passes the checks below (result_from_tldr). */
   tldr?: string | null;
@@ -800,17 +803,35 @@ export function exclusionFailure(
   if (!allowed.includes(a.kind)) return `a "${a.kind}" anchor is not allowed under ${line}`;
   if (a.kind === 'quote' || a.kind === 'scope') {
     if (!spanIn(a.span, ctx.source)) return `anchor not in sources: "${a.span}"`;
+    // The exact inverse of an eligibility line is a stated exclusion. It is
+    // checked first: its numbers and labels are derived by rule ("ECOG 0-1" ->
+    // "ECOG 2 or higher", "M0" -> "M1"), so the generic number and label checks
+    // below would refuse every true inversion (Fable probe2: 8 of 9 refused).
+    if (
+      line === 'not_for' &&
+      !anchorContexts(a.span, ctx).every((c) => statesExclusion(c.unit)) &&
+      isEligibilityContext(item.text, a.span, ctx) &&
+      anchorLineTails(a.span, ctx).some((t) => isComplementOf(item.text, t))
+    ) return null;
     // A patient line (fits / not_for) is about who was studied. Its anchor,
     // quote or scope, may not come from a result sentence: Codex passed
     // "Before prostatectomy" as Not covered by re-labelling the Delphi result
     // sentence as a "quote" anchor.
     if (a.kind === 'scope' || line !== 'not_yet') {
       const sent = sentenceOf(a.span, ctx);
-      if (sent && RESULT.test(sent)) return `"${a.kind}" anchor comes from a result sentence, not the cohort: "${sent.trim().slice(0, 90)}"`;
+      // An exclusion sentence may print its own counts ("were excluded (n=14,
+      // 3%)"): that is the clearest exclusion a paper writes (Fable probe4).
+      if (sent && RESULT.test(sent) && !(line === 'not_for' && statesExclusion(sent, CORE_G))) {
+        return `"${a.kind}" anchor comes from a result sentence, not the cohort: "${sent.trim().slice(0, 90)}"`;
+      }
     }
     const anchorNums = numbersIn(a.span, true);
     for (const n of numbersIn(dataText(item.text))) if (!anchorNums.includes(n)) return `${n} not in its anchor`;
   } else {
+    // v0.66: "the source never mentions X" is only a claim about the trial when
+    // the card holds the full text; on an abstract, article or post it is a
+    // claim about an excerpt (Fable method review, probe A9).
+    if (opts.sourceBasis && opts.sourceBasis !== 'full_text') return `an "absent" anchor needs the full text; this card rests on ${opts.sourceBasis.replace('_', ' ')}`;
     // The absent terms must be about the item: "HR" cannot vouch that
     // "Node-positive disease" is not reported. At least one term shares a
     // word stem (first 4 letters) with the item text.
@@ -853,7 +874,6 @@ export function exclusionFailure(
       // "No positive lateral lymph node" -> "Positive lateral lymph nodes",
       // "Completely asymptomatic BM" -> "Symptomatic BM", "Age 18-75 years" ->
       // "Age over 75" (six-card evaluation: Not for emptied on 4 of 6 cards).
-      if (line === 'not_for' && ctxs.some((c) => !statesExclusion(c.unit)) && anchorLineTails(a.span, ctx).some((t) => isComplementOf(item.text, t))) return null;
       // Not for: most of the item's own words; Applies to: at least one.
       const related = ctxs.filter((c) => itemRelatesTo(item.text, c.unit, line === 'fits'));
       if (related.length === 0) return `"${item.text}" is not what its anchor clause is about`;
@@ -1463,8 +1483,11 @@ export function exclusionLabels(kind: CardKind): { fits: string; notFor: string 
 }
 
 /** The Not yet label. "Not in the post" whenever the only source is a post. */
-export function notYetLabelText(label: NotYetLabel | null, postOnly: boolean): string {
+export function notYetLabelText(label: NotYetLabel | null, postOnly: boolean, basis?: SourceBasis | null): string {
   if (postOnly) return 'Not in the post';
+  // v0.66: "Not reported" from an abstract or an article is a claim about that
+  // text, not about the trial (Fable method review).
+  if (basis && basis !== 'full_text' && (label === null || label === 'not_reported')) return `Not ${basisScope(basis)}`;
   switch (label) {
     case 'not_yet':
       return 'Not yet';
@@ -1486,10 +1509,12 @@ export function notYetLabelText(label: NotYetLabel | null, postOnly: boolean): s
  * source states no exclusions, so the card says "None found", and when every
  * listed item failed the gate it says "Not available".
  */
-export function emptyNotForText(status: CardBrief['not_for_status'], postOnly: boolean): string {
+export function emptyNotForText(status: CardBrief['not_for_status'], postOnly: boolean, basis?: SourceBasis | null): string {
   if (status === 'unavailable') return 'Not available.';
   // Codex round 2: "None found" under a red cross read as a finding. Say what
-  // the absence is: the source states no patient exclusion.
+  // the absence is: the source states no patient exclusion. v0.66: scoped to
+  // what the card actually holds (abstract, article, post).
+  if (basis) return `No patient exclusions stated ${basisScope(basis)}.`;
   return postOnly ? 'No patient exclusions stated in the post.' : 'No patient exclusions stated in the paper.';
 }
 
@@ -1563,21 +1588,51 @@ const NEG_PREFIX = /^(?:a|non-?|un|in|im)(?=[a-z]{4,})/;
  * "measurable" / "non-measurable"), or a number range's open side ("Age
  * 18-75" -> "over 75" / "under 18").
  */
+const FILLER = new Set(['patient', 'pt', 'tumour', 'tumor', 'the', 'with', 'of', 'and', 'or', 'any', 'status', 'completely', 'year', 'old', 'disease', 'cancer', 'score', 'performance']);
+const STRICT_UP = /\b(?:over|above|older\s+than|more\s+than|greater\s+than|exceeding)\b|>(?!=)/i;
+const STRICT_DOWN = /\b(?:under|below|younger\s+than|less\s+than|fewer\s+than)\b|<(?!=)/i;
+const OR_HIGHER = /\bor\s+(?:higher|more|above|greater|worse)\b|\+(?!\d)|≥/i;
+const UPPER_BOUND = /\b(?:up\s+to|at\s+most|no\s+more\s+than|not\s+exceeding|maximum(?:\s+of)?)\s*(\d+(?:\.\d+)?)|≤\s*(\d+(?:\.\d+)?)/i;
+const STAGE_TOGGLE: Array<[RegExp, RegExp]> = [
+  [/\bm0\b|\bnon-?metastatic\b/i, /\bm1\w*\b|\bmetastatic\b|\bmetastases\b/i],
+  [/\bn0\b|\bnode-?negative\b/i, /\bn[1-3+]\w*\b|\bnode-?positive\b|\bnodal\s+(?:involvement|disease)\b/i],
+];
+
+/**
+ * Is the item the exact inverse of its anchor? The same content words with
+ * one negation toggled ("No X" / "X", "asymptomatic" / "symptomatic",
+ * "measurable" / "non-measurable"); a range's open side, strictly ("Age
+ * 18-75" or "18 to 75" -> "over 75" / "under 18", never "at least 75"); an
+ * integer scale's next step ("ECOG 0-1" -> "ECOG 2 or higher"); an upper bound's
+ * excess ("up to 5 cm" -> "over 5 cm"); or a stage toggle (M0 -> M1, N0 -> N+).
+ * Callers must also show the anchor is an eligibility statement
+ * (isEligibilityContext): an inverse of a cohort description is not an
+ * exclusion (adversarial review 2.1).
+ */
 export function isComplementOf(item: string, anchor: string): boolean {
   const words = (x: string) =>
     (normText(x).toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').match(/[a-z][a-z-]*|\d+(?:\.\d+)?/g) ?? [])
-      .map((w) => spell(w).replace(/s$/, ''))
-      .filter((w) => !['patient', 'pt', 'tumour', 'tumor', 'the', 'with', 'of', 'and', 'or', 'any', 'status', 'completely', 'year', 'old', 'aged'].includes(w));
+      .map((w) => (w === 'aged' ? 'age' : spell(w).replace(/s$/, '')))
+      .filter((w) => !FILLER.has(w));
   const iw = words(item);
   const aw = words(anchor);
-  // Range complement.
-  const r = /(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)/.exec(normText(anchor));
-  if (r) {
+  const rest = (x: string[]) => x.filter((w) => !/^\d/.test(w) && !/^(?:over|above|under|below|older|younger|than|more|less|or|higher|greater|up|to|at|most|no|exceeding|maximum|worse)$/.test(w));
+  const sameSubject = rest(iw).length > 0 && rest(iw).every((w) => rest(aw).includes(w));
+  const n = numbersIn(normText(item))[0];
+  // Range complement (strict), and an integer scale's next step.
+  const r = /(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*(\d+(?:\.\d+)?)/.exec(normText(anchor));
+  if (r && n !== undefined) {
     const [lo, hi] = [Number(r[1]), Number(r[2])];
-    const n = numbersIn(item)[0];
-    const rest = (x: string[]) => x.filter((w) => !/^\d/.test(w) && !/^(?:over|above|under|below|older|younger|than|more|less)$/.test(w));
-    const sameSubject = rest(iw).every((w) => rest(aw).includes(w)) && rest(iw).length > 0;
-    if (sameSubject && n !== undefined && ((n === hi && UP_WORDS.test(item)) || (n === lo && DOWN_WORDS.test(item)))) return true;
+    if (sameSubject && n === hi && STRICT_UP.test(item)) return true;
+    if (sameSubject && n === lo && STRICT_DOWN.test(item)) return true;
+    if (sameSubject && Number.isInteger(hi) && hi <= 5 && n === hi + 1 && OR_HIGHER.test(item)) return true;
+  }
+  // Upper bound excess: "up to 5 cm" -> "over 5 cm".
+  const ub = UPPER_BOUND.exec(normText(anchor));
+  if (ub && n !== undefined && n === Number(ub[1] ?? ub[2]) && STRICT_UP.test(item) && sameSubject) return true;
+  // Stage toggles.
+  for (const [neg0, pos] of STAGE_TOGGLE) {
+    if (neg0.test(anchor) && pos.test(item) && !neg0.test(item)) return true;
   }
   // Negation toggle.
   const neg = (x: string[]) => x[0] === 'no' || x[0] === 'not' || x[0] === 'without';
@@ -1596,6 +1651,36 @@ export function isComplementOf(item: string, anchor: string): boolean {
     return diff === 1;
   }
   return false;
+}
+
+const ELIGIBILITY_SENTENCE = /\beligib\w*|\binclusion\b|\binclu(?:ded|sion)\s+(?:if|were|criteria)|\bwere\s+included\b|\benrol\w*|\bentry\s+criteria|\brequired\b|\bhad\s+to\b|\bmust\s+(?:have|be)\b|\bkey\s+(?:eligibility|inclusion)/i;
+const ELIGIBILITY_HEADING = /\beligib\w*|\binclusion\s+criteria|\bkey\s+(?:eligibility|inclusion)|\bstudy\s+population\b|\bpatient\s+population\b|\bpatients?\s+selection\b/i;
+
+/**
+ * Is the anchor an eligibility statement? Its sentence says so, or a heading
+ * in the six source lines above it does (a slide's "Key eligibility" list).
+ * A sentence that also prints the item's own wording as a treated or
+ * enrolled group ("120 men without ADT and 80 men received ADT") is a cohort
+ * description, not eligibility.
+ */
+export function isEligibilityContext(item: string, span: string, ctx: GroundCtx): boolean {
+  const ctxs = anchorContexts(span, ctx);
+  if (ctxs.length === 0) return false;
+  const lines = ctx.sourceLines.split('\n');
+  const needle = normText(span).toLowerCase().replace(/[.?!;,:\s]+$/, '');
+  let headingAbove = false;
+  for (let i = 0; i < lines.length; i++) {
+    if (!lines[i]!.toLowerCase().includes(needle)) continue;
+    headingAbove = lines.slice(Math.max(0, i - 6), i + 1).some((l) => ELIGIBILITY_HEADING.test(l));
+    break;
+  }
+  const itemCore = (normText(item).toLowerCase().match(/[a-z][a-z-]{3,}/g) ?? []).filter((w) => !FILLER.has(w) && !/^(?:over|above|under|below|than|higher|more|less)$/.test(w));
+  return ctxs.some((c) => {
+    const rest = c.sentence.toLowerCase().replace(needle, ' ');
+    const restatesItem = itemCore.length > 0 && itemCore.every((w) => rest.includes(w.replace(/s$/, '')));
+    if (restatesItem) return false;
+    return ELIGIBILITY_SENTENCE.test(c.sentence) || headingAbove;
+  });
 }
 
 /** Test and probe access to the anchor helpers. */

@@ -97,6 +97,7 @@ export function enforcePresentationInvariants(digest: {
       doi?: string | null;
       primary_endpoint?: unknown;
       design_brief?: unknown;
+      card_brief?: unknown;
       consort?: unknown;
       methodology?: string | null;
     }>;
@@ -106,12 +107,15 @@ export function enforcePresentationInvariants(digest: {
   for (const site of digest.sites) {
     for (const study of site.studies) {
       if (study.content_type !== 'presentation') continue;
-      if (study.nct || study.doi || study.primary_endpoint || study.design_brief || study.consort || study.methodology) fixed++;
+      if (study.nct || study.doi || study.primary_endpoint || study.design_brief || study.card_brief || study.consort || study.methodology) fixed++;
       study.nct = null;
       study.doi = null;
       study.primary_endpoint = null;
       // v0.64: a talk has no arms or design of its own.
       study.design_brief = null;
+      // v0.66 (adversarial review 1.9): hidden on the card but it still reached
+      // the artifact, the JSON API and the Obsidian note.
+      study.card_brief = null;
       study.consort = null;
       study.methodology = null;
     }

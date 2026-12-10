@@ -67,6 +67,7 @@ import {
   type LineageArtifact,
   remainingAfterSuppress,
 } from '../src/lib/lineage-pass.ts';
+import { paperBasis } from '../src/lib/source-basis.ts';
 import { persistSlugs } from '../src/lib/slug-persistence.ts';
 import { buildPriorIndex, findPriorEstimate, studiesFromArtifacts } from '../src/lib/prior-estimate.ts';
 import { clampPreprintVerdict } from '../src/lib/preprint.ts';
@@ -303,6 +304,8 @@ function papersToDigestInput(papers: Paper[], db?: Database.Database): DigestInp
     doi: p.doi,
     mesh_terms: parseJsonStringArray(p.mesh_terms_json),
     note: p.curator_note,
+    // v0.66: decided from the row, never by the model (source-basis.ts).
+    basis: paperBasis({ fetched_via: p.fetched_via, fulltext_excerpt_md: p.fulltext_excerpt_md, abstract: p.abstract }),
   }));
 }
 
@@ -982,6 +985,19 @@ export async function buildOneDate(
   });
   if (lostStudies.length > 0) {
     throw new Error(publishRegressionMessage(date, lostStudies));
+  }
+  // v0.66 (adversarial review 1.1): the name-key fallback above cannot see a
+  // dropped card that Phase 1 also renamed (172 of 316 cards have no name key),
+  // and slug persistence then retires its slug as if it were a rename. On a
+  // date that is already published, ANY Phase 2 drop fails the build before the
+  // write; the cron queues the date and the next window retries it.
+  // REBUILD_ALLOW_DROPS=1 overrides for a deliberate partial publish.
+  const realDrops = droppedStudies.filter((d) => !/presentation names a speaker/.test(d.reason ?? ''));
+  if (realDrops.length > 0 && readPublishedStudies(args, date).length > 0 && process.env.REBUILD_ALLOW_DROPS !== '1') {
+    throw new Error(
+      `${date}: ${realDrops.length} study agent(s) failed (${realDrops.map((d) => `${d.slug}: ${d.reason}`).join('; ')}). ` +
+        'The published artifact is kept. Re-run the date (the cache keeps the studies that succeeded).',
+    );
   }
 
   const paths = writeArtifact(args, artifact);

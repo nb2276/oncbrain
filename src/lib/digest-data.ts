@@ -176,6 +176,10 @@ export type DigestStudy = {
   // peer-reviewed" badge; the verdict was already capped at build. Absent on
   // older artifacts and on non-preprint studies.
   is_preprint?: boolean;
+  // v0.66: see llm-pipeline.ts DigestStudy.
+  source_basis?: 'full_text' | 'abstract' | 'meeting_abstract' | 'news' | 'post_slides' | 'post' | 'title_only';
+  source_slides?: number;
+  methodology_per_post?: boolean;
   // v0.8.1: per-study open questions (Phase 2). Older artifacts carry these at
   // the site level (DigestSite.open_questions); renderers fall back to that.
   open_questions?: string[] | null;

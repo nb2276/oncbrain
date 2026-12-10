@@ -77,6 +77,9 @@ import { buildCacheKey, readBuildCache, writeBuildCache } from './build-cache.ts
 import { isOcrAvailable, isSafeImageUrl } from './vision-ocr.ts';
 import { buildAssociationGraph, renderGroupsForPrompt } from './source-association.ts';
 import { isPreprintSource, clampPreprintVerdict } from './preprint.ts';
+import { basisLabel, basisScope, postBasis, studyBasis, absenceClaimsAllowed, type SourceBasis } from './source-basis.ts';
+import { checkMethodology, capVerdict } from './evidence-caps.ts';
+import { gateStudyProse, gateText, type ProseStudy } from './prose-gate.ts';
 import { normalizeItemDecimals, normalizeDecimalSeparators } from './decimal-separator.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -101,6 +104,9 @@ export type DigestInputTweet = {
   // Apple Vision OCR text, aligned by index to image_urls.
   // Empty string = OCR not available / failed for that image.
   image_ocr_texts?: string[];
+  // v0.66: the source's basis (source-basis.ts). Set for papers from the DB
+  // row; a post's is derived from its images.
+  basis?: import('./source-basis.ts').SourceBasis;
 };
 
 export type DigestInputPaper = {
@@ -128,6 +134,7 @@ export type DigestInputPaper = {
   doi?: string | null;
   mesh_terms?: string[];
   note?: string | null;
+  basis?: import('./source-basis.ts').SourceBasis;
 };
 
 export type DigestInputSlide = {
@@ -182,10 +189,11 @@ function isSlide(i: DigestInputItem): i is DigestInputSlide {
 // text-only body). The pipeline doesn't care about deep type differences;
 // the prompt is what reads source_type for editorial framing.
 function itemToTweetShape(item: DigestInputItem): DigestInputTweet {
-  if (isTweet(item)) return { ...item, source_type: 'tweet' };
+  if (isTweet(item)) return { ...item, source_type: 'tweet', basis: postBasis((item.image_urls ?? []).length) };
   if (isPaper(item)) {
     const parts: string[] = [];
     parts.push(`[PAPER ${item.pmid ? `PMID:${item.pmid}` : item.doi ? `doi:${item.doi}` : '?'}]`);
+    parts.push(`Source basis: ${basisLabel(item.basis ?? 'abstract')}`);
     parts.push(`Title: ${item.title}`);
     if (item.authors && item.authors.length > 0) {
       parts.push(`Authors: ${item.authors.slice(0, 6).join('; ')}${item.authors.length > 6 ? ' et al.' : ''}`);
@@ -239,6 +247,7 @@ function itemToTweetShape(item: DigestInputItem): DigestInputTweet {
       note: item.note ?? null,
       image_urls: [],
       image_ocr_texts: [],
+      basis: item.basis ?? 'abstract',
     };
   }
   // slide
@@ -393,6 +402,12 @@ export type DigestStudy = {
   // badge and a deterministic verdict cap at build (see lib/preprint.ts). Older
   // artifacts won't have it; absent === not a preprint.
   is_preprint?: boolean;
+  // v0.66: what the study rests on (source-basis.ts), decided from the
+  // database, never by the model; and whether its methodology tag is printed
+  // only by a poster (shown "per the post").
+  source_basis?: import('./source-basis.ts').SourceBasis;
+  source_slides?: number;
+  methodology_per_post?: boolean;
   // v0.8.1: unresolved questions this study raises, rendered as a separated
   // block under the study card. Phase 2 (study agent) owns these now; older
   // artifacts carry them at the site level (DigestSite.open_questions), which
@@ -1200,13 +1215,54 @@ export async function buildDigest(
   //
   // v0.65: the card brief is grounded right after it, with the grounded arms
   // (the chart and the share line bind values to those arm names).
+  // v0.66: source basis, methodology evidence and the verdict cap, post-cache
+  // so a cached study meets them too (source-basis.ts, evidence-caps.ts).
+  for (const entry of successful) {
+    const st = entry.cluster.tweet_ids.map((id) => tweetById.get(id)).filter((t): t is DigestInputTweet => Boolean(t));
+    const bases = st.map((t) => t.basis ?? postBasis((t.image_urls ?? []).length));
+    const basis = studyBasis(bases);
+    const slides = st.reduce((n, t) => n + ((t.basis ?? postBasis((t.image_urls ?? []).length)) === 'post_slides' ? (t.image_urls ?? []).length : 0), 0);
+    entry.study.source_basis = basis;
+    entry.study.source_slides = slides > 0 ? slides : undefined;
+    if (entry.study.content_type === 'presentation') continue;
+    const isDoc = (t: DigestInputTweet) => /^\[(?:PAPER|SLIDE)/.test(t.text);
+    const evidence = st.map((t) => (isDoc(t) ? t.text : (t.image_ocr_texts ?? []).join('\n'))).join('\n');
+    const postText = st.filter((t) => !isDoc(t)).map((t) => t.text).join('\n');
+    const mc = checkMethodology(entry.study.methodology ?? null, evidence, postText);
+    if (mc.note) console.warn(`  [phase2:${entry.cluster.slug}] ${mc.note}`);
+    entry.study.methodology = mc.methodology;
+    entry.study.methodology_per_post = mc.perPost || undefined;
+    const cap = capVerdict(entry.study.verdict?.soc_implication, mc.methodology, basis);
+    if (cap && entry.study.verdict) {
+      console.warn(`  [phase2:${entry.cluster.slug}] verdict capped: ${entry.study.verdict.soc_implication} -> ${cap.soc} (${cap.rationale})`);
+      entry.study.verdict = { ...entry.study.verdict, soc_implication: cap.soc, rationale: cap.rationale };
+    }
+  }
+
   for (const entry of successful) {
     if (!entry.study.design_brief && !entry.study.card_brief) continue;
+    if (entry.study.content_type === 'presentation') {
+      entry.study = { ...entry.study, card_brief: null, design_brief: null };
+      continue;
+    }
     const studyTweets = entry.cluster.tweet_ids
       .map((id) => tweetById.get(id))
       .filter((t): t is DigestInputTweet => Boolean(t));
     entry.study = validateDesignBrief(entry.study, studyTweets, entry.cluster.slug);
     entry.study = validateCardBrief(entry.study, studyTweets, entry.cluster.slug);
+  }
+
+  // v0.66: number check on every prose field, and the comparator gate, BEFORE
+  // Phase 3 reads the studies (prose-gate.ts; method reviews 2026-12-09). The
+  // gate runs again after synthesis; it is idempotent.
+  for (const entry of successful) {
+    if (entry.study.content_type === 'presentation') continue;
+    const studyTweets = entry.cluster.tweet_ids.map((id) => tweetById.get(id)).filter((t): t is DigestInputTweet => Boolean(t));
+    const notes = gateStudyProse(entry.study as unknown as ProseStudy, sourceNumberCheck(studyTweets));
+    for (const n of notes) console.warn(`  [phase2:${entry.cluster.slug}] prose ${n}`);
+    const src = studyTweets.map((t) => [t.text, ...(t.image_ocr_texts ?? [])].join('\n')).join('\n');
+    const w = withholdUngroundedComparators(entry.study as Parameters<typeof withholdUngroundedComparators>[0], src);
+    for (const x of w) console.warn(`  [phase2:${entry.cluster.slug}] comparator withheld on ${x.surface}: ${x.trials.join(', ')}`);
   }
 
   // v0.59: presentation grounding, post-cache and pre-synthesis (see
@@ -1408,6 +1464,25 @@ export async function buildDigest(
   // v0.65: last step before the digest leaves buildDigest. Every later writer
   // (artifact JSON, Obsidian, API, search) sees a quote-free card brief.
   stripPublishedQuotes({ sites: sitesWithSourceIds });
+
+  // v0.66: the day's lede and TL;DR may only use numbers that survived on the
+  // kept cards (method reviews: Phase 3 output had no number check, and its
+  // prompt called the Phase 2 numbers "already validated").
+  const cardTexts = sitesWithSourceIds.flatMap((site) =>
+    site.studies.map((st) =>
+      [st.name, st.tldr, st.card_brief?.share_line?.text, st.primary_endpoint?.stat_value, st.primary_endpoint?.stat_detail]
+        .concat((st.details ?? []).map((d) => (typeof d === 'string' ? d : d.text)))
+        .filter(Boolean)
+        .join('\n'),
+    ),
+  );
+  const dayCheck = sourceNumberCheck([{ id: 0, author: null, text: cardTexts.join('\n') }]);
+  const firstCard = sitesWithSourceIds[0]?.studies[0];
+  const gatedTop = gateText(synthesis.top_line, dayCheck);
+  const gatedTldr = gateText(synthesis.tldr, dayCheck);
+  for (const f of [...gatedTop.failed, ...gatedTldr.failed]) console.warn(`  [phase3] withheld a sentence with ${f}`);
+  synthesis.top_line = gatedTop.text.trim() || firstCard?.card_brief?.share_line?.text || firstCard?.tldr || synthesis.top_line.replace(/\d[\d.,%]*/g, '').trim();
+  synthesis.tldr = gatedTldr.text.trim() || synthesis.top_line;
 
   return {
     top_line: synthesis.top_line,
@@ -1774,7 +1849,9 @@ async function runStudyAgent(
     // Opus) and the optional extended-thinking budget.
     {
       model: opts.studyModel ?? opts.model,
-      maxTokens: 4096,
+      // The card head plus quotes runs 10-15 KB of JSON; 4096 tokens truncated
+      // the larger answers on the API backend (Fable method review).
+      maxTokens: 16000,
       temperature: 0,
       thinkingBudget: opts.studyThinkingBudget,
     },
@@ -2053,6 +2130,7 @@ export function validateCardBrief(
       discussed: study.discussed_trials ?? [],
     },
     tldr: study.tldr,
+    sourceBasis: study.source_basis ?? null,
   });
   if (slug) for (const n of notes) console.warn(`  [phase2:${slug}] card_brief ${n}`);
   // The card head's grounded Applies to / Not for replaces the free-text

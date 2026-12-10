@@ -931,3 +931,26 @@ describe('six-card evaluation fixes', () => {
     expect(good.join('\n')).not.toMatch(/margin/);
   });
 });
+
+describe('v0.66: Not for from eligibility text, both directions (Fable probe2, Opus 2.1)', () => {
+  const SRC = [
+    'Key eligibility', 'Patients aged 18 to 75 years were eligible.', 'ECOG 0-1', 'M0 on PSMA PET', 'Non-metastatic disease', 'Tumours up to 5 cm',
+    'Results', 'Of these, 120 men were treated without ADT and 80 men received ADT.',
+    'Men with favorable intermediate-risk disease received RT alone; men with unfavorable intermediate-risk disease received RT plus 6 months of ADT.',
+    'Doses ranged 30-50 Gy in the cohort.', 'Patients with prior pelvic RT were excluded (n=14, 3%).',
+  ].join('\n');
+  const o = { ctx: makeGroundCtx(SRC), numberCheck: () => null } as unknown as Parameters<typeof exclusionFailure>[2];
+  const nf = (t: string, sp: string) => exclusionFailure('not_for', { text: t, anchor: { kind: 'scope', span: sp } }, o);
+  it('accepts the true inversions and the exclusion sentence with counts', () => {
+    for (const [t, sp] of [
+      ['Age over 75', 'aged 18 to 75 years were eligible'], ['ECOG 2 or higher', 'ECOG 0-1'], ['M1 disease', 'M0 on PSMA PET'],
+      ['Metastatic disease', 'Non-metastatic disease'], ['Tumours over 5 cm', 'Tumours up to 5 cm'], ['Prior pelvic RT', 'Patients with prior pelvic RT were excluded'],
+    ]) expect(nf(t!, sp!), t).toBeNull();
+  });
+  it('refuses inversions of cohort descriptions and a non-strict bound', () => {
+    for (const [t, sp] of [
+      ['Age at least 75', 'aged 18 to 75 years were eligible'], ['ADT', 'without ADT'],
+      ['Unfavorable intermediate-risk disease', 'favorable intermediate-risk disease'], ['Dose above 50 Gy', 'Doses ranged 30-50 Gy'],
+    ]) expect(nf(t!, sp!), t).not.toBeNull();
+  });
+});
