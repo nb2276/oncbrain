@@ -441,6 +441,18 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
     done
   fi
 
+  # Nightly audit: check what each step LEFT BEHIND (OCR'd images, enriched
+  # sources, text from PDFs, sources on cards, published artifacts, the live
+  # page, this run's log) and DM the curator every night. Exit codes alone
+  # missed 38 nights of failed OCR (2026-11-02 to 12-09). Runs last so it reads
+  # the whole run's log; never stops the run.
+  echo ""
+  echo "→ Nightly audit"
+  if ! npm run audit:nightly --silent -- --notify --log="$LOG_FILE"; then
+    echo "  audit found failures (see the lines above; DM sent)"
+    FAILED=1
+  fi
+
   echo ""
   if [ "$FAILED" -ne 0 ]; then
     echo "✗ Done WITH FAILURES at $(date '+%Y-%m-%d %H:%M:%S %Z') — see ✗ lines above"

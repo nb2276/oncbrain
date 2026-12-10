@@ -120,6 +120,7 @@ npm run quality-eval -- --date=2026-06-05 --dry-run # print the persona prompts,
 
 # Autopilot
 npm run cron:install            # macOS launchd job at 01:00 local daily
+npm run audit:nightly [-- --notify] [--hours=26] [--no-deploy]   # the nightly audit (last cron step): checks what each step left behind and DMs the curator; report at data/.cache/audit/<date>.md
 sudo pmset repeat wakeorpoweron MTWRFSU 00:55:00   # wake laptop 5min before 1am cron (sleep guard)
 
 # Local preview
@@ -326,7 +327,7 @@ build/
   seed-dev.ts              dev fixture
 admin/server.ts            Hono server, localhost only, port 3001
 scripts/
-  daily-build.sh           1am autopilot: pull:telegram → watch:doi --check → conf:abstracts --match --notify → ingest:local --release → enrich → build:day (yesterday + today) → rebuild:queued → build → push → notify
+  daily-build.sh           1am autopilot: pull:telegram → watch:doi --check → conf:abstracts --match --notify → ingest:local --release → enrich → build:day (yesterday + today) → rebuild:queued → build → push → notify → audit:nightly
   lib/publish-dates.sh     v0.39: which dates a publish will carry — this run's STAGED digests unioned with the NET diff of commits ahead of origin/main (a failed push strands a commit locally; the next run's push deploys it, so that run has to announce it). Sourceable, so test/publish-dates.test.ts exercises it against real git repos under the same `set -uo pipefail` the cron uses
   link-slides.sh           pre-build hook: ensures public/slides symlink → data/slide-photos
   cron-doctor.sh           diagnose a missed overnight run
@@ -377,6 +378,8 @@ TODOS.md                   deferred work tracker (seeded from CHANGELOG "Not yet
 - **Working dir is in Dropbox** (`/Users/nboehling/Library/CloudStorage/Dropbox/dev/oncbrain`). `node_modules` and `dist` must carry **`com.apple.fileprovider.ignore#P`** (Dropbox's File Provider honours only that one; `com.dropbox.ignored` alone is not enough). `prebuild` (`scripts/ignore-build-dirs.sh`) sets both before every build. Without it Dropbox syncs `dist/` and the 1am launchd build fails with "Unknown system error -11" (EDEADLK), as it did for 13 nights in October 2026; interactive builds usually pass, so a manual build proves nothing. Don't `rm -rf dist` without rebuilding through npm. If this directory is renamed, re-run `npm run cron:install` — the launchd plist bakes the absolute path, so a rename without reinstall silently breaks the 1am cron.
 - **Local DB** (`oncbrain.db`) is gitignored. Phone-bookmarking is via Telegram bot, NOT remote DB — admin runs locally only.
 - **Cron** at 1am Pacific via launchd (early enough that its claude-cli usage clears the rolling 5-hour subscription window before the morning). If Mac is asleep, pmset wake at 00:55 is required.
+- **Nightly audit (2026-12-10).** The last cron step, `npm run audit:nightly -- --notify`, checks what each step LEFT BEHIND, not its exit code: every image on a post built this run was OCR'd; a canary image (`test/fixtures/ocr-canary.png`) reads correctly in a cold process; every inbox item received in the window was enriched (a pending item over 1 h old fails); a filed PDF yielded text; every new source is on a published card; each changed digest on `origin/main` parses, carries no quote key or email address, kept its card count and has no "result withheld" TL;DR; the live page carries the build; and this run's log has no ✗, ⚠, time-out, zero-image OCR, missing Result line, sign-in or usage-limit line. It DMs the curator every night (a missing DM means the run did not finish) and marks the run failed when a check fails. Why: OCR timed out on every post image for 38 nights (2026-11-02 to 12-09) with every exit code 0. Pure checks in `src/lib/nightly-audit.ts`, the gatherer in `build/nightly-audit.ts`.
+- **Slide contact details are redacted** (`src/lib/redact.ts`): emails and phone numbers in slide OCR are replaced before the text enters an artifact.
 - **Drip papers are DM-only (v0.62.1).** `notify:channel` drops studies built solely from `ingest:local` PDFs (`isLocalDripPaper`: the paper's inbox item carries `attachments_json.local_path`) and skips a date that is all drip; `notify:curator` still DMs everything. Note `TELEGRAM_CHANNEL_ID` in `.env` currently points at the curator's own DM, not a public channel.
 - **Channel distribution (v0.14.7 T5).** After the build + push, the cron runs `npm run notify:channel` per changed date, posting a reader-facing announcement (top-line + verdict-emoji study list + deep link, which Telegram previews with the T4 OG card) to a public Telegram channel. Config: `TELEGRAM_CHANNEL_ID` (`.env`) = the channel `@username` or numeric id, with `@oncbrain_bot` added as a channel ADMIN. Unset → the step self-skips (ships dormant). Distinct from `notify:curator` (the curator's private "build done" DM). `npm run notify:channel -- --dry-run` previews the post without sending.
 - **Deploy-readiness gate before Telegram notifications** (`src/lib/deploy-ready.ts`). `notify:curator` and `notify:channel` poll the date URL until it is genuinely live, then send. Three checks, all necessary:
