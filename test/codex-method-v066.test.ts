@@ -90,7 +90,18 @@ describe('Codex method review v0.66', () => {
     expect(exclusionFailure('not_for', { text: 'Prior pneumonitis', anchor: { kind: 'quote', span: 'Patients with prior pneumonitis were excluded' } }, o)).toBeNull();
   });
   it('18: a table header unit and a spelled number are kept', () => {
-    const src = 'Local control (%)\nSBRT 91\nTreatment was given in five fractions.';
-    expect(gFailure({ text: 'Local control 91%', quotes: ['Local control (%)', 'SBRT 91'] }, makeGroundCtx(src))).toBeNull();
+    const src = 'Local control (%)\nSBRT 91\nTreatment was given in five fractions.\nPatients (n) Local control (%)\n91 80';
+    expect(gFailure({ text: 'Local control 91%', quotes: ['Local control (%) SBRT 91'] }, makeGroundCtx(src))).toBeNull();
+    // Codex r3: a count column cannot become a percentage.
+    expect(gFailure({ text: 'Local control 91%', quotes: ['Local control (%)', '91'] }, makeGroundCtx(src))).not.toBeNull();
+    expect(gFailure({ text: 'Local control 91%', quotes: ['Patients (n) Local control (%) 91'] }, makeGroundCtx(src))).not.toBeNull();
+  });
+  it('Codex r3: soft line breaks, confidence levels, treatment terms', () => {
+    expect(checkMethodology('phase-3-rct', 'This prospective multicenter, randomized,\nphase 3 trial enrolled 1002 patients.', '').methodology).toBe('phase-3-rct');
+    const o = opts('SBRT vs observation: OS HR 0.62 (95% CI 0.48-0.80).', [{ name: 'SBRT' }, { name: 'observation' }]);
+    expect(groundedFailure({ text: 'SBRT vs observation: OS HR 0.62 (95% CI 0.48-0.80)', quotes: ['SBRT vs observation', 'OS HR 0.62 (95% CI 0.48-0.80)'] }, o)).toBeNull();
+    const c = attributionCheck('Iridium-192 was used. The prescribed dose was 52 Gy in 13 fractions. QLQ-C30 was 70.', ['X']);
+    expect(c('Iridium-192 delivered 52 Gy in 13 fractions.')).toBeNull();
+    expect(c('QLQ-C30 global health was 70.')).toBeNull();
   });
 });

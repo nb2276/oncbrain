@@ -1571,9 +1571,10 @@ export function evidenceLabel(soc: string | null | undefined, kind: CardKind, ba
   // v0.66 (Codex method review 19): say WHY a label is cautious. Access
   // (posts, news), model estimates and pooled data are not "early follow-up"
   // or a "small study"; an evidence-based guideline is not "expert opinion".
-  if (soc === 'early-signal' && (basis === 'post' || basis === 'post_slides' || basis === 'news' || basis === 'title_only')) {
-    return { label: 'Not yet published', tone: soc };
-  }
+  // What the pipeline could READ, not publication status (Codex v0.66 r3).
+  if (soc === 'early-signal' && (basis === 'post' || basis === 'post_slides')) return { label: 'Seen in a post', tone: soc };
+  if (soc === 'early-signal' && basis === 'news') return { label: 'News report', tone: soc };
+  if (soc === 'early-signal' && basis === 'title_only') return { label: 'Title only', tone: soc };
   if (soc === 'early-signal' && kind === 'modelling') return { label: 'Model estimate', tone: soc };
   if (soc === 'early-signal' && kind === 'pooled') return { label: 'Pooled data', tone: soc };
   if (soc === 'consensus' && methodology === 'consensus-guideline') return { label: 'Guideline', tone: soc };

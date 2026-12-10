@@ -437,7 +437,18 @@ export function gFailure(g: G | string | null | undefined, ctx: GroundCtx): stri
     const re = new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?:\\.0+)?\\s*-?\\s*${UNIT_SOURCE[unit] ?? unit}`, 'i');
     // A table prints the unit once in its header ("Local control (%)"); a
     // value quoted with that header keeps it (Codex method review 18).
-    const headerUnit = unit === '%' && /\(\s*%\s*\)|\b%\s*\)|,\s*%\b/.test(qflat) && new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d.])`).test(qflat);
+    // The header and the value must be in ONE quote, with that header the only
+    // column header in it: "Patients (n) | Local control (%)" over "91 | 80"
+    // cannot make 91 a percentage (Codex v0.66 r3).
+    const headerUnit =
+      unit === '%' &&
+      quotes.some((q) => {
+        const t = normText(q).toLowerCase();
+        const hdr = t.search(/\(\s*%\s*\)/);
+        if (hdr < 0) return false;
+        if ((t.match(/\([^)]*\)/g) ?? []).length !== 1) return false;
+        return new RegExp(`(?<![\\d.])${n.replace('.', '\\.')}(?![\\d.])`).test(t.slice(hdr + 3));
+      });
     if (!re.test(qflat) && !headerUnit) return `${m[0].trim()} in "${item.text}" is not printed with its unit in its quote`;
   }
   // A range on the card is a range in the quote: never built from two

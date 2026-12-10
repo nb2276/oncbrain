@@ -41,7 +41,9 @@ export function checkMethodology(tag: MethodologyTag | null | undefined, evidenc
   // The statement must be about THIS report: a sentence about a prior, other
   // or future trial does not count (Codex method review 5).
   const OTHER = /\b(?:prior|previous|earlier|unlike|in contrast|compared with|other|ongoing|future|planned|should|would|could|reference|landmark)\b/i;
-  const sentences = (t: string) => t.split(/(?<=[.!?])\s+|\n+/).filter(Boolean);
+  // Soft PDF line breaks join first ("randomized,\nphase 3 trial"); a blank
+  // line still separates paragraphs (Codex v0.66 r3).
+  const sentences = (t: string) => t.replace(/([^\n])\n(?!\n)/g, '$1 ').split(/(?<=[.!?])\s+|\n{2,}/).filter(Boolean);
   const ok = (t: string) =>
     sentences(t).some((s) => re.test(s) && !OTHER.test(s) && (tag !== 'phase-3-rct' || RANDOM.test(s) || /^(?:title:)/i.test(s.trim())));
   if (ok(evidence)) return { methodology: tag, perPost: false, note: null };

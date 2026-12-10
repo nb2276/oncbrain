@@ -93,6 +93,8 @@ function isArmResult(t: string, start: number, end: number): boolean {
   const before = t.slice(Math.max(0, start - 12), start);
   if (/(?:\bp\s*[=<>:]?\s*|\b(?:hr|or|rr|shr|ci)\b[^\d]{0,6})$/i.test(before)) return false;
   const after = t.slice(end, end + 14);
+  // "95% CI" is a confidence level, not an arm's result (Codex v0.66 r3).
+  if (/^\s*%\s*(?:ci\b|c\.i\.|confidence)/i.test(after)) return false;
   return /^\s*%/.test(after) || /^\s*(?:of\s+\d|patients?\b|pts?\b|men\b|women\b|events?\b|deaths?\b|participants?\b)/i.test(after);
 }
 

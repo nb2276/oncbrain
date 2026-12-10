@@ -138,6 +138,7 @@ const NOT_TRIALS = new Set([
   'HPV', 'MSI-H', 'MSS', 'BRCA', 'BRCA1', 'BRCA2', 'NSCLC', 'SCLC', 'HCC', 'CRPC', 'HSPC', 'MCRPC', 'MHSPC', 'NMIBC', 'MIBC', 'COVID-19', 'SARS-COV-2', 'WHO', 'FDA', 'EMA',
   'NICE', 'AJCC', 'UICC', 'FIGO', 'ISUP', 'GG4-5', 'T1-T2', 'T3-T4', 'N0-N1', 'IPD', 'RCT', 'RCTS', 'HR', 'OR', 'CI', 'IQR', 'NTCP', 'TCP', 'LQ', 'BED', 'ORR', 'PFS', 'OS', 'DFS', 'MFS', 'LC',
 ]);
+const INSTRUMENTS = new Set(['QLQ-C30', 'QLQ-BR23', 'QLQ-PR25', 'QLQ-H&N35', 'EQ-5D', 'EQ-5D-5L', 'EPIC-26', 'EPIC-CP', 'FACT-G', 'FACT-B', 'FACT-P', 'PRO-CTCAE', 'MDASI-HN', 'DO-IMRT', 'SIB-IMRT', 'IMRT-SIB', 'MR-LINAC', 'CT-SIM', 'PSMA-PET', 'FDG-PET', 'PET-CT', 'CBCT-IGRT', 'SBRT-SIB', 'HDR-BT', 'LDR-BT']);
 const TRIAL_TOKEN = /\b[A-Z][A-Za-z0-9]*(?:-[A-Z0-9][A-Za-z0-9]*)+\b|\b[A-Z]{4,}[0-9]*\b/g;
 
 /**
@@ -156,7 +157,13 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
     for (const tok of sentence.match(TRIAL_TOKEN) ?? []) {
       const up = tok.toUpperCase();
       if (NOT_TRIALS.has(up) || own.has(up) || /^(?:T|N|M|G|V|D)\d/.test(up) || /\d{4}$/.test(up)) continue;
-      const trialish = /-|\d/.test(tok) || new RegExp(`${tok}\\s+(?:trial|study|showed|reported|found)|(?:trial|study)\\s+${tok}`, 'i').test(sentence);
+      // Only identified trial names: a cue word beside it, or an all-capitals
+      // hyphenated acronym. Isotopes (Iridium-192, Lu-177), instruments
+      // (QLQ-C30, EQ-5D) and techniques (DO-IMRT) are not trials (Codex r3).
+      const cue = new RegExp(`${tok}\\s+(?:trial|study|showed|reported|found|demonstrated|met)|(?:trial|study)\\s+${tok}`, 'i').test(sentence);
+      const isotope = /^[A-Z][a-z]?-\d{1,3}$|^[A-Z][a-z]+-\d{2,3}$/.test(tok);
+      const capsAcronym = /^[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(tok) && /[A-Z]{3,}/.test(tok);
+      const trialish = !isotope && !INSTRUMENTS.has(up) && (cue || capsAcronym);
       if (!trialish) continue;
       const t = tok.toLowerCase();
       if (!srcLower.includes(t)) return `${tok} (no source names it)`;
