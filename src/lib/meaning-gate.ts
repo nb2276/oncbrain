@@ -43,9 +43,17 @@ export function armNames(arms: Array<{ name: string; aliases?: string[] }>): Arm
     .filter((a) => a.names.length > 0);
 }
 
+// Bracketed detail ("(95% CI, 87.5 to 91.9)") does not end a clause: the arm
+// after it still names the value before it (Fable r2 C1.1).
+// Only statistical detail is masked: a bracket that holds the result itself
+// ("(61.0% with A vs 28.6% with B)") or arm names ("(86% TOS; 64% DO-IMRT)")
+// keeps its clause bounds.
+const STAT_PAREN = /^\(\s*(?:(?:\d+(?:\.\d+)?\s*%?|\b(?:ci|c\.i\.|confidence|interval|iqr|range|n|p|to|hr|or|rr|sd|se)\b|[\[\],;:=<>≤≥–—\-.\s])+)\)$/i;
+const maskParens = (t: string) => t.replace(/\([^()]*\)/g, (m) => (STAT_PAREN.test(m) ? ' '.repeat(m.length) : m));
+
 /** The arm named nearest a position, within its clause; null when none is. */
 function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string | null {
-  const bounds = [...t.matchAll(CLAUSE)].map((m) => m.index!);
+  const bounds = [...maskParens(t).matchAll(CLAUSE)].map((m) => m.index!);
   const cs = Math.max(0, ...bounds.filter((b) => b < at));
   const ce = Math.min(t.length, ...bounds.filter((b) => b >= end));
   let best: { d: number; canon: string } | null = null;
@@ -95,19 +103,152 @@ function isArmResult(t: string, start: number, end: number): boolean {
   const after = t.slice(end, end + 14);
   // "95% CI" is a confidence level, not an arm's result (Codex v0.66 r3).
   if (/^\s*%\s*(?:ci\b|c\.i\.|confidence)/i.test(after)) return false;
-  return /^\s*%/.test(after) || /^\s*(?:of\s+\d|patients?\b|pts?\b|men\b|women\b|events?\b|deaths?\b|participants?\b)/i.test(after);
+  return /^\s*%/.test(after) || /^\s*(?:of\s+\d|patients?\b|pts?\b|men\b|women\b|events?\b|deaths?\b|participants?\b|months?\b|mos?\b|years?\b|yrs?\b|weeks?\b|days?\b)/i.test(after);
 }
 
-export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true): string | null {
+// A comparison inside one sentence: a sentence that names one arm but holds
+// one of these may carry the other arm's value too ("improved OS from 40% to
+// 60% with SBRT"), so its values are not all that arm's.
+const COMPARISON = /\b(?:vs\.?|versus|compared|from|than|relative to|over)\b/i;
+
+const UNIT_OF = (t: string, end: number) => (/^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1] ?? '').toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
+
+function namedArms(t: string, arms: ArmName[]): Array<{ at: number; canon: string }> {
+  const hits: Array<{ at: number; canon: string }> = [];
+  for (const a of arms) for (const n of a.names) for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) hits.push({ at: h.index!, canon: a.canon });
+  hits.sort((x, y) => x.at - y.at);
+  // One entry per arm, first mention (an alias repeated later is the same arm).
+  const out: typeof hits = [];
+  for (const h of hits) if (!out.some((o) => o.canon === h.canon)) out.push(h);
+  return out;
+}
+
+/**
+ * The arm a quote (or its source sentence) gives the value at [at, end):
+ * its clause's nearest arm; else, an order list ("x% and y% with A and B,
+ * respectively", "x% vs y% (A vs B)"); else the one arm the text names when
+ * it makes no comparison. 'unbound' when none of these reads it.
+ */
+function bindInText(t: string, at: number, end: number, arms: ArmName[]): string | 'unbound' | 'blocked' {
+  const named = namedArms(t, arms);
+  const unit = UNIT_OF(t, end);
+  const valuesWithUnit = (from: number, to: number) =>
+    [...maskArms(t, arms).slice(from, to).matchAll(NUM)].map((k) => ({ at: from + k.index!, end: from + k.index! + k[0].length })).filter((k) => UNIT_OF(t, k.end) === unit && !isTimepoint(t, k.at, k.end));
+  // A table row under a header line that names the arms in order:
+  // "Outcome SBRT Conventional RT" over "2-year local control (%) 85 70".
+  const lineStart = t.lastIndexOf('\n', at) + 1;
+  const lineEnd = t.indexOf('\n', end) < 0 ? t.length : t.indexOf('\n', end);
+  if (lineStart > 0) {
+    const row = valuesWithUnit(lineStart, lineEnd);
+    const lines = t.slice(0, lineStart - 1).split('\n');
+    for (let i = lines.length - 1; i >= Math.max(0, lines.length - 3); i--) {
+      const hdr = namedArms(lines[i]!, arms);
+      if (hdr.length >= 2 && !/\d/.test(maskArms(lines[i]!, arms))) {
+        const idx = row.findIndex((k) => k.at === at);
+        return row.length === hdr.length && idx >= 0 ? hdr[idx]!.canon : 'unbound';
+      }
+    }
+  }
+  // Order lists come first: in "85% and 70% with A and B, respectively" the
+  // arm nearest 70 is A, which is wrong.
+  if (named.length >= 2) {
+    // "(A vs B)" right after the values it labels.
+    for (const p of t.matchAll(/\(([^()]*)\)/g)) {
+      const inside = namedArms(p[1]!, arms);
+      if (inside.length < 2 || p.index! < end) continue;
+      const clauseStart = Math.max(0, ...[...maskParens(t).slice(0, p.index!).matchAll(/[;.](?!\d)/g)].map((m) => m.index! + 1));
+      const vals = valuesWithUnit(clauseStart, p.index!);
+      const i = vals.findIndex((k) => k.at === at);
+      if (vals.length === inside.length && i >= 0) return inside[i]!.canon;
+    }
+    // "DO-IMRT vs TOS: mucositis (39% vs 10%)": an arm pair, then value pairs.
+    const pair = new RegExp(`(${named.map((x) => arms.find((a) => a.canon === x.canon)!.names.map(escapeRe).join('|')).join('|')})\\s+(?:vs\\.?|versus)\\s+(${named.map((x) => arms.find((a) => a.canon === x.canon)!.names.map(escapeRe).join('|')).join('|')})`).exec(t);
+    if (pair) {
+      const canonOf = (nm: string) => arms.find((a) => a.names.includes(nm))?.canon;
+      const [c1, c2] = [canonOf(pair[1]!), canonOf(pair[2]!)];
+      for (const p of t.matchAll(/\(([^()]*)\)/g)) {
+        if (p.index! > at || p.index! + p[0].length < end || p.index! < pair.index! + pair[0].length) continue;
+        const inner = p[1]!;
+        if (!/\b(?:vs\.?|versus)\b/i.test(inner) || namedArms(inner, arms).length > 0) continue;
+        const vals = valuesWithUnit(p.index!, p.index! + p[0].length);
+        const i = vals.findIndex((k) => k.at === at);
+        if (vals.length === 2 && i >= 0 && c1 && c2 && c1 !== c2) return i === 0 ? c1 : c2;
+      }
+    }
+    if (/\brespectively\b/i.test(t)) {
+      const vals = valuesWithUnit(0, t.length);
+      const i = vals.findIndex((k) => k.at === at);
+      if (vals.length === named.length && i >= 0) return named[i]!.canon;
+      return 'unbound';
+    }
+  }
+  // "improved OS from 40% to 60%": the arm beside it owns one value, not both.
+  for (const f of t.matchAll(/\bfrom\s+-?[\d.]+\s*%?\s*(?:\([^)]*\)\s*)?to\s+-?[\d.]+\s*%?/g)) {
+    if (at >= f.index! && end <= f.index! + f[0].length) return 'blocked';
+  }
+  const near = nearestArm(t, at, end, arms);
+  if (near) return near;
+  if (named.length === 1 && !COMPARISON.test(t)) return named[0]!.canon;
+  return 'unbound';
+}
+
+/** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
+function isTimepoint(t: string, at: number, end: number): boolean {
+  const after = t.slice(end, end + 12);
+  if (/^\s*-\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?|y|m)\b/i.test(after)) return true;
+  if (!/^\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/i.test(after)) return false;
+  const before = t.slice(Math.max(0, at - 30), at);
+  return /\b(?:at|by|within|after|beyond|over|through|to|until|up to|first|of follow-?up|follow-?up(?: of)?|f\/u|followed(?: up)? for)\s*(?:a\s+)?(?:median\s+(?:of\s+)?)?$/i.test(before) || /\bfollow-?up\b|\bf\/u\b/i.test(before);
+}
+
+// The source with whitespace collapsed, once per context: a quote that
+// crosses a PDF line break is still found (Fable r2 C1.1, SENOMAC).
+const flatCache = new WeakMap<GroundCtx, string>();
+function flatSource(ctx: GroundCtx): string {
+  let f = flatCache.get(ctx);
+  if (f === undefined) {
+    f = ctx.sourceLines.split('\n').map((l) => normText(l).toLowerCase()).join('\n').replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/([a-z])-\n(?=[a-z])/g, '$1-');
+    flatCache.set(ctx, f);
+  }
+  return f;
+}
+/** The source sentence around a quote (line breaks inside it ignored), and the quote's offset in it. */
+function sentenceAround(q: string, ctx: GroundCtx): { s: string; off: number } | null {
+  const src = flatSource(ctx);
+  const needle = q.replace(/\s+/g, ' ').trim();
+  if (!needle) return null;
+  const re = new RegExp(escapeRe(needle).replace(/ /g, '\\s+'));
+  const m = re.exec(src);
+  if (!m) return null;
+  const i = m.index;
+  const end = i + m[0].length;
+  const startMarks = ['. ', '? ', '.\n', '\n\n', '␞'].map((x) => src.lastIndexOf(x, i - 1)).filter((x) => x >= 0);
+  const a = Math.max(i - 400, startMarks.length ? Math.max(...startMarks) + 1 : 0, 0);
+  const endMarks = ['. ', '? ', '.\n', '\n\n', '␞'].map((x) => src.indexOf(x, end)).filter((x) => x >= 0);
+  const b = Math.min(end + 400, endMarks.length ? Math.min(...endMarks) + 1 : src.length, src.length);
+  // Line breaks stay: bindInText reads a table row under its header line.
+  return { s: src.slice(a, b), off: i - a };
+}
+
+export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true, ctx?: GroundCtx): string | null {
   const an = armNames(arms);
   if (an.length < 2 || quotes.length === 0) return null;
-  const t = normText(dataText(text)).toLowerCase();
+  // "PORT ± HT", "RT with or without ADT" names both arms at once: no value
+  // beside it belongs to one arm (Fable r2 C1.1, POSEIDON).
+  const t = normText(dataText(text)).toLowerCase().replace(/[\w+-]+(?:\s+[\w+-]+)?\s*(?:±|\+\/-|\bwith or without\b)\s*[\w+-]+/g, (m) => ' '.repeat(m.length));
   const masked = maskArms(t, an);
   const qs = quotes.map((q) => normText(q).toLowerCase());
+  // Each quote's source sentence, for a quote that names no arm (a PDF line
+  // break split "for primary liver tumors ... were" from "93%, 89%, 86%").
+  const sentenceFor = (q: string): { s: string; off: number } | null => (ctx ? sentenceAround(q, ctx) : null);
   for (const m of masked.matchAll(NUM)) {
     const v = Math.abs(Number(m[0]));
-    // A timepoint ("5-year OS") belongs to every arm, not one.
-    if (/^\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/i.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 10))) continue;
+    // A timepoint ("5-year OS", "at 24 months") belongs to every arm. A
+    // median in months is a result and is checked (Fable r2 C2.1).
+    if (isTimepoint(masked, m.index!, m.index! + m[0].length)) continue;
+    // "3/4" is read by its numerator; "1:1" is an allocation ratio.
+    if (/\/\s*$/.test(masked.slice(Math.max(0, m.index! - 2), m.index!))) continue;
+    if (/^\s*:\s*\d/.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 4)) || /\d\s*:\s*$/.test(masked.slice(Math.max(0, m.index! - 4), m.index!))) continue;
     const armT = nearestArm(t, m.index!, m.index! + m[0].length, an);
     if (!armT) continue;
     let agrees = false;
@@ -116,8 +257,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       const qm = maskArms(q, an);
       for (const k of qm.matchAll(NUM)) {
         if (Math.abs(Number(k[0])) !== v) continue;
-        const armQ = nearestArm(q, k.index!, k.index! + k[0].length, an);
-        if (armQ) {
+        let armQ = bindInText(q, k.index!, k.index! + k[0].length, an);
+        if (armQ === 'unbound' && namedArms(q, an).length === 0) {
+          const sw = sentenceFor(q);
+          if (sw) armQ = bindInText(sw.s, sw.off + k.index!, sw.off + k.index! + k[0].length, an);
+        }
+        if (armQ === 'blocked') continue;
+        if (armQ !== 'unbound') {
           if (armQ === armT) agrees = true;
           else other = armQ;
           continue;
@@ -159,10 +305,13 @@ function unitAfter(t: string, end: number): string | null {
   return null;
 }
 
+// "cm3" reads as a label to dataText, which drops its digit, so the card read
+// "cm" while the quote read a volume (Fable r2 C1.2). Both sides say "cc" first.
+const VOLUME_UNIT = /(?<=\d\s?)(?:cm3|cm³|cubic\s+cm)(?![\w])/gi;
 export function unitFailure(text: string, quotes: string[]): string | null {
   if (quotes.length === 0) return null;
-  const t = normText(dataText(text));
-  const qs = quotes.map((q) => normText(q));
+  const t = normText(dataText(normText(text).replace(VOLUME_UNIT, 'cc')));
+  const qs = quotes.map((q) => normText(q).replace(VOLUME_UNIT, 'cc'));
   for (const m of t.matchAll(NUM)) {
     const v = Math.abs(Number(m[0]));
     const cls = unitAfter(t, m.index! + m[0].length);
@@ -199,8 +348,11 @@ export function boundFailure(text: string, quotes: string[]): string | null {
   return null;
 }
 
-const BENEFIT = /\b(?:improv\w*|reduc\w*|cut\b|cuts\b|lower(?:ed|s)?\b|better\b|superior\w*|benefit\w*|halv\w*|prolong\w*|extend(?:ed|s)?\b|raised?\b|increased?\s+(?:survival|control|response)|outperform\w*|beat\b)/i;
+// Fable r2 C2.9: "longer", "higher", "lengthened", "favoured" are benefit words too.
+const BENEFIT = /\b(?:improv\w*|reduc\w*|cut\b|cuts\b|lower(?:ed|s)?\b|better\b|superior\w*|benefit\w*|halv\w*|prolong\w*|extend(?:ed|s)?\b|raised?\b|increased?\s+(?:survival|control|response)|outperform\w*|beat\b|longer\b|higher\b|lengthen\w*|favou?r(?:ed|s)?\b|gain\w*)/i;
 const HEDGE = /\bnot\s+(?:statistically\s+)?significant|\bno\s+(?:statistically\s+)?significant|\bnon-?significant|\btrend|\bdid\s+not\b|\bno\s+(?:clear\s+)?difference|\bsimilar\b|\bnumerically\b|\bunderpowered\b|\bnot\s+(?:reach|met)\b/i;
+
+const RATIO_CELL = /(?<![\d.])[0-4]\.\d{1,3}\s*\(\s*(?:95%\s*ci,?\s*)?[0-4]\.\d{1,3}\s*(?:-|–|to)\s*[0-9]+(?:\.\d{1,3})?\s*\)/i;
 
 function quoteNotSignificant(q: string): boolean {
   const t = normText(q);
@@ -213,6 +365,8 @@ function quoteNotSignificant(q: string): boolean {
     const [lo, hi] = [Number(ci[2]), Number(ci[3])];
     if (lo < 1 && hi > 1) return true;
   }
+  const cell = /(?<![\d.])([0-4]\.\d{1,3})\s*\(\s*(?:95%\s*ci,?\s*)?([0-4]\.\d{1,3})\s*(?:-|–|to)\s*([0-9]+(?:\.\d{1,3})?)\s*\)/i.exec(t);
+  if (cell && Number(cell[2]) < 1 && Number(cell[3]) > 1) return true;
   return false;
 }
 
@@ -220,7 +374,8 @@ export function nonSigFailure(text: string, quotes: string[]): string | null {
   if (!BENEFIT.test(text) || HEDGE.test(text) || quotes.length === 0) return null;
   // Only quotes that carry a statistic decide; a rate quote alone says nothing
   // about significance.
-  const stat = quotes.filter((q) => /\bp\s*[=<>:]|\b(?:HR|OR|RR|SHR)\b|\bhazard ratio\b|\bsignifican/i.test(q));
+  // A table cell "OS 0.85 (0.70-1.03)" is a ratio with its interval too.
+  const stat = quotes.filter((q) => /\bp\s*[=<>:]|\b(?:HR|OR|RR|SHR)\b|\bhazard ratio\b|\bsignifican/i.test(q) || RATIO_CELL.test(normText(q)));
   if (stat.length > 0 && stat.every(quoteNotSignificant)) return 'a non-significant result is stated as a benefit';
   return null;
 }
@@ -247,6 +402,15 @@ const ENDPOINTS: Array<[RegExp, RegExp]> = [
   [/\bQoL\b/i, /\bquality\s+of\s+life\b/i],
 ];
 
+// The event an endpoint counts, as papers print it in a table header or a
+// hazard-ratio sentence.
+const ENDPOINT_EVENT: Record<string, RegExp> = {
+  [/\bRFS\b/.source]: /\b(?:recurrence|relapse)\s+or\s+death\b/i,
+  [/\bPFS\b/.source]: /\bprogression\s+or\s+death\b/i,
+  [/\bDFS\b/.source]: /\bdisease\s+(?:recurrence|relapse)\s+or\s+death\b/i,
+  [/\bOS\b/.source]: /\bdeath\s+from\s+any\s+cause\b|\ball-cause\s+mortality\b/i,
+};
+
 function leadIn(q: string, ctx: GroundCtx): string {
   const src = ctx.sourceLines.replace(/\s+/g, ' ');
   const at = src.toLowerCase().indexOf(normText(q).toLowerCase().replace(/\s+/g, ' '));
@@ -264,6 +428,13 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
   let h = hay;
   for (const [abbr, full] of ENDPOINTS) {
     if (!(abbr.test(l) || full.test(l))) continue;
+    // The paper's own wording of the event ("hazard ratio for recurrence or
+    // death" for RFS) counts in the quote (Fable r2 C1.8, SENOMAC).
+    const syn = ENDPOINT_EVENT[abbr.source];
+    if (syn && syn.test(h)) {
+      l = l.replace(new RegExp(abbr.source, 'g' + abbr.flags.replace('g', '')), ' ').replace(new RegExp(full.source, 'g' + full.flags.replace('g', '')), ' ');
+      continue;
+    }
     if (!(abbr.test(h) || full.test(h))) return `label "${label}" names ${l.match(abbr)?.[0] ?? l.match(full)?.[0]}, which its value's quote does not`;
     const blank = (x: string) => x.replace(new RegExp(abbr.source, 'g' + abbr.flags.replace('g', '')), ' ').replace(new RegExp(full.source, 'g' + full.flags.replace('g', '')), ' ');
     l = blank(l);
@@ -277,7 +448,13 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
   // (Codex method review 3).
   for (const m of l.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(year|yr|month|mo|week)s?\b/gi)) {
     const unit = m[2]!.toLowerCase().startsWith('y') ? '(?:years?|yrs?|y)\\b' : m[2]!.toLowerCase().startsWith('w') ? '(?:weeks?|wks?)\\b' : '(?:months?|mos?)\\b';
-    const re = new RegExp(`(?<![\\d.])${m[1]!.replace('.', '\\.')}\\s*-?\\s*${unit}`, 'i');
+    const n = m[1]!.replace('.', '\\.');
+    // "9.14 (IQR 9.04-9.20) years", and the list form "1-, 2-, and 3-year"
+    // (Fable r2 C1.8).
+    const re = new RegExp(
+      `(?<![\\d.])${n}\\s*(?:\\([^)]*\\)\\s*)?-?\\s*${unit}|(?<![\\d.])${n}\\s*-(?:\\s*\\([^)]*\\))?(?:\\s*,?\\s*(?:and|or)?\\s*\\d+(?:\\.\\d+)?\\s*-?(?:\\s*\\([^)]*\\))?){0,4}?\\s*,?\\s*(?:and|or)?\\s*\\d+(?:\\.\\d+)?\\s*-?\\s*${unit}`,
+      'i',
+    );
     const word = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 10: 'ten' }[Number(m[1]) as 1] as string | undefined;
     const reWord = word ? new RegExp(`\\b${word}[\\s-]+${unit}`, 'i') : null;
     const all = `${hay} | ${lead}`;

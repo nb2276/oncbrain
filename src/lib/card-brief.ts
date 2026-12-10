@@ -438,6 +438,9 @@ export type CardGroundOptions = {
   /** The study TL;DR: shown as the Result when the share line is withheld,
    *  only if it passes the checks below (result_from_tldr). */
   tldr?: string | null;
+  /** v0.66 (Fable r2 C2.7): the model's arm names when the design gate
+   *  withheld the Arms row, so the arm check still runs on the card. */
+  checkArms?: Array<{ name: string; aliases?: string[] }>;
 };
 
 const ACRO = /\b[A-Z][A-Za-z0-9]*(?:[-/][A-Za-z0-9]+)*\b/g;
@@ -514,6 +517,12 @@ export function comparatorFailure(text: string, opts: CardGroundOptions): string
   return null;
 }
 
+/** The arms a value may be bound to: the grounded arms, else the model's. */
+export function armsForCheck(opts: CardGroundOptions): Array<{ name: string; aliases?: string[] }> {
+  const a = opts.designBrief?.arms ?? [];
+  return a.length >= 2 ? a : (opts.checkArms ?? a);
+}
+
 /** Full check of a G: quote + number + hedge rules, then the comparator rule. */
 export function groundedFailure(g: G | string | null | undefined, opts: CardGroundOptions): string | null {
   if (g === null || g === undefined) return null;
@@ -522,7 +531,7 @@ export function groundedFailure(g: G | string | null | undefined, opts: CardGrou
   // v0.66: the number keeps its meaning (meaning-gate.ts).
   return (
     unitFailure(g.text, g.quotes) ??
-    armFailure(g.text, g.quotes, opts.designBrief?.arms ?? []) ??
+    armFailure(g.text, g.quotes, armsForCheck(opts), true, opts.ctx) ??
     boundFailure(g.text, g.quotes) ??
     nonSigFailure(g.text, g.quotes) ??
     // An item that names an endpoint or a timepoint must find it in its own
@@ -1496,7 +1505,10 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       bindingFailure(originalChart, o.tldr, o.designBrief?.arms ?? []) ??
       // The kept items' quotes vouch for the TL;DR's statistics: a benefit
       // verb over a non-significant quote is refused here too (adversarial 3.2).
-      nonSigFailure(o.tldr, keptQuotes(out));
+      nonSigFailure(o.tldr, keptQuotes(out)) ??
+      // ... and for its arms: a TL;DR that reverses the kept items' arms is
+      // not a Result line (Fable r2 C2.3, Codex 1 variant).
+      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx);
     out.result_from_tldr = why === null;
     if (why && !out.share_line) notes.push(`no Result line: share line withheld and the TL;DR failed (${why})`);
   }

@@ -387,10 +387,10 @@ export function groundDesignBrief(
   if (head && arms.length > 0) {
     const why = armsHeadFailure(head, normalizeArms(arms), ctx, numberCheck);
     if (why !== null) {
-      // The head carries the randomised total the arms-n rule is measured
-      // against; an arm n beside an unsupported total is a misstatement.
-      notes.push(`arms withheld: ${why}`);
-      arms = [];
+      // A head that fails is withheld on its own: the arms keep their own
+      // quoted n (Fable r2 C1.3: SENOMAC and EORTC 1420 lost their Arms row
+      // to a head line).
+      notes.push(`arms head withheld: ${why}`);
       head = null;
     }
   }
@@ -415,7 +415,7 @@ export function armsHeadFailure(
   const why = ctx ? gFailure(head, ctx) : numberCheck(head.text);
   if (why !== null) return `arms head: ${why}`;
   const words = head.text.toLowerCase().replace(/[0-9.,():;]/g, ' ').split(/\s+/).filter(Boolean);
-  const HEAD_WORDS = new Set(['randomised', 'randomized', 'to', 'each', 'per', 'arm', 'group', 'model', 'fit', 'in', 'total', 'analysed', 'analyzed', 'patients', 'men', 'women', 'lesions', 'and', 'of']);
+  const HEAD_WORDS = new Set(['randomised', 'randomized', 'to', 'each', 'per', 'arm', 'group', 'model', 'fit', 'in', 'total', 'analysed', 'analyzed', 'patients', 'men', 'women', 'lesions', 'and', 'of', 'the', 'pts', 'population', 'per-protocol', 'protocol', 'intention-to-treat', 'itt', 'evaluable', 'enrolled', 'treated', 'assigned', 'participants']);
   const odd = words.find((w) => !HEAD_WORDS.has(w));
   if (odd) return `arms head: "${odd}" is not a counting word`;
   if (RANDOMISED.test(head.text)) {
@@ -426,11 +426,16 @@ export function armsHeadFailure(
       return 'arms head says "randomised" but its quote does not';
     }
     const totals = numbersIn(head.text);
-    for (const arm of arms) {
-      if (!arm.n) continue;
-      const n = numbersIn(arm.n.text)[0];
+    const ns = arms.map((a) => (a.n ? numbersIn(a.n.text)[0] : undefined));
+    // "86 randomised" over arms of 42 and 44 is a total, not "to each"
+    // (Fable r2 C1.3). "to each" still needs each arm to equal it.
+    const toEach = /\beach\b|\bper\s+arm\b/i.test(head.text);
+    const sum = ns.every((n) => n !== undefined) ? ns.reduce((x, y) => x! + y!, 0)! : null;
+    if (!toEach && sum !== null && totals.includes(sum)) return null;
+    for (const [i, arm] of arms.entries()) {
+      const n = ns[i];
       if (n !== undefined && !totals.includes(n) && arm.n_label !== 'analysed') {
-        return `arm ${arm.name}: n=${arm.n.text} beside "${head.text}" without an "analysed" label`;
+        return `arm ${arm.name}: n=${arm.n!.text} beside "${head.text}" without an "analysed" label`;
       }
     }
   }

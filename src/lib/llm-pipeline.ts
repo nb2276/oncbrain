@@ -410,6 +410,9 @@ export type DigestStudy = {
   methodology_per_post?: boolean;
   methodology_per_article?: boolean;
   arms_withheld?: boolean;
+  /** Build-internal (never published): the model's arm names when the Arms
+   *  row was withheld, for the card's arm check. */
+  arms_check?: Array<{ name: string; aliases?: string[] }>;
   // v0.8.1: unresolved questions this study raises, rendered as a separated
   // block under the study card. Phase 2 (study agent) owns these now; older
   // artifacts carry them at the site level (DigestSite.open_questions), which
@@ -2233,7 +2236,14 @@ export function validateDesignBrief(
   // v0.66: arms the gate refused render as unknown, never as an empty space.
   const hadArms = Array.isArray((study.design_brief as { arms?: unknown[] }).arms) && ((study.design_brief as { arms?: unknown[] }).arms ?? []).length > 0;
   const armsWithheld = hadArms && (!brief || (brief.arms ?? []).length === 0);
-  return { ...study, design_brief: brief, arms_withheld: armsWithheld || undefined };
+  // The model's arm names still bind the card's values when the Arms row is
+  // withheld (Fable r2 C2.7); build-internal, stripped before publish.
+  const rawArms = armsWithheld
+    ? ((study.design_brief as { arms?: unknown[] }).arms ?? [])
+        .map((a) => (typeof a === 'string' ? { name: a } : a && typeof a === 'object' && typeof (a as { name?: unknown }).name === 'string' ? { name: (a as { name: string }).name, aliases: Array.isArray((a as { aliases?: unknown }).aliases) ? ((a as { aliases: unknown[] }).aliases.filter((x) => typeof x === 'string') as string[]) : undefined } : null))
+        .filter((a): a is { name: string; aliases?: string[] } => !!a)
+    : undefined;
+  return { ...study, design_brief: brief, arms_withheld: armsWithheld || undefined, arms_check: rawArms && rawArms.length >= 2 ? rawArms : undefined };
 }
 
 // The text every card-head gate reads: curator notes plus each source's text
@@ -2273,6 +2283,7 @@ export function validateCardBrief(
     },
     tldr: study.tldr,
     sourceBasis: study.source_basis ?? null,
+    checkArms: study.arms_check,
   });
   if (slug) for (const n of notes) console.warn(`  [phase2:${slug}] card_brief ${n}`);
   notesOut?.push(...notes.map((n) => `card_brief ${n}`));
@@ -2301,6 +2312,7 @@ export function stripPublishedQuotes<T extends { sites: Array<{ studies: DigestS
     for (const study of site.studies ?? []) {
       if (study.card_brief) study.card_brief = stripCardBriefQuotes(study.card_brief) ?? null;
       if (study.design_brief) study.design_brief = stripDesignBriefQuotes(study.design_brief) ?? null;
+      delete (study as { arms_check?: unknown }).arms_check;
     }
   }
   return digest;

@@ -245,8 +245,10 @@ describe('negative cases are refused for their stated reason', () => {
     const d = clone(f.design_brief) as Record<string, any>;
     d.arms[0].n_label = null;
     const { design } = groundFixture(f, undefined, d);
-    expect(design.notes.join('\n')).toMatch(/arm PPN-SBRT: n=511 beside "583 randomised to each" without an "analysed" label/);
-    expect(design.brief).toBeNull();
+    expect(design.notes.join('\n')).toMatch(/arms head withheld: arm PPN-SBRT: n=511 beside "583 randomised to each" without an "analysed" label/);
+    // Fable r2 C1.3: the head goes, the arms keep their own quoted n.
+    expect(design.brief?.arms_head ?? null).toBeNull();
+    expect((design.brief?.arms ?? []).length).toBe(2);
   });
 
   it('"randomised" in the arms head needs a quote that says so', () => {
