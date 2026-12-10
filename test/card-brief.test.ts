@@ -969,3 +969,19 @@ describe('v0.66 meaning gate (Opus 2.2-2.9, 3.2)', () => {
     expect(g('Local failure at 2 years: 25% with SBRT vs 12% with conventional RT', ['Local failure at 2 years was 25% with SBRT and 12% with conventional RT'])).toBeNull();
   });
 });
+
+describe('Codex v0.66 review', () => {
+  it('a stage toggle must be the whole item', () => {
+    const o = { ctx: makeGroundCtx('Key eligibility\nM0 on PSMA PET'), numberCheck: () => null } as unknown as Parameters<typeof exclusionFailure>[2];
+    const nf = (t: string) => exclusionFailure('not_for', { text: t, anchor: { kind: 'scope', span: 'M0 on PSMA PET' } }, o);
+    expect(nf('M1 disease')).toBeNull();
+    expect(nf('M1 disease or prior pelvic RT')).not.toBeNull();
+    expect(nf('M1 disease or ECOG 2 or higher')).not.toBeNull();
+  });
+  it('a qualified endpoint label is not re-checked as the generic endpoint', async () => {
+    const { labelFailure } = await import('../src/lib/meaning-gate.ts');
+    const ctx = makeGroundCtx('12-month intracranial progression-free survival was 70% with upfront RT.');
+    expect(labelFailure('12-month intracranial PFS', ['12-month intracranial progression-free survival was 70%'], ctx)).toBeNull();
+    expect(labelFailure('12-month PFS', ['12-month intracranial progression-free survival was 70%'], ctx)).not.toBeNull();
+  });
+});

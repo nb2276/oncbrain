@@ -153,15 +153,15 @@ export function nonSigFailure(text: string, quotes: string[]): string | null {
 // Endpoints a chart label may name, abbreviation and full form.
 const ENDPOINTS: Array<[RegExp, RegExp]> = [
   [/\bicPFS\b/, /\bintracranial\s+(?:pfs|progression[\s-]+free\s+survival)\b/i],
+  [/\bIDFS\b/, /\binvasive\s+disease[\s-]+free\s+survival\b/i],
+  [/\bDMFS\b/, /\bdistant\s+metastasis[\s-]+free\s+survival\b/i],
+  [/\bBCSS\b/, /\bbreast\s+cancer[\s-]+specific\s+survival\b/i],
   [/\bOS\b/, /\boverall\s+survival\b/i],
   [/\bPFS\b/, /(?<!intracranial\s)\bprogression[\s-]+free\s+survival\b/i],
   [/\bDFS\b/, /(?<!invasive\s)\bdisease[\s-]+free\s+survival\b/i],
-  [/\bIDFS\b/, /\binvasive\s+disease[\s-]+free\s+survival\b/i],
   [/\bRFS\b/, /\brecurrence[\s-]+free\s+survival\b/i],
   [/\bEFS\b/, /\bevent[\s-]+free\s+survival\b/i],
   [/\bMFS\b/, /(?<!distant\s)\bmetastasis[\s-]+free\s+survival\b/i],
-  [/\bDMFS\b/, /\bdistant\s+metastasis[\s-]+free\s+survival\b/i],
-  [/\bBCSS\b/, /\bbreast\s+cancer[\s-]+specific\s+survival\b/i],
   [/\bCSS\b/, /(?<!breast\s)\bcancer[\s-]+specific\s+survival\b/i],
   [/\bLC\b/, /\blocal\s+control\b/i],
   [/\bLRC\b/, /\bloco-?regional\s+control\b/i],
@@ -182,10 +182,17 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
   if (quotes.length === 0) return null;
   const sentences = quotes.map((q) => normText(wideSentenceOf(q, ctx) ?? q));
   const hay = sentences.join(' | ');
-  const l = normText(label);
+  // Qualified endpoints first (icPFS, IDFS, DMFS, BCSS), each blanked out of
+  // the label and the quote once matched, so "intracranial PFS" is not checked
+  // again as generic PFS (Codex v0.66 review).
+  let l = normText(label);
+  let h = hay;
   for (const [abbr, full] of ENDPOINTS) {
     if (!(abbr.test(l) || full.test(l))) continue;
-    if (!(abbr.test(hay) || full.test(hay))) return `label "${label}" names ${l.match(abbr)?.[0] ?? l.match(full)?.[0]}, which its value's quote does not`;
+    if (!(abbr.test(h) || full.test(h))) return `label "${label}" names ${l.match(abbr)?.[0] ?? l.match(full)?.[0]}, which its value's quote does not`;
+    const blank = (x: string) => x.replace(new RegExp(abbr.source, 'g' + abbr.flags.replace('g', '')), ' ').replace(new RegExp(full.source, 'g' + full.flags.replace('g', '')), ' ');
+    l = blank(l);
+    h = blank(h);
   }
   // A timepoint in the label is printed in the value's quote sentence or in
   // the 300 characters before it: a paragraph often sets the timepoint once

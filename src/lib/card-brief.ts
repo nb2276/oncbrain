@@ -1691,8 +1691,14 @@ export function isComplementOf(item: string, anchor: string): boolean {
   const ub = UPPER_BOUND.exec(normText(anchor));
   if (ub && n !== undefined && n === Number(ub[1] ?? ub[2]) && STRICT_UP.test(item) && sameSubject) return true;
   // Stage toggles.
+  // The WHOLE item must be the stage complement: "M1 disease or prior pelvic
+  // RT" adds an unsourced exclusion (Codex v0.66 review).
   for (const [neg0, pos] of STAGE_TOGGLE) {
-    if (neg0.test(anchor) && pos.test(item) && !neg0.test(item)) return true;
+    if (!neg0.test(anchor) || !pos.test(item) || neg0.test(item)) continue;
+    const leftover = (normText(item).toLowerCase().replace(new RegExp(pos.source, 'gi'), ' ').match(/[a-z0-9][a-z0-9-]*/g) ?? []).filter(
+      (w) => !FILLER.has(w) && !/^(?:on|at|by|staging|stage|imaging|pet|ct|mri|psma|psma-pet|scan|baseline)$/.test(w),
+    );
+    if (leftover.length === 0) return true;
   }
   // Negation toggle.
   const neg = (x: string[]) => x[0] === 'no' || x[0] === 'not' || x[0] === 'without';

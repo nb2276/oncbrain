@@ -52,10 +52,23 @@ push_main() {
     say "push: astro build failed (see site-build.log); not pushing"
     return 1
   fi
-  if git push -q origin HEAD:main; then say "pushed $(git log --oneline -1 | cut -c1-60)"; else say "push failed"; fi
+  if git push -q origin HEAD:main; then
+    say "pushed $(git log --oneline -1 | cut -c1-60)"
+    return 0
+  fi
+  say "push failed; the commits stay local and are pushed on the next attempt or restart"
+  return 1
 }
 
-cards_in() { node -e 'const j=require(process.argv[1]);let n=0;for(const s of j.digest.sites)n+=s.studies.length;console.log(n)' "$1" 2>/dev/null || echo 0; }
+# Read with fs, by absolute path: require("data/...") resolves as a package name.
+cards_in() { node -e 'const j=JSON.parse(require("fs").readFileSync(require("path").resolve(process.argv[1]),"utf8"));let n=0;for(const s of j.digest.sites)n+=s.studies.length;console.log(n)' "$1" 2>/dev/null || echo 0; }
+
+# Commits left unpushed by an earlier run (a failed push, a restart) go first.
+git fetch -q origin
+if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then
+  say "pushing $(git rev-list --count origin/main..HEAD) commit(s) left by an earlier run"
+  push_main || exit 2
+fi
 
 since_push=0
 for d in $DATES; do
@@ -89,7 +102,7 @@ for d in $DATES; do
   [ $rc -eq 0 ] || { git checkout -q -- "data/digests/$d.json" data/obsidian 2>/dev/null; continue; }
 
   after=$(cards_in "data/digests/$d.json")
-  if ! node -e 'const s=JSON.stringify(require(process.argv[1]));if(/"(quotes|span|anchor)":/.test(s))process.exit(1)' "data/digests/$d.json"; then
+  if ! node -e 'const s=require("fs").readFileSync(require("path").resolve(process.argv[1]),"utf8");JSON.parse(s);if(/"(quotes|span|anchor)":/.test(s))process.exit(1)' "data/digests/$d.json"; then
     say "$d: REFUSED: a quote key reached the artifact"
     echo "$d quote-leak" >> "$FAILED"
     git checkout -q -- "data/digests/$d.json" data/obsidian
@@ -115,5 +128,8 @@ for d in $DATES; do
     push_main && since_push=0
   fi
 done
-[ $since_push -gt 0 ] && push_main
+if [ $since_push -gt 0 ] && ! push_main; then
+  say "rerun finished with unpushed commits"
+  exit 1
+fi
 say "rerun finished: $(wc -l < "$DONE") done, $(wc -l < "$FAILED") failed"
