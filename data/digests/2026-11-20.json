@@ -1,66 +1,28 @@
 {
   "date": "2026-11-20",
   "conference": null,
-  "generated_at": 1795251755756,
+  "generated_at": 1796866839518,
   "digest": {
-    "top_line": "Ohri liver SBRT pooled analysis: mets 3y LC 93% vs 65% at BED >100 vs ≤100 Gy10 (P<.001); HCC/CCA primaries show no BED effect (P=.972).",
-    "tldr": "Liver mets carry the day's actionable RT signal: BED >100 Gy10 tracks with 3y LC 93% vs 65%, while HCC/CCA primaries show no dose effect. BED is confounded with institution across 13 pooled series. ReTEC cord reirradiation modeling implies faster recovery than Nelson 2009, but the 1-yr CI is 31%-95%; authors advise staying within current guidelines.",
+    "top_line": "HyTEC liver SBRT (Ohri): liver mets 3-yr LC 93% with BED > 100 Gy10 vs 65% with BED ≤ 100 Gy10 (P < .001). Primaries showed no BED effect.",
+    "tldr": "For liver mets, 3-yr LC after SBRT was 93% with BED > 100 Gy10 vs 65% with BED ≤ 100 Gy10. Primary liver tumours had the same LC in both BED groups (P = .972). ReTEC estimated that the spinal cord recovers more than 50% within 1 yr after SBRT reirradiation (95% CI 31%–95% at 1 yr).",
     "sites": [
       {
         "disease_site": "multi-site",
-        "intro": "HyTEC methods primer: a two-parameter logistic fit needs ≥20 events, and median-split screens give different answers depending on the test chosen.",
+        "intro": "A methods paper on how to fit and test dose-response models for toxicity.",
         "studies": [
           {
-            "name": "A Primer on Dose-Response Data Modeling in Radiation Therapy",
-            "tldr": "HyTEC lung example: 13/96 grade 2+ RP; logistic MLE fit beat the null by LL 6.66 (p=0.0003); single cut-points imply dependence that may not exist.",
+            "name": "HyTEC dose-response modeling primer (Moiseenko)",
+            "tldr": "In the worked lung example, 13/96 pts had grade 2+ RP. The logistic MLD fit beat a no-relationship line, LL difference 6.66 (p=0.0003).",
             "details": [
-              "🔍 Methods review from the HyTEC effort; worked example pools 2 published lung datasets, grade 2+ RP vs MLD",
-              "📊 13/96 events (13.5%); median MLD 3.05 Gy",
-              "📐 Rule of thumb cited: ≥10 events per model parameter, ≥20 for a two-parameter logistic fit",
-              {
-                "text": "🔍 Four-step workflow and the method used for each",
-                "table": {
-                  "columns": [
-                    "Step",
-                    "Method",
-                    "Worked-example output"
-                  ],
-                  "rows": [
-                    [
-                      "Best-fit parameters",
-                      "Maximum likelihood (logistic)",
-                      "MLL -31.41"
-                    ],
-                    [
-                      "Parameter CIs",
-                      "Profile likelihood (MLL minus 1.92)",
-                      "D50 5.05-9.04; γ50 0.73-1.77"
-                    ],
-                    [
-                      "Significance vs no relationship",
-                      "Likelihood ratio vs Pave",
-                      "LL(Pave) -38.07; difference 6.66, p=0.0003"
-                    ],
-                    [
-                      "Prediction CIs",
-                      "Bootstrap resampling",
-                      "2000 histories; 68% and 95% bands"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "⚠️ Median-split screen depends on which test is picked",
-                "subdetails": [
-                  "Several tests p<0.05",
-                  "Fisher exact two-tailed p=0.070",
-                  "Wilcoxon rank sum p=0.002 when assumptions go unchecked"
-                ]
-              },
-              "📊 Setting 10% toxicity as acceptable gives MLD 3.27 Gy; NPV for MLD<3.27 Gy 52/56 = 92.9%",
-              "⚠️ D50 and γ50 are correlated ('banana' iso-LL); a CI rectangle from the two separate CIs is wrong",
-              "⚠️ Low-event (spinal cord) or high-control (prostate TCP) data sit far from D50; predictions hinge on small γ50 shifts",
-              "⚠️ No volume effect modeled: pooled literature lacks full DVH, so MLD cannot be converted to mean EQD2"
+              "🔍 HyTEC methods primer, worked on pooled lung data from two published papers",
+              "📊 Grade 2+ RP in 13/96 (13.5%), median MLD 3.05 Gy",
+              "📐 Logistic MLE fit vs flat null: MLL −31.41 vs LL −38.07, difference 6.66 (p=0.0003)",
+              "📐 Median-split tests: p <0.05 for several, p=0.070 by Fisher's exact two-tailed",
+              "⚠️ Unchecked Wilcoxon rank sum can give a fortuitous p=0.002",
+              "📊 At 10% acceptable toxicity (MLD 3.27 Gy), NPV for MLD <3.27 Gy 52/56=92.9%",
+              "⚠️ D50 and γ50 are correlated, so a rectangle of separate CIs misstates joint uncertainty",
+              "⚠️ Rule of thumb ≥10 events per parameter, ≥20 for a two-parameter fit; example had 13",
+              "🔍 Prediction CIs by bootstrap, 2000 histories, 68% and 95% bands"
             ],
             "figures": [],
             "nct": null,
@@ -69,42 +31,109 @@
               1000000287
             ],
             "slug": "dose-response-modeling-primer",
-            "significance": "The tails of a dose-response curve, where serial-organ constraints and escalation arguments live, are the least data-constrained: with very low or very high event rates, predicted risk swings with small γ50 shifts. Read a HyTEC constraint by its NPV and data range, not the fit p-value, and treat extrapolation past the treated dose range as unvalidated.",
-            "monday_clinic": null,
+            "significance": "Constraints tied to a fixed risk, such as 20% symptomatic pneumonitis or 0.1% myelitis, may not suit every pt. For spinal cord and prostate TCP, most data lie far from D50. Small γ50 errors then shift calculated risk.",
+            "monday_clinic": "This helps judge a published NTCP or TCP curve before using it as a constraint. A trustworthy curve shows raw data, CI bands and the dose range it was fit on.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "96 pts, 2 papers",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "methods",
+              "label_reason": {
+                "text": "Example methods, not recommendations"
+              },
+              "topic_subject": "NTCP and TCP dose-response fitting",
+              "question": "How should a dose-response model be fit and read?",
+              "key_point": "A fitted NTCP curve needs a likelihood-ratio test and prediction CIs. Extrapolation beyond the data is least reliable.",
+              "who": {
+                "text": "Grade 2+ pneumonitis vs mean lung dose: 96 pts pooled from 2 papers"
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Logistic fits on one dose metric"
+                },
+                {
+                  "text": "Readers of published TCP and NTCP curves"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one worked example, no comparison."
+              },
+              "share_line": {
+                "text": "In a 96-pt lung example, a logistic fit to mean lung dose beat a no-dose-response line (p=0.0003). The authors warn dose metrics are surrogates, not sole determinants."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Median-split tests gave p from <0.05 to 0.070 on Fisher's exact test."
+                  },
+                  {
+                    "text": "The parameter CIs were 5.05-9.04 for D50 and 0.73-1.77 for γ50."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors warn an unchecked rank-sum test may give fortuitous results, such as p=0.002."
+                  },
+                  {
+                    "text": "The example had 13 events, while the authors advise at least 20 for a two-parameter fit."
+                  },
+                  {
+                    "text": "When data lie far from D50, small uncertainties in γ50 change calculated risk."
+                  },
+                  {
+                    "text": "Extrapolation beyond the data range is almost always riskier than interpolation."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Logistic, log-logistic and probit models typically differ modestly within the data but more when extrapolated."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Parameters were fit by maximum likelihood, with profile-likelihood CIs."
+                  },
+                  {
+                    "text": "A likelihood-ratio test compared the fit with a flat line at the average rate."
+                  },
+                  {
+                    "text": "Prediction CIs came from 2000 bootstrap histories."
+                  },
+                  {
+                    "text": "Fitting used in-house code cross-validated by several HyTEC contributors."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Methods review from the **HyTEC** effort. Worked example pools two published datasets, **grade 2+ radiation pneumonitis vs mean lung dose**, fit with a logistic model by maximum likelihood using in-house code cross-validated by HyTEC contributors."
-              },
-              {
-                "label": "Results",
-                "body": "**13/96 events (13.5%)**, median MLD 3.05 Gy. The likelihood ratio test rejected the no-relationship null (**difference 6.66, p=0.0003**). At a 10% acceptable toxicity level (MLD 3.27 Gy), **NPV was 52/56 = 92.9%**."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Same fitting approach underlies the HyTEC site papers that used **mean dose for liver** and **maximum dose for optic pathways**. Spinal cord NTCP and prostate TCP from HyTEC illustrate the extreme parameter correlation seen when data cluster at low or high response."
+                "body": "Methods primer from the HyTEC effort. The example pooled two published papers. The endpoint was **grade 2+ radiation pneumonitis** vs mean lung dose."
               },
               {
                 "label": "Limitations",
-                "body": "13 events is **below the 20-event floor** the authors cite for a two-parameter model. Volume effect (LKB, relative seriality) is not modeled because pooled data rarely carry full DVH, and machine-learning approaches are set aside."
-              },
-              {
-                "label": "Discussion",
-                "body": "Dose-volume metrics are at best **surrogates** for an aggregate of drivers, so statistical significance does not establish dependence. A single cut-point carries a **fixed risk tolerance** that may be too strict or too loose for a given pt."
+                "body": "The authors state these methods are **not preferred or recommended**, only common practice. Pooled published data rarely include full DVHs, so MLD could not be converted to EQD2."
               }
             ],
-            "interpretation": "The value of this piece for a practicing radiation oncologist is less the logistic fit itself than the audit trail it lays out behind every constraint pulled from a HyTEC table. Each published threshold rests on three separable steps: a parameter fit, a test that the fit beats a flat line, and an uncertainty band on the predicted risk. The authors' point is that error in one step carries into the next, so a constraint reported without all three is one whose reliability the reader cannot judge.\n\nThe worked lung example is useful because it is borderline. 13 events in 96 pts falls under the 20-event floor the authors themselves cite for a two-parameter model, and the median-split screen is fragile: whether the signal looks real depends on which test was run, from a Fisher exact p of 0.070 to an inappropriate rank-sum p of 0.002. The likelihood ratio test does clear the null (p=0.0003), but the same dataset can read as marginal or emphatic depending on choices made before any curve is drawn. That should make a reader wary of how many published dose-response signals reflect analytic flexibility rather than biology.\n\nThe correlated-parameter section is the one most clinicians skip and the one with the most practical weight. When event rates are very low, as with myelitis, or very high, as with prostate tumor control, the data sit far from the 50% point where the slope is defined, so small shifts in γ50 move predicted risk at the doses we actually prescribe. The tails of the curve, exactly where serial-organ constraints are set and where escalation is argued, are the least constrained by data. Carrying a curve built on modest-dose cohorts into a hypofractionated regimen that pushes higher is the scenario where model shape and parameter interplay matter most, and where the bootstrap bands widen.\n\nThe NPV framing shifts how a constraint should be read in clinic. A threshold earns trust by how often pts who meet it avoid toxicity, not by the p-value of the fit. The authors also argue that a single cut-point treated as universal bakes in a risk tolerance (their examples are symptomatic pneumonitis and myelitis budgets) that may be wrong for a given pt in either direction, whether accepting more risk to push tumor control or less in someone for whom the toxicity could be fatal.\n\nWhat the paper does not settle is how often published constraints would fail these checks. Its single lung example cannot answer that. Volume effect is absent because pooled literature rarely supplies full DVH, which also blocks EQD2 harmonization of mean dose across fractionation schemes, and the authors explicitly decline to call these methods preferred. It is a guide to reading a model critically, not a validated recipe, and its strongest practical message is to look at the raw data, the data range, and the confidence band before trusting the curve.",
+            "interpretation": "The worked example is small by the authors' own rule. Thirteen events in 96 pts fall short of the 20 events they advise for a two-parameter logistic fit. The fit still beat a flat line by likelihood ratio, p=0.0003. That pairing is the most useful lesson here for a clinician. A statistically significant fit can come from too few events to give a stable curve shape. A reader should ask for the event count as well as the p value.\n\nThe median-split results show how much test choice matters. Several simple tests gave p values below 0.05, while Fisher's exact test gave 0.070. An unchecked rank-sum test gave p=0.002. The same 96 pts produced a clear result or a marginal one depending on the test. A planning constraint built from one p value in a retrospective series deserves the same scrutiny.\n\nThe parameter correlation point matters most for SBRT constraints. D50 and γ50 move together, so reading each CI on its own overstates which curves fit the data. For the lung data the effect was modest, because events covered a wide range of incidence. Spinal cord and prostate TCP data lie at very low or very high incidence, far from D50. There, the authors show small uncertainties in γ50 change calculated risk at clinical doses. Myelitis estimates come from that low-incidence region, so a published point estimate there is less stable than it looks.\n\nThe NPV example gives a practical test for any proposed constraint. At a 10% acceptable risk, MLD 3.27 Gy, 52/56 pts below that dose had no pneumonitis. This is how a model becomes a planning objective. The authors also caution against treating a fixed risk cut-point as universal. A pt with serious comorbidity may need a lower risk, and a pt needing tumor control may accept more.\n\nThe main limit is that this is a methods primer, not a validation. The authors call these methods common practice, not preferred or recommended. Pooled published data rarely include full DVHs, so volume-effect models such as LKB were not fit. Mean lung dose also could not be converted to EQD2. The authors say the dose metric in any such model is at best a surrogate for wider patient and tumor factors. The HyTEC curves built with these methods carry the same limits.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The tails of a dose-response curve, where serial-organ constraints and escalation arguments live, are the least data-constrained: with very low or very high event rates, predicted risk swings with small γ50 shifts. Read a HyTEC constraint by its NPV and data range, not the fit p-value, and treat extrapolation past the treated dose range as unvalidated."
+              "radonc": "Constraints tied to a fixed risk, such as 20% symptomatic pneumonitis or 0.1% myelitis, may not suit every pt. For spinal cord and prostate TCP, most data lie far from D50. Small γ50 errors then shift calculated risk."
             },
             "open_questions": [
-              "Volume-effect models once pooled full-DVH datasets are accessible",
-              "Mean-dose EQD2 harmonization across fractionation without full DVH",
-              "How often published NTCP constraints fail significance and CI checks"
+              "Volume-effect models once full DVH data are shared",
+              "Reporting standards for pooled dose-response data"
             ],
             "consort": null,
             "modality": "radiation",
@@ -117,7 +146,7 @@
               "queries_fired": [],
               "queries_failed": [],
               "candidates_returned": 0,
-              "fetched_at": "2026-11-21T09:01:30.417Z",
+              "fetched_at": "2026-12-10T01:39:06.628Z",
               "rerank_outcome": "skipped"
             },
             "source_ids": [
@@ -132,58 +161,48 @@
         "open_questions": null
       },
       {
-        "disease_site": "cns",
-        "intro": "The pooled ReTEC model favors faster cord recovery than Nelson 2009, but the uncertainty is too wide to loosen reirradiation limits.",
+        "disease_site": "safety",
+        "intro": "Pooled model of spinal cord tolerance for SBRT reirradiation.",
         "studies": [
           {
-            "name": "ReTEC spinal cord reirradiation NTCP",
-            "tldr": "Pooled 282 lesions (six myelopathies): cord recovery >50% in <1 yr, but 1-yr CI 31%-95%; authors advise staying within current reirradiation guidelines.",
+            "name": "ReTEC spinal cord SBRT reirradiation (Grimm)",
+            "tldr": "The fitted model estimated spinal cord recovery of more than 50% in less than 1 year. The bootstrap 95% CI at a 1-year interval was 31%–95%.",
             "details": [
-              "📊 NTCP model from 13 papers, 282 lesions, six myelopathy cases",
-              "📊 ML fit: tRH 4 mo, Rmax 95% (p<0.01, LRT); recovery >50% in <1 yr",
-              "📐 Recovery at a 1-yr interval: bootstrap 95% CI 31%-95%",
+              "🔍 Pooled NTCP model: 13 papers, 282 lesions, six myelopathy cases",
+              "🔍 Only series with SBRT in at least one course were included",
+              "📐 ML fit: tRH 4 months, Rmax 95% (p < 0.01, LRT)",
               {
-                "text": "📊 Reference case (cord Dmax 50 Gy/25 fx, then 15.5 Gy/5 fx at 1 yr) by recovery scenario",
+                "text": "📊 Example case: cord Dmax 50 Gy/25 fx, then 15.5 Gy/5 fx 1 yr later",
                 "table": {
                   "columns": [
-                    "Scenario",
                     "Recovery assumption",
-                    "Composite BED2",
-                    "Example-case risk"
+                    "Composite cord Dmax BED2",
+                    "Model risk"
                   ],
                   "rows": [
                     [
                       "No recovery",
-                      "None",
                       "140 Gy",
                       "<1%"
                     ],
                     [
-                      "Nelson 2009",
-                      "33% at 1 yr",
+                      "Nelson 2009 (33% at 1 yr)",
                       "107 Gy",
-                      "<1%"
+                      "just below 1%"
                     ],
                     [
-                      "ML fit",
-                      "tRH 4 mo, Rmax 95%",
+                      "ML fit (tRH 4 mo, Rmax 95%)",
                       "60 Gy",
-                      "<1%"
+                      "just less than 1%"
                     ]
                   ]
                 }
               },
-              {
-                "text": "⚠️ Recovery factor and refitted NTCP curve only hold as a matched set",
-                "subdetails": [
-                  "No-recovery dose (140 Gy) on ML curve: 27% risk",
-                  "ML dose (60 Gy) on no-recovery curve: <0.001% risk"
-                ]
-              },
-              "🔍 Inclusion: per-pt prior and reirradiation cord Dmax, interval, fractionation or BED, ≥1 SBRT course",
-              "🔍 Clinical demo with 33% recovery: composite 5-fx equivalent cord Dmax 28 Gy vs TG-101 30 Gy/5 fx",
-              "🔗 vs Nelson 2009: ML recovery faster and more complete than the 33% at 1 yr in clinical use",
-              "⚠️ Dmax-only inputs; no voxel-wise composite reirradiation plans found in the literature"
+              "⚠️ Mixing models misleads: 140 Gy through the ML model → 27% risk",
+              "⚠️ 60 Gy through the no-recovery model → <0.001% risk, wrong the other way",
+              "⚠️ Rmax search capped at 95%, and the ML fit hit the cap",
+              "⚠️ Short survival after spine SBRT may hide late myelopathy, so risk could be underestimated",
+              "🔗 Authors' own clinical example still applied Nelson 2009's 33% recovery, not the fitted value"
             ],
             "figures": [],
             "nct": null,
@@ -194,57 +213,151 @@
             "slug": "retec-spinal-cord-reirradiation",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Proof-of-concept fit anchored on six myelopathy events and Dmax-only data; recovery CI 31%-95%. Authors themselves advise against acting on it.",
-              "audience": "Spine reirradiation with SBRT, prior cord dose within tolerance, ≥5 mo interval"
+              "rationale": "Proof-of-concept fit on pooled point-dose data with six myelopathy events and wide CIs. No validation on composite plans. Authors advise against changing practice.",
+              "audience": "Spinal cord re-irradiation, SBRT in ≥1 course, prior dose within tolerance"
             },
-            "significance": "The recovery factor and the NTCP curve refitted after it work only as a pair. Mixing them gives 27% or <0.001% risk, while each matched set puts the reference case under 1%. So a recovery discount loaded into planning software has to carry its own dose-response fit, and the interval decision still rests on HyTEC and Nelson limits.",
-            "monday_clinic": "In a pt with spine mets needing SBRT reirradiation after a first course within cord tolerance and ≥5 months earlier, this supports planning to existing HyTEC/Nelson cord limits; it does not extend to a first course that exceeded tolerance or to a shorter interval.",
+            "significance": "The authors' own clinical example still applied 33% recovery, not the fitted value. The model applies only after a within-tolerance first course and at least 5 months between courses. Non-SBRT series gave longer recovery times.",
+            "monday_clinic": "This gives a method to discount prior cord dose over time. The authors advise against exceeding current re-irradiation cord limits until more data exist.",
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "Fit on six myelopathy cases"
+              },
+              "topic_subject": "Spinal cord recovery after re-irradiation",
+              "question": "How much does the spinal cord recover between radiation courses?",
+              "key_point": null,
+              "who": {
+                "text": "Spinal cord re-irradiation with SBRT in at least one course: 282 lesions from 13 papers"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "SBRT in at least one course"
+                },
+                {
+                  "text": "At least 5 months between courses"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Brainstem and sacral plexus"
+                }
+              ],
+              "not_yet": [],
+              "not_yet_label": "not_yet",
+              "chart": {
+                "kind": "range_axis",
+                "title": "Model-estimated spinal cord recovery between courses",
+                "caption": {
+                  "text": "Cord Dmax fit, BED with α/β 2 Gy."
+                },
+                "label": "Fitted recovery of prior cord dose",
+                "ci": {
+                  "lo": 31,
+                  "hi": 95,
+                  "display": "95% CI: 31%–95%"
+                },
+                "bound": {
+                  "value": 50,
+                  "display": "more than 50%",
+                  "dir": "gt"
+                },
+                "ref": {
+                  "value": 33,
+                  "display": "33% recovery after 1 year"
+                }
+              },
+              "share_line": {
+                "text": "The model estimated spinal cord recovery of more than 50% in less than 1 year. The bootstrap 95% CI was 31%–95% at 1 year. The authors recommend staying within current guidelines."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The ML fit gave a recovery half-time of 4 months and maximum recovery of 95% (p < 0.01, LRT)."
+                  },
+                  {
+                    "text": "For cord Dmax 50 Gy in 25 fractions, then 15.5 Gy in five fractions, composite BED2 was 140, 107 or 60 Gy by model."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The Rmax search was limited to 95%, and the fit reached that limit."
+                  },
+                  {
+                    "text": "No voxel-wise composite plans were found, so the model uses cord Dmax only."
+                  },
+                  {
+                    "text": "Short survival after spine SBRT means myelopathy risk could be underestimated."
+                  },
+                  {
+                    "text": "Cord and cauda equina doses were not separated in the source data."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "HyTEC cord Dmax tables agree with each other at 12 months or more per Nelson 2009 assumptions."
+                  },
+                  {
+                    "text": "The ML recovery model shows the same agreement at 5–6 months."
+                  },
+                  {
+                    "text": "To the authors' knowledge, this is the first human cord re-irradiation recovery model."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Recovery factors and logistic model parameters were fitted by maximum likelihood."
+                  },
+                  {
+                    "text": "All doses were converted to BED with α/β 2 Gy."
+                  },
+                  {
+                    "text": "Series needed cord Dmax per course, interval, fractionation or BED, and myelopathy outcome."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Pooled analysis of published reirradiation series: **13 papers, 282 lesions, six myelopathy cases**. Recovery factors (raised-exponential model with tRH and Rmax) and logistic NTCP parameters fitted by **maximum likelihood**."
+                "body": "Pooled NTCP model from published series: **13 papers, 282 lesions, six myelopathy cases**. Recovery factors and logistic parameters were fitted by maximum likelihood."
               },
               {
                 "label": "Population & inclusion",
-                "body": "Required per-pt or homogeneous-group reporting of **prior and reirradiation cord Dmax, interval between courses, and fractionation or BED**, with **≥1 SBRT course** and myelopathy outcome in the absence of progression. Cord proper and cauda equina pooled; brainstem and sacral plexus excluded."
+                "body": "Each series had to report cord Dmax per course, interval, fractionation or BED, and myelopathy outcome. **At least one course had to be SBRT.** Brainstem and sacral plexus data were excluded."
               },
               {
                 "label": "Radiotherapy",
-                "body": "All doses converted to **BED2 (α/β = 2 Gy)**. Reference case: **50 Gy/25 fx (BED2 100 Gy)** followed by **15.5 Gy/5 fx (BED2 40 Gy)** to the same level after 1 yr."
+                "body": "All doses were converted to BED2 with **α/β = 2 Gy**. Nearly all prior cord doses stayed below a conventional 50 Gy equivalent dose."
               },
               {
-                "label": "Endpoints",
-                "body": "Radiation myelopathy in the absence of progression. Modeled outputs: cord recovery fraction over time and NTCP vs time-discounted composite BED2."
+                "label": "Results",
+                "body": "The ML fit gave **tRH 4 months** and **Rmax 95%** (p < 0.01, LRT). With each recovery model applied in full, the example case had about 1% risk."
               },
               {
                 "label": "vs leading data",
-                "body": "Recovery is faster and fuller than the **Nelson 2009 33% at 1 yr** assumption in current use. Under Nelson's values the **HyTEC** cord tables are mutually compatible at **12 months or more**; the ML model gives compatibility at **5-6 months**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents spinal cord or cauda reirradiation with at least one SBRT course, a prior cord dose within tolerance, and an interval of at least 5 months. Does not represent a first course that exceeded tolerance, conventional-only reirradiation, brainstem, or sacral plexus."
+                "body": "Nelson 2009 assumed 33% recovery at 1 year. The authors still used that value in their own clinical example, because the fitted model needs validation."
               },
               {
                 "label": "Limitations",
-                "body": "The Rmax search was **capped at 95%** and the fit reached the cap. Non-SBRT data suggested slower recovery and were excluded with no definite reason identified. Fewer than half of pts with mets treated with spine SBRT may be alive at 1 yr, against a **6-month median latency** after reirradiation, so late events are likely missed."
-              },
-              {
-                "label": "Discussion",
-                "body": "The model is only valid as a full parameter set applied in the order it was built, not as a standalone recovery percentage. Authors recommend **staying within current guidelines** until voxel-wise composite datasets, the stated ReTEC goal, confirm or refute these estimates."
+                "body": "The fit reached the **95% Rmax cap**. Cord and cauda equina doses were not separated. Non-SBRT data gave longer recovery times, and the authors could not identify why."
               }
             ],
-            "interpretation": "The question this paper takes on is how much prior cord dose can be discounted before an SBRT reirradiation, and its honest answer is that the published record cannot yet say. Current practice relies on the Nelson 2009 assumption of 33% recovery at a year and on the HyTEC reirradiation table, which allows a cord Dmax of 15.5 Gy in 5 fractions after a 50 Gy in 25 fraction first course. The maximum likelihood fit here points to much faster and fuller recovery (tRH 4 months, Rmax 95%), but the bootstrap interval at a 1-year gap runs from 31% to 95%. The lower bound sits close to the Nelson figure. So the data do not rule out the conservative assumption already in use. What they fail to rule out is something far more permissive.\n\nThe more durable contribution is structural. A recovery factor and the dose-response curve refitted after it are one object. Refit the curve under any of the three recovery assumptions and the reference case lands under 1% risk every time, because that case sits near the centroid of the pooled data. Mix the parts and the estimate swings from 27% to below 0.001%. This matters for anyone who imports a published recovery percentage into a planning system and checks the composite against a de novo constraint: the percentage means nothing without the curve it was fitted with. The workflow the authors show, converting the discounted composite to a five-fraction equivalent and checking it against the TG-101 limit of 30 Gy in 5 fractions, keeps that pairing visible.\n\nConfidence in the recovery estimates should be low, and not only because of the event count. Six myelopathy cases across 282 lesions means very few positives anchor the curve. Every input is a point maximum. The two courses' hot spots often sit in different places, so summing Dmax values plausibly overstates the true composite in many lesions, and that bias would push the fit toward apparent recovery. Competing mortality pushes the other way. Fewer than half of pts treated with spine SBRT for metastases may be alive at a year, and median latency to myelopathy is 6 months after reirradiation, so late events are plausibly missed and risk underestimated. The fit also hit its own 95% ceiling on Rmax. Non-SBRT data, which suggested slower recovery, were set aside without an identified cause, which leaves open whether the SBRT-only result reflects biology or selection.\n\nWhat would have to be true for the fast-recovery reading to hold? Voxel-wise composite dose with per-pt fractionation, consistent definitions of the interval between courses, and follow-up long enough to capture late myelopathy. That is what the ReTEC proposal, and prospective efforts such as REPAIR and ReCare, could supply. Until then the paper is best read as reassurance that the HyTEC and Nelson constraints are not obviously unsafe, compatible with each other at intervals of 12 months or more under Nelson's assumptions. It is not permission to shorten intervals toward the 5-6 months at which the ML model shows compatibility, and the authors say as much.",
+            "interpretation": "The main finding is how far the fitted recovery is from what clinics now assume. The maximum likelihood fit gave a recovery half-time of 4 months and a maximum recovery of 95%. The authors call this faster and more complete than current clinical practice. Nelson 2009 assumed 33% recovery at 1 year, and the authors still used that value in their own worked example. That choice tells the reader how much weight the authors put on their own fit.\n\nSeveral design features should lower confidence. Only six myelopathy events support the fit. The bootstrap interval at 1 year runs from 31% to 95%, which is compatible with modest or near-complete recovery. The search for maximum recovery was capped at 95%, and the fit reached the cap. So the true estimate is not bounded by the data. The model uses only the cord maximum point dose from each course. Hot spots from two plans usually fall in different places, and a summed Dmax cannot show that. The authors also warn that fewer than half of pts treated with spine SBRT may be alive at one year. Death before a late event could hide myelopathy, and they say risk could be underestimated.\n\nThe most useful point for planners is about internal consistency. Under every recovery assumption, the example case came out near 1% risk. That happened because the dose-response curve was refitted after each recovery factor was applied. A recovery factor and its NTCP curve must be used together. Mixing them gave a 27% risk estimate in one direction and below 0.001% in the other. Anyone building time-discounted composite dose into planning software has to carry the whole parameter set, in the original order.\n\nThe comparison with existing limits is reassuring but narrow. Under Nelson assumptions, the HyTEC first-course and re-irradiation Dmax tables agree at intervals of 12 months or more. The fitted model shows the same agreement at 5 to 6 months. That supports current guidelines as safe within their stated range. It does not support exceeding them. The authors limit the model to a within-tolerance first course and an interval of at least 5 months. They also report that non-SBRT data gave longer recovery times, and they could not say why. That gap matters, because many first courses in practice are conventional.\n\nThis paper changes no cord constraint today. It gives a recovery equation, a worked method for converting composite dose to a five-fraction equivalent, and a reporting standard. The fitted estimate would be wrong if events were missed through short survival, if cauda equina doses inflated cord tolerance, or if older conventional courses behave differently. Prospective re-irradiation datasets with full composite plans are what would settle it.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The ML fit has the HyTEC cord limits holding at 5-6 month intervals, against 12 months or more under Nelson's 33% recovery, but the 1-yr recovery CI spans 31%-95%. The interval and cord Dmax decision stays anchored to existing guidelines, and any recovery discount used in planning must stay paired with its own NTCP curve."
+              "radonc": "The authors' own clinical example still applied 33% recovery, not the fitted value. The model applies only after a within-tolerance first course and at least 5 months between courses. Non-SBRT series gave longer recovery times."
             },
             "open_questions": [
-              "Validation with voxel-wise composite reirradiation plans",
-              "Cord recovery when no course used SBRT",
-              "Cord reirradiation volume effects (D1cc limit)"
+              "Does fitted cord recovery hold with voxel-wise composite plans?",
+              "Do volume effects change re-irradiation cord tolerance?",
+              "Why do non-SBRT series show slower cord recovery?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -254,11 +367,17 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "spine reirradiation SBRT"
+                "spine reirradiation stereotactic",
+                "reirradiation spinal cord myelopathy"
               ],
-              "queries_failed": [],
-              "candidates_returned": 3,
-              "fetched_at": "2026-11-21T09:02:02.502Z",
+              "queries_failed": [
+                {
+                  "term": "reirradiation spinal cord myelopathy",
+                  "reason": "empty"
+                }
+              ],
+              "candidates_returned": 5,
+              "fetched_at": "2026-12-10T01:39:26.061Z",
               "rerank_outcome": "abstained"
             },
             "source_ids": [
@@ -274,30 +393,33 @@
       },
       {
         "disease_site": "hepatobiliary",
-        "intro": "In pooled, reconstructed lesion-level data, BED >100 Gy10 matters for liver mets but not for HCC/CCA primaries.",
+        "intro": null,
         "studies": [
           {
-            "name": "Local Control After SBRT for Liver Tumors (Ohri)",
-            "tldr": "Liver mets: 3y LC 93% vs 65% at BED >100 vs ≤100 Gy10 (P<.001); primaries show no BED effect (P=.972), 3y LC 86%.",
+            "name": "HyTEC liver tumor SBRT local control (Ohri)",
+            "tldr": "Liver mets: 3-yr LC 93% with BED > 100 Gy10 vs 65% with BED ≤ 100 Gy10 (P < .001). Primary liver tumours had the same LC in both BED groups (P = .972).",
             "details": [
+              "🔍 Pooled analysis of 13 published series: 721 tumours (642 pts)",
+              "🔍 Lesion-level LC data were rebuilt from published KM curves (Guyot method)",
+              "🔍 Doses 24 to 60 Gy in 1 to 5 fx. Median BED 88 Gy10, α/β = 10 Gy",
               {
-                "text": "📊 Actuarial LC by tumor type (log-rank P=.011, primary vs mets)",
+                "text": "📊 Actuarial LC by tumour type (log-rank P = .011)",
                 "table": {
                   "columns": [
-                    "Tumor type",
-                    "1y LC",
-                    "2y LC",
-                    "3y LC"
+                    "Tumour type",
+                    "1-yr",
+                    "2-yr",
+                    "3-yr"
                   ],
                   "rows": [
                     [
-                      "Primary (HCC + CCA), n=431",
+                      "Primary (n = 431)",
                       "93%",
                       "89%",
                       "86%"
                     ],
                     [
-                      "Liver mets, n=290",
+                      "Liver mets (n = 290)",
                       "90%",
                       "79%",
                       "76%"
@@ -306,155 +428,296 @@
                 }
               },
               {
-                "text": "📊 Actuarial LC by BED within tumor type",
+                "text": "📊 LC by BED group and tumour type",
                 "table": {
                   "columns": [
                     "Group",
-                    "1y LC",
-                    "2y LC",
-                    "3y LC",
-                    "Log-rank P"
+                    "BED > 100 Gy10",
+                    "BED ≤ 100 Gy10",
+                    "log-rank P"
                   ],
                   "rows": [
                     [
-                      "Primary, BED ≤100 Gy10",
-                      "94%",
-                      "89%",
-                      "86%",
-                      "P=.972"
-                    ],
-                    [
-                      "Primary, BED >100 Gy10",
-                      "92%",
-                      "89%",
-                      "86%",
-                      "P=.972"
-                    ],
-                    [
-                      "Mets, BED >100 Gy10",
+                      "Mets, 1-yr",
                       "96%",
-                      "93%",
-                      "93%",
-                      "P<.001"
+                      "84%",
+                      "P < .001"
                     ],
                     [
-                      "Mets, BED ≤100 Gy10",
-                      "84%",
+                      "Mets, 2-yr",
+                      "93%",
                       "70%",
+                      "P < .001"
+                    ],
+                    [
+                      "Mets, 3-yr",
+                      "93%",
                       "65%",
-                      "P<.001"
+                      "P < .001"
+                    ],
+                    [
+                      "Primary, 1-yr",
+                      "92%",
+                      "94%",
+                      "P = .972"
+                    ],
+                    [
+                      "Primary, 2-yr",
+                      "89%",
+                      "89%",
+                      "P = .972"
+                    ],
+                    [
+                      "Primary, 3-yr",
+                      "86%",
+                      "86%",
+                      "P = .972"
                     ]
                   ]
                 }
               },
               {
-                "text": "📐 TCP model, liver mets: modeled 2y LC by BED (bootstrap 95% CI), R2 0.98",
+                "text": "📐 TCP model, liver mets, model-estimated 2-yr LC (R2 0.98)",
                 "table": {
                   "columns": [
-                    "BED (Gy10)",
+                    "BED",
                     "Example schedule",
-                    "Modeled 2y LC (95% CI)"
+                    "Estimated 2-yr LC (95% CI)"
                   ],
                   "rows": [
                     [
-                      "80",
+                      "80 Gy10",
                       "10 Gy × 4",
                       "70% (64%-77%)"
                     ],
                     [
-                      "100",
+                      "100 Gy10",
                       "10 Gy × 5",
                       "76% (70%-82%)"
                     ],
                     [
-                      "180",
+                      "180 Gy10",
                       "20 Gy × 3",
                       "90% (85%-95%)"
                     ]
                   ]
                 }
               },
-              "🔍 Pooled lesion-level analysis of 13 published series: 721 tumors (642 pts), 79 local failures",
-              "🔍 Lesion data reconstructed from published KM curves (Guyot method); wide-BED series excluded",
-              {
-                "text": "🔍 Cohort composition",
-                "subdetails": [
-                  "HCC: 5 studies, n=394",
-                  "Liver mets: 6 studies, n=290; CRC 56% of mets",
-                  "CCA: 2 studies, n=37"
-                ]
-              },
-              "🔍 Doses 24-60 Gy in 1-5 fx of 7-26 Gy; median BED 88 Gy10 (IQR 72-125), α/β=10",
-              "📊 Primaries: 227 lesions at BED 60-72 Gy10 reached 2y LC 90%",
-              "⚠️ BED compared across series, so dose is confounded with institution, histology and case mix",
-              "⚠️ Tumor size unavailable; Yamashita et al found LC 64% vs 85% for >30 vs ≤30 mm",
-              "⚠️ KM LC without competing risks; many pts die before local failure",
-              "⚠️ HCC often pretreated (TACE/lipiodol), so viable burden at SBRT may be lower than mets"
+              "⚠️ Tumour size was not reported per lesion and could confound the BED effect",
+              "⚠️ Colorectal primaries were 56% of mets. The histology effect could not be tested",
+              "⚠️ KM LC does not account for death as a competing risk, so it may be biased",
+              "🔗 Yamashita et al: LC 64% for tumours >30 mm vs 85% for ≤30 mm"
             ],
             "figures": [],
             "nct": null,
-            "doi": null,
+            "doi": "10.1016/j.ijrobp.2017.12.288",
             "tweet_ids": [
               1000000289
             ],
             "slug": "liver-sbrt-local-control-hytec",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Pooled reconstruction of single-arm series; BED effect is a between-study comparison confounded by histology, size and institution. Design, not maturity, limits the dose-response claim.",
-              "audience": "Primary (HCC, CCA) or metastatic liver tumors, SBRT in 1-5 fx"
+              "rationale": "Pooled published series with lesion data rebuilt from KM curves. BED groups were not randomised. Tumour size and histology could not be adjusted for.",
+              "audience": "HCC, cholangiocarcinoma or liver metastases treated with SBRT"
             },
-            "significance": "The TCP fit (Fig 4) makes BED 100 Gy10 a waypoint, not a ceiling: modeled 2-year LC for mets rises from 70% at 80 Gy10 (10 Gy × 4) to 76% at 100 Gy10 and 90% at 180 Gy10 (20 Gy × 3). The flat primary curve may reflect pretreated, smaller viable tumor rather than absent dose-response.",
-            "monday_clinic": "In a liver metastasis planned for SBRT, this supports a schedule above BED 100 Gy10 where normal-liver constraints allow; in HCC or cholangiocarcinoma with underlying liver disease, it does not support escalating past conservative 8-10 Gy × 5 schedules.",
+            "significance": "In primary tumours, the 227 lesions treated with BED 60 to 72 Gy10 had 90% LC at 2 years. The authors consider 8 to 10 Gy × 5 fractions reasonable for these pts. They advise caution with more aggressive schedules in pts with underlying liver disease.",
+            "monday_clinic": "This supports higher-BED schedules for liver mets and conservative schedules for primary liver tumours. It does not show clinical benefit over other local or systemic therapies.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "721 tumours (642 pts), 13 series",
+              "arms": [
+                {
+                  "name": "BED > 100 Gy10",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "BEDs exceeding 100 Gy10"
+                  ]
+                },
+                {
+                  "name": "BED ≤ 100 Gy10",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "pooled",
+              "label_reason": {
+                "text": "Pooled from published KM curves"
+              },
+              "topic_subject": "liver SBRT dose and local control",
+              "question": "Does higher BED improve local control after liver SBRT?",
+              "key_point": null,
+              "who": {
+                "text": "HCC, CCA and liver mets: 721 tumours in 642 pts, 13 series"
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Primary liver tumours and liver metastases"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "SBRT as a bridge to liver transplant"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Effect of tumour size"
+                }
+              ],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "arm_bars",
+                "title": "Actuarial local control by BED group",
+                "caption": {
+                  "text": "Actuarial local control at 3 years, 13 pooled series."
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "Liver metastases"
+                    },
+                    "stat": {
+                      "text": "P < .001"
+                    },
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "BED > 100 Gy10",
+                        "value": 93,
+                        "display": "93%"
+                      },
+                      {
+                        "arm": "BED ≤ 100 Gy10",
+                        "value": 65,
+                        "display": "65%"
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "text": "Primary liver tumours"
+                    },
+                    "stat": {
+                      "text": "P = .972"
+                    },
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "BED > 100 Gy10",
+                        "value": 86,
+                        "display": "86%"
+                      },
+                      {
+                        "arm": "BED ≤ 100 Gy10",
+                        "value": 86,
+                        "display": "86%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "Liver mets: 3-yr LC 93% with BED > 100 Gy10 vs 65% with BED ≤ 100 Gy10. Primary liver tumours: 86% with BED > 100 Gy10 and 86% with BED ≤ 100 Gy10."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Liver mets at 2 years: 93% with BED > 100 Gy10 vs 70% with BED ≤ 100 Gy10."
+                  },
+                  {
+                    "text": "The model estimated 2-yr LC for mets at 76% at BED 100 Gy10 and 90% at 180 Gy10."
+                  },
+                  {
+                    "text": "Overall 3-yr LC was 86% for primary tumours vs 76% for liver mets (P = .011)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Tumour size was not available and may be linked to BED, so it could confound the mets result."
+                  },
+                  {
+                    "text": "Colorectal primaries made up 56% of liver mets, and the histology effect could not be tested."
+                  },
+                  {
+                    "text": "The authors warn KM estimates of LC may be biased because many pts died without local progression."
+                  },
+                  {
+                    "text": "Prescription points varied: isocenter in some series, a PTV or an isodose line between 65% and 80% in others."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Yamashita et al found LC 64% for tumours >30 mm vs 85% for ≤30 mm."
+                  },
+                  {
+                    "text": "The authors cite similar dose-response effects for primary lung tumours and spine mets."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Lesion-level data were rebuilt from published KM curves with the Guyot method."
+                  },
+                  {
+                    "text": "BED used the linear-quadratic model with α/β = 10 Gy."
+                  },
+                  {
+                    "text": "Series that used a wide BED range without outcomes by dose level were excluded."
+                  },
+                  {
+                    "text": "The PubMed search ran on November 16, 2013."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Systematic quantitative review: PubMed search Nov 16, 2013 (201 hits), **13 series** pooled. Individual lesion data were **reconstructed from published KM curves**, and series using a wide BED range without dose-level outcomes were excluded."
+                "body": "Pooled analysis of **13 published series** found by a PubMed search. Lesion-level LC data were rebuilt from published KM curves."
               },
               {
                 "label": "Population & inclusion",
-                "body": "**721 tumors (642 pts)**: HCC n=394, liver mets n=290 (CRC 56%), CCA n=37. Excluded SBRT as bridge to transplant, reviews, case reports and overlapping cohorts."
+                "body": "**721 tumours (642 pts)**. HCC in 5 studies (n = 394), liver mets in 6 (n = 290), CCA in 2 (n = 37)."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**24-60 Gy in 1-5 fx** of 7-26 Gy; median **BED 88 Gy10** (IQR 72-125), LQ model with α/β=10. Prescription point varied (isocenter, PTV, 65-80% IDL); the authors report adjustment did not alter results."
+                "body": "Doses ranged from 24 to 60 Gy in 1 to 5 fractions. Median BED was **88 Gy10**, IQR 72 to 125 Gy10."
               },
               {
                 "label": "Endpoints",
-                "body": "**Primary:** local control, per lesion, actuarial, on serial CT/MRI (mostly every 3 mo) by RECIST, mRECIST, WHO or EASL. Median f/u 18 mo for primaries (IQR 11-29), 14 mo for mets (IQR 8-23)."
+                "body": "**Primary:** local control per lesion on serial imaging. BED groups were compared at a **100 Gy10** cutoff with log-rank tests."
               },
               {
                 "label": "Results",
-                "body": "Mets show a **BED-dependent LC gap (P<.001)**; primaries show **no dose-response (P=.972)** across BED 60-180 Gy10, including other cutoffs tested."
+                "body": "79 local failures were observed. Median f/u was 18 mo for primary tumours and 14 mo for liver mets."
               },
               {
                 "label": "vs leading data",
-                "body": "The authors place the metastatic dose-response alongside **lung SBRT and spine/other metastasis** dose-response data. For HCC, results align with a prospective trial using a wide SBRT dose range; NCT01730937 is an ongoing cooperative group study using NTCP-guided dosing."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents HCC, CCA and liver metastases (majority CRC) treated with 1-5 fx SBRT at BED 60-180 Gy10. Does not represent 90Y selective internal RT, multifocal disease, or SBRT as a bridge to transplant."
+                "body": "Yamashita et al found no LC difference by BED in 130 pts. In that cohort, tumour size was linked to LC."
               },
               {
                 "label": "Limitations",
-                "body": "**No competing-risks analysis**, so KM LC may be biased where pts die before local failure. Post-SBRT liver imaging is hard to read, and mets follow-up is short at a median 14 mo; **no histology-specific analysis** of CRC vs other mets."
-              },
-              {
-                "label": "Discussion",
-                "body": "The mets signal supports **ablative BED >100 Gy10**, but its size likely includes institutional and case-mix confounding. The flat primary curve **does not show HCC lacks a dose-response**; NTCP-driven dosing and prior liver-directed therapy plausibly mask one."
+                "body": "Post-SBRT imaging changes may cause LC to be misclassified. Prescription points varied, but the authors report adjustment **did not meaningfully alter** results."
               }
             ],
-            "interpretation": "This pooled analysis is most useful because it separates two questions that liver SBRT practice tends to merge. For metastases, the data line up as a dose-response: lesions treated above BED 100 Gy10 held 3-year local control at 93% against 65% at lower doses, and a TCP fit across four BED groups tracks the observed control closely (R2 0.98). For HCC and cholangiocarcinoma, local control at BED ≤100 and >100 Gy10 is near-identical (P=.972), and the authors found the same null at other cutoffs between 60 and 180 Gy10. The same method gives opposite answers, and the method is the first thing to weigh.\n\nEvery BED comparison here is between series, not within patients. Series with wide dose ranges were excluded, so each study contributes essentially one dose level, and BED travels with institution, era, imaging protocol, prescription convention and case mix. The metastatic signal is partly a comparison of which programs chose aggressive schedules and the patients they chose them for. Tumor size, which the authors flag as the likeliest hidden driver (citing Yamashita et al, 64% vs 85% for lesions >30 vs ≤30 mm), was unavailable. If larger or colorectal lesions clustered in the lower-BED series, the gap overstates the dose effect. The direction agrees with lung and spine SBRT, which makes it plausible, but the magnitude is best read as an upper-range estimate.\n\nThe null result for primaries needs the opposite caution. HCC here was often pretreated with chemoembolization, so viable tumor at SBRT may be small, and NTCP-guided prescribing in diseased livers ties lower dose to sicker livers and plausibly to different tumors. A flat curve under those conditions does not show that HCC lacks a dose-response. It shows that, within commonly used schedules, conservative dosing achieved high control, with 227 lesions at BED 60-72 Gy10 reaching 90% 2-year control. That supports the authors' comfort with 8-10 Gy × 5 when liver function is the binding constraint. It does not argue against escalation in a well-compensated liver with a large, untreated tumor.\n\nTwo measurement issues push the same way. Kaplan-Meier local control without a competing-risks frame misstates failure risk when many patients die first, and post-SBRT liver imaging is hard to interpret, so misclassified progression can blur or distort any dose effect. Metastatic follow-up was a median of 14 months, short for late local failure after lower-dose schedules, and the analysis could not test whether colorectal histology drives the primary-versus-metastatic gap.\n\nThe metastatic conclusion would fail if a patient-level or within-study analysis showed the BED gap collapsing after adjustment for size and histology. Until that exists, the practical read is that ablative BED for liver metastases has the best pooled support available, that the modeled curve keeps rising past 100 Gy10 rather than plateauing there, and that the comparative question (SBRT against resection, thermal ablation or systemic therapy alone) remains unanswered by design, as the authors themselves state.",
+            "interpretation": "The main finding is a contrast between two tumour groups. In liver metastases, lesions treated above BED 100 Gy10 had better LC than lesions treated at lower BED. In primary liver tumours, LC was the same across the BED range used. The authors read this as a dose-response for mets and none for HCC and CCA. That reading is plausible. But the data are pooled from published curves, and pts were never randomised to a BED group.\n\nThe confounding problem is specific to how the dataset was built. The authors kept only series that used one schedule or reported outcomes by dose level, so each pt was given the BED of the series. A high-BED group is therefore also a set of centres, imaging protocols and selection rules. Tumour size was not available for most lesions. If centres that used higher doses also treated smaller mets, size alone could produce part of the gap. The authors raise this themselves. In the Yamashita cohort they cite, LC was 64% for tumours >30 mm vs 85% for ≤30 mm, with no difference by BED.\n\nHistology is the second gap. Colorectal primaries made up 56% of the liver mets, and the authors could not test histology. They note that colorectal mets have been shown to be relatively resistant to SBRT in some settings. If the BED groups held different shares of colorectal lesions, histology could explain part of the difference. The source does not say which way that imbalance runs, so the direction of this bias is not known.\n\nIn primary tumours, the authors give a reason for the flat dose-response. Many HCC lesions had prior local, regional or systemic treatment, so less viable tumour may have been left at SBRT. Liver function also limits dose in these pts. NTCP-based dose selection keeps doses in a narrow band, which makes a dose-response harder to detect. The finding a reader can use is that conservative schedules gave LC similar to more intense ones. It does not show that dose never matters in HCC, and the authors say a size or stage effect may still exist.\n\nTwo measurement issues affect both tumour groups. KM estimates treat death without local failure as censoring, and the authors say this may bias LC. Post-SBRT imaging changes can be misread as progression or as control. The TCP model was fitted to 4 grouped points, so its good fit says little about the curve between them. The mets finding would be wrong if a patient-level analysis that adjusts for size and histology found no BED effect. The authors call for that analysis. They also call for randomised trials of liver SBRT against other local and systemic therapies, because that evidence does not yet exist.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The TCP fit (Fig 4) makes BED 100 Gy10 a waypoint, not a ceiling: modeled 2-year LC for mets rises from 70% at 80 Gy10 to 76% at 100 Gy10 and 90% at 180 Gy10. For HCC/CCA, 227 lesions at BED 60-72 Gy10 reached 90% 2-year LC, supporting conservative dosing where liver function constrains."
+              "radonc": "In primary tumours, the 227 lesions treated with BED 60 to 72 Gy10 had 90% LC at 2 years. The authors consider 8 to 10 Gy × 5 fractions reasonable for these pts. They advise caution with more aggressive schedules in pts with underlying liver disease."
             },
             "open_questions": [
-              "Does histology (CRC vs other) shift the liver mets TCP curve?",
-              "Is there an HCC dose-response after adjusting for tumor size?",
-              "Does liver SBRT beat other local therapies in randomized trials?"
+              "Does the mets BED effect hold after adjusting for tumour size?",
+              "Does histology change the TCP curve for liver mets?",
+              "Liver SBRT vs other local therapies in randomised trials"
             ],
             "consort": null,
             "modality": "radiation",
@@ -462,6 +725,30 @@
             "methodology": "meta-analysis",
             "significance_perspective": "Radiation oncology",
             "related_trials": [
+              {
+                "nct": "NCT04745390",
+                "brief_title": "Standard Versus Radiobiologically-Guided Dose Selected SBRT in Liver Cancer",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 110,
+                "primary_completion_date": "2026-04",
+                "brief_summary": "Radiation is a standard treatment option for patients with liver cancer. Unfortunately, the tumour grows after radiation in many patients and radiation can harm normal tissues. A new treatment using a specialized radiation procedure called Stereotactic body radiotherapy (SBRT) may increase the chance to control liver cancer and reduce the chance of harm to normal tissues. SBRT allows radiation treatments to be focused more precisely, and be delivered more accurately than with older treatments.…",
+                "conditions": [
+                  "Hepatocellular Carcinoma",
+                  "Liver Metastases"
+                ],
+                "interventions": [
+                  {
+                    "name": "Radiation therapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Eligible patients include patients with any of the following:\n\n   * Primary hepatobiliary cancer confirmed pathologically or,\n   * Non-lymphoma liver metastases confirmed pathologically or,\n   * Radiographic liver lesions most consistent with metastases, in a patient with…",
+                "answers_question": "Does the mets BED effect hold after adjusting for tumour size?",
+                "relevance_phrase": "standard vs radiobiology-guided SBRT dose, HCC + liver mets"
+              },
               {
                 "nct": "NCT03654131",
                 "brief_title": "Microwave Ablation Versus Stereotactic Body Radiotherapy for Colorectal Liver Metastases in Oligometastatic Disease: a Prospective, Randomised, Phase 2 Trial",
@@ -487,35 +774,8 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n1. Colorectal cancer patients with oligo metastatic disease in the liver (1 to 3 tumors), and where metastases are found unsuitable for resection because of\n\n   1. non-resectability\n   2. small metastasis localized deep in the liver, where a parenchyma sparing intervention is…",
-                "answers_question": "Does liver SBRT beat other local therapies in randomized trials?",
-                "relevance_phrase": "randomized MWA vs SBRT, CRLM, local lesion progression"
-              },
-              {
-                "nct": "NCT05433701",
-                "brief_title": "Stereotactic Body Radiotherapy Versus Radiofrequency Ablation for Unresectable, Small (≤ 3 cm) HCC",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 178,
-                "primary_completion_date": "2026-12",
-                "brief_summary": "Hepatocellular carcinoma (HCC) is the third leading cause of cancer-related mortality and the sixth most prevalent cancer in the world. Standard treatments for early-stage HCCs include resection, liver transplantation, and percutaneous ablation, with 5-year survival rates of over 50 percent. Less than one-third of patients, however, are candidates for hepatic resection, and the use of radiofrequency ablation (RFA) may be significantly limited in cases with unfavorable tumor location and poor…",
-                "conditions": [
-                  "Hepatocellular Carcinoma"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Body Radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Radiofrequency Ablation",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. patient over the age of 18\n2. primary or recurrent HCC that is not suitable for surgery\n3. HCCs with a longest diameter of ≤3cm and ≤2 lesions\n4. no evidence of intrahepatic or extrahepatic residual disease except for target lesions\n5. Child-Pugh class A or B hepatic…",
-                "answers_question": "Does liver SBRT beat other local therapies in randomized trials?",
-                "relevance_phrase": "SBRT vs RFA head-to-head, unresectable HCC ≤3 cm"
+                "answers_question": "Liver SBRT vs other local therapies in randomised trials",
+                "relevance_phrase": "randomised MWA vs SBRT for CRLM, local progression EP"
               },
               {
                 "nct": "NCT06185556",
@@ -545,35 +805,8 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Histological documentation of primary colorectal tumor is available;\n* 1-3 CRLM visible on ceCT and/or MRI, size 0-5 cm and not eligible for resection or thermal ablation due to location close to a vessel or bile duct;\n* Additional CRLM are allowed if considered either…",
-                "answers_question": "Does liver SBRT beat other local therapies in randomized trials?",
-                "relevance_phrase": "randomized IRE vs SBRT, perivascular CRLM, 2y LC"
-              },
-              {
-                "nct": "NCT07381660",
-                "brief_title": "SBRT Versus Surgical Resection for Small HCC",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 390,
-                "primary_completion_date": "2031-12",
-                "brief_summary": "Hepatocellular carcinoma (HCC) is one of the leading causes of cancer-related incidence and mortality in China and represents a major public health challenge. Surgical resection is the most commonly used curative treatment for HCC and can provide favorable long-term outcomes. However, resection is associated with substantial perioperative morbidity, and its applicability is limited in certain patient populations, including those with recurrent disease, those who have undergone conversion…",
-                "conditions": [
-                  "Hepatocellular Carcinoma (HCC)"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic body radiotherapy (SBRT)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Resection",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Age 18 to 75 years, with no restriction on sex;\n2. Clinically or pathologically diagnosed hepatocellular carcinoma, according to the Guidelines for the Diagnosis and Treatment of Primary Liver Cancer (2024 edition);\n3. A solitary tumor with a maximum diameter of ≤5 cm, for…",
-                "answers_question": "Does liver SBRT beat other local therapies in randomized trials?",
-                "relevance_phrase": "phase 3 SBRT vs resection, solitary HCC ≤5 cm"
+                "answers_question": "Liver SBRT vs other local therapies in randomised trials",
+                "relevance_phrase": "randomised IRE vs SBRT, perivascular CRLM, 2-yr LC"
               },
               {
                 "nct": "NCT07628751",
@@ -599,19 +832,18 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n1\\) Histological or radiological diagnosis of single, new HCC with largest diameter =8 cm (BCLC stage 0 or A).\n\n* a) If prior history of HCC, the prior HCC must have been:\n* Early stage, solitary HCC, =5 cm in size and,\n* Have arisen within a different liver segment to the…",
-                "answers_question": "Does liver SBRT beat other local therapies in randomized trials?",
-                "relevance_phrase": "randomized SABR vs ablation/TACE/TARE, early HCC, 2y FFLP"
+                "answers_question": "Liver SBRT vs other local therapies in randomised trials",
+                "relevance_phrase": "randomised SABR vs ablation/TACE/SIRT, early HCC, FFLP"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "stereotactic colorectal liver metastases",
-                "SBRT hepatocellular carcinoma dose",
-                "stereotactic radiotherapy liver ablation"
+                "colorectal liver metastases stereotactic",
+                "hepatocellular carcinoma stereotactic radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 48,
-              "fetched_at": "2026-11-21T09:02:03.156Z",
+              "candidates_returned": 40,
+              "fetched_at": "2026-12-10T01:40:06.389Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -637,9 +869,9 @@
   "papers": [
     {
       "id": 289,
-      "pmid": null,
-      "doi": null,
-      "pmc_id": null,
+      "pmid": "29395629",
+      "doi": "10.1016/j.ijrobp.2017.12.288",
+      "pmc_id": "PMC6102100",
       "title": "Local Control After Stereotactic Body Radiation Therapy for Liver Tumors",
       "authors": [
         "Nitin Ohri",
@@ -662,7 +894,7 @@
     },
     {
       "id": 288,
-      "pmid": "21587185",
+      "pmid": null,
       "doi": "10.1002/acm2.70557",
       "pmc_id": null,
       "title": "Reirradiation treatment effects in the clinic (ReTEC) proposal – proof of concept based on spinal cord dose tolerance for reirradiation with stereotactic body radiotherapy",

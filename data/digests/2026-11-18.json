@@ -1,27 +1,765 @@
 {
   "date": "2026-11-18",
   "conference": null,
-  "generated_at": 1795079618944,
+  "generated_at": 1796867402042,
   "digest": {
-    "top_line": "HyTEC brain SRS: 1fx V12 (incl. target) 5/10/>15 cc → ~10%/15%/20% symptomatic RN; 3fx V18 <30 cc and V23 <7 cc → <10%.",
-    "tldr": "HyTEC carries the day: AAPM pooled SRS/SBRT data add tumor control to QUANTEC-style toxicity limits, with V12-anchored brain RN risk and <1% RION at 10 Gy/1 fx, 20 Gy/3 fx, 25 Gy/5 fx in pts without prior RT. In prostate, Decipher and PAM50 are proposed for choosing ADT intensity, now tested prospectively in NRG GU009 and GU006.",
+    "top_line": "HyTEC brain SRS: symptomatic necrosis after single-fraction SRS was ~10% at V12 5 cc, ~15% at 10 cc, ~20% at >15 cc.",
+    "tldr": "Three HyTEC pooled analyses lead the day, two of them on CNS SRS. Brain necrosis after single-fraction SRS rose with V12. RION risk was <1% at an optic max dose of 10 Gy in 1 fx. In prostate, Decipher was prognostic beyond clinical factors in RTOG RT plus ADT trials. NRG GU009 and GU006 test it prospectively.",
     "sites": [
       {
-        "disease_site": "multi-site",
-        "intro": null,
+        "disease_site": "cns",
+        "intro": "Two HyTEC reviews pool published SRS and fSRS series into dose limits for brain and optic pathway.",
         "studies": [
           {
-            "name": "HyTEC overview: high dose per fraction hypofractionated treatment effects",
-            "tldr": "7 NTCP and 9 TCP papers across 6 anatomic sites: AAPM pools SRS/SBRT dose-volume-outcome data, adding tumor control to QUANTEC-style toxicity estimates.",
+            "name": "HyTEC optic pathway SRS (Milano)",
+            "tldr": "The authors estimate <1% RION risk at an optic max dose of 10 Gy in 1 fx. The 3-fx and 5-fx values are 20 Gy and 25 Gy.",
             "details": [
-              "🔍 AAPM WGSBRT literature-pooling initiative; reports published in the Red Journal by AAPM/ASTRO agreement",
-              "🔍 6 anatomic sites: cranial, head and neck, thoracic, abdominal, pelvic, spinal",
               {
-                "text": "🔗 HyTEC vs prior dose-volume guidance",
+                "text": "📊 Model-estimated optic max dose (Gy) by RION risk, no prior RT",
+                "table": {
+                  "columns": [
+                    "Risk",
+                    "Fit",
+                    "EQD2, α/β 1.6",
+                    "1 fx",
+                    "3 fx",
+                    "5 fx"
+                  ],
+                  "rows": [
+                    [
+                      "1%",
+                      "Pooled SRS/fSRS",
+                      "46.0",
+                      "12.1",
+                      "20.0",
+                      "25.1"
+                    ],
+                    [
+                      "2%",
+                      "Pooled SRS/fSRS",
+                      "59.1",
+                      "13.8",
+                      "23.0",
+                      "28.9"
+                    ],
+                    [
+                      "5%",
+                      "Pooled SRS/fSRS",
+                      "79.0",
+                      "16.1",
+                      "26.9",
+                      "33.9"
+                    ],
+                    [
+                      "1%",
+                      "SRS-only",
+                      "32.2",
+                      "10.0",
+                      "-",
+                      "-"
+                    ],
+                    [
+                      "2%",
+                      "SRS-only",
+                      "39.2",
+                      "11.1",
+                      "-",
+                      "-"
+                    ],
+                    [
+                      "5%",
+                      "SRS-only",
+                      "60.7",
+                      "14.0",
+                      "-",
+                      "-"
+                    ]
+                  ]
+                }
+              },
+              "📊 Crude RION, 1997+ studies: <1% (9 of 1224) without prior RT vs 11% (7 of 61) with prior RT",
+              "📊 Pre-1997 studies: crude RION 8.5% without prior RT",
+              "📐 Prior resection (76% of pts) not linked to RION (p=0.66)",
+              "🔍 Thirty-four studies (1,578 pts), PubMed reports 1990 to June 2015",
+              "🔗 QUANTEC: negligible RION below 8 Gy, 10% at 12–15 Gy SRS max dose",
+              "⚠️ Most doses for pts without RION were study medians or quartiles, not per-pt values",
+              "⚠️ No model after prior RT: too few details reported",
+              "⚠️ RION endpoints and scoring systems varied across studies"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.ijrobp.2018.01.053",
+            "tweet_ids": [
+              1000000281
+            ],
+            "slug": "hytec-optic-pathways-srs",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Pooled published series with study-level doses, not per-pt doses. The model is based on few RION events (9 of 1224).",
+              "audience": "Peri-optic tumours, 1-5 fx SRS/fSRS, no prior RT"
+            },
+            "significance": "Doses are optic apparatus maximum point doses, generally a volume <0.035 cc per AAPM TG101. The 3 and 5 fx values are conversions with α/β 1.6 Gy. In 1997+ studies, 1 of 265 fSRS pts without prior RT had RION.",
+            "monday_clinic": "This helps choose optic maximum dose limits for SRS and fSRS without prior RT. It gives no risk model after prior RT.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "34 studies, 1,578 pts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "Model fit to pooled reports"
+              },
+              "topic_subject": "Optic pathway tolerance after SRS",
+              "question": "What optic dose keeps optic neuropathy risk low after SRS?",
+              "key_point": null,
+              "who": {
+                "text": "Pituitary adenoma, cavernous sinus meningioma, craniopharyngioma and malignant skull base tumours: 1,578 pts in thirty-four studies, some pts counted in more than one study"
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "No prior RT, SRS or fSRS in 1 to 5 fx"
+                },
+                {
+                  "text": "Treated during or after 1997"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Optic nerve sheath tumours or optic nerve gliomas"
+                },
+                {
+                  "text": "Ocular or uveal melanoma"
+                },
+                {
+                  "text": "Conventional fractionation or >5 fx"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "RION risk after prior RT"
+                },
+                {
+                  "text": "Dose-volume effect beyond maximum dose"
+                }
+              ],
+              "not_yet_label": "not_modelled",
+              "chart": {
+                "kind": "dose_rows",
+                "title": "Model-estimated optic maximum dose for low RION risk, no prior RT",
+                "caption": {
+                  "text": "Probit model, 1997+ studies, fx equivalents with α/β 1.6 Gy"
+                },
+                "unit": "Gy",
+                "domain": [
+                  0,
+                  30
+                ],
+                "ticks": [
+                  0,
+                  10,
+                  20,
+                  30
+                ],
+                "zone": null,
+                "groups": [
+                  {
+                    "label": "1% RION risk",
+                    "rows": [
+                      {
+                        "arm": "SRS-only fit",
+                        "value": 10,
+                        "display": "10.0",
+                        "conv": "1 fx",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Pooled SRS/fSRS fit",
+                        "value": 12.1,
+                        "display": "12.1",
+                        "conv": "1 fx",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Pooled SRS/fSRS fit",
+                        "value": 20,
+                        "display": "20.0",
+                        "conv": "3 fx",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Pooled SRS/fSRS fit",
+                        "value": 25.1,
+                        "display": "25.1",
+                        "conv": "5 fx",
+                        "outside": false
+                      }
+                    ],
+                    "stat": null
+                  }
+                ],
+                "axis_label": {
+                  "text": "Optic apparatus maximum point dose (Gy)"
+                }
+              },
+              "share_line": {
+                "text": "The model estimated 1% RION risk at 1-fx optic max 10.0 Gy (SRS-only fit) or 12.1 Gy (Pooled SRS/fSRS fit). For 3 and 5 fx: 20.0 and 25.1 Gy (Pooled SRS/fSRS fit). No prior RT."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "For 5% risk in 1 fx, the SRS-only fit estimated 14.0 Gy and the pooled fit 16.1 Gy."
+                  },
+                  {
+                    "text": "Studies treating all pts before 1997 had 8.5% crude RION without prior RT."
+                  },
+                  {
+                    "text": "Prior resection (76% of pts) was not linked to RION risk (p=0.66)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Most doses for pts without RION came only as study medians or quartiles."
+                  },
+                  {
+                    "text": "The authors call the 1997 era split somewhat arbitrary."
+                  },
+                  {
+                    "text": "RION endpoints and scoring systems varied between studies."
+                  },
+                  {
+                    "text": "Doses from different planning systems may vary, perhaps by about 10%."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "QUANTEC found negligible RION below 8 Gy SRS maximum dose, rising to 10% at 12–15 Gy."
+                  },
+                  {
+                    "text": "Mayo series: 1 RION event in >300 SRS pts without prior RT, at 12.8 Gy."
+                  },
+                  {
+                    "text": "Some institutions use maximum doses of <8 Gy, which are considered safe."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Published PubMed reports from 1990 through June 2015 were pooled."
+                  },
+                  {
+                    "text": "A probit NTCP model was fit to optic apparatus maximum dose."
+                  },
+                  {
+                    "text": "Fraction equivalents assumed α/β 1.6 Gy."
+                  },
+                  {
+                    "text": "Studies that did not separate tumour progression from RION were excluded."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "Pooled analysis of published SRS and fSRS reports, PubMed 1990 to June 2015. **Thirty-four studies, 1,578 pts.** Part of the AAPM Working Group on SBRT."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "Pituitary adenoma, cavernous sinus meningioma, craniopharyngioma and malignant skull base tumours. **6%** of pts had prior RT. Studies of optic nerve tumours or uveal melanoma were excluded."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "SRS in 1 fx or fSRS in 2–5 fx. The dose metric is **optic apparatus maximum point dose**. Fraction equivalents assume **α/β 1.6 Gy**."
+              },
+              {
+                "label": "Endpoints",
+                "body": "RION meant loss of visual acuity, visual field change, or blindness. Studies used different scoring, including CTCAE and RTOG/EORTC LENT SOMA."
+              },
+              {
+                "label": "Results",
+                "body": "Crude RION without prior RT was **<1% (9 of 1224)** in 1997+ studies. Delivery system had **no significant effect** on RION risk."
+              },
+              {
+                "label": "vs leading data",
+                "body": "QUANTEC found negligible RION below 8 Gy after SRS and 10% at 12–15 Gy. Mayo series had 1 RION event in >300 pts without prior RT, after 12.8 Gy."
+              },
+              {
+                "label": "Limitations",
+                "body": "The authors call the 1997 era split **somewhat arbitrary**. Planning systems may differ in dose by perhaps 10%. Optic apparatus contouring varies between centres."
+              }
+            ],
+            "interpretation": "The abstract gives 10 Gy in 1 fx, 20 Gy in 3 fx and 25 Gy in 5 fx as optic maximum doses with <1% RION risk. These values come from two different fits. The SRS-only fit put 1% risk at 10.0 Gy in 1 fx. The pooled SRS/fSRS fit put it at 12.1 Gy. As the authors note, the SRS-only fit avoids the uncertainty of dose conversion. The 3 and 5 fx values exist only in the pooled fit. They are conversions with α/β 1.6 Gy. In 1997+ studies, only 1 of 265 fSRS pts without prior RT had RION. So the multi-fraction values are based on much less direct evidence than the single-fraction value.\n\nThe estimates agree with older data at the low end. QUANTEC found negligible RION after SRS below 8 Gy and 10% at 12–15 Gy. Mayo series of >300 pts without prior RT had 1 RION event, after 12.8 Gy. The authors read that as low risk below 12 Gy. This analysis adds a dose-response model to those observations. It does not test whether an 8 Gy limit is needed for a given pt. Some institutions use <8 Gy, which the source reports as considered safe.\n\nThree choices in the method should shape confidence. First, most doses for pts without RION were study medians or quartiles. The authors fit the data two ways. The likelihood fit may overweight the events and give a more conservative curve. The plotted 1%, 2% and 5% risks come from the model adjusted with inverse variance weighting. Second, the 1997 era split removed early studies with high rates, 8.5% crude RION before 1997. The authors call that split somewhat arbitrary. Third, RION endpoints varied. One study used visual evoked potentials and reported 23%. Many studies seem to have recorded only symptoms that pts reported. The authors say this may under-report RION, so true rates may be higher than the crude rate.\n\nThe dose values are also uncertain. Planning systems may differ by perhaps 10%. Contouring of the optic apparatus varies between centres. All values are maximum point doses, generally a volume <0.035 cc. The authors say risk may depend on volume or on region along the nerve, not only on maximum dose. The source gives no reliable estimate for that.\n\nThe model does not cover re-irradiation. In 1997+ studies, crude RION was 11% (7 of 61) after prior RT. The authors had too few details to model it. Multi-fraction data after the search cut-off are also thin. One later fSRS series of 143 pts found no significant link between maximum dose and worsening vision. The 3 and 5 fx values have not yet been tested in series that report per-pt doses and objective visual testing.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Doses are optic apparatus maximum point doses, generally a volume <0.035 cc per AAPM TG101. The 3 and 5 fx values are conversions with α/β 1.6 Gy. In 1997+ studies, 1 of 265 fSRS pts without prior RT had RION."
+            },
+            "open_questions": [
+              "RION risk after prior RT",
+              "Do optic dose-volume metrics predict RION beyond max dose?",
+              "Optic tolerance in 3 to 5 fraction fSRS"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": "meta-analysis",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "radiosurgery reirradiation",
+                "hypofractionated radiosurgery optic"
+              ],
+              "queries_failed": [
+                {
+                  "term": "hypofractionated radiosurgery optic",
+                  "reason": "empty"
+                }
+              ],
+              "candidates_returned": 16,
+              "fetched_at": "2026-12-09T21:28:47.758Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 281
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "HyTEC brain SRS dose/volume (Milano)",
+            "tldr": "Symptomatic necrosis after single-fraction SRS was about 10% at V12 5 cc, 15% at 10 cc and 20% at >15 cc. fSRS appeared to lower risk for larger volumes.",
+            "details": [
+              {
+                "text": "📊 Single-fraction SRS, brain mets: symptomatic necrosis by V12 (target included)",
+                "subdetails": [
+                  "V12 5 cc → ~10%",
+                  "V12 10 cc → ~15%",
+                  "V12 >15 cc → ~20%"
+                ]
+              },
+              "📊 3-fx fSRS, brain mets: normal brain V18 <30 cc and V23 <7 cc → <10% necrosis risk",
+              "📊 AVM SRS: modestly lower symptomatic necrosis than brain mets at equal V12",
+              "📐 Pooled NTCP model (edema or necrosis, V12 incl. GTV): Vx,50=63.2 (95% CI 49.2–97.0), γ50=0.87, p<0.001",
+              "🔍 51 reports pooled, PubMed indexed 1995–2018, ~7,814 unique pts",
+              "🔍 Multi-fx doses converted to single-fx equivalent, LQ α/β=2 Gy",
+              "⚠️ Crude risks, not actuarial. Most series diagnosed necrosis on imaging alone",
+              "⚠️ fSRS studies in the pooled comparison scored necrosis needing resection, single-fx studies any symptomatic necrosis",
+              "⚠️ Korytko 2006 reported much higher risks than other series and was shown separately"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.ijrobp.2020.08.013",
+            "tweet_ids": [
+              1000000280
+            ],
+            "slug": "hytec-brain-srs",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Pooled crude risks from 51 reports with differing endpoints, volume definitions and imaging-based necrosis diagnosis. Only 5 studies gave per-target data for modelling.",
+              "audience": "Brain mets or AVMs treated with SRS or fSRS in 1–5 fractions"
+            },
+            "significance": "The V12 behind these risks includes the target. In the authors' spherical example, a 2.5 cm target had tissue V12 15.6 cc but brain V12 7.4 cc. In the pooled figure comparing them, fSRS studies counted only necrosis needing resection, a narrower endpoint than the single-fraction studies.",
+            "monday_clinic": "This gives approximate V12-based necrosis risks for counselling before single-fraction SRS. It does not separate necrosis from progression, which most series judged on imaging alone.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "51 reports, about 7,814 unique pts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "pooled",
+              "label_reason": {
+                "text": "Pooled from 51 published reports"
+              },
+              "topic_subject": "Brain necrosis after SRS and fSRS",
+              "question": "How does irradiated volume predict brain necrosis after SRS?",
+              "key_point": null,
+              "who": {
+                "text": "Brain mets and AVMs: about 7,814 unique pts in 51 reports, with partial overlap between reports"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Brain mets or AVMs after SRS or fSRS"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Series of only glioma, meningioma, vestibular schwannoma or brainstem targets"
+                },
+                {
+                  "text": "Conventional or >5-fraction stereotactic RT"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Actuarial necrosis risk in most series"
+                },
+                {
+                  "text": "Pathology confirming necrosis vs progression"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "arm_bars",
+                "title": "Symptomatic necrosis risk by irradiated volume",
+                "caption": {
+                  "text": "Approximate pooled risks, single-fraction SRS for brain mets."
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "Tissue V12, target included"
+                    },
+                    "stat": null,
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "5 cc",
+                        "value": 10,
+                        "display": "10%"
+                      },
+                      {
+                        "arm": "10 cc",
+                        "value": 15,
+                        "display": "15%"
+                      },
+                      {
+                        "arm": ">15 cc",
+                        "value": 20,
+                        "display": "20%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "Brain mets, single-fraction SRS: symptomatic necrosis about 10% at 5 cc, 15% at 10 cc, 20% at >15 cc. Volumes are V12 including the target, and the authors call these risks approximate."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "For 3-fraction fSRS, normal brain V18 <30 cc and V23 <7 cc were linked to <10% necrosis risk."
+                  },
+                  {
+                    "text": "SRS for AVM had modestly lower symptomatic necrosis than SRS for brain mets at equal V12."
+                  },
+                  {
+                    "text": "The pooled NTCP model for edema or necrosis gave Vx,50=63.2 (95% CI: 49.2–97.0)."
+                  },
+                  {
+                    "text": "In most studies, median time to necrosis onset was roughly a year."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Necrosis and tumour progression can be hard to tell apart after SRS for brain mets."
+                  },
+                  {
+                    "text": "Most imaging tests have about 60–80% sensitivity for necrosis vs progression."
+                  },
+                  {
+                    "text": "In the pooled comparison, fSRS studies counted only necrosis needing resection, unlike the single-fraction studies."
+                  },
+                  {
+                    "text": "On the steepest part of the curve, about 1 cc of volume uncertainty could shift risk by 5%."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "RTOG 90–05 reported 2-year actuarial neurotoxicity of 11%."
+                  },
+                  {
+                    "text": "A Cleveland Clinic series found tumours >1 cm had 4.8-fold the symptomatic necrosis risk of tumours <1 cm."
+                  },
+                  {
+                    "text": "In that series, dose >24 Gy was not linked to more necrosis."
+                  },
+                  {
+                    "text": "After WBRT, severe toxicity was 5.9% with doses >20 Gy vs 1.9% with lower doses (p=0.078)."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Reports were PubMed indexed 1995–2018."
+                  },
+                  {
+                    "text": "Equivalent doses used the linear quadratic model with α/β=2 Gy."
+                  },
+                  {
+                    "text": "Figures use crude risks, because only some studies reported actuarial risks."
+                  },
+                  {
+                    "text": "Studies differed on whether the irradiated volume included the target."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "**51 reports** were pooled by an AAPM working group on SBRT. Only **5 studies** gave per-target dose, volume and outcome data for NTCP modelling."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "About **7,814 unique pts** after allowing for overlap. An estimated 3,848 pts had 3,858 AVMs, and 3,966 pts had 7,903 brain mets. **Series of only glioma, meningioma, vestibular schwannoma or brainstem targets were excluded.**"
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Single-fraction SRS and fSRS in 2–5 fractions. Multi-fraction doses were converted to single-fraction equivalents with the LQ model, α/β=2 Gy."
+              },
+              {
+                "label": "Endpoints",
+                "body": "Series used different endpoints, including symptomatic necrosis, any necrosis, edema and neurologic complications. Most diagnosed necrosis on imaging alone."
+              },
+              {
+                "label": "Results",
+                "body": "For 3-fraction fSRS, **normal brain V18 <30 cc and V23 <7 cc** were linked to **<10%** necrosis risk. SRS for AVM had **modestly lower** symptomatic necrosis than SRS for brain mets at equal V12. The pooled NTCP model for edema or necrosis gave Vx,50=63.2 (95% CI 49.2–97.0)."
+              },
+              {
+                "label": "vs leading data",
+                "body": "RTOG 90–05 reported 2-year actuarial neurotoxicity of 11%, with risk grouped by lesion diameter. In a Cleveland Clinic series of lesions ≤2 cm, dose >24 Gy was not linked to more necrosis."
+              },
+              {
+                "label": "Limitations",
+                "body": "Korytko et al. reported much higher risks than other series and was shown separately. Three of the 5 studies behind the AVM symptomatic necrosis figure came from one institution."
+              }
+            ],
+            "interpretation": "After single-fraction SRS for brain mets, symptomatic necrosis rose with the volume of tissue receiving 12 Gy. The pooled risk was about 10% at a V12 of 5 cc and about 20% above 15 cc. That V12 counts the target as well as brain. Older work such as RTOG 90–05 grouped toxicity by lesion diameter and prescribed dose. The authors left out series that analysed prescribed dose alone. They note that prescription varies widely and does not reflect normal tissue exposure. The Cleveland Clinic series they cite fits that view, since dose >24 Gy was not linked to more necrosis in lesions ≤2 cm.\n\nThree features should lower confidence in the exact percentages. First, the risks are crude rates, because most series did not report actuarial risk. Second, most series diagnosed necrosis on imaging alone. The authors cite sensitivity of about 60–80% for most imaging tests in separating necrosis from progression, and they say the two can be hard to tell apart. Third, series defined the volume differently. In the authors' simple spherical example, a 2.5 cm target had tissue V12 15.6 cc but brain V12 7.4 cc. The same plan can fall into a different risk band depending on which volume is used.\n\nThe fSRS result needs the same care. For 3-fraction fSRS, normal brain V18 <30 cc and V23 <7 cc were linked to <10% risk. The authors conclude that fSRS appears to reduce necrosis risk for larger volumes. In their pooled comparison figure, though, the fSRS studies counted only necrosis needing resection. The single-fraction studies counted any symptomatic necrosis. The fSRS doses were also converted with α/β 2 Gy before the comparison. The comparison is across studies, with different endpoints and a modelled dose conversion.\n\nFor AVMs, the authors did not build an NTCP model, because the published data did not suit one. They describe their AVM curves as a summary of the data and say the curves are not meant to predict risk. Three of the 5 studies behind the symptomatic AVM figure came from one institution. SRS for AVM had modestly lower symptomatic necrosis than SRS for brain mets at the same V12. For brain mets, the pooled NTCP model used per-target data from 5 studies. Korytko et al. reported much higher risks than the rest, and the authors show that model separately.\n\nThe review is most useful when a brain met plan has a large V12 and the team is choosing between single-fraction SRS and fSRS. It gives no validated threshold for either schedule. The authors call for standard dose and toxicity reporting so that later pooled work can refine these models.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "The V12 behind these risks includes the target. In the authors' spherical example, a 2.5 cm target had tissue V12 15.6 cc but brain V12 7.4 cc. In the pooled comparison, fSRS studies counted only necrosis needing resection."
+            },
+            "open_questions": [
+              "Necrosis risk with single-fraction SRS vs fSRS for large volumes",
+              "Reliable separation of radionecrosis from tumour progression",
+              "Best treatment for symptomatic radionecrosis"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": "meta-analysis",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT05703269",
+                "brief_title": "Comparing Single vs Multiple Dose Radiation for Cancer Patients With Brain Metastasis and Receiving Immunotherapy",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 58,
+                "primary_completion_date": "2028-03",
+                "brief_summary": "This study is designed to see if we can lower the chance of side effects from radiation in patients with breast, kidney, small cell lung cancer, non-small cell lung cancer or melanoma that has spread to the brain and who are also being treated with immunotherapy, specifically immune checkpoint inhibitor (ICI) therapy. This study will compare the usual care treatment of single fraction stereotactic radiosurgery (SSRS) given on one day versus fractionated stereotactic radiosurgery (FSRS), which…",
+                "conditions": [
+                  "NSCLC",
+                  "Renal Cell Carcinoma",
+                  "Breast Carcinoma",
+                  "Melanoma",
+                  "Brain Metastases, Adult",
+                  "Non-small Cell Lung Cancer",
+                  "SCLC",
+                  "Small-cell Lung Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "single fraction stereotactic radiosurgery (SSRS)",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "fractionated stereotactic radiosurgery (FSRS)",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* At least one intact brain metastasis or resection cavity ≥ 2 cm in diameter or ≥ 4 cc volume.\n\n  * Patients at initial diagnosis of brain metastases and patients with known brain metastasis treated with systemic therapy alone are eligible.\n  * Patients who have previously…",
+                "answers_question": "Necrosis risk with single-fraction SRS vs fSRS for large volumes",
+                "relevance_phrase": "SSRS vs FSRS for mets ≥2 cm or ≥4 cc on ICI"
+              },
+              {
+                "nct": "NCT06500455",
+                "brief_title": "Testing Longer Duration Radiation Therapy Versus the Usual Radiation Therapy in Patients With Cancer That Has Spread to the Brain",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 274,
+                "primary_completion_date": "2028-06",
+                "brief_summary": "This phase III trial compares the effectiveness of fractionated stereotactic radiosurgery (FSRS) to usual care stereotactic radiosurgery (SRS) in treating patients with cancer that has spread from where it first started to the brain. Radiation therapy uses high energy x-rays to kill tumor cells and shrink tumors. FSRS delivers a high dose of radiation to the tumor over 3 treatments. SRS is a type of external radiation therapy that uses special equipment to position the patient and precisely…",
+                "conditions": [
+                  "Anatomic Stage IV Breast Cancer AJCC v8",
+                  "Metastatic Breast Carcinoma",
+                  "Metastatic Digestive System Carcinoma",
+                  "Metastatic Lung Non-Small Cell Carcinoma",
+                  "Metastatic Malignant Neoplasm in the Brain",
+                  "Metastatic Malignant Solid Neoplasm",
+                  "Metastatic Melanoma",
+                  "Metastatic Renal Cell Carcinoma",
+                  "Stage IV Lung Cancer AJCC v8",
+                  "Stage IV Renal Cell Cancer AJCC v8"
+                ],
+                "interventions": [
+                  {
+                    "name": "Computed Tomography",
+                    "type": "PROCEDURE"
+                  },
+                  {
+                    "name": "Fractionated Stereotactic Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Magnetic Resonance Imaging",
+                    "type": "PROCEDURE"
+                  },
+                  {
+                    "name": "Stereotactic Radiosurgery",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) proven diagnosis of one of the following solid tumor malignancies within 5 years prior to registration:\n\n  * Non-small cell lung cancer\n  * Melanoma\n  * Breast cancer\n  * Renal cell carcinoma\n  * Gastrointestinal cancer\n  * If…",
+                "answers_question": "Necrosis risk with single-fraction SRS vs fSRS for large volumes",
+                "relevance_phrase": "phase 3 FSRS in 3 fx vs single-fraction SRS"
+              },
+              {
+                "nct": "NCT06101069",
+                "brief_title": "Development of MRF for Characterization of Brain Tumors After Radiotherapy",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 90,
+                "primary_completion_date": "2027-01",
+                "brief_summary": "The purpose of this study is to discover the potential convenience and ease of using a Magnetic Resonance Imaging (MRI) technique, named Magnetic Resonance Fingerprinting (or MRF), to achieve high-quality images within a short scan time of 5 min for viewing the entire brain. This is an advanced quantitative assessment of brain tissues. This method is being applied with IVIM MRI to be able to tell the difference between a brain with radiation necrosis and a brain with tumor recurrence.…",
+                "conditions": [
+                  "Brain Tumor",
+                  "Brain Necrosis",
+                  "Brain Metastases",
+                  "Glioma"
+                ],
+                "interventions": [
+                  {
+                    "name": "MRF in conjunction with IVIM MRI without contrast",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria for Healthy Participants:\n\n* Ages 18 - 60\n* No history of cerebrovascular disease\n* No cognitive impairments\n* Able to provide informed consent\n\nInclusion Criteria for Participants with Brain Tumors:\n\n* Biopsy-proven cases of developed recurrent tumor or radiation necrosis, OR\n*…",
+                "answers_question": "Reliable separation of radionecrosis from tumour progression",
+                "relevance_phrase": "MRF + IVIM MRI to tell necrosis from recurrence"
+              },
+              {
+                "nct": "NCT06888817",
+                "brief_title": "Bevacizumab Versus Corticosteroids as First-line Treatment in Patients With Symptomatic Cerebral Radiation Necrosis After Radiation for High-grade Glioma or Brain Metastases",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 408,
+                "primary_completion_date": "2028-07",
+                "brief_summary": "Cerebral radiation necrosis (CRN) is a severe complication of high-dose radiation for brain metastases (BM) or glioma, which can potentially cause significant neurologic symptoms leading to serious morbidity and impaired quality of life (QoL). The first-line therapy for symptomatic CRN (sCRN) is corticosteroids, primarily dexamethasone, which often leads to complications, refractory symptoms, and interference with anti-cancer treatment. Since 2017, bevacizumab, an antibody against Vascular…",
+                "conditions": [
+                  "Radiation Necrosis",
+                  "High Grade Glioma (III or IV)",
+                  "Brain Metastasases",
+                  "Radiation Toxicity",
+                  "Radiation Effect",
+                  "Radiation Injury",
+                  "Radiation Injuries"
+                ],
+                "interventions": [
+                  {
+                    "name": "Bevacizumab",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Dexamethasone",
+                    "type": "DRUG"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\nInclusion all patients (both HGG and BM):\n\n1. Age ≥ 18 years old\n2. First episode of sCRN ≥ 3 months after completion of focal (re-)irradiation, as determined by the local Multidisciplinary Neuro-Oncology Board. A clear working diagnosis of CRN without evidence of a combination…",
+                "answers_question": "Best treatment for symptomatic radionecrosis",
+                "relevance_phrase": "phase 3 bev vs dexamethasone as 1L for sCRN"
+              },
+              {
+                "nct": "NCT06471465",
+                "brief_title": "Corticodependent or Corticoresistant Brain Radionecrosis After Radiotherapy for Brain Metastases",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 84,
+                "primary_completion_date": "2028-08",
+                "brief_summary": "Brain metastases (BM) afflict a significant portion of cancer patients, ranging from 10% to 50%, leading to debilitating symptoms and diminished quality of life, thereby impacting overall survival. Treatment options typically include surgery, stereotactic radiosurgery (SRS), and whole brain radiotherapy (WBRT). SRS has emerged as the preferred focal treatment due to its efficacy, delivering ablative doses with notable overall survival benefits, especially for single BM or postoperative cases,…",
+                "conditions": [
+                  "Radionecrosis of Brain",
+                  "Brain Metastases"
+                ],
+                "interventions": [
+                  {
+                    "name": "Bevacizumab",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Placebo",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Prednisolone",
+                    "type": "DRUG"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Patient with a diagnosis of radionecrosis based on a clinical onset of symptoms and radiological findings of RN following radiotherapy, with or without pathological confirmation:\n\nMRI evidence to support the diagnosis of RN (transient increase in irradiated lesion volume…",
+                "answers_question": "Best treatment for symptomatic radionecrosis",
+                "relevance_phrase": "phase 3 bev vs placebo, steroid-dependent/resistant RN"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "fractionated stereotactic radiosurgery brain metastases",
+                "radiation necrosis imaging brain",
+                "radiation necrosis bevacizumab"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 46,
+              "fetched_at": "2026-12-09T21:28:42.564Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 280
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "multi-site",
+        "intro": "The HyTEC overview shows how the series compares with Emami and QUANTEC.",
+        "studies": [
+          {
+            "name": "HyTEC overview (Grimm)",
+            "tldr": "HyTEC summarises SRS/SBRT dose-volume data from 9 TCP and 7 NTCP papers across 6 anatomic sites. The authors say local control may be overestimated.",
+            "details": [
+              "🔍 AAPM working group pooled published SRS/SBRT dose, volume and outcome data",
+              "🔍 9 TCP and 7 NTCP papers across 6 anatomic sites",
+              "🔍 Sites: cranial, head and neck, thoracic, abdominal, pelvic, spinal",
+              {
+                "text": "🔗 How HyTEC compares with Emami and QUANTEC (Table 1)",
                 "table": {
                   "columns": [
                     "Characteristic",
-                    "Emami et al",
+                    "Emami et al.",
                     "QUANTEC",
                     "HyTEC"
                   ],
@@ -30,39 +768,37 @@
                       "Scope",
                       "26 normal tissues/organs",
                       "16 normal organs",
-                      "7 NTCP organ papers; 9 TCP disease-site papers"
+                      "7 normal organ papers (NTCP); 9 disease site papers (TCP)"
                     ],
                     [
                       "3D data available",
                       "Minimal",
-                      "More/moderate (studies span ≈ 18 years)",
+                      "More/moderate (studies span ≈ 18-year interval)",
                       "Moderate but rapidly increasing"
                     ],
                     [
-                      "Format",
-                      "Uniform risk levels (TD 5/5, 50/5); uniform 1/3, 2/3, 3/3 organ irradiation",
-                      "Nonuniform risk across organs; range of dose-volume metrics",
-                      "Nonuniform risk across organs; range of dose-volume metrics"
+                      "Format of dose, volume, outcome data",
+                      "Uniform levels of risk (eg, TD 5/5, 50/5); uniform irradiation of 1/3, 2/3, 3/3’s of an organ",
+                      "Nonuniform levels of risk across organs; range of dose-volume metrics",
+                      "Nonuniform levels of risk across organs; range of dose-volume metrics"
                     ]
                   ]
                 }
               },
-              "📐 Clinical data favored over model-based estimates when both were available",
+              "📊 Summary tables give organ toxicity (NTCP) and tumour control (TCP) dose-volume estimates",
+              "⚠️ Authors say LC may be overestimated across an unselected population",
               {
-                "text": "📐 Planning details carried in the summary-table footnotes",
+                "text": "⚠️ Reasons LC may be overstated",
                 "subdetails": [
-                  "Prostate SBRT: reviewed Rx 35–40 Gy in 4–5 fx; many series treated every other day",
-                  "Prostate: heterogeneous planning common; mean Rx isodose line 85%, most 70%–90%",
-                  "Spine: Dmin >14–15 Gy single-fraction equivalent or GTV D95 >18.3 Gy/1 fx may track control better than Rx",
-                  "Brain: GTV→PTV expansion 0–3 mm, median 1 mm in reviewed studies",
-                  "HCC: sparing ≥800 cm3 to ≤18 Gy in 3 fx suggested (Son et al)"
+                  "Competing risk of death",
+                  "Censoring at death in actuarial LC for metastatic disease",
+                  "Local failure hard to confirm on imaging",
+                  "Favourable pt selection in retrospective and prospective series"
                 ]
               },
-              "⚠️ NTCP entries largely assume no prior RT; reirradiation scenarios flagged separately",
-              "⚠️ Prior whole-brain RT appears to raise brainstem risk with subsequent SRS/fSRS",
-              "⚠️ Actuarial LC censored at death may overstate control in metastatic pts",
-              "⚠️ Short survival after SBRT may understate long-term NTCP",
-              "⚠️ Adult data almost exclusively; pediatric dose-volume effects deferred to PENTEC"
+              "⚠️ Toxicity estimates apply mainly to pts with no prior RT",
+              "⚠️ Almost all data from adults, may not apply to children (PENTEC covers them)",
+              "📐 LQ model used to pool schedules; authors call it simplistic"
             ],
             "figures": [],
             "nct": null,
@@ -71,45 +807,133 @@
               1000000279
             ],
             "slug": "hytec-overview",
-            "significance": "The transferable RT detail sits in the footnotes: spine control may track GTV D95 >18.3 Gy/1 fx or Dmin >14–15 Gy better than nominal Rx, and prostate constraints come from heterogeneous plans (mean Rx isodose 85%). Constraints mostly assume an unirradiated field, so reirradiation and pediatric cases need the organ-specific papers.",
+            "significance": "The authors strongly advise checking the organ- or tumour-specific HyTEC paper before using any table value. For spine SBRT, tumour Dmin or GTV D95 may correlate with control better than prescription dose.",
             "monday_clinic": null,
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Mostly retrospective pooled literature"
+              },
+              "topic_subject": "SRS and SBRT dose-volume outcomes",
+              "question": "What doses and volumes predict SBRT toxicity and tumour control?",
+              "key_point": null,
+              "who": {
+                "text": "SRS/SBRT literature, mostly adults: 9 TCP and 7 NTCP papers across 6 anatomic sites"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Mostly adult pts having SRS or SBRT"
+                },
+                {
+                  "text": "No prior RT, for the toxicity estimates"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Children: the data may not apply"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Newer dose-volume studies of liver endpoints"
+                }
+              ],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: an overview of dose-volume tables, no single comparison."
+              },
+              "share_line": {
+                "text": "HyTEC summarised SRS/SBRT dose-volume data in 9 TCP and 7 NTCP papers across 6 anatomic sites. The authors say the data are imperfect and may overestimate local control."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Spine: Dmin >14–15 Gy or GTV D95 >18.3 Gy (1 fraction) may correlate with control more than prescription dose."
+                  },
+                  {
+                    "text": "Prostate SBRT toxicity data come from prescriptions of 35–40 Gy in 4–5 fractions."
+                  },
+                  {
+                    "text": "Prostate series used an average prescription isodose line of 85%, most 70%–90%."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors say pooled local control may be overestimated, from competing risks and favourable selection."
+                  },
+                  {
+                    "text": "Actuarial control that censors pts at death may overstate control in metastatic disease."
+                  },
+                  {
+                    "text": "Long-term toxicity may not be accurately captured because many SBRT pts have limited survival."
+                  },
+                  {
+                    "text": "The authors call the linear quadratic model simplistic but use it to pool data."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Emami and QUANTEC estimated tolerance mainly for conventionally fractionated RT."
+                  },
+                  {
+                    "text": "QUANTEC focused on normal tissue effects, while HyTEC also reports tumour control."
+                  },
+                  {
+                    "text": "PENTEC is a parallel effort on dose-volume outcomes in childhood cancer survivors."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Authors pooled papers that stated dose schedule, prescription, organ dose and outcome."
+                  },
+                  {
+                    "text": "Clinical data were favoured over model-based data when both existed."
+                  },
+                  {
+                    "text": "Each report passed review by AAPM committees and the Red Journal."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Literature pooling by the **AAPM WGSBRT** within the Biological Effects Sub-Committee, using publications with a minimal data set (dose schedule, prescription practice, critical-structure dose, outcome). Output: **7 NTCP and 9 TCP papers** across 6 sites, plus vision papers on immunomodulation, indirect cell death and modelling."
+                "body": "AAPM working group overview of **9 TCP and 7 NTCP** HyTEC papers. They cover **6 anatomic sites**: cranial, head and neck, thoracic, abdominal, pelvic and spinal."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "Pooled papers had to state dose schedule, prescription, organ dose and outcome. **Almost all data came from adults.**"
               },
               {
                 "label": "Endpoints",
-                "body": "**NTCP** (organ-specific toxicity) and **TCP**, mostly 1-5 year local control. Clinical values were preferred over model-based estimates where both existed."
+                "body": "NTCP endpoints include myelopathy, liver enzyme change and late urinary toxicity. TCP endpoints are mostly **1–5 year local control**."
               },
               {
                 "label": "vs leading data",
-                "body": "Successor to **Emami et al** and **QUANTEC**, both built mainly for conventional fractionation and, for QUANTEC, focused on NTCP. HyTEC adds **tumor control**, and sits alongside AAPM TG-101 SBRT constraints rather than replacing them."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents adults treated with SRS/SBRT/SABR, with NTCP entries mostly for pts without prior RT. Does not represent children (PENTEC) or most reirradiation scenarios."
+                "body": "Emami and QUANTEC estimated tolerance mainly for conventionally fractionated RT. QUANTEC reported normal tissue effects only. HyTEC adds **tumour control** for SRS/SBRT."
               },
               {
                 "label": "Limitations",
-                "body": "Source series are mostly retrospective, with inconsistent dose specification, segmentation and outcome definitions. Pooling across schedules relies on the **linear-quadratic model**, which the authors call simplistic, and imaging-defined local recurrence plus favorable selection may inflate TCP."
-              },
-              {
-                "label": "Discussion",
-                "body": "The authors argue dose-volume-outcome reporting has **not improved enough since QUANTEC** to support clean pooling. Their remedy is discrete capture via EHRs, planning systems, CTCAE grading, TG-263 naming and contouring atlases, an infrastructure argument rather than a result."
+                "body": "Dose calculation, contouring, outcome definitions and follow-up varied between series. Newer liver and lung studies were not included."
               }
             ],
-            "interpretation": "HyTEC is best read as the SBRT-era counterpart to QUANTEC rather than as new evidence. Its value is consolidation: it takes a literature that grew quickly and unevenly and turns it into dose-volume-outcome tables a planner can consult. Emami et al offered uniform TD 5/5 and TD 50/5 estimates for partial and whole organ irradiation, drawn largely from expert opinion, and QUANTEC moved to organ-specific dose-volume metrics from CT-era data. HyTEC's main conceptual addition is pairing tumor control with toxicity. That pairing matters for SBRT in particular, because the case for high dose per fraction has rested on local control, and a constraint table with no control table invites a planner to trade away the effect that justified the technique.\n\nHow much confidence a reader places in any entry should depend on how it was generated. The authors pooled published reports that met a minimal data threshold and preferred clinical over modelled values. Even so, the underlying series are mostly retrospective, dose specification and segmentation vary across institutions, and pooling across schedules leans on the linear-quadratic model, which the authors themselves call simplistic at these doses. On the TCP side the bias runs in one direction. Actuarial local control that censors at death, in a population where systemic progression and local regrowth are probably linked, will tend to overstate control, and so will imaging-based calls of recurrence and favorable selection. Treat the TCP estimates as upper bounds for an unselected metastatic population.\n\nOn the NTCP side the practical boundary is prior RT. Most entries assume an unirradiated field, and the footnotes flag specific interactions, such as prior whole-brain RT raising brainstem risk with later SRS. Short survival among many SBRT pts also means late toxicity may be undercounted. That cuts against leaning on these values for oligometastatic or curative-intent pts who will live long enough to express late effects.\n\nSeveral of the most transferable details sit in footnotes rather than headline values. For spine, a minimum tumor dose or GTV D95 may predict control better than the nominal prescription, which moves attention from the prescription to target coverage. For prostate, the pooled series often used heterogeneous plans with a mean prescription isodose of 85%, so the reported toxicity came with intentional intraprostatic hot spots. A homogeneous plan to the same prescription is a different treatment, and borrowing the constraints without the dose distribution is an extrapolation.\n\nWhat HyTEC does not settle is whether these estimates hold prospectively. The authors' own conclusion is that reporting has not improved enough since QUANTEC to allow cleaner pooling. Their proposed remedy, discrete capture from EHRs, planning systems and standardized toxicity grading, is an argument about infrastructure, not a finding. Pediatric pts are out of scope and deferred to PENTEC.",
+            "interpretation": "HyTEC applies the QUANTEC method to SRS and SBRT, and it adds tumour control to toxicity. QUANTEC reported normal tissue effects only. Emami reported uniform risk levels such as TD 5/5 for fixed fractions of an organ. HyTEC pairs organ dose limits with local control estimates for the same anatomic sites. A planner can weigh both sides of the therapeutic ratio from one set of papers. This overview has no new data of its own. It summarises the organ and tumour papers and points the reader back to them.\n\nThe evidence behind the summary tables is mostly retrospective. The authors pooled papers that gave enough detail to analyse: dose schedule, prescription method, organ dose and a clinical outcome. They say prospective trials with prespecified dose-volume endpoints are very uncommon. Pooling across institutions adds its own error. Dose calculation, contouring, outcome definitions and follow-up all varied between series. The authors used the linear quadratic model to put schedules on one scale, and they call that model simplistic.\n\nThe authors state the direction of one bias. They say local control may be overestimated across an entire population. Death is a competing event, and actuarial methods that censor at death can overstate control in metastatic disease. Local failure is also hard to confirm on imaging, and selected pts tend to do better. The TCP values may therefore be higher than the control seen in an unselected clinic population. The toxicity side has a different gap. The authors say long-term NTCP may not be accurately captured, because many SBRT pts live a short time. They do not say which way that error runs.\n\nScope matters as much as the numbers. The toxicity values apply mainly to pts with no prior RT, and the entries for re-irradiation are marked. Almost all data came from adults. Children may differ, and PENTEC is studying them separately. Some site notes change how a value should be read. In spine, tumour Dmin or GTV D95 may correlate with control better than the prescription dose. In prostate, many series used heterogeneous plans with deliberate hot spots inside the gland, so a prescription dose alone does not describe the plan.\n\nNewer data could change these values. Studies published after the analysis, such as liver function endpoints and further lung models, were not included. The authors ask for structured reporting from electronic records and planning systems so that future pooling is easier. They strongly advise that clinicians read each organ-specific HyTEC paper for context before using a table value for a pt.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The transferable RT detail sits in the footnotes: spine control may track GTV D95 >18.3 Gy/1 fx or Dmin >14–15 Gy better than nominal Rx, and prostate constraints come from heterogeneous plans (mean Rx isodose 85%). Reirradiation and pediatric cases need the organ-specific papers."
+              "radonc": "The authors strongly advise checking the organ- or tumour-specific HyTEC paper before using any table value. For spine SBRT, tumour Dmin or GTV D95 may correlate with control better than prescription dose."
             },
             "open_questions": [
-              "Do pooled SBRT constraints hold for reirradiation?",
-              "Prospective validation of pooled SBRT TCP/NTCP estimates"
+              "Prospective validation of HyTEC dose-volume estimates",
+              "Long-term toxicity in long-surviving SBRT pts",
+              "Dose-volume limits for children (PENTEC)"
             ],
             "consort": null,
             "modality": "radiation",
@@ -123,112 +947,32 @@
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT05189054",
-                "brief_title": "Safety and Efficacy of SBRT in the Reirradiation for Ultra-central Thoracic Malignant Tumors",
-                "overall_status": "RECRUITING",
-                "phase": null,
-                "enrollment_count": 40,
-                "primary_completion_date": "2025-04",
-                "brief_summary": "The reirradiation of thoracic tumor is difficult. The possibility of surgery or re course radiotherapy is very small. In the NCCN guideline, only systemic treatment is recommended. However, the effective rate of systemic treatment is low. SBRT has the characteristics of high dose in tumor target area and low dose in surrounding normal tissues. In theory, SBRT is more conducive to the protection of normal tissues and can potentially be used in the salvage treatment of recurrent lesions after…",
-                "conditions": [
-                  "Stereotactic Body Radiation Therapy",
-                  "Irradiation; Reaction",
-                  "Thoracic Tumor",
-                  "Recurrent Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "stereotacitic body radiation therapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathological diagnosis is malignant tumor.\n* The location of the target lesion belongs to the ultra-central type of chest.\n* The target lesion had a history of radiotherapy, and the lesion diameter is ≤ 5cm.\n* There is no extensive systemic metastasis or although there is…",
-                "answers_question": "Do pooled SBRT constraints hold for reirradiation?",
-                "relevance_phrase": "ultra-central thoracic SBRT reRT safety cohort"
-              },
-              {
-                "nct": "NCT06558175",
-                "brief_title": "Reirradiation Dose Escalation in Thoracic Cancers",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE1"
-                ],
-                "enrollment_count": 48,
-                "primary_completion_date": "2026-10",
-                "brief_summary": "This is a study involving patients with recurrence, metastasis, or new primary malignancies in the thorax requiring radiation and who have previously received radiotherapy to the thorax, where re-irradiation is expected to exceed the dose constraints used for de novo treatments.\n\nCurrently, when this group of patients needs another set of radiotherapy, there is a dose limitation based on a percentage of the previous treatment's dose. However, this dose often limits the effectiveness of repeated…",
-                "conditions": [
-                  "Thoracic Cancer",
-                  "Lung Cancer",
-                  "Esophageal Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "stereotactic body radiation therapy (SBRT)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) proven diagnosis of malignancy, with disease in the thorax requiring re-irradiation for any treatment intent. This may include primary lung cancer of any type, esophageal cancer, recurrences, and/or metastasis from any primary.…",
-                "answers_question": "Do pooled SBRT constraints hold for reirradiation?",
-                "relevance_phrase": "phase 1 thoracic SBRT reRT dose escalation"
-              },
-              {
-                "nct": "NCT02278744",
-                "brief_title": "Trial for Salvage Re-Irradiation of Metastatic Spine Lesions Using Single-Fraction Stereotactic Radiosurgery",
+                "nct": "NCT03972514",
+                "brief_title": "Observational Trial of the Impact of Radiation Dose in Children With Brain and Skull Base Tumors.",
                 "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE1"
-                ],
-                "enrollment_count": 9,
-                "primary_completion_date": "2027-10",
-                "brief_summary": "This is a phase I clinical trial investigating the use of single fraction re-irradiation following local progression of spine and cauda equina (L2 to sacrum) lesions that have previously received radiation therapy. Patients will be treated with single-fraction radiation therapy at 3 dose levels using image-guided stereotactic radiosurgery techniques.",
+                "phase": null,
+                "enrollment_count": 60,
+                "primary_completion_date": "2030-03",
+                "brief_summary": "This is a prospective, observational clinical trial investigating the morphological and volumetric changes in the brain following cranial Radiation Therapy in pediatric patients with brain or skull base tumors.",
                 "conditions": [
-                  "Metastatic Spine Lesions"
+                  "Brain Tumor",
+                  "Brain Cancer",
+                  "Skull Base Tumor"
                 ],
-                "interventions": [
-                  {
-                    "name": "single-fraction radiation",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "MRI and/or CT",
-                    "type": "DEVICE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients must have histologic or cytologic proof of a non-hematologic malignancy confirmed by MSKCC pathologic review\n* Patients must have radiographic evidence of malignancy in the spine or cauda equina region (L2 to sacrum) which is suitable for radiation therapy\n* Patients…",
-                "answers_question": "Do pooled SBRT constraints hold for reirradiation?",
-                "relevance_phrase": "phase 1 single-fraction spine SRS reRT, 3 dose levels"
-              },
-              {
-                "nct": "NCT07039968",
-                "brief_title": "Standard Dose Versus High Dose Stereotactic Spine Radiosurgery for Metastatic Spinal Neoplasms",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 196,
-                "primary_completion_date": "2035-06",
-                "brief_summary": "The goal of this clinical trial is to learn if a higher dose of Stereotactic Spine Radiosurgery (SSRS), an advanced radiation technique, is better for treating cancer that has spread to the spine (spinal metastases). The study will also learn about the safety of using a higher dose.\n\nThe main questions it aims to answer are:\n\nDoes a higher radiation dose lead to fewer treatment failures (meaning the tumor growing back or causing serious side effects) one year after treatment? What are the side…",
-                "conditions": [
-                  "Spinal Neoplasms"
-                ],
-                "interventions": [
-                  {
-                    "name": "Spine Stereotactic Radiosurgery (SSRS)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients with a histologic diagnosis of non-hematopoietic malignancy\n2. Radiographic evidence of localized spine metastases without leptomeningeal involvement or intramedullary lesion\n3. Maximum four separate sites with a maximal involvement of two continuous vertebral…",
-                "answers_question": "Prospective validation of pooled SBRT TCP/NTCP estimates",
-                "relevance_phrase": "rand phase 2 spine SRS dose arms, 1y failure endpoint"
+                "interventions": [],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Patient (parent) must give study-specific informed consent on an IRB-approved consent prior to any research related procedures or study treatment. Written assent will be obtained as per Institutional guidelines.\n* Patients (Age equal to or less than 35 years old) that are…",
+                "answers_question": "Dose-volume limits for children (PENTEC)",
+                "relevance_phrase": "cranial RT dose vs brain volume change, age ≤35"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "stereotactic reirradiation toxicity"
+                "SBRT late toxicity",
+                "pediatric radiation late effects"
               ],
               "queries_failed": [],
-              "candidates_returned": 20,
-              "fetched_at": "2026-11-19T09:11:12.616Z",
+              "candidates_returned": 40,
+              "fetched_at": "2026-12-09T21:26:52.889Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -244,24 +988,22 @@
       },
       {
         "disease_site": "gyn",
-        "intro": "Teaching talk, not a readout; the case of IMRT over 3D for pelvic EBRT rests on TIME-C patient-reported bowel outcomes.",
+        "intro": null,
         "studies": [
           {
-            "name": "Early stage endometrial cancer (Mayo Clinic Arizona talk)",
-            "tldr": "Stage- and grade-driven adjuvant algorithm for early endometrial cancer: observation, vaginal cuff brachy, or pelvic EBRT, with IMRT favored over 3D per TIME-C.",
+            "name": "Early Stage Endometrial Cancer (Anderson)",
+            "tldr": "Adjuvant RT after hysterectomy steps up with FIGO stage and grade: observation, then vaginal cuff brachy, then pelvic EBRT. IMRT is preferred over 3D conformal to reduce bowel toxicity.",
             "details": [
-              "🔍 Case: FIGO stage IB (pT1bN0M0) endometrioid, grade 3, 72% myometrial invasion, LVSI-, 0/3 LN",
-              "🔍 Staged by robot-assisted TAH/BSO/SLNB; margins negative, no cervical stromal involvement",
               {
-                "text": "📊 Adjuvant framework by FIGO 2009 stage and grade (endometrioid)",
+                "text": "🔍 Adjuvant treatment recs on the slides, by stage and grade",
                 "table": {
                   "columns": [
                     "Stage / grade",
-                    "Adjuvant rec"
+                    "Slide rec"
                   ],
                   "rows": [
                     [
-                      "IA, grade I-II, no LVSI",
+                      "IA, grade I-II, endometrioid, no LVSI",
                       "Consider observation"
                     ],
                     [
@@ -269,7 +1011,7 @@
                       "Consider vaginal cuff brachy"
                     ],
                     [
-                      "IB, grade III",
+                      "IB grade III",
                       "Pelvic EBRT"
                     ],
                     [
@@ -278,13 +1020,13 @@
                     ],
                     [
                       "III-IV",
-                      "ChemoRT, chemo alone, or RT alone +/- brachy"
+                      "Definitive or adjuvant chemoRT, chemo alone, or RT alone ± brachy"
                     ]
                   ]
                 }
               },
               {
-                "text": "🔍 High-intermediate risk (HIR) definitions differ by trial",
+                "text": "🔗 HIR definitions from four trials, as shown on the slides",
                 "table": {
                   "columns": [
                     "Trial",
@@ -293,72 +1035,73 @@
                   "rows": [
                     [
                       "GOG99",
-                      "Age ≥70 + 1 factor, ≥50 + 2, or any age + 3; factors grade 2-3, LVI, IC"
+                      "Age ≥70 + 1 risk factor, ≥50 + 2, or any age + 3. Factors: grade 2-3, LVI, IC"
                     ],
                     [
                       "PORTEC-1",
-                      "2/3 of: age >60, invasion >50%, grade 3"
+                      "2/3 factors: age >60, invasion >50%, grade 3"
                     ],
                     [
                       "PORTEC-2",
-                      "Age >60 and IC grade 1-2, or IB grade 3; IIA any age; grade 3 with >1/2 invasion excluded"
+                      "Age >60 and IC grade 1-2, or IB grade 3. Stage IIA any age"
                     ],
                     [
                       "GOG249",
-                      "Age ≥70 + 1, ≥50 + 2, ≥18 + 3 factors; grade 2-3, LVSI, >50% myometrium"
+                      "Age ≥70 + 1 factor, ≥50 + 2, ≥18 + 3. Factors: grade 2 or 3, LVSI, >50% myometrium"
                     ]
                   ]
                 }
               },
               {
-                "text": "📊 RTOG 1203 (TIME-C), patient-reported bowel events, IMRT vs 3D conformal",
+                "text": "📊 RTOG 1203 (TIME-C), pt-reported events with IMRT vs 3D conformal",
                 "table": {
                   "columns": [
-                    "Endpoint",
+                    "Event",
                     "IMRT",
                     "3D conformal",
                     "p"
                   ],
                   "rows": [
                     [
-                      "Diarrhea, 5 weeks",
+                      "Diarrhea at 5 wk",
                       "33.7%",
                       "51.9%",
-                      "p=.01"
+                      ".01"
                     ],
                     [
-                      "Fecal incontinence, 5 weeks",
+                      "Fecal incontinence at 5 wk",
                       "1.1%",
                       "9.3%",
-                      "p=.04"
+                      ".04"
                     ],
                     [
-                      "Diarrhea, 1 yr",
+                      "Diarrhea at 1 yr",
                       "5.8%",
                       "15.1%",
-                      "p=0.4"
+                      "0.4"
                     ],
                     [
-                      "Antidiarrheal meds, 1 yr",
+                      "Antidiarrheal meds at 1 yr",
                       "4.6%",
                       "13%",
-                      "p=.03"
+                      ".03"
                     ]
                   ]
                 }
               },
-              "⚠️ Slide prints 1 yr diarrhea as p=0.4 yet lists it as an IMRT decrease",
-              "⚠️ PORTEC-2 excluded grade 3 with >1/2 invasion, the case's own cell",
-              "🔍 Surgery: TAH/BSO for apparent stage I; SLNB slowly becoming standard of care",
+              "🔍 Case: FIGO IB (pT1bN0M0) endometrioid, grade 3, 72% myometrial invasion, LVSI negative, 0/3 LN",
+              "🔍 Surgery: TAH/BSO for apparent stage I. SLNB is slowly becoming standard of care.",
               {
-                "text": "🔍 Late RT effects and follow-up",
+                "text": "⚠️ RT side effects listed on the slides",
                 "subdetails": [
-                  "Late: vaginal stenosis, vaginal dryness",
-                  "Rare: cystitis, proctitis, sacral insufficiency fracture, bowel obstruction, fistula",
-                  "Dilator: consider 1-3 x week for 10 minutes",
-                  "Exam every 3-6 months for 2-3 yrs, then every 6 months to 5 years"
+                  "Acute: diarrhea, abdominal pain, fatigue, dysuria, urinary frequency, myelosuppression",
+                  "Late: vaginal stenosis and dryness",
+                  "Rare late: cystitis, proctitis, sacral insufficiency fractures, bowel obstruction, fistula"
                 ]
-              }
+              },
+              "🔍 Follow-up: exam every 3-6 months for 2-3 yrs, then every 6 months to 5 years, then annually",
+              "🔍 Dilator use: consider 1-3 x week for 10 minutes, less often if sexually active",
+              "⚠️ RT dose and fractionation were not on the slides"
             ],
             "figures": [],
             "nct": null,
@@ -367,37 +1110,27 @@
               1000000278
             ],
             "slug": "early-stage-endometrial-cancer-talk",
-            "significance": "The framework's stage IB grade 3 cell, the case shown, sits outside PORTEC-2, which excluded grade 3 with >1/2 invasion, so the talk shows no randomized brachy-vs-EBRT comparison there. When pelvic fields are used, TIME-C's patient-reported bowel data (diarrhea at 5 weeks 33.7% vs 51.9%) support IMRT over 3D.",
-            "monday_clinic": "In SLN-negative, LVSI-negative FIGO 2009 stage IB grade 3 endometrioid disease, this talk's framework assigns pelvic EBRT delivered with IMRT; it does not address molecularly classified or non-endometrioid stage I disease.",
+            "significance": "The case was IB grade 3, LVSI negative, 0/3 nodes, which the slide table assigns to pelvic EBRT. The HIR criteria use 1989 terms (IC), so a reader must map them to 2009 FIGO stage first.",
+            "monday_clinic": "This gives a teaching outline of adjuvant RT choice by stage and grade. It does not show the trial results behind each choice.",
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": null,
             "analysis_sections": [
               {
                 "label": "Radiotherapy",
-                "body": "**Pelvic EBRT** for stage IB grade III and stage II (plus **vaginal cuff brachy boost** for stage II); vaginal cuff brachy alone for stage IA grade III or IB grade I-II. IMRT favored over 3D conformal on TIME-C bowel PROs."
-              },
-              {
-                "label": "vs leading data",
-                "body": "HIR thresholds come from GOG99, PORTEC-1, PORTEC-2 and GOG249, which use **different age cut points and factor counts**. Stage III-IV options are listed without the randomized chemoRT-vs-chemo trials that frame that choice."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents surgically staged early-stage endometrioid endometrial cancer under FIGO 2009. Does not represent molecularly classified disease or serous / clear cell histology, which the algorithm does not separate."
-              },
-              {
-                "label": "Discussion",
-                "body": "A teaching grid that compresses the PORTEC/GOG-era consensus into one table. The **stage IB grade 3** assignment and the absence of molecular class are where a current reader would most need to overlay newer data."
+                "body": "The slides name vaginal cuff brachy, pelvic EBRT, a brachy boost for stage II, and IMRT. **No dose or fractionation was given.**"
               }
             ],
-            "interpretation": "This deck is a teaching framework rather than new evidence, and its value is compression: one grid that maps FIGO 2009 stage, grade and histology onto observation, vaginal cuff brachytherapy, pelvic EBRT, or combined therapy. That grid reflects the consensus built through the PORTEC and GOG trials, in which adjuvant pelvic RT reduced pelvic recurrence in intermediate-risk disease without a convincing survival gain, and PORTEC-2 then moved most high-intermediate pts from pelvic EBRT to vaginal brachytherapy alone.\n\nThe weakest join is the cell the case lands in. Stage IB grade 3 endometrioid disease is assigned pelvic EBRT, yet the PORTEC-2 definition reproduced on the slide excludes grade 3 with >1/2 invasion, so the trial that legitimized brachytherapy alone never tested this patient. The HIR slide also shows that high-intermediate risk is not one population: GOG99, PORTEC-1, PORTEC-2 and GOG249 each draw the line with different age cut points and factor counts, so a patient can be HIR under one definition and not another. GOG249, which tested pelvic RT against vaginal brachytherapy plus chemotherapy in early high-intermediate and high-risk disease, is listed only for its definition; its result is the comparison most relevant to this case and is not on the slides.\n\nThe larger gap is molecular. The deck carries Type I/II histology and mentions TP53 and MMR biology in passing, but the algorithm does not use them. Molecular class (POLE-mutant, MMRd, TP53-abnormal, no specific molecular profile) now reassigns adjuvant intensity in exactly this stage I grade 3 group, with POLE-mutant tumors candidates for de-escalation and TP53-abnormal tumors for escalation, and later staging revisions fold that biology into the stage itself. A reader applying this grid today would need to overlay molecular class before choosing between brachytherapy, pelvic EBRT, and systemic therapy.\n\nThe technique slide is the most transferable piece. TIME-C is a randomized comparison, and its patient-reported bowel endpoints at 5 weeks favor IMRT for pelvic fields, which is the argument for IMRT whenever pelvic EBRT is chosen. The 1 yr diarrhea line, though, is printed as p=0.4 while being listed among the IMRT reductions; that is either a slide typo or a nonsignificant difference, and it should be checked against the primary report before being cited. The follow-up schedule and dilator guidance are practical but rest on practice convention rather than trial data, and the talk presents them as such.",
+            "interpretation": null,
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The stage IB grade 3 cell assigned pelvic EBRT sits outside PORTEC-2, which excluded grade 3 with >1/2 invasion, so no randomized brachy-vs-EBRT data back it here. When pelvic fields are used, TIME-C bowel PROs (diarrhea at 5 weeks 33.7% vs 51.9%) favor IMRT over 3D."
+              "radonc": "The slide table assigns IB grade 3 to pelvic EBRT and IB grade I-II to vaginal cuff brachy. The HIR criteria use 1989 staging terms, so a reader must map them to 2009 FIGO stage first."
             },
             "open_questions": [
-              "How does molecular class change adjuvant RT for stage IB grade 3 endometrioid?",
-              "Vaginal brachy vs pelvic EBRT for stage IB grade 3 disease"
+              "Which HIR definition should select pts for adjuvant RT",
+              "Brachy alone vs pelvic EBRT for IB grade 3"
             ],
             "consort": null,
             "modality": "radiation",
@@ -409,21 +1142,52 @@
               "PORTEC-1",
               "PORTEC-2",
               "GOG249",
-              "RTOG 1203",
-              "TIME-C"
+              "RTOG 1203"
             ],
             "presentation": {
-              "speaker": "Justin Anderson, MD",
-              "summary": "The speaker walks a stage IB grade 3 endometrioid case through workup, surgical staging and adjuvant selection. The framework assigns adjuvant therapy by FIGO 2009 stage, grade and histology: observation for low-grade stage IA without LVSI, vaginal cuff brachytherapy for intermediate cells, pelvic EBRT for stage IB grade 3, and EBRT plus brachy boost for stage II. High-intermediate risk is defined through the competing GOG99, PORTEC-1, PORTEC-2 and GOG249 criteria. For pelvic fields the talk argues IMRT over 3D, resting on RTOG 1203 (TIME-C) patient-reported bowel outcomes.",
+              "speaker": "Justin Anderson",
+              "summary": "The speaker used a case of FIGO stage IB grade 3 endometrioid cancer to frame adjuvant therapy after TAH/BSO. The talk proposed a ladder by stage and grade: observation, vaginal cuff brachy, pelvic EBRT, then EBRT with a brachy boost, then chemoRT or other options for stage III-IV. It set four trial definitions of high-intermediate risk side by side. It cited RTOG 1203 to support IMRT over 3D conformal for bowel toxicity. It closed with side effects and follow-up, including dilator use.",
               "critique": [
-                "The algorithm runs on FIGO 2009 stage, grade and Type I/II histology; molecular class (POLE, MMRd, TP53-abnormal) does not enter, though it now shifts adjuvant intensity in exactly the stage I grade 3 cell the case occupies.",
-                "Stage IB grade 3 is assigned pelvic EBRT, but the PORTEC-2 definition on the slide excludes grade 3 with >1/2 invasion, so the talk offers no randomized brachy-vs-EBRT data for its own case.",
-                "GOG249 appears only as an HIR definition; its comparison of pelvic RT against vaginal brachy plus chemo, the data closest to this case, is not presented, and the four HIR definitions shown disagree on who qualifies.",
-                "The TIME-C slide lists diarrhea at 1 yr (5.8% vs 15.1%, p=0.4) among IMRT reductions; as printed that difference is nonsignificant, so either the slide carries a typo or the claim overreaches."
+                "The adjuvant table gives one option per stage and grade but shows no trial evidence behind each step, and it uses soft 'consider' wording for observation and vaginal brachy.",
+                "The talk shows four HIR definitions (GOG99, PORTEC-1, PORTEC-2, GOG249) side by side but does not say which one drives its own recommendations.",
+                "The HIR criteria use 1989 staging terms such as IC, while the case and the recs use 2009 FIGO staging, so the reader must translate between the two systems.",
+                "TIME-C supports IMRT only on pt-reported bowel events. The slides show no disease-control data for it and print p=0.4 for diarrhea at 1 yr."
               ]
             },
             "significance_perspective": "Radiation oncology",
             "related_trials": [
+              {
+                "nct": "NCT03469674",
+                "brief_title": "PORTEC-4a: Molecular Profile-based Versus Standard Adjuvant Radiotherapy in Endometrial Cancer",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 550,
+                "primary_completion_date": "2024-12",
+                "brief_summary": "This is prospective, multicenter, randomised phase III trial among women with endometrial cancer with high-intermediate risk features to investigate the role of an integrated clinicopathological and molecular risk profile to determine if participants should receive no adjuvant therapy, vaginal brachytherapy or external beam radiotherapy based on a favourable, intermediate or unfavourable profile as compared to standard adjuvant vaginal brachytherapy.",
+                "conditions": [
+                  "Endometrial Cancer Stage I",
+                  "Endometrial Cancer Stage II"
+                ],
+                "interventions": [
+                  {
+                    "name": "Vaginal brachytherapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "External beam radiotherapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Observation",
+                    "type": "OTHER"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Histologically confirmed endometrioid type endometrial carcinoma, International Federation of Gynecology and Obstetrics (FIGO) 2009 stage I, with one of the following combinations of stage, grade, age, and lymph-vascular space invasion (LVSI):\n\n  1. Stage IA, grade 3 (any…",
+                "answers_question": "Which HIR definition should select pts for adjuvant RT",
+                "relevance_phrase": "molecular profile vs standard VBT allocation in HIR"
+              },
               {
                 "nct": "NCT05179447",
                 "brief_title": "PROfiling Based Endometrial Cancer Adjuvant Therapy",
@@ -457,76 +1221,8 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n1. Surgery consisting of a total abdominal or laparoscopic hysterectomy, bilateral salpingectomy, pelvic lymphadenectomy or sentinel lymph node mapping and dissection, with or without para-aortic lymphadenectomy, oophorectomy\n2. Histologically confirmed endometrioid type…",
-                "answers_question": "How does molecular class change adjuvant RT for stage IB grade 3 endometrioid?",
-                "relevance_phrase": "randomized molecular-guided vs standard adjuvant RT"
-              },
-              {
-                "nct": "NCT05524389",
-                "brief_title": "Study of Early Stage Endometrial Cancer Based on Molecular Classification and Traditional Risk Stratification to Guide Adjuvant Radiotherapy Decisions",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 624,
-                "primary_completion_date": "2026-12",
-                "brief_summary": "The purpose of this study is to compare the efficacy and toxicity of early stage endometrial cancer based on molecular classification and conventional risk stratification adjuvant therapy decision-making, and to provide high-quality evidence-based medical evidence for individualized adjuvant therapy selection under the guidance of fine stratification system of endometrial cancer.",
-                "conditions": [
-                  "Endometrial Cancer",
-                  "Adjuvant Radiotherapy",
-                  "Molecular Classification"
-                ],
-                "interventions": [
-                  {
-                    "name": "Vaginal brachytherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Pelvic external beam radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Observation",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Chemotherapy",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Women aged 18-75.\n2. Patients with newly histologically confirmed Endometrioid adenocarcinoma.\n3. ECOG score 0-2\n4. Surgery consisting of a total hysterectomy and bilateral salpingo-oophorectomy, pelvic lymphadenectomy or sentinel lymph node biopsy, with or without…",
-                "answers_question": "How does molecular class change adjuvant RT for stage IB grade 3 endometrioid?",
-                "relevance_phrase": "ph3 molecular vs conventional risk-guided adjuvant RT"
-              },
-              {
-                "nct": "NCT05640999",
-                "brief_title": "Adjuvant Therapy in POLE-Mutated and p53-Wildtype/NSMP Early Stage Endometrial Cancer RAINBO BLUE & TAPER",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 393,
-                "primary_completion_date": "2028-12",
-                "brief_summary": "This protocol tests de-escalated adjuvant treatment in patients with POLE-mutated or p53wt/NSMP (p53 wildtype/no specific molecular profile) early-stage endometrial cancer (EC). Patients may be enrolled in one of two sub-studies\n\n* EN10.A/RAINBO BLUE: POLE-mutated EC\n* EN10.B/TAPER: p53 wildtype / NSMP EC",
-                "conditions": [
-                  "Endometrial Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "Vaginal brachytherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Adjuvant radiotherapy (EBRT +/- brachytherapy)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Observation",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients must have had surgery consisting of hysterectomy and bilateral salpingo-oophorectomy. Lymph node dissection can be performed as per institutional standards. There must be no macroscopic residual disease after surgery.\n* Patients must have histologically confirmed…",
-                "answers_question": "How does molecular class change adjuvant RT for stage IB grade 3 endometrioid?",
-                "relevance_phrase": "de-escalated RT in POLE-mut and p53wt/NSMP early EC"
+                "answers_question": "Which HIR definition should select pts for adjuvant RT",
+                "relevance_phrase": "genomic-pathologic allocation vs standard RT in IR/HIR"
               },
               {
                 "nct": "NCT05655260",
@@ -552,18 +1248,17 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Age 18 to 100 years\n* WHO performance status 0 to 2\n* Stage I-II molecular integrated high-intermediate or high-risk endometrial carcinoma\n\nExclusion Criteria:\n\n* Age \\<18 years or \\>100 years\n* WHO performance status \\>2\n* Uterine sarcoma\n* A history of malignancy within 5…",
-                "answers_question": "Vaginal brachy vs pelvic EBRT for stage IB grade 3 disease",
-                "relevance_phrase": "VBT vs WPRT within MMRd and NSMP subgroups, stage I-II"
+                "answers_question": "Brachy alone vs pelvic EBRT for IB grade 3",
+                "relevance_phrase": "VBT vs WPRT in stage I-II MMRd and NSMP HIR/HR"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "endometrial cancer molecular radiotherapy",
-                "endometrial cancer vaginal brachytherapy"
+                "endometrial adjuvant brachytherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 34,
-              "fetched_at": "2026-11-19T09:11:31.487Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-09T21:25:22.825Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -578,492 +1273,49 @@
         "open_questions": null
       },
       {
-        "disease_site": "cns",
-        "intro": "Two HyTEC SRS tolerance papers; optic limits hold only without prior RT, and no NTCP model was possible after prior RT.",
+        "disease_site": "prostate",
+        "intro": null,
         "studies": [
           {
-            "name": "HyTEC: SRS dose/volume tolerances of the brain",
-            "tldr": "Brain mets: 1fx V12 (incl. target) 5/10/>15 cc → ~10%/15%/20% symptomatic RN; 3fx V18 <30 cc and V23 <7 cc → <10%.",
+            "name": "Genomic Testing for Therapy Selection in Prostate Cancer (Feng)",
+            "tldr": "Decipher was prognostic beyond clinical factors in RTOG RT plus ADT trials and may show who needs ADT with salvage RT. NRG GU009 and GU006 test this prospectively.",
             "details": [
+              "📊 Pooled RTOG 92-02, 94-13, 99-02 (studies as strata): GC HR for DM 1.24 (1.12 - 1.38) per 0.1 unit, p<0.001",
+              "📊 GC stayed prognostic for DM, biochemical failure and OS after adjustment for baseline clinical variables",
+              "🔍 RTOG 9601: salvage RT + bicalutamide (2 years) vs placebo, 760 patients, median follow up 13 years",
               {
-                "text": "📊 1fx SRS for brain mets: symptomatic RN by V12 (including target volume)",
+                "text": "📐 RTOG 9601 multivariable model: Decipher GC score, HR per 0.1 unit",
                 "table": {
                   "columns": [
-                    "V12 (incl. target), 1fx",
-                    "Approx. symptomatic RN risk"
-                  ],
-                  "rows": [
-                    [
-                      "5 cc",
-                      "~10%"
-                    ],
-                    [
-                      "10 cc",
-                      "~15%"
-                    ],
-                    [
-                      ">15 cc",
-                      "~20%"
-                    ]
-                  ]
-                }
-              },
-              "📊 3fx fSRS for brain mets: normal-brain V18 <30 cc and V23 <7 cc → <10% RN risk",
-              "📊 AVM SRS: modestly lower symptomatic RN than brain mets at equivalent V12",
-              {
-                "text": "📐 Pooled NTCP model parameters (single-fraction equivalent, α/β=2 Gy)",
-                "table": {
-                  "columns": [
-                    "Endpoint / pooled data",
-                    "Metric",
-                    "Vx,50 (95% CI)",
-                    "γ50 (95% CI)",
+                    "Endpoint",
+                    "HR (95% CI)",
                     "p"
                   ],
                   "rows": [
                     [
-                      "Edema or necrosis, 5 studies",
-                      "V12 incl. GTV",
-                      "63.2 (49.2–97.0)",
-                      "0.87 (0.74–1.03)",
+                      "Distant metastases",
+                      "1.17 (1.05 - 1.32)",
+                      "0.006"
+                    ],
+                    [
+                      "PCSM",
+                      "1.39 (1.20 - 1.63)",
                       "<0.001"
                     ],
                     [
-                      "G1–3 edema or necrosis, 3 studies",
-                      "V14",
-                      "45.8 (33.0–106.2)",
-                      "0.88 (0.68–1.11)",
-                      "0.003"
-                    ],
-                    [
-                      "G3 path-confirmed necrosis, 3 studies",
-                      "V14",
-                      "42.6 (33.8–75.5)",
-                      "1.58 (1.17–2.09)",
-                      "<0.001"
+                      "OS",
+                      "1.17 (1.06 - 1.29)",
+                      "0.002"
                     ]
                   ]
                 }
               },
-              "🔍 AAPM HyTEC pooled review: 51 reports, 9,828 pts, 13,913 targets (~7,814 unique pts)",
-              "🔍 NTCP modelling limited to 5 studies with per-target dose, volume and outcome",
-              "🔍 Excluded cohorts made up solely of glioma, meningioma, vestibular schwannoma or brainstem targets",
+              "📊 RTOG 9601: absolute benefit from hormone therapy was smaller in low Decipher groups, including early salvage RT (PSA <0.7 ng/mL)",
+              "💊 SPARTAN (233 nmCRPC pts profiled): high and low Decipher scores both gained from apalutamide, high scores gained more",
+              "⚠️ SPARTAN biopsies came a median of ~ 6 years before randomization",
+              "🔗 PAM50 luminal B prostate cancers had the greatest response to ADT (Zhao, JAMA Oncology 2017)",
               {
-                "text": "🔗 RTOG 90-05 (recurrent, previously irradiated mets + gliomas): crude G≥3 neurotoxicity by diameter",
-                "table": {
-                  "columns": [
-                    "Max diameter",
-                    "Peripheral dose",
-                    "Crude G≥3 neurotoxicity"
-                  ],
-                  "rows": [
-                    [
-                      "≤2.0 cm",
-                      "24 Gy",
-                      "10%"
-                    ],
-                    [
-                      "2.1–3.0 cm",
-                      "18 Gy",
-                      "20%"
-                    ],
-                    [
-                      "3.1–4.0 cm",
-                      "15 Gy",
-                      "14%"
-                    ]
-                  ]
-                }
-              },
-              "🔗 Cleveland Clinic (896 pts, 3,034 mets ≤2 cm): >1 cm → 2.1-fold necrosis, 4.8-fold symptomatic necrosis",
-              "⚠️ Crude, not actuarial, risks; median RN onset roughly a year after SRS/fSRS",
-              "⚠️ RN vs progression: imaging sensitivity ~60–80%; most diagnoses imaging-only"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1016/j.ijrobp.2020.08.013",
-            "tweet_ids": [
-              1000000280
-            ],
-            "slug": "hytec-brain-srs",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Pooled retrospective crude rates; heterogeneous endpoints and volume definitions (tissue vs brain Vx); RN rarely path-confirmed. Models partly descriptive, not validated predictors.",
-              "audience": "Brain mets or AVM treated with 1-5 fraction SRS/fSRS"
-            },
-            "significance": "The thresholds use V12 including target, and definitions diverge: for a 2.5 cm target, brain V12 7.4 cc vs tissue V12 15.6 cc in the authors' example. A brain-minus-GTV readout run against these numbers understates exposure, and on the steep part of the curve about 1 cc of volume uncertainty moves risk by about 5%.",
-            "monday_clinic": "In a brain met whose single-fraction plan carries a V12 including target of 10 cc or more, this pooled data puts symptomatic RN at roughly 15% to 20% and supports fractionated SRS as the lower-risk option; it does not extend to brainstem targets or glioma.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "AAPM HyTEC working group pooled review of PubMed reports 1995-2016 plus one 2018 study: **51 reports**, 9,828 pts and 13,913 targets, ~7,814 unique pts after overlap. NTCP models were fit only to the **5 studies** reporting per-target dose, volume and outcome."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Mostly AVM (an estimated 3,848 pts with 3,858 AVMs) and brain mets (3,966 pts with 7,903 mets). Cohorts made up **solely** of glioma, meningioma (edema), vestibular schwannoma or brainstem targets were excluded. 10 studies included SRS to a resection cavity."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Single-fraction SRS and 2-5 fraction fSRS (GK and CK in the modelled series). Multi-fraction doses converted to single-fraction equivalent with LQ, **α/β=2 Gy**."
-              },
-              {
-                "label": "Endpoints",
-                "body": "Heterogeneous: any RN, symptomatic RN, edema, neurologic complications, and **G3 pathologically confirmed necrosis**. Crude rather than actuarial risks used throughout."
-              },
-              {
-                "label": "Results",
-                "body": "fSRS **appears to reduce RN risk for larger treatment volumes** relative to SRS. AVM ran modestly lower than brain mets at equivalent V12."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Single-institution series (Flickinger, Korytko, Blonigen, Minniti, Sneed) each tied V10-V12 to necrosis; this pools them and adds fSRS models. RTOG 90-05 set dose by lesion diameter, which HyTEC replaces with **normal-tissue dose-volume**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents brain mets or AVM treated with 1-5 fraction SRS/fSRS, with V12 read as including the target. Does not represent brainstem targets, glioma, meningioma or vestibular schwannoma."
-              },
-              {
-                "label": "Limitations",
-                "body": "Bin medians were estimated from bin midpoints, and V10/V14 were converted to V12. Korytko's risks ran **substantially higher** than other series and were modelled separately. Vx was per lesion in some series and per patient in others."
-              },
-              {
-                "label": "Discussion",
-                "body": "Risk rises continuously with dose-volume rather than at a single threshold, so the volume definition on the planning readout matters as much as the number. Standardized dosimetric and toxicity reporting is the stated prerequisite for refining these models."
-              }
-            ],
-            "interpretation": "The practical value of this report is that it turns a set of loosely compatible single-institution series into a dose-volume vocabulary a planner can use. The abstract's single-fraction anchors (V12 including target of 5, 10 and >15 cc mapping to roughly 10%, 15% and 20% symptomatic radionecrosis) are what most clinics will carry away. They sit comfortably beside the Flickinger and Korytko work that first tied V10 to V12 exposure to necrosis, and they finish moving the field away from the RTOG 90-05 habit of setting dose by lesion diameter. What the report adds over those series is the multi-fraction side: 3-fraction normal-brain constraints of V18 <30 cc and V23 <7 cc, and the authors' conclusion that fractionation appears to lower risk once treatment volumes get large.\n\nConfidence should be tempered by how the data were assembled. Risks are crude, not actuarial, in a population where median time to necrosis is roughly a year and many pts with brain mets do not live through that window. Crude rates in a short-survival cohort will understate the risk carried by a long survivor, and long survivors are exactly the pts in whom necrosis costs the most. Bin medians were estimated from midpoints, V10 and V14 were converted to V12, and the endpoint ranged from any imaging change to pathologically confirmed G3 necrosis. The authors call several fitted curves descriptive rather than predictive. The largest outlier, Korytko, ran substantially higher than the other series and had to be modelled separately, which suggests that in places the spread between studies is as large as the dose-volume effect being estimated.\n\nThe diagnostic problem cuts both ways. Imaging sensitivity for separating necrosis from progression sits on the order of 60-80%, and few series had pathology. Some events counted as necrosis are tumor, and some progression calls are necrosis. This report cannot tell you which direction the net bias runs, and that uncertainty widens as immunotherapy changes the imaging appearance of both.\n\nThe volume definition is the quieter trap. Series reported tissue, normal-tissue or brain Vx, and some counted per lesion while others counted per patient. A clinic that applies the single-fraction thresholds to a brain-minus-GTV metric, or to a per-lesion volume in a multi-met plan, is applying a constraint to a quantity the model was not fit on.\n\nWhat this leaves open: whether the curves hold for resection-cavity SRS, which only a minority of series addressed; whether concurrent immunotherapy shifts risk at a given V12; and how far the fSRS models generalize, since the pooled multi-fraction modelling rests largely on the Inoue and Peng series. The report is best read as a calibration of current practice rather than new evidence that should move it, and as an argument that dose-volume and toxicity reporting has to be standardized before the next pooled analysis can do better.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "The thresholds use V12 including target, and for a 2.5 cm target brain V12 7.4 cc vs tissue V12 15.6 cc in the authors' example. A brain-minus-GTV readout understates exposure, and on the steep part of the curve about 1 cc of volume uncertainty moves risk by about 5%."
-            },
-            "open_questions": [
-              "Do V12 thresholds hold for resection-cavity SRS?",
-              "Does concurrent immunotherapy shift RN risk at a given V12?",
-              "Validated 5-fraction fSRS constraints for large brain mets"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": null,
-            "methodology": "meta-analysis",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT04114981",
-                "brief_title": "Single Fraction Stereotactic Radiosurgery or Three to Five Fraction Stereotactic Radiosurgery in Treating Patients With Brain Metastasis That Has Been Removed by Surgery",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 242,
-                "primary_completion_date": "2025-12",
-                "brief_summary": "This phase III trial studies how well single fraction stereotactic radiosurgery works compared with fractionated stereotactic radiosurgery in treating patients with cancer that has spread to the brain from other parts of the body (brain metastases) and has been removed by surgery (resected). Single fraction stereotactic radiosurgery is a specialized radiation therapy that delivers a single, high dose of radiation directly to the tumor and may cause less damage to normal tissue. Fractionated…",
-                "conditions": [
-                  "Metastatic Malignant Neoplasm in the Brain"
-                ],
-                "interventions": [
-                  {
-                    "name": "Single Fraction Stereotactic Radiosurgery",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Fractionated Stereotactic Radiosurgery",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Quality-of-Life Assessment",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Questionnaire Administration",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\nPRE-REGISTRATION:\n\n* Pathology from the resected brain metastasis must be consistent with a non-central nervous system primary site. Patients with or without active disease outside the nervous system are eligible (including patients with unknown primaries), as long as the…",
-                "answers_question": "Do V12 thresholds hold for resection-cavity SRS?",
-                "relevance_phrase": "phase 3 1fx SRS vs fSRS to resected cavity"
-              },
-              {
-                "nct": "NCT05703269",
-                "brief_title": "Comparing Single vs Multiple Dose Radiation for Cancer Patients With Brain Metastasis and Receiving Immunotherapy",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 58,
-                "primary_completion_date": "2028-03",
-                "brief_summary": "This study is designed to see if we can lower the chance of side effects from radiation in patients with breast, kidney, small cell lung cancer, non-small cell lung cancer or melanoma that has spread to the brain and who are also being treated with immunotherapy, specifically immune checkpoint inhibitor (ICI) therapy. This study will compare the usual care treatment of single fraction stereotactic radiosurgery (SSRS) given on one day versus fractionated stereotactic radiosurgery (FSRS), which…",
-                "conditions": [
-                  "NSCLC",
-                  "Renal Cell Carcinoma",
-                  "Breast Carcinoma",
-                  "Melanoma",
-                  "Brain Metastases, Adult",
-                  "Non-small Cell Lung Cancer",
-                  "SCLC",
-                  "Small-cell Lung Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "single fraction stereotactic radiosurgery (SSRS)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "fractionated stereotactic radiosurgery (FSRS)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* At least one intact brain metastasis or resection cavity ≥ 2 cm in diameter or ≥ 4 cc volume.\n\n  * Patients at initial diagnosis of brain metastases and patients with known brain metastasis treated with systemic therapy alone are eligible.\n  * Patients who have previously…",
-                "answers_question": "Does concurrent immunotherapy shift RN risk at a given V12?",
-                "relevance_phrase": "SSRS vs FSRS in pts on ICI; side-effect reduction aim"
-              },
-              {
-                "nct": "NCT05346367",
-                "brief_title": "Improving Therapeutic Ratio With Hypo Fractionated Stereotactic Radiotherapy for Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 130,
-                "primary_completion_date": "2027-03",
-                "brief_summary": "Randomized phase II trial. The study aims to investigate a different and potentially safer radio therapeutic treatment method for brain metastases. The current standard of stereotactic radiotherapy (SRT) in one or three fractions is compared to fractionated stereotactic radiotherapy (fSRT) in five fractions.",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "SRT",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "fSRT",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18 years\n* At least one brain metastasis of large cell cancer suitable for SRT\n* Karnofsky Performance Status ≥ 70\n* Ability to provide written informed consent\n* New brain metastases during follow-up after surgery allowed (when outside of resection cavity area)\n* New…",
-                "answers_question": "Validated 5-fraction fSRS constraints for large brain mets",
-                "relevance_phrase": "rand phase II 1 or 3fx SRT vs 5fx fSRT, safety aim"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "radiosurgery resection cavity brain metastases",
-                "radiosurgery immunotherapy radiation necrosis",
-                "fractionated stereotactic radiosurgery brain metastases"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 26,
-              "fetched_at": "2026-11-19T09:11:44.858Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 280
-              }
-            ],
-            "meeting": null
-          },
-          {
-            "name": "HyTEC: SRS dose tolerances of the optic pathways",
-            "tldr": "<1% RION at optic apparatus max point dose 10 Gy/1 fx, 20 Gy/3 fx, 25 Gy/5 fx in pts without prior RT; 34 studies, 1,578 pts.",
-            "details": [
-              "📊 <1% RION at max point dose 10 Gy/1 fx, 20 Gy/3 fx, 25 Gy/5 fx (no prior RT)",
-              {
-                "text": "📊 Calculated NTCP tolerance doses, optic apparatus max point dose, no prior RT (Table 3)",
-                "table": {
-                  "columns": [
-                    "Model · NTCP risk",
-                    "EQD2 α/β 1.6 (Gy)",
-                    "1 fx SRS (Gy)",
-                    "3 fx fSRS (Gy)",
-                    "5 fx fSRS (Gy)"
-                  ],
-                  "rows": [
-                    [
-                      "All studies · 1%",
-                      "46.0",
-                      "12.1",
-                      "20.0",
-                      "25.1"
-                    ],
-                    [
-                      "All studies · 2%",
-                      "59.1",
-                      "13.8",
-                      "23.0",
-                      "28.9"
-                    ],
-                    [
-                      "All studies · 5%",
-                      "79.0",
-                      "16.1",
-                      "26.9",
-                      "33.9"
-                    ],
-                    [
-                      "Single-fraction SRS only · 1%",
-                      "32.2",
-                      "10.0",
-                      "n/a",
-                      "n/a"
-                    ],
-                    [
-                      "Single-fraction SRS only · 2%",
-                      "39.2",
-                      "11.1",
-                      "n/a",
-                      "n/a"
-                    ],
-                    [
-                      "Single-fraction SRS only · 5%",
-                      "60.7",
-                      "14.0",
-                      "n/a",
-                      "n/a"
-                    ]
-                  ]
-                }
-              },
-              "🔍 Pooled analysis of published reports: 34 studies, 1,578 pts, PubMed 1990 to Jun 2015 (AAPM WGSBRT)",
-              {
-                "text": "📊 Crude RION rates by era and prior RT",
-                "subdetails": [
-                  "1997+ studies, no prior RT: <1% (9 of 1224)",
-                  "1997+ SRS 9 of 959 vs fSRS 1 of 265, p=0.7",
-                  "1997+ studies, prior RT: 11% (7 of 61), p<0.00001 vs no prior RT",
-                  "Pre-1997 studies, no prior RT: 8.5%; 3.6% excluding the VEP-endpoint study (p=0.002 vs 1997+)"
-                ]
-              },
-              "📐 KM stratified at 12 Gy single-fraction (EQD2 45.3 Gy, α/β 1.6): lower RION risk below 12 Gy",
-              "🔗 vs QUANTEC: RION negligible below 8 Gy single-fraction max dose, rising to 10% at 12-15 Gy",
-              "⚠️ Non-event doses mostly reported only as medians or quartiles; likelihood fit may overweight events",
-              "⚠️ RION definitions varied; Leber's VEP-inclusive endpoint gave 23% at median max dose ~15 Gy",
-              "⚠️ No NTCP model possible after prior RT: too few pts, events, and details"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1016/j.ijrobp.2018.01.053",
-            "tweet_ids": [
-              1000000281
-            ],
-            "slug": "hytec-optic-pathways-srs",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Aggregate published-report data; non-event doses mostly medians, RION definitions heterogeneous, and multi-fraction limits depend on α/β 1.6 conversion from sparse fSRS events.",
-              "audience": "Peri-optic skull base tumors, 1-5 fx SRS/fSRS, no prior RT"
-            },
-            "significance": "The single-fraction-only fit is the conservative read: 1% RION at 10.0 Gy and 5% at 14.0 Gy max point dose, against 12.1 Gy for 1% once fSRS series are pooled in. The 3- and 5-fraction limits (20 and 25 Gy) rest on 265 fSRS pts with 1 event, converted at α/β 1.6, so they gate peri-optic fSRS planning less firmly than the single-fraction number.",
-            "monday_clinic": "In peri-optic pituitary adenoma, cavernous sinus meningioma or craniopharyngioma without prior RT, this supports SRS or 2-5 fx fSRS within the HyTEC point-dose limits at <1% RION risk; it does not extend to re-irradiation, where crude RION was 11% and no NTCP model could be fit.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Pooled analysis of published reports (PubMed 1990 to Jun 2015) from the AAPM Working Group on Stereotactic Body Radiotherapy: **34 studies, 1,578 pts**. Max dose known for every RION event, but non-event doses mostly available only as medians or quartiles. **Probit NTCP model** fit to 1997+ studies, no prior RT."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Pituitary adenoma, cavernous sinus meningioma, craniopharyngioma and malignant skull base tumors after SRS or 2-5 fx fSRS. Excluded optic nerve sheath tumors, optic gliomas, ocular/uveal melanoma, and studies not separating tumor progression from RION. **Prior resection 76%**, **prior RT 6%**."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Dose metric is **optic apparatus maximum point dose**, generally a small volume (<0.035 cc per TG101). Multi-fraction doses converted at **α/β 1.6 Gy**. LINAC, Gamma Knife and CyberKnife series; delivery system showed no effect on RION."
-              },
-              {
-                "label": "Endpoints",
-                "body": "RION scored as loss of visual acuity, visual field change and/or blindness, using varied scales (LENT SOMA, CTCAE v3, CTCAE v4) or unspecified symptom reporting."
-              },
-              {
-                "label": "Results",
-                "body": "In 1997+ studies without prior RT, crude RION **<1% (9 of 1224)**, with SRS 9 of 959 vs fSRS 1 of 265 (p=0.7). Prior RT: **11% (7 of 61)**, p<0.00001. Prior resection did not correlate with RION (p=0.66)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "QUANTEC found RION negligible below **8 Gy** single-fraction max dose, rising to 10% at 12-15 Gy. HyTEC puts 1% risk at **10.0 Gy** (single-fraction model) or **12.1 Gy** (all studies), modestly more permissive. Mayo's >300-pt no-prior-RT experience had 1 RION event, at 12.8 Gy."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents pts with peri-optic skull base tumors and no prior RT receiving 1-5 fx SRS or fSRS. Does not represent re-irradiation, primary optic nerve or orbital tumors, or stereotactic RT beyond 5 fractions."
-              },
-              {
-                "label": "Limitations",
-                "body": "The 1997 era split was chosen after inspecting the data to isolate early high-toxicity studies. Planning-system dose calculations may differ by ~10%, optic apparatus contouring varies, and subjective symptom capture likely undercounts RION. Dose-volume data were too sparse to model."
-              },
-              {
-                "label": "Discussion",
-                "body": "Supports a single-fraction point limit near **10 Gy** rather than a strict 8 Gy cap when target coverage is at stake. The multi-fraction limits are less certain, and volume dependence is open: a Mayo series of 133 pts with no RION had median volumes above 10 and 12 Gy of 1.6 and 0.1 mm3."
-              }
-            ],
-            "interpretation": "The practical question this paper answers is how far a radiosurgeon has to hold the optic apparatus away from a peri-optic target. The long-standing reference was QUANTEC: negligible risk under 8 Gy in a single fraction, climbing to 10% in the 12-15 Gy range, and several institutions adopted 8 Gy as their working cap. HyTEC's pooled estimate is more permissive, placing 1% RION at 10.0 Gy when the model uses single-fraction data alone and at 12.1 Gy when hypofractionated series are folded in. For a meningioma lying against the chiasm, the difference between an 8 Gy and a 10 Gy point limit can decide whether the target is covered or a sliver is deliberately underdosed, so the direction of the revision matters more than its size.\n\nHow much confidence to place in these numbers depends on which number. The single-fraction estimate draws on most of the data and involves no dose conversion; the Mayo experience of more than 300 pts without prior RT, with one event at 12.8 Gy, is consistent with it. The 3- and 5-fraction limits are weaker. They come from 265 fSRS pts with 1 event, and they are reached through an α/β of 1.6 Gy, so a reader skeptical of the LQ model in the stereotactic range should treat 20 Gy in 3 fractions and 25 Gy in 5 as extrapolations rather than observations. That the all-studies fit is more permissive than the single-fraction fit suggests the converted multi-fraction data move the curve, and the conservative fit is the one with less modelling between dose and event.\n\nThe method carries a structural bias the authors name themselves. Every RION event arrives with its own maximum dose, but most pts without an event appear only as a cohort median or quartile. A likelihood fit cannot see that some non-event pts sat near the event doses, so it overweights the events and returns a conservative curve; the inverse-variance alternative trades that bias for lost dose resolution. Add heterogeneous endpoints (one series using visual evoked potentials reported 23%), inconsistent contouring of a structure a few millimetres across, planning-system dose differences of perhaps 10%, and largely subjective symptom capture likely to miss events, and the curves are best read as an envelope rather than a dose-response measured in any single cohort.\n\nThe era split does more work than it first appears to. Pre-1997 studies had a crude RION rate of 8.5% without prior RT, against under 1% in later series, and the boundary was drawn after looking at the data to separate the early high-toxicity reports. The modern-era model is the relevant one for current practice, but it also inherits whatever selection put the early studies on the wrong side of that line. Delivery platform made no difference, which supports carrying the limits across Gamma Knife, CyberKnife and LINAC practice.\n\nWhat the paper leaves untouched is the patient who most needs a number. Prior RT carried an 11% crude rate (7 of 61) against under 1% without it, and the data were too thin to fit any model. Volume effects are also unresolved: the Mayo parasellar series found very small volumes above 10 and 12 Gy (1.6 and 0.1 mm3) on sides that never developed RION, hinting that a small hot spot may be tolerable, but nothing here quantifies that. For re-irradiation and for dose-volume constraints, this analysis is a starting point, not an answer.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "The single-fraction-only fit is the conservative read: 1% RION at 10.0 Gy and 5% at 14.0 Gy max point dose, against 12.1 Gy once fSRS series are pooled in. The 20 and 25 Gy multi-fraction limits rest on 265 fSRS pts with 1 event, converted at α/β 1.6."
-            },
-            "open_questions": [
-              "Safe optic apparatus dose after prior RT",
-              "Volume-based optic constraints vs max point dose",
-              "Validity of α/β 1.6 conversion for fSRS limits"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": null,
-            "methodology": "meta-analysis",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": null,
-            "related_trials_provenance": {
-              "queries_fired": [
-                "reirradiation skull base stereotactic",
-                "optic neuropathy radiosurgery",
-                "hypofractionated radiosurgery meningioma"
-              ],
-              "queries_failed": [
-                {
-                  "term": "reirradiation skull base stereotactic",
-                  "reason": "empty"
-                },
-                {
-                  "term": "optic neuropathy radiosurgery",
-                  "reason": "empty"
-                }
-              ],
-              "candidates_returned": 2,
-              "fetched_at": "2026-11-19T09:11:57.933Z",
-              "rerank_outcome": "abstained"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 281
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
-        "disease_site": "prostate",
-        "intro": "Talk, not a readout: classifier prognostic data are strong, but predictive value for ADT with RT awaits GU009 and GU006.",
-        "studies": [
-          {
-            "name": "Genomic testing for therapy selection in prostate cancer (Feng)",
-            "tldr": "Decipher and PAM50 subtyping may select who needs ADT with salvage RT or gains more from apalutamide; prospective NRG trials now test this.",
-            "details": [
-              "🔍 Framework: genomic classifiers flag poor-prognosis disease and are now built into phase III trials, newly diagnosed and recurrent",
-              {
-                "text": "📊 Pooled RTOG 92-02 / 94-13 / 99-02 (RT ± ADT): GC score independently prognostic",
-                "subdetails": [
-                  "DM HR 1.24 (1.12 - 1.38) per 0.1 unit GC, p<0.001",
-                  "Independent for DM, BF and OS when baseline clinical variables were accounted for"
-                ]
-              },
-              "🔍 PREDICT-RT (NRG GU009): previously untreated high-risk (NCCN), Primary Endpoint: MFS, sample size 2478",
-              {
-                "text": "🔍 PREDICT-RT randomizes ADT intensity within Decipher strata",
+                "text": "🔍 NRG GU009 (PREDICT-RT): previously untreated high-risk prostate cancer by NCCN criteria, Primary Endpoint MFS, 2478 patients",
                 "table": {
                   "columns": [
                     "Decipher score",
@@ -1072,69 +1324,20 @@
                   ],
                   "rows": [
                     [
-                      "Low or Intermed",
+                      "Low or intermed (de-intensify)",
                       "RT + intermed term ADT",
                       "RT + LTADT"
                     ],
                     [
-                      "High",
+                      "High (intensify)",
                       "RT + LTADT",
                       "RT + LTADT + abi/apalutamide"
                     ]
                   ]
                 }
               },
-              "🔗 RTOG 9601 parent: salvage RT + bicalutamide (2 years) vs placebo, n=760, median f/u 13 years, OS HR 0.77, p=0.04",
-              {
-                "text": "📊 RTOG 9601 Decipher MVA (JAMA Oncology 2021): GC and treatment effect by endpoint",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "GC per 0.1 unit HR (95% CI)",
-                    "p",
-                    "Treatment vs placebo HR (95% CI)",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "DM",
-                      "1.17 (1.05 - 1.32)",
-                      "0.006",
-                      "0.62 (0.39 - 0.97)",
-                      "0.037"
-                    ],
-                    [
-                      "PCSM",
-                      "1.39 (1.20 - 1.63)",
-                      "<0.001",
-                      "0.53 (0.30 - 0.92)",
-                      "0.024"
-                    ],
-                    [
-                      "OS",
-                      "1.17 (1.06 - 1.29)",
-                      "0.002",
-                      "0.82 (0.57 - 1.19)",
-                      "0.293"
-                    ]
-                  ]
-                }
-              },
-              "📊 Low Decipher risk groups: smaller absolute benefit from hormone therapy with salvage RT; per-group 12-year values not in source text",
-              "📊 SPARTAN nmCRPC: 233 pts with archived samples profiled; high and low Decipher both benefited from apalutamide, high benefited more",
-              "⚠️ SPARTAN biopsy preceded randomization by median ~ 6 years",
-              "🔗 PAM50 Luminal B prostate cancers showed the greatest ADT response in matched cohorts (Zhao, JAMA Oncology 2017)",
-              {
-                "text": "🔍 NRG GU006: tests Luminal B as a predictive marker for apalutamide with salvage RT",
-                "subdetails": [
-                  "Post-RP PSA ≥0.1 and ≤1.0 ng/mL plus ≥1 risk feature",
-                  "Risk features: Gleason 4+3 or greater, persistent PSA after RP, pT3",
-                  "Stratified Luminal B vs non-Luminal B",
-                  "Salvage RT + 6 months placebo vs salvage RT + 6 months apalutamide",
-                  "Accrued faster than expected"
-                ]
-              },
-              "⚠️ Slides show prognostic HRs; no biomarker-by-treatment interaction test for ADT benefit in source text"
+              "🔍 NRG GU006: PSA ≥0.1 and ≤1.0 ng/mL post-RP, stratified by luminal B, salvage RT + 6 months placebo vs apalutamide",
+              "⚠️ RT dose, fractionation and fields are not on the slides for any trial cited"
             ],
             "figures": [],
             "nct": null,
@@ -1143,36 +1346,38 @@
               1000000277
             ],
             "slug": "feng-genomic-testing-prostate-talk",
-            "significance": "Two RT decisions are in play: ADT duration with definitive RT, where PREDICT-RT tests intermediate-term ADT for low or intermediate Decipher, and whether to add ADT to salvage RT, where RTOG 9601 suggests smaller absolute benefit at low Decipher. Neither is settled until those trials and NRG GU006 read out.",
-            "monday_clinic": "In post-RP PSA recurrence going to salvage RT, a low Decipher score is evidence context for a smaller absolute hormone-therapy gain; it does not yet support shortening ADT with definitive RT for NCCN high-risk disease, which PREDICT-RT is testing.",
+            "significance": "In RTOG 9601, the absolute gain from 2 years of bicalutamide with salvage RT was smaller in low Decipher groups. This held for early salvage RT at PSA <0.7 ng/mL. The 12-year rates by Decipher group are in figures not captured in the source text.",
+            "monday_clinic": "This supports Decipher as prognostic context when discussing ADT with RT. It does not show that shorter ADT is safe for low scores. NRG GU009 tests that.",
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": null,
             "analysis_sections": [
               {
+                "label": "Radiotherapy",
+                "body": "The slides give no RT dose or fields for any cohort. **PREDICT-RT** stratifies by boost type and pelvic treatment."
+              },
+              {
                 "label": "Applies to",
-                "body": "Represents high-risk localized and **post-RP PSA-recurrent** prostate cancer treated with RT ± ADT, plus **nmCRPC** for apalutamide. Does not represent mHSPC, for which no biomarker results are shown on the slides."
+                "body": "Applies to high-risk prostate cancer on RT plus ADT and PSA recurrence after RP. Does not apply to chemo or ARSI choices for mets, which are still being profiled."
               },
               {
-                "label": "vs leading data",
-                "body": "The prognostic layer rests on archived tissue from **RTOG 92-02, 94-13, 99-02 and 9601**, and the nmCRPC layer on **SPARTAN**. CHAARTED, TITAN, STAMPEDE, ENZAMET and ENZARAD are listed as profiled trials, with no results on the slides."
-              },
-              {
-                "label": "Discussion",
-                "body": "The case for Decipher as a **prognostic** tool within NCCN risk groups is strong; the case for it as a **predictive** tool for ADT is still the hypothesis that **PREDICT-RT** and **NRG GU006** are built to test."
+                "label": "Limitations",
+                "body": "Most data come from **archived tissue** profiled after the trials ended. The PAM50 luminal B data compared pts matched by clinical and pathologic features, not randomised groups."
               }
             ],
-            "interpretation": "The talk's core move is to treat a prognostic classifier as a candidate treatment-selection tool, and the evidence shown supports the first role far better than the second. The pooled RTOG 92-02, 94-13 and 99-02 analysis and the RTOG 9601 analysis both show GC score carrying information beyond clinical variables for distant metastasis. That is the strongest layer of the argument: it comes from archived tissue of randomized trials with long follow-up, which is about as good as retrospective biomarker work gets in prostate cancer.\n\nThe step from prognosis to prediction is where a radiation oncologist should slow down. The 9601 slides frame the result as a smaller absolute benefit from hormone therapy in low Decipher groups. Any prognostic marker produces that pattern: when baseline risk is lower, the same relative effect yields a smaller absolute gain. It is a fair basis for a shared decision about omitting hormone therapy in a low-risk salvage pt, but it is not evidence that the relative effect differs by genomic risk, and the slides as captured show no interaction test. The SPARTAN analysis has the same shape: both high and low Decipher pts benefited from apalutamide, high more. In nmCRPC that ranks expected benefit; it does not identify a group to spare.\n\nTransferability is the next question. The 9601 hormone arm was bicalutamide, not GnRH-based ADT, and the definitive-RT cohorts predate modern imaging. A low Decipher score in a pt staged with PSMA PET may not mean the same thing as one in a conventionally staged cohort, and the talk does not address that shift.\n\nThe prospective trials are the honest answer to these gaps, and the talk presents them that way. PREDICT-RT randomizes within Decipher strata in both directions, de-intensifying to intermediate-term ADT for low or intermediate scores and adding abi/apalutamide to long-term ADT for high scores, with MFS as the primary endpoint. That design tests whether the classifier can safely move the ADT duration decision with definitive RT, the RT-adjacent decision with the most toxicity at stake. NRG GU006 is more ambitious: it stratifies on a candidate predictive marker, PAM50 Luminal B, carried over from breast cancer logic, with salvage RT plus 6 months of apalutamide or placebo.\n\nUntil those trials read out, Decipher refines risk estimates within NCCN groups and informs absolute-benefit conversations, while ADT de-intensification for high-risk definitive RT stays untested. The fast GU006 accrual shows strong demand from pts and physicians for a test that lets pts skip hormones, which is exactly why the bar for calling a marker predictive should stay high.",
+            "interpretation": "The talk makes two claims that need to be kept apart. The first is that Decipher is prognostic. It predicted distant metastases after adjustment for clinical factors in pooled RTOG RT plus ADT trials and in RTOG 9601. That claim has good support. The tissue came from randomised trials, and RTOG 9601 had a median follow-up of 13 years. The second claim is that Decipher is predictive, meaning it shows who gains from adding hormone therapy. The slides give weaker support for that claim.\n\nIn RTOG 9601, the absolute gain from bicalutamide was smaller in low Decipher groups. A smaller absolute gain is expected whenever baseline risk is lower, even if the relative effect is the same in every group. So this finding is consistent with a prognostic marker and does not by itself prove a predictive one. The slides show no test of score by treatment interaction. The SPARTAN result has the same shape. Pts with high and low scores both gained from apalutamide, and pts with high scores gained more.\n\nFor a radiation oncologist, the practical questions are ADT duration with primary RT and whether ADT can be left out with salvage RT. The slides support Decipher as risk context in that discussion. They do not show that a low score makes it safe to shorten or omit ADT. PREDICT-RT is designed to answer the duration question in high-risk pts treated with primary RT. Pts with low or intermediate scores are randomised to intermediate-term or long-term ADT. Pts with high scores get long-term ADT, with or without abiraterone or apalutamide. Its primary endpoint is MFS, so a survival answer may take longer.\n\nNRG GU006 tests a different idea. It borrows the PAM50 subtype approach from breast cancer and asks whether luminal B tumours gain more from apalutamide with salvage RT. Because it stratifies by subtype and randomises the drug against placebo, it can test a predictive claim directly. The retrospective data cannot do that. The speaker reports that the trial accrued faster than expected, and links this to pts not wanting ADT.\n\nTwo things could weaken the framework. If the shorter ADT arm in PREDICT-RT has more metastases, low-score pts still need long ADT and the de-intensification idea fails. Also, each archived cohort is a subset of its parent trial. The slides do not show how profiled pts compare with those who were not profiled. Finally, RT technique is absent from every slide. It is not known how modern dose or nodal coverage changes the risk each score predicts.",
             "relevant_specialties": [
               "radonc",
               "medonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Decipher could move two RT-adjacent calls: ADT duration with definitive RT (PREDICT-RT tests intermediate-term ADT for low or intermediate scores) and adding ADT to salvage RT (RTOG 9601, NRG GU006). Current data support risk refinement, not ADT de-intensification.",
-              "medonc": "In SPARTAN, high-Decipher nmCRPC pts gained more from apalutamide, but low-Decipher pts benefited too, so the score ranks benefit rather than excluding anyone. PREDICT-RT tests adding abi/apalutamide to long-term ADT in high-Decipher pts."
+              "radonc": "In RTOG 9601, the absolute gain from bicalutamide with salvage RT was smaller in low Decipher groups, including early salvage RT at PSA <0.7 ng/mL. PREDICT-RT stratifies by boost type and pelvic treatment, so its answer on ADT duration will apply across RT techniques.",
+              "medonc": "In SPARTAN, 233 Decipher-profiled nmCRPC pts gained from apalutamide at both high and low scores, and more at high scores. The slides give no HR by score group. NRG GU006 tests apalutamide by luminal B subtype with salvage RT."
             },
             "open_questions": [
-              "Does low Decipher safely de-intensify ADT with definitive RT?",
-              "Does Luminal B subtype predict apalutamide benefit with salvage RT?",
-              "How do genomic classifiers perform in PSMA PET-staged pts?"
+              "Is shorter ADT safe with RT for low Decipher high-risk pts?",
+              "Does luminal B subtype predict apalutamide benefit with salvage RT?",
+              "Is Decipher predictive of ADT benefit or only prognostic?"
             ],
             "consort": null,
             "modality": null,
@@ -1183,114 +1388,24 @@
               "RTOG 92-02",
               "RTOG 94-13",
               "RTOG 99-02",
+              "RTOG 9601",
               "PREDICT-RT",
               "NRG GU009",
-              "NRG/RTOG 9601",
-              "SPARTAN",
-              "NRG GU006"
+              "NRG GU006",
+              "SPARTAN"
             ],
             "presentation": {
               "speaker": "Felix Feng",
-              "summary": "The speaker argued that genomic classifiers, mainly Decipher, carry prognostic information beyond clinical variables across RTOG definitive-RT and salvage-RT trials and in SPARTAN, and that this should shape ADT and ARSI decisions. In RTOG 9601, low Decipher scores tracked with a smaller absolute benefit from hormone therapy with salvage RT. The framework then moves to predictive markers: PAM50 Luminal B subtype, borrowed from breast cancer, showed the greatest ADT response. The talk closed on prospective validation, with PREDICT-RT randomizing ADT intensity by Decipher score and NRG GU006 testing apalutamide with salvage RT stratified by Luminal B status.",
+              "summary": "The speaker argued that genomic classifiers add prognostic information beyond clinical variables and could guide ADT use in prostate cancer. Decipher predicted distant metastases in pooled RTOG RT plus ADT trials and in RTOG 9601 salvage RT. In RTOG 9601, the absolute gain from hormone therapy was smaller in low Decipher groups. The speaker proposed using Decipher to intensify or de-intensify ADT with RT in NRG GU009, and the PAM50 luminal B subtype to test apalutamide with salvage RT in NRG GU006. The case is based on profiling archived tissue from randomised trials.",
               "critique": [
-                "Smaller absolute ADT benefit in low-Decipher pts is what any prognostic marker produces at lower baseline risk; the slides show no treatment-by-biomarker interaction, so predictive value for ADT is not shown.",
-                "In SPARTAN, high and low Decipher pts both benefited from apalutamide, so the 233-pt analysis ranks expected benefit rather than identifying anyone to spare.",
-                "The RTOG 9601 hormone arm was bicalutamide, not GnRH-based ADT, so carrying the Decipher-guided ADT decision to modern salvage regimens is an assumption.",
-                "All validation cohorts were conventionally staged archived tissue; the talk does not address how genomic risk groups behave once PSMA PET restages pts."
+                "A smaller absolute ADT benefit in low Decipher groups is what a purely prognostic marker would also show. The slides give no treatment-by-score interaction test, so a predictive role is not shown.",
+                "The SPARTAN analysis profiled 233 of 1207 pts with archived samples. The slides do not show how the profiled pts compare with the rest, and they give no per-group HR for the larger gain at high scores.",
+                "De-intensifying ADT for low or intermediate Decipher scores is still untested. PREDICT-RT uses MFS as its primary endpoint, so an OS answer may not come from it.",
+                "The slides give no RT dose, fields or nodal coverage for the cohorts. It is not known whether the scores keep their prognostic value with modern RT technique."
               ]
             },
             "significance_perspective": "Radiation oncology",
             "related_trials": [
-              {
-                "nct": "NCT05050084",
-                "brief_title": "Two Studies for Patients With Unfavorable Intermediate Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a Higher Gene Risk Score, The Guidance Trial",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 2050,
-                "primary_completion_date": "2026-11",
-                "brief_summary": "This phase III trial uses the Decipher risk score to guide therapy selection. Decipher score is based on the activity of 22 genes in prostate tumor and may predict how likely it is for recurrent prostate cancer to spread (metastasize) to other parts of the body. Decipher score in this study is used for patient selection and the two variations of treatment to be studied: intensification for higher Decipher score or de-intensification for low Decipher score. Patients with higher Decipher risk…",
-                "conditions": [
-                  "Prostate Adenocarcinoma"
-                ],
-                "interventions": [
-                  {
-                    "name": "Bicalutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Buserelin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Darolutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Degarelix",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Flutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Goserelin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Histrelin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Leuprolide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Relugolix",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Triptorelin",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) proven diagnosis of adenocarcinoma of the prostate within 270 days prior to registration\n* Unfavorable intermediate risk prostate cancer, defined as having ALL the following bulleted criteria:\n\n  * Has at least one intermediate…",
-                "answers_question": "Does low Decipher safely de-intensify ADT with definitive RT?",
-                "relevance_phrase": "phase 3 UIR, de-intensification for low Decipher score"
-              },
-              {
-                "nct": "NCT05169970",
-                "brief_title": "A Study of Stereotactic Body Radiation Therapy (SBRT) Without Androgen Deprivation Therapy (ADT) in People With Unfavorable Intermediate-Risk Prostate Cancer",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 222,
-                "primary_completion_date": "2027-12",
-                "brief_summary": "The researchers are doing this study to find out if stereotactic body radiation therapy (SBRT) without androgen deprivation therapy (ADT) is an effective treatment approach for people with unfavorable intermediate-risk prostate. The researchers will see whether SBRT can prevent participants' cancer from coming back and/or spreading to other parts of the body. In addition, they will look closely at how safe and effective it is to rely on Decipher test results for determining which patients would…",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Body Radiation Therapy (SBRT)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Stereotactic Body Radiation Therapy (SBRT)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically proven diagnosis of prostate adenocarcinoma within 12 months of enrollment\n* Unfavorable intermediate risk prostate cancer by NCCN 2021 risk stratification guidelines, including any of the following clinicopathologic features:\n* Gleason Score 4+3\n* ≥ 50% biopsy…",
-                "answers_question": "Does low Decipher safely de-intensify ADT with definitive RT?",
-                "relevance_phrase": "phase 2 UIR SBRT without ADT, Decipher-guided"
-              },
               {
                 "nct": "NCT04513717",
                 "brief_title": "Two Studies for Patients With High Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a High Gene Risk Score, The PREDICT-RT Trial",
@@ -1381,19 +1496,115 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* PRIOR TO STEP 1 REGISTRATION\n* Pathologically proven diagnosis of adenocarcinoma of prostate cancer within 180 days prior to registration\n* High-risk disease defined as having at least one or more of the following:\n\n  * PSA \\> 20 ng/mL prior to starting ADT\n\n    * Note:…",
-                "answers_question": "Does low Decipher safely de-intensify ADT with definitive RT?",
-                "relevance_phrase": "phase 3 high-risk, less intense ADT+RT if low gene risk"
+                "answers_question": "Is shorter ADT safe with RT for low Decipher high-risk pts?",
+                "relevance_phrase": "High-risk, low gene score: less intense ADT+RT, phase 3"
+              },
+              {
+                "nct": "NCT03371719",
+                "brief_title": "Radiation Therapy With or Without Apalutamide in Treating Patients With Recurrent Prostate Cancer, the BALANCE Trial",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 298,
+                "primary_completion_date": "2025-03",
+                "brief_summary": "This phase II trial studies how well radiation therapy with or without apalutamide works in treating patients with prostate cancer that has come back (recurrent). Radiation therapy uses high energy x-ray to kill tumor cells and shrink tumors. Androgen can cause the growth of prostate cancer cells. Drugs, such as apalutamide, may lessen the amount of androgen made by the body. Giving radiation therapy and apalutamide may work better at treating prostate cancer compared to radiation therapy alone.",
+                "conditions": [
+                  "Recurrent Prostate Carcinoma",
+                  "Stage III Prostate Adenocarcinoma AJCC v7",
+                  "Stage IV Prostate Adenocarcinoma AJCC v7"
+                ],
+                "interventions": [
+                  {
+                    "name": "Apalutamide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "External Beam Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Placebo Administration",
+                    "type": "OTHER"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically) proven diagnosis of prostate adenocarcinoma; prostatectomy must have been performed within 10 years prior to Step 1 registration and any type of radical prostatectomy is permitted, including retropubic, perineal, laparoscopic or robotically…",
+                "answers_question": "Does luminal B subtype predict apalutamide benefit with salvage RT?",
+                "relevance_phrase": "Salvage RT ± apalutamide vs placebo, randomised ph 2"
+              },
+              {
+                "nct": "NCT05050084",
+                "brief_title": "Two Studies for Patients With Unfavorable Intermediate Risk Prostate Cancer Testing Less Intense Treatment for Patients With a Low Gene Risk Score and Testing a More Intense Treatment for Patients With a Higher Gene Risk Score, The Guidance Trial",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 2050,
+                "primary_completion_date": "2031-05",
+                "brief_summary": "This phase III trial uses the Decipher risk score to guide therapy selection. Decipher score is based on the activity of 22 genes in prostate tumor and may predict how likely it is for recurrent prostate cancer to spread (metastasize) to other parts of the body. Decipher score in this study is used for patient selection and the two variations of treatment to be studied: intensification for higher Decipher score or de-intensification for low Decipher score. Patients with higher Decipher risk…",
+                "conditions": [
+                  "Prostate Adenocarcinoma"
+                ],
+                "interventions": [
+                  {
+                    "name": "Bicalutamide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Buserelin",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Darolutamide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Degarelix",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Flutamide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Goserelin",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Histrelin",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Leuprolide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Relugolix",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Triptorelin",
+                    "type": "DRUG"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) proven diagnosis of adenocarcinoma of the prostate within 270 days prior to registration\n* Unfavorable intermediate risk prostate cancer, defined as having ALL the following bulleted criteria:\n\n  * Has at least one intermediate…",
+                "answers_question": "Is Decipher predictive of ADT benefit or only prognostic?",
+                "relevance_phrase": "Decipher-stratified ADT de-intensification, phase 3"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "Decipher prostate radiotherapy",
+                "Decipher prostate radiation",
                 "apalutamide salvage radiotherapy",
-                "genomic classifier PSMA prostate"
+                "genomic classifier androgen deprivation prostate"
               ],
               "queries_failed": [],
               "candidates_returned": 31,
-              "fetched_at": "2026-11-19T09:13:00.835Z",
+              "fetched_at": "2026-12-09T21:27:02.138Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -1412,7 +1623,7 @@
       "clusters_total": 5,
       "studies_analyzed": 5,
       "dropped": [],
-      "ocr_available": true
+      "ocr_available": false
     }
   },
   "bookmarks": [],

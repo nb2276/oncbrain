@@ -1,534 +1,52 @@
 {
   "date": "2026-11-19",
   "conference": null,
-  "generated_at": 1795165630573,
+  "generated_at": 1796867403554,
   "digest": {
-    "top_line": "HyTEC prostate SBRT TCP: EQD2 90 Gy (36.1 Gy/5fx) → 95% 5-yr TCP in low-intermediate risk; high risk needs EQD2 102 Gy (38.7 Gy/5fx).",
-    "tldr": "HyTEC/AAPM SBRT dose-response day across prostate, thoracic, liver and H&N, all pooled modeling of published series, no randomised data. Prostate led: 36.1 Gy/5fx → 95% 5-yr TCP in low-intermediate risk; urethra Dmax ≥47 Gy and rectal C39Gy ≥40% flag late toxicity. Stage I NSCLC LC plateaus at 50±1 Gy/5fx PTV periphery.",
+    "top_line": "HyTEC prostate SBRT (Royce): model 5-yr TCP 95% at 36.1 Gy/5 fx for low-intermediate risk and at 38.7 Gy/5 fx for high risk.",
+    "tldr": "Five HyTEC pooled reviews fit dose-response models to published SBRT series. Most numbers are model estimates, not trial results. Prostate had the most news. Grade 3+ toxicity was usually under 3%. Modeled lung LC was highest at 50 Gy/5 fx to the PTV edge. H&N reirradiation 3-yr LC was 41% at 45 Gy/5 fx.",
     "sites": [
       {
-        "disease_site": "prostate",
-        "intro": "Two HyTEC prostate SBRT reviews: modeled TCP dose thresholds by risk group plus dose-volume toxicity constraints, neither from randomised data.",
-        "studies": [
-          {
-            "name": "Heterogeneous-dosing Prostate SBRT, 5-year Outcomes",
-            "tldr": "Urethra Dmax ≥47 Gy → late ≥G2 GU OR 4.2; rectal C39Gy ≥40% → ≥G3 GI OR 8.7 (HyTEC review; Fuller 5-yr data absent).",
-            "details": [
-              "⚠️ Source mismatch: title/DOI cite Fuller et al (Eur Urol Oncol 2018); full text is Wang et al HyTEC prostate SBRT toxicity review (IJROBP)",
-              "⚠️ No heterogeneous-dosing trial efficacy or 5-yr outcomes in source text; no effect size reported for that trial",
-              "🔍 AAPM working group review of prostate SBRT reports 2001-2018; SBRT defined as ≤5 fx",
-              "🔍 Excluded series <40 pts (except sexual outcomes), SBRT boost, proton, non-English, acute-only",
-              {
-                "text": "📐 NTCP-derived dose thresholds (authors' refits of published patient data)",
-                "table": {
-                  "columns": [
-                    "Endpoint (series)",
-                    "Dose metric",
-                    "OR (95% CI)",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "Late ≥G2 urinary (UCSF, 38 Gy/4 fx)",
-                      "Urethra Dmax ≥47 Gy (5-fx equiv)",
-                      "4.2 (1.2-15.0)",
-                      "0.04"
-                    ],
-                    [
-                      "Late ≥G3 bowel (multicenter, 45-50 Gy/5 fx)",
-                      "Rectal circumference C39Gy ≥40%",
-                      "8.7 (1.3-59.4)",
-                      "0.02"
-                    ],
-                    [
-                      "EPIC incontinence MID (UCLA, 40 Gy/5 fx)",
-                      "Bladder mean ≥17 Gy",
-                      "7.7 (1.3-45.0)",
-                      "0.008"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Prescription dose vs late toxicity (Sunnybrook series)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "35 Gy",
-                    "40 Gy"
-                  ],
-                  "rows": [
-                    [
-                      "RTOG ≥G2 late urinary",
-                      "5%",
-                      "48%"
-                    ],
-                    [
-                      "CTCAE ≥G2 hematochezia",
-                      "8%",
-                      ">20%"
-                    ]
-                  ]
-                }
-              },
-              "📊 Heterogeneity: UCSF hotspot-heavy plans had more CTCAE G2-3 urinary toxicity; no effect size reported in source",
-              "📊 At 50 Gy/5 fx: 6 of 61 pts (10%) CTCAE G3-4 rectal toxicity, 5 needing colostomy",
-              {
-                "text": "📊 Non-dosimetric risk factors",
-                "subdetails": [
-                  "Prostate >60 cc: late G2-3 urinary 15% vs 8%",
-                  "Prior TURP: late G2-3 hematuria 21% vs 2%",
-                  "QD vs QOD (Stanford): late G1-2 urinary 56% vs 17%, bowel 44% vs 5%",
-                  "Anticoagulants: ≥G2 late hematochezia 47% vs 18%"
-                ]
-              },
-              "🔗 2018 ASTRO/ASCO/AUA guideline advised Rx ≤36.25 Gy; authors read ≥G3 risk as low up to 40 Gy",
-              "⚠️ QD vs QOD gap may reflect early-era learning curve, per authors",
-              "⚠️ Thin events (Kim: 6 events) give wide ORs; authors state firm constraints cannot be made"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1016/j.euo.2018.06.013",
-            "tweet_ids": [
-              1000000285
-            ],
-            "slug": "hytec-prostate-sbrt-normal-tissue",
-            "verdict": {
-              "soc_implication": "unclear",
-              "rationale": "Full text is the HyTEC prostate SBRT toxicity review (Wang et al), not the Fuller heterogeneous-dosing trial; no trial outcomes to classify.",
-              "audience": "Low-intermediate risk localized prostate cancer"
-            },
-            "significance": "The heterogeneity signal transfers: UCSF plans with larger hotspots carried more G2-3 urinary toxicity, and urethra Dmax ≥47 Gy (5-fx equivalent) tracked late ≥G2 urinary toxicity (OR 4.2). For CyberKnife plans prescribed to low isodose lines, prescription isodose and OAR Dmax may matter as much as nominal Rx dose.",
-            "monday_clinic": "In low-intermediate risk prostate cancer considered for 4-5 fx SBRT, a prostate >60 cc, prior TURP, or anticoagulant use flags higher late urinary or bowel risk in this review; it says nothing about cancer control or the Fuller heterogeneous-dosing outcomes.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Systematic PubMed review of prostate SBRT reports from **2001-2018** by an AAPM working group (HyTEC series), with NTCP modeling on the **4 studies** that published dose/outcome data. **Not** the Fuller heterogeneous-dosing trial named in the metadata."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Mostly **low-intermediate risk** prostate cancer. Excluded series with **<40 pts** (except sexual outcomes), SBRT boost, proton series, non-English reports and acute-only toxicity."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "SBRT defined as **≤5 fractions**; reviewed regimens mostly **35-40 Gy in 4-5 fx**. All used daily image guidance (CyberKnife fiducial tracking, Calypso, pretreatment fiducial imaging)."
-              },
-              {
-                "label": "Safety",
-                "body": "At the **50 Gy/5 fx** dose level, 6 of 61 pts (10%) had CTCAE G3-4 rectal toxicity, 5 needing temporary or permanent colostomy. Sexual outcomes tracked baseline patient factors, **not** penile bulb dose."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Sits beneath the **2018 ASTRO/ASCO/AUA** guideline, which advised against Rx above **36.25 Gy** and favored QOD delivery; the authors read ≥G3 risk as low up to **40 Gy**. Efficacy vs conventional fractionation is deferred to **PACE** and **NRG-GU005**, with HYPO-RT-PC cited for 7-fx parity."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents 4-5 fx photon SBRT in low-intermediate risk prostate cancer. Does not represent SBRT boost, salvage after prior RT, proton plans, or cancer-control outcomes."
-              },
-              {
-                "label": "Limitations",
-                "body": "Mixed scales (RTOG, CTCAE v3/v4, EPIC, IPSS) and late windows from 3 months to years block pooling. NTCP fits rest on few events (Kim: **6 events**, OR CI 1.3-59.4), and the authors state **firm constraints cannot be made**."
-              },
-              {
-                "label": "Discussion",
-                "body": "High-dose OAR metrics recur across urinary and bowel domains, so the authors set a Dmax-type constraint plus a moderate-dose volume limit as the minimum. Prescription isodose line and plan heterogeneity may weigh as much as nominal Rx, which bears directly on heterogeneous-dosing SBRT."
-              }
-            ],
-            "interpretation": null,
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Urethra Dmax ≥47 Gy (OR 4.2), rectal C39Gy ≥40% (OR 8.7) and bladder mean ≥17 Gy (OR 7.7) are the modeled high-risk thresholds. The authors' floor is a Dmax-type constraint plus a moderate-dose volume limit, with plan heterogeneity and prescription isodose weighed alongside Rx dose."
-            },
-            "open_questions": [
-              "Optimal SBRT dose fractionation and QD vs QOD vs weekly delivery",
-              "OAR constraints for SBRT boost or salvage after prior RT",
-              "Does hydrogel spacer reduce rectal toxicity with prostate SBRT?"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": "curative",
-            "methodology": null,
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT03561961",
-                "brief_title": "Prostate Radiotherapy Comparing Moderate and Extreme Hypo-fractionation (PRIME Trial)",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 526,
-                "primary_completion_date": "2024-09",
-                "brief_summary": "Aim: The aim of the study is to compare the efficacy with SBRT and moderate hypo-fractionation in high risk and node positive prostate cancer\n\nPRIMARY STUDY OBJECTIVES: To assess whether extreme hypo-fractionation with SBRT in high risk prostate cancer is non inferior to moderately hypo-fractionated standard radiotherapy\n\nSTUDY DESIGN: Two arm, Prospective Randomized Trial with a non-inferiority design\n\nTREATMENT REGIMEN: Arm 1-\\[standard arm\\] Moderate hypo-fractionated RT, total dose of 66-68…",
-                "conditions": [
-                  "Prostate Adenocarcinoma"
-                ],
-                "interventions": [
-                  {
-                    "name": "Moderate Hypo-fractionation",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Extreme Hypo-fractionation",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Age: above 18 years.\n2. Participants must be histologically proven, adenocarcinoma prostate\n3. Localised to the prostate or pelvic lymph nodes\n4. High risk prostate cancer as defined by National Comprehensive Cancer Network (NCCN):Gleason score of 8-10, clinical stage T3a or…",
-                "answers_question": "Optimal SBRT dose fractionation and QD vs QOD vs weekly delivery",
-                "relevance_phrase": "SBRT vs moderate hypofx noninferiority, high risk"
-              },
-              {
-                "nct": "NCT06835725",
-                "brief_title": "Phase II Randomized Trial of 2 Versus 5 Fraction Prostate Stereotactic Ablative Radiotherapy for Intermediate Risk Prostate Cancer",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 100,
-                "primary_completion_date": "2032-04",
-                "brief_summary": "Prostate cancer is a common cancer, and a significant cause of cancer death in men. There are many potentially curative treatment options for prostate cancers that have not spread. A relatively recent option is called prostate stereotactic ablative radiotherapy (SABR). SABR is a form of external beam radiotherapy, where patients receive a small number (5-7) of treatments (also called fractions) of radiation delivered in a highly accurate and precise fashion. Standard prostate SABR is generally…",
-                "conditions": [
-                  "Prostate CA"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Body Radiation Therapy (SBRT)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* • Age 18 or older.\n\n  * Able to provide informed consent.\n  * ECOG performance status 0 - 2.\n  * Fit for all protocol treatment and follow-up.\n  * Life Expectancy \\> 5 years.\n  * Histologically confirmed adenocarcinoma of the prostate, NCCN low or intermediate risk, with…",
-                "answers_question": "Optimal SBRT dose fractionation and QD vs QOD vs weekly delivery",
-                "relevance_phrase": "randomized phase 2, 2 vs 5 fx SABR, intermediate risk"
-              },
-              {
-                "nct": "NCT06201078",
-                "brief_title": "Stereotactic Re-irradiation of Local Recurrences of Prostate Cancer After Radiotherapy",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 55,
-                "primary_completion_date": "2029-12",
-                "brief_summary": "The goal of this clinical study is to evaluate the toxicity and efficacy of re-irradiation using focal stereotactic body radiotherapy (SBRT) in patients with local recurrence of prostate cancer after definitive or post-operative radiotherapy.\n\nThe main question is the tolerance of such treatment, concerning the incidence of Grade ≥ 2 and Grade ≥ 3 GU and GI toxicity. Also the efficacy of SBRT will be measured in terms of Biochemical Control with other secondary endpoints which include:…",
-                "conditions": [
-                  "Local Recurrence of Malignant Tumor of Prostate",
-                  "Radiotherapy"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Body Radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Local recurrence of prostate cancer after definitive radiotherapy\n\n   1. biopsy proven or/and\n   2. Consistent MRI and PET-PSMA results and PSA growth dynamics\n2. Time since primary radiotherapy - at least 2 years\n3. Good performance status (ZUBROD 0-1)\n\n   * If the results…",
-                "answers_question": "OAR constraints for SBRT boost or salvage after prior RT",
-                "relevance_phrase": "focal SBRT reRT after prior RT, G≥2 GU/GI tox endpoint"
-              },
-              {
-                "nct": "NCT04905069",
-                "brief_title": "Effectiveness of the SpaceOAR Vue System in Subjects With Prostate Cancer",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 500,
-                "primary_completion_date": "2027-12",
-                "brief_summary": "To demonstrate the effectiveness of the SpaceOAR Vue System in reducing late gastrointestinal (GI) toxicity in subjects undergoing Stereotactic Body Radiotherapy (SBRT) to treat prostate cancer.",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "SpaceOAR Vue System",
-                    "type": "DEVICE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18 years old.\n* Subjects must have pathologically confirmed (by routine hematoxylin and eosin (H\\&E) staining) invasive adenocarcinoma of the prostate and been planning to undergo SBRT.\n* Subjects must have intermediate risk prostate cancer as defined by the presence of…",
-                "answers_question": "Does hydrogel spacer reduce rectal toxicity with prostate SBRT?",
-                "relevance_phrase": "SpaceOAR Vue, late GI tox endpoint with prostate SBRT"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "prostate SBRT fractionation",
-                "prostate SBRT reirradiation",
-                "hydrogel spacer prostate SBRT"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 30,
-              "fetched_at": "2026-11-20T09:04:45.118Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 285
-              }
-            ],
-            "meeting": null
-          },
-          {
-            "name": "Prostate SBRT TCP Modeling and Systematic Review",
-            "tldr": "Low-intermediate risk: EQD2 90 Gy (36.1 Gy/5fx) gives 95% 5-yr TCP; high risk needs EQD2 102 Gy (38.7 Gy/5fx) for 95%.",
-            "details": [
-              "🔍 AAPM HyTEC systematic review + Poisson TCP dose-response model; endpoint FFBR",
-              "🔍 25 cohorts, 4,821 pts; literature through March 2018",
-              {
-                "text": "📊 Modeled 5-yr TCP (FFBR) by risk group, α/β=1.5 Gy",
-                "table": {
-                  "columns": [
-                    "Risk group",
-                    "TCP 90%",
-                    "TCP 95%"
-                  ],
-                  "rows": [
-                    [
-                      "Low-intermediate",
-                      "EQD2 71 Gy (31.7 Gy/5fx)",
-                      "EQD2 90 Gy (36.1 Gy/5fx)"
-                    ],
-                    [
-                      "High",
-                      "EQD2 97 Gy (37.6 Gy/5fx)",
-                      "EQD2 102 Gy (38.7 Gy/5fx)"
-                    ]
-                  ]
-                }
-              },
-              "📊 Risk mix: 2,235 low, 1,894 intermediate, 446 high risk",
-              "💊 Regimens 32-50 Gy in 4-5 fx; most prescriptions 35-40 Gy",
-              "🔍 All fiducial-guided; 16 cohorts Cyberknife, 7 linac",
-              "⚠️ Model fit only to cohorts with ≥5y f/u: 9 studies (1069 pts) low-intermediate, 3 studies (85 pts) high risk",
-              "⚠️ No cohort treated below EQD2 approximately 80 Gy, so the 71 Gy → 90% TCP point is extrapolated",
-              "⚠️ Dose modeled from prescription only, no DVH; target, margin and SV coverage varied widely",
-              "⚠️ Phoenix nadir+2 used in all but 3 cohorts; 2 used PSA decline trends",
-              "🔗 HYPO-RT-PC: 7-fx SBRT-like regimen matched conventional fractionation on control and toxicity at 5 yrs"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1016/j.ijrobp.2020.08.014",
-            "tweet_ids": [
-              1000000284
-            ],
-            "slug": "hytec-prostate-sbrt-tcp",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Pooled nonrandomized, mostly single-institution series; dose modeled from prescription only, high-risk curve from 85 pts, low-intermediate 90% point extrapolated below the data.",
-              "audience": "Localized prostate cancer, low/intermediate risk, definitive SBRT ≤5 fx"
-            },
-            "significance": "The 90% TCP anchor for low-intermediate risk (EQD2 71 Gy) lies below approximately 80 Gy, a range no reviewed cohort treated, so it is extrapolation. The data-backed read is 36.1 Gy/5fx at 95% TCP, which supports staying in the 35-40 Gy range rather than de-escalating below it.",
-            "monday_clinic": "In low- and intermediate-risk localized prostate cancer, this supports current SBRT prescriptions as sitting near the top of the dose-response curve; it does not extend to high-risk disease, where the fitted curve rests on 85 pts from 3 studies.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "AAPM WGSBRT (HyTEC) **systematic review plus Poisson TCP dose-response model**, endpoint **FFBR** (Phoenix nadir+2 in all but 3 cohorts). PubMed through March 2018; excluded series <40 pts, protons, >5 fx, and <6 Gy/fx."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**25 cohorts, 4,821 pts**: 2,235 low, 1,894 intermediate, 446 high risk (NCCN or D'Amico). Two registries (RSSR 437, RPCR 1743), 3 multi-institutional cohorts, the rest single-institution."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Regimens 32-50 Gy in 4-5 fx, total BED (α/β=1.5 Gy) 183.1-383.3 Gy; **most prescriptions 35-40 Gy in 4-5 fx**. All image-guided on implanted fiducials; target definition, PTV margins and SV coverage varied across institutions."
-              },
-              {
-                "label": "Results",
-                "body": "Model fit only on cohorts with ≥5y follow-up: **9 studies, 1069 pts** low-intermediate vs **3 studies, 85 pts** high risk."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Sits beside the conventionally fractionated dose-escalation RCTs that set the **≥75.6 Gy** standard, and HYPO-RT-PC, whose 7-fraction SBRT-like arm matched conventional fractionation on control and toxicity at 5 years. The pooled series here are nonrandomized, so this models dose-response within SBRT rather than comparing SBRT to EBRT."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents fiducial-guided, ≤5-fx photon SBRT monotherapy for low- and intermediate-risk localized prostate cancer. Does not represent high-risk disease, protons, SBRT boost after IMRT, or EQD2 below approximately 80 Gy."
-              },
-              {
-                "label": "Limitations",
-                "body": "Dose is **prescription dose only**, with no dose-volume data, so margin and SV-coverage differences are invisible to the model. The low-intermediate 90% TCP point (EQD2 71 Gy) falls in the **region below approximately 80 Gy with no underlying data**."
-              },
-              {
-                "label": "Discussion",
-                "body": "Current 35-40 Gy prescriptions sit near the plateau for low-intermediate risk, so **further escalation buys little FFBR** there. High risk demands higher EQD2 for the same TCP, but the curve rests on too few, likely highly selected pts to anchor a prescription."
-              }
-            ],
-            "interpretation": "The clinically useful output of this model is narrower than its abstract suggests. For low-intermediate risk, the defensible statement is that prescriptions in the common SBRT window already sit high on the dose-response curve, with EQD2 90 Gy (36.1 Gy in 5 fractions) mapping to 95% TCP at 5 years. The companion statement that EQD2 71 Gy reaches 90% TCP is weaker than it looks, because the figure legend itself concedes that the reviewed cohorts did not treat below approximately 80 Gy EQD2. That lower portion of the curve is the model's shape continued past the data, not an observation, and it should not be read as license to de-escalate below current practice.\n\nThe high-risk curve deserves even more caution. It was fit on 3 studies and 85 pts with at least 5 years of follow-up, drawn from a literature in which high-risk disease made up 446 of 4,821 pts overall. The authors acknowledge these are likely highly selected individuals. A curve built on that base can say that high-risk disease appears to need more dose for the same FFBR, which is biologically plausible, but the specific EQD2 targets of 97 and 102 Gy carry far more uncertainty than their precision implies. Variable ADT use across cohorts compounds this: hormone therapy alongside SBRT will lift FFBR independently of dose, and a prescription-level model cannot separate the two.\n\nMethodologically, the central constraint is that dose enters the model only as prescription dose. Prostate SBRT plans differ in PTV margin, seminal vesicle coverage, prescription isodose and heterogeneity, and the review documents wide institutional variation in all of these. Two plans with the same nominal prescription can deliver quite different doses to the periphery of the gland, where extracapsular disease lives. The α/β of 1.5 Gy assumed for every EQD2 conversion is a further lever: a different value would reshuffle where each regimen falls on the axis. Most cohorts also had short follow-up, and only 5 had a median beyond 5 years, so the late biochemical failures that matter in a slow-growing disease are underrepresented.\n\nAgainst the randomized evidence, this work does a different job. The conventional dose-escalation trials established that more dose improves control, and HYPO-RT-PC showed a 7-fraction SBRT-like schedule matching conventional fractionation at 5 years. This review cannot add comparative evidence, since every input is a nonrandomized series, but it does show that the 5-fraction literature as a whole is consistent with dose-response behavior and that the field converged on prescriptions near the plateau for favorable disease. Randomized SBRT data such as PACE-B postdate the search window and are the right place to test whether those prescriptions hold against conventional or moderate hypofractionation.\n\nFor a radiation oncologist, the practical reading is reassurance about current low-intermediate-risk prescriptions and a warning against treating the high-risk targets or the sub-80 Gy portion of the curve as validated. The questions the authors leave open (durability past 5 years, SBRT as a boost after pelvic IMRT, and MRI-based delineation shrinking the target) are exactly where prescription-only modeling stops being informative.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "The data-supported point is 36.1 Gy/5fx at 95% TCP for low-intermediate risk; the 90% point at EQD2 71 Gy sits below approximately 80 Gy, where no cohort was treated. High-risk targets (EQD2 97 and 102 Gy) come from 85 pts, too thin to set a prescription."
-            },
-            "open_questions": [
-              "Durability of FFBR beyond 5 years across risk groups",
-              "Efficacy and safety of SBRT as a boost to IMRT",
-              "Impact of MRI-based target delineation on control and toxicity"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": "curative",
-            "methodology": "meta-analysis",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT01508390",
-                "brief_title": "Hypofractionated Stereotactic Body Radiation Therapy as a Boost to the Prostate",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 35,
-                "primary_completion_date": "2027-12",
-                "brief_summary": "In this study, participants will have standard Androgen Deprivation Therapy and undergo standard external beam radiation therapy to the prostate and at-risk lymph nodes by Intensity Modulated Radiation Therapy. The subsequent \\*boost\\* radiation therapy to the prostate alone will be given using the CyberKnife, rather than using the standard Intensity Modulated Radiation Therapy. This study will also see how CyberKnife affects the quality of the participant's life.",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "CyberKnife Boost",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Histologically proven adenocarcinoma of the prostate\n\n   1. Gleason score (2-10)\n   2. Biopsy within six months of date of registration\n   3. Patient age \\>18 years\n2. Clinical stage (American Joint Committee on Cancer 7th Edition)\n\n   a. T-stage determined by physical exam…",
-                "answers_question": "Efficacy and safety of SBRT as a boost to IMRT",
-                "relevance_phrase": "IMRT to prostate + nodes, then CyberKnife SBRT boost"
-              },
-              {
-                "nct": "NCT04997018",
-                "brief_title": "A Study of MRI-guided High-dose Radiation Therapy in Prostate Cancer",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 91,
-                "primary_completion_date": "2027-08",
-                "brief_summary": "One of the usual approaches to treating intermediate-risk prostate cancer is a type of radiation therapy called SBRT (stereotactic body radiation therapy). SBRT delivers higher than standard doses of radiation over a lower number of treatment sessions. However, there is a 20% chance that intermediate-risk prostate cancer will come back after this treatment. The purpose of this study is to find out whether giving an even higher dose (a \"boost\" dose) of radiation directly to the main tumor and…",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "Radiation Therapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Intermediate-risk prostate cancer patients will be eligible for this study. Risk groups will be assigned as per NCCN guidelines. Intermediate-risk patients will be defined as:\n\n  * PSA 10-20 ng/ml or\n  * Gleason score = 7 or\n  * Clinical stage T2b/T2c or\n* Additionally,…",
-                "answers_question": "Impact of MRI-based target delineation on control and toxicity",
-                "relevance_phrase": "phase 2 MRI-guided SBRT boost to main tumor, int-risk"
-              },
-              {
-                "nct": "NCT07916779",
-                "brief_title": "Erectile Function PRESERVation in Definitive Radiotherapy for Prostate Cancer by MRI-Enhanced Adaptive Sparing of the Neurovascular Bundle",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 48,
-                "primary_completion_date": "2029-12",
-                "brief_summary": "Radiotherapy is a standard and highly effective treatment for prostate cancer that is confined to the prostate gland. One modern approach, called stereotactic body radiotherapy (SBRT), delivers treatment in just five sessions and has been shown to control prostate cancer as well as longer treatment schedules. Large clinical studies have demonstrated excellent cancer control rates after SBRT.\n\nAlthough SBRT is effective, some men experience worsening erectile function after treatment.…",
-                "conditions": [
-                  "Prostate Cancer",
-                  "Localized Prostate Carcinoma",
-                  "Low-Risk Prostate Cancer",
-                  "Intermediate-risk Prostate Cancer",
-                  "Radiation-Induced Erectile Dysfunction",
-                  "Erectile Dysfunction Following Radiation Therapy"
-                ],
-                "interventions": [
-                  {
-                    "name": "Daily Adaptive MR-Enhanced SBRT with Neurovascular Bundle Sparing",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥18 years\n* Histologically confirmed, low- or intermediate risk localized prostate cancer eligible for definitive prostate SBRT according to NCCN criteria as (Appendix 1):\n\n  * cT1-cT2 and\n  * PSA \\<20 ng/ml and\n  * Gleason \\<8\n* At least at one side the DIL ≥5 mm from…",
-                "answers_question": "Impact of MRI-based target delineation on control and toxicity",
-                "relevance_phrase": "MR-adaptive SBRT with neurovascular bundle sparing"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "prostate stereotactic boost",
-                "MRI prostate stereotactic"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 34,
-              "fetched_at": "2026-11-20T09:04:48.753Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 284
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
         "disease_site": "head-neck",
-        "intro": "Reirradiation SBRT for locally recurrent previously irradiated H&N: dose-response supports 40-50 Gy/5fx, with carotid blowout up to 10% to 20%.",
+        "intro": "Other reirradiation series reported fatal complications, including carotid blowout, in up to 10% to 20% of pts.",
         "studies": [
           {
-            "name": "HyTEC H&N SBRT Tumor Control (AAPM WG)",
-            "tldr": "3y LC 40% at 44.4 vs 15% at 26.8 Gy 5-fx equivalent (P<.01); 40-50 Gy/5fx suggested for locally recurrent previously irradiated H&N SBRT.",
+            "name": "HyTEC head and neck SBRT reirradiation tumor control (Vargo)",
+            "tldr": "The model estimated 3-yr LC of 41% at 45 Gy/5 fx vs 15% at 26.8 Gy/5 fx. Authors suggest 40 to 50 Gy in 5 fx.",
             "details": [
-              "🔍 AAPM HyTEC working group systematic review with pooled logistic dose-response modeling",
-              "🔍 8 publications, >300 cases of locally recurrent previously irradiated H&N cancer",
-              "🔍 Doses converted to 5-fx equivalent via LQ (Withers), nominal α/β 10 Gy",
-              "🔍 Only SBRT >6 weeks after primary RT included; boosts and benign tumors excluded",
+              "🔍 Systematic review pooling 8 publications, 343 cases, with logistic dose-response models",
+              "🔍 SBRT within 6 wk of primary therapy counted as a boost and was excluded",
+              "📐 All doses converted to 5-fx equivalent with LQ, α/β 10 Gy",
               {
-                "text": "📊 Model-estimated LC by dose (5-fx equivalent)",
+                "text": "📊 Model-estimated LC by 5-fx equivalent dose",
                 "table": {
                   "columns": [
                     "Endpoint",
                     "Lower dose",
                     "Higher dose",
-                    "Dose-response P"
+                    "Model P"
                   ],
                   "rows": [
                     [
-                      "1y LC",
+                      "1-yr LC",
                       "50% at 25.6 Gy",
                       "60% at 40.7 Gy",
-                      "Model P=.096, median split P=.069 (ns)"
+                      ".096 (not significant)"
                     ],
                     [
-                      "3y LC",
+                      "3-yr LC",
                       "15% at 26.8 Gy",
                       "40% at 44.4 Gy",
-                      "P<.01 (model and median split)"
+                      "<.01"
                     ]
                   ]
                 }
               },
-              "📊 2y LC dose-response also reached P<.01 for model and median split",
-              "📊 2y OS at highest doses almost double the lowest; ns (model P=.060, median split P=.13)",
-              {
-                "text": "📊 Modeled outcomes at 45 Gy/5fx",
-                "subdetails": [
-                  "2y LC 50%",
-                  "3y LC 41%",
-                  "2y OS 47%"
-                ]
-              },
-              {
-                "text": "🔍 Volume-adapted dose suggestion (not modeled; expert read from Rwigema data)",
-                "subdetails": [
-                  "<25 cm3: maximum 45 Gy/5fx equivalent, flat dose-response above this",
-                  "Larger tumors: 45-50 Gy/5fx equivalent, consider novel escalation strategies"
-                ]
-              },
-              "⚠️ Carotid blowout reported in up to 10% to 20% even at lower doses",
-              "⚠️ Rwigema 2011 contributes one-third of cases, heavily shaping 2y and 3y fits",
-              "⚠️ Better-prognosis pts may have received higher dose; association, not causation",
-              "⚠️ HPV status, histology, concurrent cetuximab, QD vs QoD and tumor volume not modeled",
-              "⚠️ LC definitions mixed local and locoregional failure across series"
+              "📊 At 45 Gy/5 fx: model 2-yr LC 50%, 3-yr LC 41%, 2-yr OS 47%",
+              "📊 2-yr OS dose-response not statistically significant (model P .060, median split P .13)",
+              "⚠️ Rwigema et al supply one-third of pts and weigh heavily on the 2- and 3-yr fits",
+              "⚠️ Dose may not cause the gain: better-prognosis pts may have received higher doses",
+              "⚠️ Other series reported fatal complications, including carotid blowout, in up to 10% to 20%, even at lower doses"
             ],
             "figures": [],
             "nct": null,
@@ -539,65 +57,175 @@
             "slug": "hytec-head-neck-sbrt-recurrent",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Pooled model of 8 retrospective series; one-third of cases from one institution, LQ-converted representative doses, and possible selection of fitter pts for higher dose confound the dose-response.",
-              "audience": "Unresectable locally recurrent, previously irradiated H&N cancer, SBRT reRT"
+              "rationale": "Pooled retrospective series, not a trial. Higher doses may have gone to fitter pts, so the dose link may not be causal.",
+              "audience": "Locally recurrent, previously irradiated H&N cancer, SBRT >6 wk after RT"
             },
-            "significance": "Durability, not early response, is where dose matters: the 1y fit was flat (P=.096), while 2y and 3y LC tracked dose (P<.01), with 45 Gy/5fx modeled at 41% 3y LC. The WG ties escalation to volume, with a 45 Gy/5fx ceiling for <25 cm3 and 45-50 Gy for larger targets, weighed against carotid blowout in up to 10% to 20% of pts.",
-            "monday_clinic": "In unresectable, previously irradiated locally recurrent H&N cancer being weighed for SBRT reRT, this supports dose escalation over low-dose regimens when durable control is the goal; it does not extend to planned boosts <6 weeks from primary RT, de novo SBRT, or benign tumors.",
+            "significance": "Authors suggest at most 45 Gy/5 fx for tumors under 25 cm3 and 45 to 50 Gy for larger ones. Tumor volume was not in their model, so this split is their judgement. Carotid toxicity risk was lower with non-consecutive-day fractions in prior work.",
+            "monday_clinic": "This helps choose a re-irradiation SBRT dose range and plan trials. It does not prove that higher dose causes better control, and it does not model toxicity.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "343 cases, 8 publications",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "Pooled from retrospective series"
+              },
+              "topic_subject": "H&N SBRT re-irradiation dose",
+              "question": "What SBRT dose controls recurrent previously irradiated H&N cancer?",
+              "key_point": null,
+              "who": {
+                "text": "Recurrent, previously irradiated H&N cancer: 343 cases, 8 publications, up to 15 cases may overlap"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Locally recurrent, previously irradiated H&N cancer"
+                },
+                {
+                  "text": "Unresectable recurrences"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "SBRT as a planned boost after primary therapy"
+                },
+                {
+                  "text": "Benign tumors"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Tumor volume"
+                },
+                {
+                  "text": "HPV status"
+                },
+                {
+                  "text": "Concurrent systemic therapy"
+                }
+              ],
+              "not_yet_label": "not_modelled",
+              "chart": {
+                "kind": "arm_bars",
+                "title": "Model-estimated local control at three years, by five-fraction equivalent dose",
+                "caption": {
+                  "text": "Logistic model, doses converted to 5-fraction equivalent, α/β 10 Gy"
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "3-year local control"
+                    },
+                    "stat": {
+                      "text": "Model P < .01"
+                    },
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "45 Gy/5 fx",
+                        "value": 41,
+                        "display": "41%"
+                      },
+                      {
+                        "arm": "26.8 Gy/5 fx",
+                        "value": 15,
+                        "display": "15%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "The model estimated 3-year LC of 41% at 45 Gy/5 fx vs 15% at 26.8 Gy/5 fx. Authors suggest 40 to 50 Gy/5 fx. Other series reported fatal complications in up to 10% to 20%."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "At 45 Gy/5 fx, the model estimated 2-year LC of 50% and 2-year OS of 47%."
+                  },
+                  {
+                    "text": "Model-estimated 1-year LC was 60% at 40.7 Gy/5 fx vs 50% at 25.6 Gy/5 fx, not significant (P = .096)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors warn that better-prognosis pts may have been treated more aggressively, so the link may not be causal."
+                  },
+                  {
+                    "text": "Rwigema et al make up one-third of pooled pts and most affect the 2- and 3-year fits."
+                  },
+                  {
+                    "text": "Few pts remained at 2 and 3 years, which may affect the fitted dose-response."
+                  },
+                  {
+                    "text": "Doses come from treatment plans and may not reflect the dose actually delivered."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "In 34 nonsquamous cases, Vargo et al found better LC for tumors smaller than 25 cm3."
+                  },
+                  {
+                    "text": "A prospective phase 1 trial (SBRT alone) and a phase 2 trial (SBRT plus systemic therapy) support this range's safety."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Doses were converted to 5-fraction equivalents with the LQ model, α/β 10 Gy."
+                  },
+                  {
+                    "text": "Logistic models were fit to LC at 1, 2 and 3 years and OS at 1 and 2 years."
+                  },
+                  {
+                    "text": "Missing timepoints were digitized from published Kaplan-Meier graphs."
+                  },
+                  {
+                    "text": "Local control here means local or locoregional failure, as each series defined it."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "AAPM HyTEC working group **systematic review** with pooled logistic dose-response modeling (maximum likelihood, bootstrap CIs with 2000 samples). PubMed search identified 293 articles; **8 publications** with usable per-study dose and outcome data were modeled."
+                "body": "**Systematic review** of SBRT re-irradiation series from a PubMed search in April 2015. Of 25 candidate articles, **8** had usable dose and outcome data. Logistic dose-response models were fit by maximum likelihood."
               },
               {
                 "label": "Population & inclusion",
-                "body": "**Locally recurrent, previously irradiated malignant H&N cancer**, largely unresectable, treated with SBRT **>6 weeks** after primary RT. Planned boosts and benign tumors were excluded; HPV status was unavailable for most series."
+                "body": "**Locally recurrent, previously irradiated H&N cancer.** The series selected unresectable recurrences. SBRT within 6 weeks of primary therapy counted as a boost and was excluded."
               },
               {
                 "label": "Radiotherapy",
-                "body": "Mostly CyberKnife with thermoplastic mask and 6D skull tracking; contemporary series used GTV-to-PTV expansions of 2 to 6 mm. Each series' weighted PTV marginal dose was converted to a **5-fraction equivalent** at α/β 10 Gy."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary endpoints:** local control (local or locoregional, per series) at 1, 2 and 3 years, and OS at 1 and 2 years. KM values were digitized when not stated."
+                "body": "Chua et al gave most pts 12.5 Gy in a single fraction. Lartigau et al gave 36 Gy in 6 fractions to all 56 pts. Most series used CyberKnife."
               },
               {
                 "label": "Results",
-                "body": "Dose-response was **ns at 1y** but reached **P<.01 at 2y and 3y** for LC; the 2y OS trend did not reach significance (model P=.060)."
+                "body": "**2- and 3-year LC** showed a significant dose-response (P < .01 for model and median splits). **1-year LC did not** (model P = .096). 2-year OS was **not statistically significant** (model P = .060)."
               },
               {
                 "label": "Safety",
-                "body": "Carotid blowout syndrome reported in **up to 10% to 20%** of pts even at lower doses. Carotid toxicity risk is lower with non-consecutive-day fractionation; NTCP modeling sits in the companion working group report."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Surgical salvage remains SOC for resectable recurrence; this addresses the unresectable remainder. The pooled curve is anchored by Rwigema 2011 (four dose groups, one-third of cases) and spans Chua's single-fraction series through Lartigau's 36 Gy in 6 fractions with cetuximab in all pts."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents unresectable locally recurrent, previously irradiated malignant H&N cancer treated with SBRT >6 weeks after primary RT. Does not represent planned SBRT boosts, de novo primary SBRT, or benign tumors."
+                "body": "Other centres reported fatal complications, including carotid blowout syndrome, in up to 10% to 20% of pts, even at lower doses. Toxicity modelling is in the companion **NTCP** working group article."
               },
               {
                 "label": "Limitations",
-                "body": "Tumor volume, the variable most likely to drive dose need, was **not in the model**, so the volume-adapted dose split is expert judgment. Numbers at risk at 2 and 3 years were not available, so weighting used initial N, and the significant fits rest on the thinnest data."
-              },
-              {
-                "label": "Discussion",
-                "body": "The signal is that dose buys **durability** of control rather than early response. The upper end of the suggested range for larger tumors sits at or beyond the highest pooled dose group median (44.4 Gy), so it is extrapolation that needs prospective testing against carotid risk."
+                "body": "Tumor volume, target coverage, HPV status and concurrent cetuximab were not in the model. Doses are planned, not delivered. LC definitions mixed local and locoregional failure."
               }
             ],
-            "interpretation": "The working group's central claim is narrower than the headline dose range suggests. At 1 year the pooled curve does not separate dose levels with confidence (model P=.096), and only at 2 and 3 years does local control track dose (P<.01). Biologically that pattern is plausible: most recurrences may respond early regardless of dose, with the difference between regimens showing up as durability, which is the endpoint that matters for a patient who survives long enough to fail locally. Statistically it means the significant fits rest on the thinnest part of the data. Numbers at risk at 2 and 3 years are far smaller than at baseline and were not reported by most series, so the authors weighted by initial analyzable N, which overstates the information carried by the later timepoints.\n\nThe dose axis is itself a construction. Each series contributes one representative dose, converted to a 5-fraction equivalent with the linear-quadratic model at a nominal α/β of 10 Gy. At SBRT dose per fraction that conversion is the weakest link, and the authors concede it is likely a gross oversimplification. A single-fraction series and a six-fraction cetuximab series sit on the same axis only through that assumption. Rwigema 2011 contributes about one-third of the cases and four of the dose points, so the shape of the later curves is in large part one institution's experience, with its own selection, imaging and response criteria.\n\nConfounding by indication is the larger threat. The authors flag that better-prognosis patients may have been treated more aggressively, so the OS trend (almost double at the highest doses, but not reaching significance) cannot be read as dose causing survival, and the same caution applies with less force to local control. HPV status, histology, concurrent cetuximab, every-other-day versus daily fractionation and tumor volume were all unmodeled. Volume matters most: the underlying Rwigema data indicate larger tumors need more dose for equivalent control, and a pooled curve that ignores volume could partly be a volume curve if smaller targets clustered in the higher-dose series.\n\nWhat the analysis does move is the choice between low-dose SBRT and the 40 to 50 Gy 5-fraction equivalent range. For a patient with an unresectable in-field recurrence and a life expectancy long enough for durable control to matter, it is the best pooled argument against staying under 30 Gy. The volume-adapted split (a 45 Gy ceiling for small targets, 45 to 50 Gy for larger ones) is an expert reading rather than a model output, and the upper end sits at or beyond the highest dose group median in the pooled series (44.4 Gy), so it extrapolates past most of the evidence.\n\nToxicity is the counterweight the model leaves out. Carotid blowout has been reported in up to 10% to 20% of patients even at lower doses, so the escalation argument holds only with careful carotid-aware planning, and the cited data favouring non-consecutive-day delivery for carotid risk have not been tested for their effect on tumor control. The conclusion would be wrong if a prospective series at the recommended doses, with volume and selection controlled, failed to beat low-dose control at 2 to 3 years, or bought that control at a carotid cost that offsets it.",
+            "interpretation": "Before this report, published SBRT re-irradiation doses for recurrent H&N cancer varied widely, and each centre chose its own. The working group pooled the series with usable dose and outcome data and fit one curve across them. The result is a dose range with a published basis. That is useful for trial design as much as for practice. The 1-year estimates barely differ across doses and were not significant. The 2- and 3-year fits were steeper and significant. The authors take this to mean dose matters more for durable control. That is plausible. It is also what a fit would show if a few late data points carried it, and few pts were still at risk at 3 years.\n\nThe way the data were built limits how far the curve can be trusted. Each point is a whole series, given one weighted representative dose. That dose was then converted to a 5-fraction equivalent with α/β 10 Gy, which the authors concede is a simplification. Doses come from plans, not from what was delivered. Some series reported local control and others locoregional control. One Pittsburgh series supplied a third of the pts and much of the late data. So the dose axis is approximate, the outcome axis mixes two endpoints, and one centre has a large say in the slope.\n\nConfounding is the bigger problem. The authors state plainly that pts with a better prognosis may have been treated more aggressively. That matters most for survival. 2-year OS at the highest doses was almost double that at the lowest, but the fit was not significant. A reader should not take the OS curve as evidence that dose prolongs life.\n\nTumor volume is the variable most readers will want, and it is not in the pooled model. The Pittsburgh dose groups suggested larger tumors need more dose for the same 1-year control. The nonsquamous Pittsburgh series found better control below 25 cm3. The authors' split, a ceiling near 45 Gy/5 fx for small tumors and 45 to 50 Gy for larger ones, is their judgement built on those single-centre findings. The fit did not produce it.\n\nA tumor control model says nothing about toxicity. The authors cite a phase 1 dose-escalation trial and a phase 2 trial for safety in this range. They also warn that other centres reported fatal complications, including carotid blowout, in up to 10% to 20% of pts, even at lower doses. Prior work linked every-other-day fractionation to lower carotid risk. Picking a dose from this curve without the companion NTCP analysis would weigh only one side.\n\nThe curve would be misleading if higher doses went mainly to fitter pts with smaller or more favourable recurrences. HPV status was unknown for most series, histology was mixed, and concurrent systemic therapy varied. A prospective study that records delivered dose, volume and HPV status would test whether the dose-response holds once those are known.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Durability, not early response, is where dose matters: 1y LC was flat across doses (P=.096) while 2y and 3y LC tracked dose (P<.01), with 45 Gy/5fx modeled at 41% 3y LC. Escalation is volume-gated (45 Gy/5fx ceiling for <25 cm3) and weighed against carotid blowout in up to 10% to 20%."
+              "radonc": "Authors suggest at most 45 Gy/5 fx for tumors under 25 cm3 and 45 to 50 Gy for larger ones, but volume was not in the model. Carotid toxicity risk was lower with non-consecutive-day fractions in prior work."
             },
             "open_questions": [
-              "Does concurrent systemic therapy shift the SBRT reRT dose-response?",
-              "Prospective validation of 40-50 Gy/5fx for recurrent H&N",
-              "Optimal dose for recurrent tumors >25 cm3"
+              "Does tumor volume change the dose needed for control?",
+              "Does concurrent systemic therapy improve SBRT re-irradiation control?",
+              "Does HPV status change the re-irradiation dose-response?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -629,18 +257,23 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) confirmed diagnosis of locoregional recurrent or any new primary squamous cell carcinoma of the head and neck (including of the nasopharynx or paranasal sinus) that is not amenable to curative resection.\n\n  * Patients for whom…",
-                "answers_question": "Does concurrent systemic therapy shift the SBRT reRT dose-response?",
-                "relevance_phrase": "ph2 SBRT reRT ± pembrolizumab, recurrent HNSCC, PFS"
+                "answers_question": "Does concurrent systemic therapy improve SBRT re-irradiation control?",
+                "relevance_phrase": "phase 2 SBRT reRT ± pembrolizumab, PFS endpoint"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "SBRT reirradiation head neck",
-                "stereotactic reirradiation recurrent head neck"
+                "head neck reirradiation SBRT",
+                "reirradiation cetuximab head neck"
               ],
-              "queries_failed": [],
-              "candidates_returned": 6,
-              "fetched_at": "2026-11-20T09:05:12.495Z",
+              "queries_failed": [
+                {
+                  "term": "reirradiation cetuximab head neck",
+                  "reason": "empty"
+                }
+              ],
+              "candidates_returned": 7,
+              "fetched_at": "2026-12-10T01:09:56.384Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -655,85 +288,839 @@
         "open_questions": null
       },
       {
-        "disease_site": "thoracic",
-        "intro": "Stage I NSCLC SBRT: modeled LC plateau doses by T stage and prescription point (PTV periphery vs isocenter).",
+        "disease_site": "prostate",
+        "intro": "Wang suggests urethra Dmax <38-42 Gy and rectum Dmax <35-38 Gy, but says the data give no firm tolerance doses.",
         "studies": [
           {
-            "name": "HyTEC Stage I NSCLC SBRT Local Control",
-            "tldr": "Modeled LC plateau at PTV periphery: 43±1 Gy/3 fx, 47±1 Gy/4 fx, 50±1 Gy/5 fx across 46 pooled SBRT series in stage I NSCLC.",
+            "name": "HyTEC prostate SBRT toxicity and dose response (Wang)",
+            "tldr": "Severe toxicity (grade 3 or higher) was usually <3% after prostate SBRT. Late toxicity was linked to high doses to bladder, urethra and rectum, and to pt factors.",
             "details": [
-              "🔍 160 published SBRT series for stage I NSCLC screened (PubMed through May 2014)",
-              "🔍 46 studies met quality criteria; series with <10 pts, >T2, or oligometastatic disease excluded",
+              "🔍 Systematic PubMed review, 2001-2018: 13 urinary, 6 bowel, 4 sexual studies",
+              "🔍 Most pts low-intermediate risk, treated to 35-40 Gy, mostly in 5 fx (several centres 4 fx)",
+              "📊 Severe toxicity (grade 3 or higher) usually <3%",
               {
-                "text": "🔍 Pooled cohort by dose per fraction",
+                "text": "📐 Suggested dose constraints (authors: data give no firm guidance on tolerance doses)",
                 "subdetails": [
-                  "≥6 Gy/fx: 3268 pts",
-                  "3-4 Gy/fx: 211 pts from 3 studies, included to anchor the curve shoulder"
+                  "Bladder V(Rx Dose)Gy <5-10 cc",
+                  "Urethra Dmax <38-42 Gy",
+                  "Rectum Dmax <35-38 Gy"
                 ]
               },
-              "📊 1, 2, 3 and 5 yr LC fitted against BED with LQ, USC and regrowth models",
-              "📐 None of the models fit well by χ2/ndf; the regrowth model fit best",
-              "📐 Regrowth-fitted α/β ~25 Gy (T1), 19 Gy (T2), 21 Gy (T1+T2)",
               {
-                "text": "📊 Regrowth model: dose needed to reach max TCP, by T stage and prescription point",
+                "text": "📊 Prescription, schedule and pt factors linked to late toxicity (single series)",
                 "table": {
                   "columns": [
-                    "T stage / point",
+                    "Factor (series)",
+                    "Endpoint",
+                    "Higher-risk group",
+                    "Lower-risk group"
+                  ],
+                  "rows": [
+                    [
+                      "40 Gy vs 35 Gy (Sunnybrook)",
+                      "RTOG ≥ grade 2 late urinary",
+                      "48%",
+                      "5%"
+                    ],
+                    [
+                      "40 Gy vs 35 Gy (Sunnybrook)",
+                      "CTCAE grade 2 or higher hematochezia",
+                      ">20%",
+                      "8%"
+                    ],
+                    [
+                      "Prostate volume > vs ≤ 60 cc (Katz)",
+                      "Late grade 2–3 urinary",
+                      "15%",
+                      "8%"
+                    ],
+                    [
+                      "Prior TURP vs none (Georgetown)",
+                      "Late grade 2–3 hematuria",
+                      "21%",
+                      "2%"
+                    ],
+                    [
+                      "Anticoagulants vs none (Sunnybrook)",
+                      "≥ grade 2 late hematochezia",
+                      "47%",
+                      "18%"
+                    ],
+                    [
+                      "QD vs QOD (Stanford)",
+                      "Late grade 1–2 urinary",
+                      "56%",
+                      "17%"
+                    ],
+                    [
+                      "QD vs QOD (Stanford)",
+                      "Late grade 1–2 bowel",
+                      "44%",
+                      "5%"
+                    ]
+                  ]
+                }
+              },
+              "📊 Dose-escalation trial, 50 Gy in 5 fx: 6 of 61 pts (10%) had grade 3–4 rectal toxicity",
+              "⚠️ Only four studies had data that allowed NTCP modelling",
+              "⚠️ Urethra models discriminated weakly: AUC 0.60, 0.62 and 0.61",
+              "⚠️ No consistent link between penile bulb dose and sexual function"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.ijrobp.2020.09.054",
+            "tweet_ids": [
+              1000000285
+            ],
+            "slug": "hytec-prostate-sbrt-normal-tissue",
+            "verdict": {
+              "soc_implication": "consensus",
+              "rationale": "AAPM working-group review whose output is suggested constraints. Series used mixed endpoints, and only four allowed NTCP modelling. Authors say firm tolerance doses cannot be set.",
+              "audience": "Low-intermediate risk prostate cancer treated with SBRT"
+            },
+            "significance": "Late RTOG ≥ grade 2 urinary toxicity at Sunnybrook was 5% with 35 Gy vs 48% with 40 Gy. The authors weigh prostate size, baseline symptoms and prior TURP equally with organ doses.",
+            "monday_clinic": "This helps choose bladder, urethra and rectum planning objectives for prostate SBRT. It gives no validated tolerance doses, and none for salvage or boost SBRT.",
+            "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Data give no firm tolerances"
+              },
+              "topic_subject": "prostate SBRT organ dose and toxicity",
+              "question": "Which organ doses are linked to late toxicity after prostate SBRT?",
+              "key_point": null,
+              "who": {
+                "text": "Mostly low-intermediate risk prostate cancer, 35-40 Gy SBRT: 13 urinary, 6 bowel, 4 sexual studies"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Low-intermediate risk prostate cancer"
+                },
+                {
+                  "text": "Prostate SBRT in 4–5 fractions"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "SBRT as a boost"
+                },
+                {
+                  "text": "Proton SBRT"
+                },
+                {
+                  "text": "Model estimates outside 4–5 fractions"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Effect of organ dose on sexual function"
+                }
+              ],
+              "not_yet_label": "not_given",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: a charted value could not be matched to its source."
+              },
+              "share_line": {
+                "text": "Suggested dose constraints: bladder V(Rx Dose)Gy <5-10 cc, urethra Dmax <38-42 Gy, rectum Dmax <35-38 Gy. The authors say current data do not offer firm guidance on tolerance doses."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The urethra model estimated 20% grade 2 urinary risk at D1cc 47 Gy and Dmax 50 Gy (5 fx)."
+                  },
+                  {
+                    "text": "In a dose-escalation trial, 6 of 61 pts (10%) at 50 Gy in 5 fx had grade 3–4 rectal toxicity."
+                  },
+                  {
+                    "text": "In 258 Sunnybrook pts, grade 2 or higher hematochezia was 19.4% and was linked to rectum V38Gy >2 cc."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Applied to the data, the urethra models gave AUC 0.60, 0.62 and 0.61."
+                  },
+                  {
+                    "text": "Endpoints varied, and 'late' ranged from 3 months to several years."
+                  },
+                  {
+                    "text": "The QD vs QOD difference at Stanford may reflect the early institutional learning curve."
+                  },
+                  {
+                    "text": "Dose limits for salvage SBRT after prior RT, or for SBRT boost, are not well defined."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The ASTRO/ASCO/AUA guideline advised against prescription doses above 36.25 Gy."
+                  },
+                  {
+                    "text": "The authors judge grade 3 or higher toxicity risk low with doses up to 40 Gy."
+                  },
+                  {
+                    "text": "PACE and NRG-GU005 are comparing SBRT with more conventionally fractionated RT."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Series with fewer than 40 pts were excluded, except sexual outcome series."
+                  },
+                  {
+                    "text": "The authors refit probit NTCP models on pt-level data from four studies."
+                  },
+                  {
+                    "text": "All reviewed studies used daily image guidance for target motion."
+                  },
+                  {
+                    "text": "Proton series were left out as not comparable with photon studies."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "AAPM HyTEC working-group review. **Systematic PubMed search** of prostate SBRT series from 2001 to 2018. The authors refit NTCP models where pt-level dose data existed."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "Mostly **low-intermediate risk** prostate cancer treated to 35-40 Gy, mostly in 5 fx. Series under 40 pts, SBRT boost series, proton series and acute-only reports were excluded."
+              },
+              {
+                "label": "Results",
+                "body": "Bladder D5cc > 34 Gy and bladder V40Gy > 5.5 cc were linked to worse EPIC urinary QOL. **Rectum V50Gy >3 cc** was linked to late bowel toxicity."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "All series used daily image guidance. CyberKnife plans are more heterogeneous, and **plan hotspots** were linked to more grade 2–3 urinary toxicity at UCSF."
+              },
+              {
+                "label": "vs leading data",
+                "body": "The ASTRO/ASCO/AUA guideline advised against doses above 36.25 Gy because of grade 1–2 toxicity. HYPO-RT-PC tested a 7-fraction regimen and found similar cancer control and toxicity to conventional fractionation."
+              },
+              {
+                "label": "Limitations",
+                "body": "Several model refits used values read off published plots. The 17 Gy bladder cut-point was chosen because it gave the highest OR."
+              }
+            ],
+            "interpretation": "The constraints in this report come from expert judgement applied to retrospective series. No new cohort tested them. The authors say this plainly, and they match the 2018 ASTRO/ASCO/AUA guideline in declining to set firm limits. The bladder, urethra and rectum ranges are best read as planning objectives that published series used with little severe toxicity. They do not mark the dose where risk begins.\n\nThe modelling is based on four studies and few events. The rectal model for grade 3 bowel toxicity drew on 6 events in 91 pts. Its OR of 8.7 has a 95% CI from 1.3 to 59.4, so the true effect could be small or very large. The urethra models came from one 4-fraction series, converted to 5-fraction equivalents with α/β 3 Gy. Their AUCs were 0.60, 0.62 and 0.61, so they separated pts with and without toxicity only weakly. The 17 Gy bladder mean dose cut-point was picked because it gave the highest OR. A cut-point picked that way needs testing in an independent cohort before anyone uses it as a limit. Some refits also used doses read off published plots, not raw DVHs.\n\nMost series modelled grade 1–2 toxicity or a fall in QOL, because grade 3 events were rare. The models therefore describe bother more than serious harm. The clearest severe-harm data come from the dose-escalation trial at 50 Gy in 5 fx. There, 6 of 61 pts had grade 3–4 rectal toxicity and 5 needed a colostomy. That dose is above the 35-40 Gy used in most reviewed series. It shows that the rectal high-dose volume matters, and it supports the authors' advice to keep rectum Dmax at the prescription dose.\n\nThe review does not settle the prescription dose. The guideline advised against more than 36.25 Gy because of grade 1–2 toxicity. The authors read the same literature and judge grade 3 or higher risk low up to 40 Gy. The two positions answer different questions. At Sunnybrook, 40 Gy raised late grade 2 or higher urinary toxicity, which is the kind of outcome the guideline cited. Pt factors also changed risk in single series. Prior TURP and anticoagulant use were each linked to more late bleeding. The Stanford QD vs QOD difference is large, but the authors flag the early learning curve as a possible confounder.\n\nPACE and NRG-GU005 compare SBRT with more conventional fractionation. They may give the prospective dose-volume and toxicity data this review lacked. The review gives no reliable estimate for hydrogel spacers with SBRT, for salvage SBRT after prior RT, or for SBRT boost. Penile bulb dose showed no consistent link to sexual function, so the data do not support a sexual-function constraint. The report asks future authors to publish OAR Dmax, D1cc and pt-level data, so later pooled models can test these ranges.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Late RTOG ≥ grade 2 urinary toxicity at Sunnybrook was 5% with 35 Gy vs 48% with 40 Gy. The authors weigh prostate size, baseline symptoms and prior TURP equally with organ doses."
+            },
+            "open_questions": [
+              "Tolerance doses for salvage SBRT after prior RT or SBRT boost",
+              "Do hydrogel spacers lower rectal toxicity with prostate SBRT?",
+              "Best SBRT schedule: daily vs every other day vs weekly"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": "curative",
+            "methodology": null,
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT03438552",
+                "brief_title": "Efficacy of Repeat Stereotactic Radiation in Patients With Intraprostatic Tumor Recurrence",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 57,
+                "primary_completion_date": "2027-10",
+                "brief_summary": "Stereo-Re-Pro aims to provide further evidence of Stereotactic Body Radiotherapy (SBRT) as a supplementary non-invasive curative treatment for local recurrence following radiotherapy.\n\nThe objective of the first part of the trial (Phase I) is to select the recommended dose for salvage SBRT (either 5 x 6 Gy, 6 x 6 Gy, or 5 x 5 Gy) based on dose-limiting toxicity observed during the 18 weeks following the initiation of salvage-SBRT. Particular attention will be paid to the quality of life and…",
+                "conditions": [
+                  "Local Recurrence of Malignant Tumor of Prostate"
+                ],
+                "interventions": [
+                  {
+                    "name": "Stereotactic Body Radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Biochemical recurrence occurring at least 2 years after external radiotherapy for prostatic adenocarcinoma by the Phoenix definition (PSA nadir + 2 ng/mL)\n* T1-T2c and PSA ≤20 ng/mL and Gleason score ≤7 at initial diagnosis of prostate cancer before the initial/first…",
+                "answers_question": "Tolerance doses for salvage SBRT after prior RT or SBRT boost",
+                "relevance_phrase": "salvage SBRT dose selection by DLT after prior EBRT"
+              },
+              {
+                "nct": "NCT06201078",
+                "brief_title": "Stereotactic Re-irradiation of Local Recurrences of Prostate Cancer After Radiotherapy",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 55,
+                "primary_completion_date": "2029-12",
+                "brief_summary": "The goal of this clinical study is to evaluate the toxicity and efficacy of re-irradiation using focal stereotactic body radiotherapy (SBRT) in patients with local recurrence of prostate cancer after definitive or post-operative radiotherapy.\n\nThe main question is the tolerance of such treatment, concerning the incidence of Grade ≥ 2 and Grade ≥ 3 GU and GI toxicity. Also the efficacy of SBRT will be measured in terms of Biochemical Control with other secondary endpoints which include:…",
+                "conditions": [
+                  "Local Recurrence of Malignant Tumor of Prostate",
+                  "Radiotherapy"
+                ],
+                "interventions": [
+                  {
+                    "name": "Stereotactic Body Radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Local recurrence of prostate cancer after definitive radiotherapy\n\n   1. biopsy proven or/and\n   2. Consistent MRI and PET-PSMA results and PSA growth dynamics\n2. Time since primary radiotherapy - at least 2 years\n3. Good performance status (ZUBROD 0-1)\n\n   * If the results…",
+                "answers_question": "Tolerance doses for salvage SBRT after prior RT or SBRT boost",
+                "relevance_phrase": "focal SBRT re-RT after prior RT; G≥2/G≥3 GU/GI tox"
+              },
+              {
+                "nct": "NCT04905069",
+                "brief_title": "Effectiveness of the SpaceOAR Vue System in Subjects With Prostate Cancer",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 500,
+                "primary_completion_date": "2027-12",
+                "brief_summary": "To demonstrate the effectiveness of the SpaceOAR Vue System in reducing late gastrointestinal (GI) toxicity in subjects undergoing Stereotactic Body Radiotherapy (SBRT) to treat prostate cancer.",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "SpaceOAR Vue System",
+                    "type": "DEVICE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18 years old.\n* Subjects must have pathologically confirmed (by routine hematoxylin and eosin (H\\&E) staining) invasive adenocarcinoma of the prostate and been planning to undergo SBRT.\n* Subjects must have intermediate risk prostate cancer as defined by the presence of…",
+                "answers_question": "Do hydrogel spacers lower rectal toxicity with prostate SBRT?",
+                "relevance_phrase": "SpaceOAR Vue with prostate SBRT; late GI toxicity endpoint"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "salvage SBRT prostate",
+                "hydrogel spacer prostate",
+                "prostate SBRT schedule"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 51,
+              "fetched_at": "2026-12-10T01:09:20.360Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 285
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "HyTEC prostate SBRT tumor control (Royce)",
+            "tldr": "Model-estimated 5-yr TCP 95% at EQD2 90 Gy (36.1 Gy/5 fx) for low-intermediate risk and 102 Gy (38.7 Gy/5 fx) for high risk.",
+            "details": [
+              {
+                "text": "📊 Model-estimated 5-yr TCP by prescription EQD2 (α/β 1.5)",
+                "table": {
+                  "columns": [
+                    "Risk group",
+                    "TCP 90%",
+                    "TCP 95%"
+                  ],
+                  "rows": [
+                    [
+                      "Low-intermediate",
+                      "EQD2 71 Gy (31.7 Gy/5 fx)",
+                      "EQD2 90 Gy (36.1 Gy/5 fx)"
+                    ],
+                    [
+                      "High",
+                      "EQD2 97 Gy (37.6 Gy/5 fx)",
+                      "EQD2 102 Gy (38.7 Gy/5 fx)"
+                    ]
+                  ]
+                }
+              },
+              "⚠️ 71 Gy low-int estimate is extrapolated: no series treated below approximately 80 Gy equivalent dose",
+              "🔍 25 cohorts, 4,821 pts: 2,235 low, 1,894 int, 446 high risk",
+              "🔍 Model fit on ≥5-yr f/u cohorts: 9 studies (1069 pts) low-int, 3 studies (85 pts) high",
+              "🔍 Doses 32-50 Gy in 4-5 fx, BED (α/β 1.5) 183.1-383.3 Gy",
+              "⚠️ Prescription dose only, no dose-volume data in the literature",
+              "⚠️ Target delineation, PTV margin and SV coverage varied widely across series",
+              "⚠️ 3 cohorts did not use Phoenix nadir+2 FFBR",
+              "🔗 HYPO-RT-PC (7 fx, outside this model) reported similar 5-yr control vs conventional fractionation"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.ijrobp.2020.08.014",
+            "tweet_ids": [
+              1000000284
+            ],
+            "slug": "hytec-prostate-sbrt-tcp",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Cross-series model on prescription dose only, from mostly single-institution cohorts. The 71 Gy low-intermediate estimate is extrapolated. The high-risk fit used 85 pts.",
+              "audience": "Localized prostate cancer, SBRT monotherapy in 4-5 fractions"
+            },
+            "significance": "Most series prescribed 35-40 Gy in 4-5 fx. Margins and seminal vesicle coverage varied widely, and the model did not include them. Its estimates apply to prescription dose, not to dose received by the prostate.",
+            "monday_clinic": "This helps place a prostate SBRT prescription on a modeled biochemical-control curve by risk group. It does not address toxicity or dose to the prostate itself.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "4,821 pts, 25 cohorts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "Prescription dose only"
+              },
+              "topic_subject": "prostate SBRT dose and tumor control",
+              "question": "What SBRT dose gives high biochemical control at five years?",
+              "key_point": null,
+              "who": {
+                "text": "Localized prostate cancer treated with SBRT: 4,821 pts in 25 cohorts"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Fiducial-guided SBRT"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Proton SBRT"
+                },
+                {
+                  "text": "More than five fractions"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Dose-volume data"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "dose_rows",
+                "title": "Model-estimated equivalent dose for tumor control, by risk group",
+                "caption": {
+                  "text": "α/β 1.5. Below about 80 Gy, curve extended beyond data."
+                },
+                "unit": "Gy",
+                "domain": [
+                  60,
+                  110
+                ],
+                "ticks": [
+                  60,
+                  70,
+                  80,
+                  90,
+                  100,
+                  110
+                ],
+                "zone": {
+                  "edge": 80
+                },
+                "groups": [
+                  {
+                    "label": "95% TCP at 5 years",
+                    "rows": [
+                      {
+                        "arm": "Low-intermediate risk",
+                        "value": 90,
+                        "display": "90",
+                        "conv": "36.1 Gy/5 fx",
+                        "outside": false
+                      },
+                      {
+                        "arm": "High risk",
+                        "value": 102,
+                        "display": "102",
+                        "conv": "38.7 Gy/5 fx",
+                        "outside": false
+                      }
+                    ],
+                    "stat": null
+                  },
+                  {
+                    "label": "90% TCP at 5 years",
+                    "rows": [
+                      {
+                        "arm": "Low-intermediate risk",
+                        "value": 71,
+                        "display": "71",
+                        "conv": "31.7 Gy/5 fx",
+                        "outside": true
+                      },
+                      {
+                        "arm": "High risk",
+                        "value": 97,
+                        "display": "97",
+                        "conv": "37.6 Gy/5 fx",
+                        "outside": false
+                      }
+                    ],
+                    "stat": null
+                  }
+                ],
+                "axis_label": {
+                  "text": "EQD2, α/β 1.5 Gy"
+                }
+              },
+              "share_line": {
+                "text": "For 95% 5-yr TCP, the model estimated EQD2 90 Gy (36.1 Gy/5 fx) for low-intermediate risk. It estimated 102 Gy (38.7 Gy/5 fx) for high risk, fit on 85 pts. Doses are prescription doses only."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The low-intermediate fit used 9 studies (1069 pts) with at least 5 years of follow-up."
+                  },
+                  {
+                    "text": "Both risk-group fits were significant on the likelihood ratio test (p 0.037 and 0.039)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "No series used an equivalent prescription below approximately 80 Gy, so the 71 Gy estimate is extrapolated."
+                  },
+                  {
+                    "text": "The authors say high-risk pts in these series are likely highly selected."
+                  },
+                  {
+                    "text": "All but 3 cohorts used the Phoenix nadir+2 definition of failure."
+                  },
+                  {
+                    "text": "Target volumes, margins and seminal vesicle coverage varied widely across series."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "HYPO-RT-PC found similar 5-yr control with a 7-fraction SBRT-like regimen vs conventional fractionation."
+                  },
+                  {
+                    "text": "The conventional dose-escalation standard cited is at least 75.6 Gy."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "The review excluded series with fewer than 40 pts."
+                  },
+                  {
+                    "text": "Doses ranged 32-50 Gy in 4-5 fx, BED (α/β 1.5 Gy) 183.1-383.3 Gy."
+                  },
+                  {
+                    "text": "Prescription doses were converted to EQD2 with α/β 1.5."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "Systematic review and **Poisson TCP model** by the AAPM HyTEC group. The fit used cohorts with **≥5 yr f/u**: 9 studies (1069 pts) low-intermediate, 3 studies (85 pts) high risk."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "**SBRT monotherapy at ≥6 Gy/fx, ≤5 fx**, localized prostate cancer, series of ≥40 pts. Protons and non-English series were excluded. Pts were 2,235 low, 1,894 intermediate and 446 high risk."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Doses ranged **32-50 Gy in 4-5 fx**, BED (α/β 1.5 Gy) 183.1-383.3 Gy. All cohorts used fiducial-based image guidance, mostly CyberKnife."
+              },
+              {
+                "label": "Endpoints",
+                "body": "The endpoint was **FFBR**, using 5-yr results whenever possible. Most cohorts used the Phoenix nadir+2 definition."
+              },
+              {
+                "label": "Results",
+                "body": "Both risk-group fits were significant on the likelihood ratio test (p 0.037 and 0.039)."
+              },
+              {
+                "label": "vs leading data",
+                "body": "Conventional dose-escalation trials set a standard of **at least 75.6 Gy**. HYPO-RT-PC reported similar 5-yr control with a 7-fx SBRT-like regimen. That trial used more than 5 fx, so this model left it out."
+              },
+              {
+                "label": "Limitations",
+                "body": "Target volumes, PTV margins and **seminal vesicle coverage** varied across series. 3 cohorts used other failure definitions. The authors say high-risk pts were likely highly selected."
+              }
+            ],
+            "interpretation": "The low-intermediate risk curve has real data behind it. The fit used 9 studies and 1069 pts with at least 5 years of follow-up. The model estimated 95% TCP at EQD2 90 Gy, or 36.1 Gy in 5 fx. Most series prescribed 35-40 Gy in 4-5 fx, so this estimate lies within doses pts actually received. The 90% estimate at EQD2 71 Gy is different. No reviewed series used an equivalent prescription below approximately 80 Gy. The authors say FFBR conclusions should not be drawn in that region. The 71 Gy value comes from extending the curve, not from treated pts. It gives no reliable estimate of control for lower-dose regimens.\n\nThe high-risk curve is based on 3 studies and 85 pts. The authors describe high-risk pts in this literature as likely highly selected. The model estimated 90% TCP at EQD2 97 Gy and 95% at 102 Gy. With three series, each one weighs heavily on the fit. These values describe a curve fit to a small, selected group.\n\nEvery dose on the curve is a prescription dose, converted to EQD2 with α/β 1.5. The literature gave no dose-volume data. Series also differed in target delineation, PTV margins and seminal vesicle coverage. Two pts with the same prescription may have had different dose at the prostate edge. The model counts them as the same dose. The endpoint also varied. All but 3 cohorts used the Phoenix nadir+2 definition. Most series had short follow-up, and only 5 studies had median follow-up of 5 years or more.\n\nThe dose-response here comes from comparing series, not from randomizing dose within one trial. Higher-dose series could differ from lower-dose series in case mix, era, imaging or follow-up. Any of these could create or hide a dose effect. The source does not say which way each one runs. A dose comparison within one trial would test whether the curve holds.\n\nConventional dose-escalation trials set a standard of at least 75.6 Gy. HYPO-RT-PC reported similar 5-yr cancer control and toxicity with a 7-fx SBRT-like regimen vs conventional fractionation. That trial used more than 5 fx, so it lies outside this model. This paper does not compare SBRT with conventional or moderate hypofractionation. It describes how biochemical control changed with prescription dose across SBRT series. The authors list longer follow-up across risk groups, SBRT as a boost to IMRT and novel imaging in planning as areas that need more research.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Most series prescribed 35-40 Gy in 4-5 fx. Margins and seminal vesicle coverage varied widely, and the model did not include them. Its estimates apply to prescription dose, not to dose received by the prostate."
+            },
+            "open_questions": [
+              "Durability of SBRT control with longer follow-up across risk groups",
+              "Efficacy and safety of SBRT as a boost to IMRT",
+              "Effect of novel imaging in SBRT planning on control"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": "curative",
+            "methodology": "meta-analysis",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT04909294",
+                "brief_title": "Evaluation of the Efficacy and the Safety of a Stereotaxic Prostatic Radiotherapy Delivered With Linac MRI, in Patients With Prostate Adenocarcinoma",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 68,
+                "primary_completion_date": "2025-10",
+                "brief_summary": "Stereotaxic prostatic radiotherapy on Linac MRI, with monitoring of movements of the pelvic organs per fraction on the prostate in real time, in 4 sessions, with integrated boost on the index tumor (if it is visible on the diagnostic MRI), could reduce the digestive, urinary and sexual toxicities accumulated at 5 years and guarantee excellent local tumor control, for patients with localized prostate cancer, with a favorable prognosis, intermediate or very local high risk, according to the…",
+                "conditions": [
+                  "Adenocarcinoma of the Prostate"
+                ],
+                "interventions": [
+                  {
+                    "name": "Stereotactic Radiotherapy with Linac MRI",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. prostate adenocarcinoma\n2. WHO performance index ≤ 1\n3. Patient presenting one of the following cases:\n\n   * Low risk: ≤ T2a and Gleason 6 (3 + 3) and PSA \\<10 ng / ml\n   * Intermediate risk: T2b-T2c or Gleason 7 or PSA \\<15 ng / ml\n   * High localized risk: T3a and Gleason…",
+                "answers_question": "Durability of SBRT control with longer follow-up across risk groups",
+                "relevance_phrase": "4-fx MR-linac SBRT, low to high risk, 5-yr outcomes"
+              },
+              {
+                "nct": "NCT01508390",
+                "brief_title": "Hypofractionated Stereotactic Body Radiation Therapy as a Boost to the Prostate",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 35,
+                "primary_completion_date": "2027-12",
+                "brief_summary": "In this study, participants will have standard Androgen Deprivation Therapy and undergo standard external beam radiation therapy to the prostate and at-risk lymph nodes by Intensity Modulated Radiation Therapy. The subsequent \\*boost\\* radiation therapy to the prostate alone will be given using the CyberKnife, rather than using the standard Intensity Modulated Radiation Therapy. This study will also see how CyberKnife affects the quality of the participant's life.",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "CyberKnife Boost",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Histologically proven adenocarcinoma of the prostate\n\n   1. Gleason score (2-10)\n   2. Biopsy within six months of date of registration\n   3. Patient age \\>18 years\n2. Clinical stage (American Joint Committee on Cancer 7th Edition)\n\n   a. T-stage determined by physical exam…",
+                "answers_question": "Efficacy and safety of SBRT as a boost to IMRT",
+                "relevance_phrase": "IMRT to prostate + nodes, then CyberKnife boost"
+              },
+              {
+                "nct": "NCT02016248",
+                "brief_title": "SBRT Boost for Unfavorable Prostate Cancer'",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 150,
+                "primary_completion_date": "2028-06",
+                "brief_summary": "The purpose of this study is to find out whether giving a short course of focused radiation called an SBRT \"boost\" is a safe and effective way to treat prostate cancer. This boost delivers a high dose of radiation to the prostate in a non-invasive way, similar to what is done with high dose rate (HDR) brachytherapy but without using needles. The study looks at how well this treatment controls the cancer, what side effects it may cause, and how it affects patients' quality of life over time.",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "Stereotactic body radiotherapy (SBRT) Boost",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion\n\n* Histologically proven prostate adenocarcinoma\n* Biopsy within 12 months of date of registration required except for patients who already meet criteria for enrollment in the high risk arm of the protocol. For these patients, repeat biopsy will be at the discretion of the treating…",
+                "answers_question": "Efficacy and safety of SBRT as a boost to IMRT",
+                "relevance_phrase": "SBRT boost for unfavorable risk, control and toxicity"
+              },
+              {
+                "nct": "NCT04402151",
+                "brief_title": "Study of PSMA PET/MR Guided Stereotactic Body Radiation Therapy With Simultaneous Integrated Boost (SBRT-SIB) for High-Intermediate and High Risk Prostate Cancer",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 50,
+                "primary_completion_date": "2027-12",
+                "brief_summary": "This is a single-arm Phase II clinical trial assessing the clinical efficacy of prostate specific membrane antigen (PSMA) PET/MR guided MR-LINAC based SBRT-SIB with planned accrual of 50 patients.",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "PSMA PET/MR - Gallium-68 labeled PSMA-HBED-CC",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Stereotactic Body Radiation Therapy (SBRT)",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Male aged 21 years or older.\n* Ability to provide signed informed consent and willingness to comply with protocol requirements.\n* Pathologic confirmation of high-risk adenocarcinoma of the prostate gland as follows: a. Gleason 8-10 or tertiary component 5 disease and/or b.…",
+                "answers_question": "Effect of novel imaging in SBRT planning on control",
+                "relevance_phrase": "PSMA PET/MR-guided SBRT-SIB, phase 2 efficacy"
+              },
+              {
+                "nct": "NCT05269550",
+                "brief_title": "PSMA MRI Guided Prostate SBRT (ARGOS)/Comprehensive, Longitudinal Evaluation of Imaging Biomarkers Post Radiotherapy (CLIMBER)",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 50,
+                "primary_completion_date": "2028-12",
+                "brief_summary": "This study is a prospective Phase I/II protocol enrolling men with either high intermediate-risk or high-risk or very high-risk prostate cancer. All men will have PSMA Targeted PET (using the PSMA targeting ligand PSMA 1007) and multiparametric magnetic resonance imaging (mpMRI) for delineation of intra-prostatic foci of cancer and any involved regional lymph nodes based on high SUV uptake on PET or mpMRI (T2W, DWI/ADC, DCE) appearance suspicious for cancer. Tumour delineation will be performed…",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "High-Intermediate Risk Patients-cohort 1",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "High Risk or Very High-Risk Patients-cohort 1",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "High-Intermediate Risk Patients-cohort 2",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "High Risk or Very High-Risk Patients-cohort 2",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Age \\> 18 years of age\n* Histologically confirmed carcinoma of the prostate\n* High-intermediate risk or high risk as defined by NCCN criteria:\n* High intermediate: 2 or 4 intermediate risk factors (T2B-T2C, Gleason GG 2 or 3, PSA 10-20) or GG 3 or intermediate risk with equal…",
+                "answers_question": "Effect of novel imaging in SBRT planning on control",
+                "relevance_phrase": "PSMA PET + mpMRI tumour delineation for prostate SBRT"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "prostate stereotactic radiotherapy",
+                "prostate SBRT boost",
+                "PSMA PET prostate SBRT"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 50,
+              "fetched_at": "2026-12-09T21:19:50.604Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 284
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "thoracic",
+        "intro": "No model fit the lung SBRT data ideally, and censoring of intercurrent deaths may overstate LC at 1 to 3 yr.",
+        "studies": [
+          {
+            "name": "HyTEC stage I NSCLC SBRT local control (Lee)",
+            "tldr": "The regrowth model estimated maximal LC at PTV-edge doses of 43 Gy/3 fx, 47 Gy/4 fx and 50 Gy/5 fx. No model fit ideally.",
+            "details": [
+              "🔍 46 of 160 published SBRT series, published through May 2014",
+              "🔍 3268 pts at ≥ 6 Gy/fx, plus 211 pts at 3–4 Gy/fx",
+              "📐 LQ, USC and regrowth models fit to 1-, 2-, 3- and 5-yr TCP",
+              {
+                "text": "📊 Model-estimated physical dose for maximal TCP, PTV covered by 80% isodose (Gy)",
+                "table": {
+                  "columns": [
+                    "Fit",
                     "3 fx",
                     "4 fx",
                     "5 fx"
                   ],
                   "rows": [
                     [
-                      "T1, PTV (80% isodose)",
-                      "42±1 Gy",
-                      "46±1 Gy",
-                      "48±1 Gy"
+                      "Regrowth, T1",
+                      "42±1",
+                      "46±1",
+                      "48±1"
                     ],
                     [
-                      "T2, PTV (80% isodose)",
-                      "45±1 Gy",
-                      "50±1 Gy",
-                      "53±1 Gy"
+                      "Regrowth, T2",
+                      "45±1",
+                      "50±1",
+                      "53±1"
                     ],
                     [
-                      "T1+T2, PTV (80% isodose)",
-                      "43±1 Gy",
-                      "47±1 Gy",
-                      "50±1 Gy"
+                      "Regrowth, T1+T2",
+                      "43±1",
+                      "47±1",
+                      "50±1"
                     ],
                     [
-                      "T1, isocenter",
-                      "52±1 Gy",
-                      "57±1 Gy",
-                      "60±1 Gy"
+                      "LQ, T1+T2",
+                      "44±1",
+                      "47±1",
+                      "50±1"
                     ],
                     [
-                      "T2, isocenter",
-                      "56±1 Gy",
-                      "62±1 Gy",
-                      "66±1 Gy"
-                    ],
-                    [
-                      "T1+T2, isocenter",
-                      "54±1 Gy",
-                      "59±1 Gy",
-                      "63±1 Gy"
+                      "USC, T1+T2",
+                      "44±1",
+                      "47±1",
+                      "50±1"
                     ]
                   ]
                 }
               },
-              "📊 LQ and USC models give near-identical T1+T2 PTV doses: 44±1, 47±1, 50±1 Gy for 3/4/5 fx",
-              "🔗 vs historic conventional RT (2-3 Gy/fx to ≈54-60 Gy): long-term LC ≈30-70%, OS ≈15-30%",
               {
-                "text": "⚠️ Measurement caveats on the pooled LC",
-                "subdetails": [
-                  "Competing non-cancer deaths censored, so actuarial 1-3 yr LC may overestimate true LC",
-                  "LC mostly radiographic; post-SBRT fibrosis and early FDG uptake confound recurrence calls",
-                  "Most series report LC only to 3 yr; OS collected but not modeled",
-                  "Surgical series count intralobar and nodal failures as local, so LC isn't comparable to resection"
-                ]
-              }
+                "text": "📊 Model-estimated physical dose for maximal TCP, at isocenter (Gy)",
+                "table": {
+                  "columns": [
+                    "Fit",
+                    "3 fx",
+                    "4 fx",
+                    "5 fx"
+                  ],
+                  "rows": [
+                    [
+                      "Regrowth, T1",
+                      "52±1",
+                      "57±1",
+                      "60±1"
+                    ],
+                    [
+                      "Regrowth, T2",
+                      "56±1",
+                      "62±1",
+                      "66±1"
+                    ],
+                    [
+                      "Regrowth, T1+T2",
+                      "54±1",
+                      "59±1",
+                      "63±1"
+                    ],
+                    [
+                      "LQ, T1+T2",
+                      "55±1",
+                      "59±1",
+                      "63±1"
+                    ],
+                    [
+                      "USC, T1+T2",
+                      "55±1",
+                      "59±1",
+                      "63±1"
+                    ]
+                  ]
+                }
+              },
+              "📐 Regrowth fit α/β ≈ 25 Gy for T1, 19 Gy for T2, 21 Gy combined",
+              "⚠️ No model fit ideally by χ2/ndf. Regrowth fit best of the three",
+              "⚠️ Censoring of intercurrent deaths may overstate actuarial LC at 1–3 yr",
+              "⚠️ LC mostly judged on CT/PET-CT. Fibrosis and early FDG uptake confound it",
+              "🔗 Older conventional RT (2–3 Gy/fx to ≈ 54–60 Gy): long-term LC ≈ 30–70%"
             ],
             "figures": [],
             "nct": null,
@@ -744,127 +1131,205 @@
             "slug": "hytec-lung-sbrt-local-control",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Study-level pooled modeling, not patient-level data; none of three TCP models fit well, and plateau doses are model outputs never tested prospectively.",
-              "audience": "Medically inoperable stage I NSCLC, T1-T2, node-negative"
+              "rationale": "Models fit to LC reported in 46 published series. No model fit ideally. Authors warn censoring of intercurrent deaths may overstate LC.",
+              "audience": "Stage I NSCLC, T1-T2, treated with SBRT"
             },
-            "significance": "Prescription convention gates transfer: the modeled LC plateau is 43, 47 and 50 Gy (±1) to the PTV periphery in 3, 4 and 5 fx but 54, 59 and 63 Gy at isocenter. T2 needs 45, 50 and 53 Gy at the PTV vs 42, 46 and 48 Gy for T1, so one size-blind schedule sits closer to the margin for T2.",
-            "monday_clinic": "In a medically inoperable, node-negative peripheral T1-T2 NSCLC planned for 3-5 fx SBRT, this places the LC plateau at PTV-periphery doses of 43-50 Gy, higher for T2; it does not extend to central or >5 cm tumors, which the pooled series underrepresent.",
+            "significance": "The estimates are physical doses with the 80% isodose covering the PTV. For the same regrowth fit, isocenter doses were 54, 59 and 63 Gy in 3, 4 and 5 fx. Fitted α/β was about 25 Gy for T1 and 19 Gy for T2.",
+            "monday_clinic": "This helps compare a lung SBRT prescription with a fitted dose-response, once the dose is stated at the PTV edge. It does not model OS or distant failure.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "46 of 160 published studies",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "No model fit ideally"
+              },
+              "topic_subject": "Stage I NSCLC SBRT dose-response",
+              "question": "What SBRT dose is linked to maximal local control?",
+              "key_point": null,
+              "who": {
+                "text": "Stage I NSCLC treated with SBRT: 46 published studies, 3268 pts at ≥ 6 Gy per fraction"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Stage I NSCLC, T1 or T2"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Lung oligometastases"
+                },
+                {
+                  "text": "Tumours above T2"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Distant failure"
+                }
+              ],
+              "not_yet_label": "not_modelled",
+              "chart": {
+                "kind": "dose_rows",
+                "title": "Model-estimated PTV-edge dose for maximal local control",
+                "caption": {
+                  "text": "Physical dose, 80% isodose covering PTV. No model fit ideally."
+                },
+                "unit": "Gy",
+                "domain": [
+                  40,
+                  55
+                ],
+                "ticks": [
+                  40,
+                  45,
+                  50,
+                  55
+                ],
+                "zone": null,
+                "groups": [
+                  {
+                    "label": "T1 and T2 combined",
+                    "rows": [
+                      {
+                        "arm": "3 fractions",
+                        "value": 43,
+                        "display": "43 +/− 1",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "4 fractions",
+                        "value": 47,
+                        "display": "47 +/− 1",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "5 fractions",
+                        "value": 50,
+                        "display": "50 +/− 1",
+                        "conv": "",
+                        "outside": false
+                      }
+                    ],
+                    "stat": null
+                  }
+                ],
+                "axis_label": {
+                  "text": "Physical dose at PTV edge (Gy)"
+                }
+              },
+              "share_line": {
+                "text": "For maximal LC, the regrowth model estimated PTV-edge doses of 43 Gy/3 fx, 47 Gy/4 fx and 50 Gy/5 fx. No model fit ideally."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Regrowth fit α/β was about 25 Gy for T1, 19 Gy for T2 and 21 Gy combined."
+                  },
+                  {
+                    "text": "Regrowth fit, T1+T2, isocenter dose: 54±1 Gy in 3 fx, 59±1 in 4 fx, 63±1 in 5 fx."
+                  },
+                  {
+                    "text": "At the PTV edge in 3 fx, the regrowth fit estimated 42±1 Gy for T1 and 45±1 Gy for T2."
+                  },
+                  {
+                    "text": "The LQ fit estimated 44±1, 47±1 and 50±1 Gy at the PTV edge in 3, 4 and 5 fx."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors warn actuarial LC at 1–3 years after SBRT may overestimate true LC."
+                  },
+                  {
+                    "text": "Deaths from other causes were censored, which may leave a healthier subset of evaluable pts."
+                  },
+                  {
+                    "text": "Most recurrences were judged on imaging, and post-SBRT fibrosis can mask or delay a recurrence."
+                  },
+                  {
+                    "text": "Evidence comes mainly from tumours of 5 cm or less in non-central locations."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Surgical series count lobar and nodal failures as local failure, so LC rates do not compare directly."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "A PubMed search found 160 SBRT series published through May 2014."
+                  },
+                  {
+                    "text": "Series with fewer than 10 pts were excluded."
+                  },
+                  {
+                    "text": "211 pts at 3–4 Gy per fraction were kept to improve the fit in the shoulder region."
+                  },
+                  {
+                    "text": "LC at 1, 2, 3 and 5 years was fit with LQ, USC and regrowth models."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Systematic review of **160** published SBRT series (PubMed through May 2014) with **46** meeting quality criteria (N, dose homogeneity, follow-up, LC reporting). Study-level LC fitted to LQ, USC and regrowth TCP models as a function of BED."
+                "body": "Pooled modelling of **46 published SBRT series**, chosen from 160 found on PubMed through May 2014. Series needed **at least 10 pts** and reported LC."
               },
               {
                 "label": "Population & inclusion",
-                "body": "Stage I NSCLC, T1-T2, largely **medically inoperable**. Series with <10 pts, tumors above T2, or oligometastatic lung disease excluded. **3268 pts** at ≥6 Gy/fx plus **211 pts** at 3-4 Gy/fx from 3 studies."
+                "body": "**T1-T2** stage I NSCLC. Lung oligometastases and tumours above T2 were excluded. 3268 pts had ≥ 6 Gy per fraction and 211 had 3–4 Gy."
               },
               {
                 "label": "Radiotherapy",
-                "body": "SBRT/SABR in 3-5 fx; doses modeled both at isocenter and at the PTV covered by the **80% isodose line**. Typical ITV-to-PTV expansions 3-8 mm axial and 5-10 mm cranio-caudal."
+                "body": "Model doses are **physical doses**. They are given at isocenter and with the **80% isodose covering the PTV**."
               },
               {
                 "label": "Endpoints",
-                "body": "Actuarial **local control** at 1, 2, 3 and 5 yr, defined as no local progression on CT or PET-CT. OS collected but not modeled; distant failure not recorded."
-              },
-              {
-                "label": "Results",
-                "body": "**Regrowth model fit best**, though none fit well. Fitted α/β ~25 Gy (T1), 19 Gy (T2), 21 Gy (T1+T2); dose to max TCP by stage and prescription point in the table above."
+                "body": "**LC** at 1, 2, 3 and 5 years, defined as no local progression on CT or PET-CT. Most series reported only to 3 years. OS was collected but not modelled."
               },
               {
                 "label": "vs leading data",
-                "body": "Historic conventional RT at 2-3 Gy/fx to ≈54-60 Gy gave long-term LC ≈30-70% and OS ≈15-30%, so the **steep dose-response** to ablative dosing is the anchor. ASTRO guidance conditionally extends SBRT to inoperable tumors >5 cm, a group this pooled data underrepresents."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents medically inoperable, node-negative T1-T2 NSCLC treated with 3-5 fx SBRT, mostly peripheral lesions ≤5 cm. Does not represent central or >5 cm tumors, or operable pts."
+                "body": "Older conventional RT at 2–3 Gy per fraction to ≈ 54–60 Gy gave long-term LC of ≈ 30–70%. Surgical series count lobar and nodal failures as local failure, so their LC does not compare directly."
               },
               {
                 "label": "Limitations",
-                "body": "Censoring competing deaths in a frail cohort and radiographic LC calls after SBRT fibrosis both bias LC upward. Most series stop at 3 yr, and the literature ends May 2014."
-              },
-              {
-                "label": "Discussion",
-                "body": "The value is a **dose ceiling**: the curve locates where added dose stops buying LC, reframing escalation beyond it as toxicity cost. The **reporting standards** (dose algorithm, heterogeneity correction, GTV D95%, elapsed days) target the data heterogeneity behind the poor model fits."
+                "body": "Most LC was judged on imaging. Post-SBRT fibrosis can hide a recurrence, and early FDG uptake can cause false positives. Most series treated peripheral tumours of **5 cm or less**."
               }
             ],
-            "interpretation": "The useful output here is not the claim that stage I NSCLC responds to SBRT, which nobody disputes, but a dose-response curve that locates a plateau. Pooling 46 series and fitting LC against BED, the regrowth model places maximal LC at 43, 47 and 50 Gy (each ±1) to the PTV periphery for 3, 4 and 5 fractions. Against the historic conventionally fractionated benchmark the authors cite, with long-term LC of ≈30-70%, the steepness of the curve and the gain from ablative dosing are not in question. What the curve adds is a ceiling: it implies that above those doses a typical peripheral T1-T2 lesion gains little further control, which reframes escalation as a toxicity cost rather than a control gain.\n\nThree features should temper how literally a planner takes the numbers. First, by the authors' own goodness-of-fit metric none of the three models fit well; regrowth was the best of a weak set, and its fitted α/β (~25 Gy for T1, ~19 Gy for T2) sits far above the value conventionally assumed for tumor. That matters because BED-based equivalence between schedules depends on exactly that parameter. Second, the inputs are study-level actuarial LC, not patient-level data, so within-series dose spread, tumor location and histology are averaged away. Third, the endpoint leans optimistic: competing non-cancer deaths are censored in a frail inoperable cohort, and radiographic assessment after SBRT is confounded by fibrosis and early FDG uptake. Both biases push reported LC upward and could make the plateau appear to arrive at a lower dose than it truly does.\n\nThe most practical point is the gap between isocenter and periphery. The same regrowth T1+T2 fit corresponds to 54, 59 and 63 Gy at isocenter with the 80% isodose covering the PTV, so a schedule quoted without its normalization convention cannot be placed on this curve, and two centers with the same nominal prescription may sit at different points on it. The T1/T2 split also matters: T2 needs 45, 50 and 53 Gy at the PTV versus 42, 46 and 48 Gy for T1, consistent with the lower fitted α/β for T2. A department running one schedule for every peripheral stage I lesion is, on this model, closer to the margin for its T2 tumors than for its T1 tumors.\n\nWhat it does not settle is substantial. Central tumors and lesions above 5 cm were underrepresented and carry less favorable SBRT outcomes, so the plateau doses should not be carried over to them. OS was collected but inconsistently reported and not modeled, so nothing here speaks to survival tradeoffs at the plateau. Comparison with resection remains unequal, since surgical series count intralobar and nodal recurrences as local failure. The reporting standards table may prove the more durable contribution: the weak model fits are plausibly in part a data problem, and a future pooled analysis improves only if series report prescription physics, heterogeneity correction and target coverage consistently.",
+            "interpretation": "These dose estimates depend on where the dose is prescribed. The authors give physical doses with the 80% isodose covering the PTV. For combined T1 and T2 tumours, the regrowth fit put the matching isocenter dose at 54, 59 and 63 Gy for 3, 4 and 5 fx. A plan normalised to a different isodose or point will not compare directly. A schedule can only be checked against these numbers once the prescription convention matches.\n\nThe fitted α/β values are high. The regrowth fit gave about 25 Gy for T1, 19 Gy for T2 and 21 Gy combined. These values come from fits to pooled published LC rates. Schedules compared with a much lower assumed α/β may rank differently from these fits. The regrowth fit also gave T2 tumours higher estimated doses than T1 at each fraction number. In 3 fx at the PTV edge, it estimated 45±1 Gy for T2 and 42±1 Gy for T1.\n\nFit quality limits how precisely the estimates can be read. By χ2/ndf, none of the three models fit ideally. The regrowth model fit best. Most of the data come from 3268 pts treated at 6 Gy per fraction or more. Only 211 pts treated at 3–4 Gy per fraction informed the shoulder of the curve. The authors added those series because intermediate doses were scarce. Most series reported LC only to 3 years, so fewer series informed the 5-year points.\n\nLC itself is uncertain in this literature. Deaths from other causes were censored. The authors warn this may overstate actuarial LC at 1–3 years. Most recurrences were judged on CT or PET-CT, not on pathology. Post-SBRT fibrosis can hide or delay a recurrence. Early FDG uptake can cause false positives. These two imaging errors run in opposite directions, and the paper gives no net estimate. The authors judge series with longer follow-up as more accurate.\n\nOlder series of conventional RT, 2–3 Gy per fraction to ≈ 54–60 Gy, reported long-term LC of ≈ 30–70%. The pooled SBRT literature shows a steep dose-response at ablative doses, which is the authors' main conclusion. Surgical series count lobar and nodal failures as local failure, so LC rates do not compare across the two modalities. The evidence comes mainly from peripheral tumours of 5 cm or less. The paper gives no estimate for OS or distant failure, which the authors did not model.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Prescription convention gates transfer: the modeled LC plateau is 43, 47 and 50 Gy (±1) to the PTV periphery in 3, 4 and 5 fx but 54, 59 and 63 Gy at isocenter. T2 needs 45, 50 and 53 Gy at the PTV vs 42, 46 and 48 Gy for T1, so one size-blind schedule sits closer to the margin for T2."
+              "radonc": "The estimates are physical doses with the 80% isodose covering the PTV. For the same regrowth fit, isocenter doses were 54, 59 and 63 Gy in 3, 4 and 5 fx. Fitted α/β was about 25 Gy for T1 and 19 Gy for T2."
             },
             "open_questions": [
-              "Does dose above the modeled plateau add LC for T2 tumors?",
-              "Dose-response for central and >5 cm tumors",
-              "Validation of plateau doses in patient-level prospective data"
+              "Dose-response for central tumours",
+              "Dose effect on OS and distant failure"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": "curative",
             "methodology": "meta-analysis",
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT07718672",
-                "brief_title": "Hotspot Stereotactic Ablative Radiotherapy Versus Traditional Stereotactic Ablative Radiotherapy for the Treatment of Early-Stage Non-Small Cell Lung Cancer",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 200,
-                "primary_completion_date": "2029-06",
-                "brief_summary": "This clinical trial compares stereotactic ablative radiotherapy (SBRT) with hot spots to standard of care SBRT for the treatment of patients with early-stage non-small cell lung cancer. SBRT with hot spots intentionally makes sure the tumor gets a higher radiation dose during treatment. This potentially may result in better control of the tumor, but also more side effects. SBRT with or without hot spots may be more effective in treating patients with early-stage non-small cell lung cancer,…",
-                "conditions": [
-                  "Early Stage Lung Non-Small Cell Carcinoma",
-                  "Stage I Lung Cancer AJCC v8",
-                  "Stage II Lung Cancer AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "Biospecimen Collection",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Lymph Node Biopsy",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Positron Emission Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Survey Administration",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18 years\n* Have an Eastern Cooperative Oncology Group (ECOG) performance status of ≤ 2\n* Diagnosed with T1-3N0 biopsy-proven NSCLC of the lung. Multiple primary lung tumors are allowed; however, each lesion requires histologic confirmation\n* Metachronous lung tumors as…",
-                "answers_question": "Does dose above the modeled plateau add LC for T2 tumors?",
-                "relevance_phrase": "phase 2 hotspot vs standard SBRT, T1-3N0 NSCLC"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "SBRT stage I NSCLC",
-                "central lung SBRT"
+                "central lung SBRT",
+                "SBRT early-stage NSCLC"
               ],
               "queries_failed": [],
-              "candidates_returned": 38,
-              "fetched_at": "2026-11-20T09:05:12.500Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 35,
+              "fetched_at": "2026-12-09T21:19:40.684Z",
+              "rerank_outcome": "abstained"
             },
             "source_ids": [
               {
@@ -879,134 +1344,306 @@
       },
       {
         "disease_site": "hepatobiliary",
-        "intro": "Liver SBRT: G≥3 GI risk <10% at mean Rx 50 Gy in 3 to 6 fx; QUANTEC MLD limits judged still reasonable.",
+        "intro": "The authors judged the QUANTEC mean liver dose limits still reasonable for liver SBRT.",
         "studies": [
           {
-            "name": "HyTEC Liver SBRT Dose-Volume Effects",
-            "tldr": "Grade ≥3 GI D50 87.1 Gy and D10 50.6 Gy (Rx dose); liver-enzyme fit not significant (P = .10); QUANTEC MLD limits judged still reasonable.",
+            "name": "HyTEC liver SBRT normal tissue (Miften)",
+            "tldr": "The model estimated under 10% grade ≥3 general GI toxicity at a 50 Gy prescription dose in 3 to 6 fx. Liver enzyme toxicity showed no significant dose response.",
             "details": [
-              "🔍 Pooled study-level review of published liver SBRT series; PubMed search through May 2014",
-              "🔍 Probit NTCP fits by maximum likelihood; physical dose used, no BED conversion",
-              "🔍 HCC, IHC and liver mets pooled; mostly 3 to 6 fx, one single-fraction series",
+              "🔍 Pooled published liver SBRT series from a PubMed search to May 2014",
               {
-                "text": "📊 Pooled dose-response parameters by endpoint (Table 3)",
+                "text": "📐 Probit model fits by endpoint (95% CI)",
                 "table": {
                   "columns": [
                     "Endpoint",
                     "Events/pts",
-                    "D50 (95% CI)",
-                    "γ50 (95% CI)",
-                    "D10 / D20"
+                    "D50",
+                    "γ50"
                   ],
                   "rows": [
                     [
                       "G≥3 liver enzymes (vs MLD)",
                       "17/288",
                       "40.8 Gy (25.5-∞)",
-                      "0.95 (0.58-1.44)",
-                      "not reported"
+                      "0.95 (0.58–1.44)"
                     ],
                     [
                       "G≥2 general GI (vs Rx dose)",
                       "99/278",
-                      "48.0 Gy (43.6-65.9)",
-                      "0.83 (0.37-1.31)",
-                      "18.4 / 28.6 Gy"
+                      "48.0 Gy (43.6–65.9)",
+                      "0.83 (0.37–1.31)"
                     ],
                     [
                       "G≥3 general GI (vs Rx dose)",
                       "25/399",
-                      "87.1 Gy (69.1-194.4)",
-                      "1.22 (0.78-1.68)",
-                      "50.6 / 63.1 Gy"
+                      "87.1 Gy (69.1–194.4)",
+                      "1.22 (0.78–1.68)"
                     ]
                   ]
                 }
               },
-              "📐 Liver-enzyme model: no dose response established (P = .10), 5 studies",
-              "📊 Mean Rx 50 Gy in 3 to 6 fx → G≥3 general GI risk <10%",
-              "📊 Series using the ≥700 cm3 sparing guideline (15 or 17 Gy): G≥3 GI 9.3% (11 of 118), 68% CI 6.6% to 12.8%",
+              "⚠️ Liver enzyme fit not significant (P = .10), so dose independence was not excluded",
+              "⚠️ GI models use target Rx dose as a surrogate for GI organ dose",
+              "⚠️ Physical dose used, not BED, because GI organ α/β is uncertain",
+              "📊 Series sparing ≥700 cm3 from 15 or 17 Gy: G≥3 general GI 9.3% (11 of 118)",
               {
-                "text": "🔗 vs QUANTEC MLD limits: G3 liver-enzyme risk <20% probability",
+                "text": "📊 Liver failure in cited series (not modelled)",
                 "subdetails": [
-                  "Primary liver: 13 Gy (3 fx), 18 Gy (6 fx)",
-                  "Liver mets: 15 Gy (3 fx), 20 Gy (6 fx)"
+                  "Bujold: 3 of 102 HCC pts died of liver failure, no noted cancer progression",
+                  "Andolino: liver failure in 4 of 8 HCC pts with baseline Child-Pugh ≥8",
+                  "Barney: 1 grade 5 liver failure in 9 pts"
                 ]
               },
-              "⚠️ Rx dose stands in for duodenal, gastric and bowel dose; OAR DVHs not available",
-              "⚠️ General GI is a composite including fatigue and nausea, not organ-specific injury",
               {
-                "text": "⚠️ Liver failure not modeled (inconsistent reporting)",
+                "text": "🔗 QUANTEC MLD limits, judged still reasonable by the authors",
                 "subdetails": [
-                  "Bujold: 3 of 102 HCC pts died of liver failure without progression",
-                  "Andolino: liver failure in 4 of 8 HCC pts with baseline CP ≥8"
+                  "Primary disease: 13 Gy/3 fx, 18 Gy/6 fx",
+                  "Mets: 15 Gy/3 fx, 20 Gy/6 fx"
                 ]
-              }
+              },
+              "🔗 Velec et al: MLD <18 Gy (6 fx) suggested for liver function decline in HCC"
             ],
             "figures": [],
             "nct": null,
-            "doi": null,
+            "doi": "10.1016/j.ijrobp.2017.12.290",
             "tweet_ids": [
               1000000282
             ],
             "slug": "hytec-liver-sbrt",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Study-level pooled data; prescription dose stands in for GI organ dose, physical dose without BED, and the liver-enzyme dose-response fit failed (P = .10).",
+              "rationale": "Study-level pooling of published series. GI models use prescription dose as a stand-in for organ dose. The liver enzyme fit was not significant.",
               "audience": "Liver SBRT for HCC, IHC or liver mets, mostly 3 to 6 fx"
             },
-            "significance": "The usable planning number is GI, not liver: mean Rx 50 Gy in 3 to 6 fx kept modeled G≥3 GI risk <10%, and series using the ≥700 cm3 sparing guideline carried 9.3% G≥3 GI. Because the GI model runs on Rx dose, not duodenal or gastric DVH, it does not replace organ-level constraints for a central or hilar target.",
-            "monday_clinic": "In HCC or liver-met pts planned for 3 to 6 fx liver SBRT, this supports keeping QUANTEC MLD limits as the liver-enzyme guardrail; it does not address Child-Pugh decline or liver failure, which it did not model.",
+            "significance": "The GI models use target prescription dose, not stomach, duodenum or bowel dose. The authors still advise watching those organ doses. Andolino et al saw liver failure in 4 of 8 HCC pts with baseline Child-Pugh ≥8.",
+            "monday_clinic": "This helps counsel pts on GI toxicity risk by prescription dose. It gives no estimate for liver failure or Child-Pugh decline.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "5, 7 and 8 studies; 288, 278, 399 pts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "modelling",
+              "label_reason": {
+                "text": "Prescription dose as GI surrogate"
+              },
+              "topic_subject": "liver SBRT liver and GI toxicity",
+              "question": "What liver SBRT doses predict liver and GI toxicity?",
+              "key_point": null,
+              "who": {
+                "text": "Primary liver cancer and liver mets in published SBRT series, searched to May 2014"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Liver SBRT in 3 to 6 fx"
+                },
+                {
+                  "text": "Primary liver cancer or liver mets"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Liver failure"
+                },
+                {
+                  "text": "Primary tumours and mets as separate models"
+                }
+              ],
+              "not_yet_label": "not_modelled",
+              "chart": {
+                "kind": "dose_rows",
+                "title": "Model-estimated prescription dose by GI toxicity risk",
+                "caption": {
+                  "text": "Physical prescription dose to the target, not GI organ dose."
+                },
+                "unit": "Gy",
+                "domain": [
+                  0,
+                  100
+                ],
+                "ticks": [
+                  0,
+                  25,
+                  50,
+                  75,
+                  100
+                ],
+                "zone": null,
+                "groups": [
+                  {
+                    "label": "Grade ≥3 general GI toxicity",
+                    "rows": [
+                      {
+                        "arm": "Authors: risk under ten percent",
+                        "value": 50,
+                        "display": "50 Gy",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Twenty percent risk",
+                        "value": 63.1,
+                        "display": "63.1 Gy",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Fifty percent risk",
+                        "value": 87.1,
+                        "display": "87.1 Gy",
+                        "conv": "",
+                        "outside": false
+                      }
+                    ],
+                    "stat": {
+                      "text": "Model fit statistically significant"
+                    }
+                  },
+                  {
+                    "label": "Grade ≥2 general GI toxicity",
+                    "rows": [
+                      {
+                        "arm": "Ten percent risk",
+                        "value": 18.4,
+                        "display": "18.4 Gy",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Twenty percent risk",
+                        "value": 28.6,
+                        "display": "28.6 Gy",
+                        "conv": "",
+                        "outside": false
+                      },
+                      {
+                        "arm": "Fifty percent risk",
+                        "value": 48,
+                        "display": "48.0 Gy",
+                        "conv": "",
+                        "outside": false
+                      }
+                    ],
+                    "stat": {
+                      "text": "Model fit statistically significant"
+                    }
+                  }
+                ],
+                "axis_label": {
+                  "text": "Prescription dose (Gy)"
+                }
+              },
+              "share_line": {
+                "text": "The model estimated grade ≥3 general GI toxicity under 10% at 50 Gy in 3 to 6 fx. General GI toxicity included fatigue, nausea and diarrhea. Dose is target prescription dose, not GI organ dose."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Grade ≥3 liver enzyme toxicity had no significant dose-response fit (P = .10)."
+                  },
+                  {
+                    "text": "Series sparing ≥700 cm3 from 15 or 17 Gy had grade ≥3 general GI toxicity of 9.3% (11 of 118)."
+                  },
+                  {
+                    "text": "Bujold et al reported 3 liver-failure deaths among 102 HCC pts, with no noted cancer progression."
+                  },
+                  {
+                    "text": "In Colorado data, liver volume fell about 20% at 3 to 6 mo and was about 10% below baseline at 12 mo."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors judge QUANTEC MLD limits likely keep grade 3 liver enzyme risk under 20%, from the non-significant Fig 1 fit."
+                  },
+                  {
+                    "text": "The authors link the high 87.1 Gy D50 for grade ≥3 GI to low event rates or insufficient data."
+                  },
+                  {
+                    "text": "Physical dose was used, not BED, because GI organ α/β is uncertain."
+                  },
+                  {
+                    "text": "Son et al included the GTV in mean liver dose, unlike the other series."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "QUANTEC MLD limits for primary disease are 13 Gy/3 fx and 18 Gy/6 fx."
+                  },
+                  {
+                    "text": "QUANTEC MLD limits for mets are 15 Gy/3 fx and 20 Gy/6 fx."
+                  },
+                  {
+                    "text": "Velec et al suggested MLD under 18 Gy/6 fx for liver function decline in HCC."
+                  },
+                  {
+                    "text": "In the Princess Margaret dose escalation, classic RILD did not occur, but nonclassic RILD did."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Series came from a PubMed search to May 2014."
+                  },
+                  {
+                    "text": "Probit models were fit by maximum likelihood, with bootstrap CIs for the curves."
+                  },
+                  {
+                    "text": "GI models used prescription dose because organ doses were missing in many series."
+                  },
+                  {
+                    "text": "For overlapping series, only the most recent report was kept."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Quantitative review pooling published liver SBRT series that reported **both toxicity and dose-volume data** (PubMed through May 2014). **Probit NTCP** fits by maximum likelihood, profile-likelihood parameter CIs, bootstrap curve CIs (2000 samples). Overlapping cohorts reduced to the most recent report."
+                "body": "Pooled analysis of published liver SBRT series, PubMed search to **May 2014**. Probit dose-response models were fit by maximum likelihood. Only the newest report of each overlapping series was kept."
               },
               {
                 "label": "Population & inclusion",
-                "body": "HCC, IHC and liver metastases, **pooled**; metastatic and primary cohorts could not be modeled separately for lack of data. Fractionation concentrated at **3 to 6 fx**, plus one single-fraction series (Goodman)."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Prescription typically covered the PTV with the **70% to 85% isodose line**, with 4DCT, abdominal compression or active breathing control for motion and fiducial tracking in some series. GTV excluded from the MLD calculation in all series except Son."
+                "body": "Series of HCC, intrahepatic cholangiocarcinoma and liver mets were pooled. Only studies with both toxicity and dose-volume data were included. Most used **3 to 6 fx**, and one series used single fractions."
               },
               {
                 "label": "Endpoints",
-                "body": "**G≥3 liver enzymes** (≥5x ULN ALT/AST, CTCAE v4.0) vs MLD; **G≥2 and G≥3 general GI** (fatigue, nausea, diarrhea, gastritis, ulcers, GI pain, colitis) vs Rx dose. Child-Pugh decline, RILD and liver failure too inconsistently reported to model."
+                "body": "**Grade ≥3 liver enzyme** elevation was modelled against physical mean liver dose. **Grade ≥2 and ≥3 general GI toxicity** were modelled against prescription dose. General GI toxicity included fatigue, nausea, diarrhea, gastritis, ulcers, GI pain and colitis."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Prescriptions usually covered the PTV with the **70% to 85% isodose line**. Most series used motion management such as 4D CT, abdominal compression or active breathing control."
               },
               {
                 "label": "Results",
-                "body": "Only the GI fits reached statistical significance; the liver-enzyme model could not exclude dose-independent risk (**P = .10**), possibly skewed by the Lee et al outlier."
+                "body": "Both GI models had a statistically significant fit. The liver enzyme model **did not**."
+              },
+              {
+                "label": "Safety",
+                "body": "Child-Pugh decline after SBRT was reported in **10% to 30%** of pts with primary liver cancer. Liver failure was reported but not modelled."
               },
               {
                 "label": "vs leading data",
-                "body": "Reaffirms the **QUANTEC** liver MLD limits (13 Gy/3 fx and 18 Gy/6 fx primary; 15 Gy/3 fx and 20 Gy/6 fx mets) as carrying G3 enzyme risk **<20%**. Velec et al suggested MLD **<18 Gy (6 fx)** when liver-function decline in HCC is the endpoint."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents liver SBRT in 3 to 6 fx for HCC, IHC or liver mets planned on physical dose. Does not represent reirradiation, organ-level GI constraints, or liver-function decline in cirrhotic pts."
+                "body": "The authors conclude that the QUANTEC liver recommendations are still reasonable for liver enzyme and GI toxicity. Velec et al later proposed an MLD limit for liver function decline in HCC, which this report did not test."
               },
               {
                 "label": "Limitations",
-                "body": "Liver-enzyme model rests on **5 studies and 17/288 events**. The general GI composite counts fatigue alongside ulceration, softening the G≥2 curve. The 700 cm3 pooled rate carries only a 68% CI."
-              },
-              {
-                "label": "Discussion",
-                "body": "The paper reaffirms existing limits more than it derives new ones; its durable output is a **reporting standard** (liver minus GTV volumes, absolute DVHs, baseline CP and ALBI, explicit liver-failure reporting) that would let organ-level models replace Rx-dose surrogates."
+                "body": "Only 5 studies fed the liver enzyme model. One outlier series (Lee et al) may have skewed that fit. Toxicity definitions and baseline liver function varied across series."
               }
             ],
-            "interpretation": "This is less a test of a hypothesis than an audit of whether the liver SBRT literature through 2014 could support dose-response modeling at all, and the answer splits by endpoint. For liver enzymes, the one endpoint where liver-specific dosimetry (MLD of liver minus GTV) was available, the probit fit failed: the model could not reject dose independence (P = .10), and the upper confidence bound on D50 runs to infinity. The tempting read is that MLD does not matter for SBRT. The better read is that 17 events across 288 pts in 5 series cannot resolve a dose response, particularly with metastatic and cirrhotic livers pooled and one series computing MLD with the GTV included.\n\nThe GI models did reach statistical significance, but they are built on the prescription dose rather than the dose to duodenum, stomach or bowel. That substitution is the central weakness. Two lesions prescribed the same dose can sit abutting the duodenum or well away from it, and the prescription carries none of that geometry. The G≥2 D10 of 18.4 Gy, a prescription well below the ablative range, mostly signals that the endpoint is soft: fatigue and nausea are counted alongside ulceration and colitis. The G≥3 model is more useful, and its anchor, mean Rx 50 Gy in 3 to 6 fx carrying under 10% risk, is a defensible population-level statement. It describes average geometry, though, and a central lesion near the hilum, which the authors flag as higher GI risk, is exactly where an average misleads.\n\nAgainst QUANTEC, the paper reaffirms rather than revises. The QUANTEC MLD limits sit where the fitted enzyme curve stays below 20% probability, but because that curve is not statistically established, the reaffirmation rests partly on the absence of contrary evidence. The 700 cm3 sparing rule fares similarly: widely used as a planning heuristic, not analyzable here, represented only by a pooled 9.3% G≥3 GI rate (11 of 118) from series that used it. Velec et al's MLD limit of <18 Gy in 6 fx for liver-function decline in HCC points to the endpoint that matters most in cirrhotic pts and that this analysis could not model.\n\nLiver failure, the endpoint that kills, sits outside the models entirely: 3 deaths among 102 HCC pts in one series, and failure in 4 of 8 pts starting at CP ≥8 in another. Those numbers argue that baseline liver function, not MLD, dominates risk in the worst-functioning livers, and a pooled study-level framework cannot see it. Modeling physical dose without BED conversion across single-fraction through 6 fx regimens also flattens real biological differences.\n\nWhat would make the GI conclusions wrong is a modern series with organ-level DVHs showing that duodenal or gastric hot spots, not prescription, drive ulceration; Rx-based limits would then be a coincidence of typical lesion geometry rather than a constraint. The reporting standards the authors lay out (liver minus GTV volumes, absolute DVHs, baseline Child-Pugh and ALBI, explicit grading and cause of liver failure) are arguably the paper's most lasting contribution, because they define the data that would let the next analysis replace surrogates with organ dose.",
+            "interpretation": "The GI curves are the usable part of this report, and they need a careful reading. The dose on the x-axis is the prescription to the target, not the dose to stomach, duodenum or bowel. The authors used it because most series did not report organ doses. They argue that similar prescription isodoses across series make it a fair proxy. Tumours differ in how close they lie to GI organs, and a prescription dose cannot show that. The source names central tumours near the hilum as a GI risk factor. So the curve gives a pooled risk by prescription, not a risk for the pt whose lesion abuts the duodenum.\n\nThe liver enzyme model is weaker still. The fit was not significant (P = .10). The authors could not rule out that enzyme toxicity was unrelated to dose. They still use that curve to judge the QUANTEC mean liver dose limits as likely acceptable, with grade 3 enzyme risk under 20%. That is the authors' judgement, and their own data did not show a dose response. They list the reasons: only 5 studies, few events, varied baseline liver function and enzyme definitions. They also name a possible outlier series (Lee et al). One series (Son et al) included the GTV in its mean liver dose, unlike the others.\n\nPooling primary liver cancer with mets matters for an HCC reader. Clinicians reported that pts with mets tolerated liver RT better. The two series with mets had lower enzyme toxicity than the series of primary tumours. The data were too few to fit separate curves. The pooled curves give no reliable estimate for a cirrhotic pt with a small liver. Liver failure was not modelled because reporting was too inconsistent. Bujold et al reported 3 liver-failure deaths among 102 HCC pts. Andolino et al saw liver failure in 4 of 8 HCC pts with baseline Child-Pugh ≥8.\n\nThe authors conclude that the QUANTEC recommendations are still reasonable. Velec et al later suggested a mean liver dose under 18 Gy in 6 fx for liver function decline in HCC. This report did not test that endpoint. The 700 cm3 planning rule, which many of the series used, could not be tested here either. Series that used it had grade ≥3 general GI toxicity in 9.3% (11 of 118). That number describes those series. It does not test the rule.\n\nTwo design choices limit how far the curves apply. Physical dose was modelled without BED conversion. The same total dose in 3 or 6 fx therefore counts the same. One single-fraction series was also included in the fits. The search ended in May 2014. The reporting standards at the end of the paper ask for full absolute DVHs and GI organ doses. They describe the data a better model would need. For now, the curves help frame GI risk by prescription dose in 3 to 6 fx. They give no organ dose limits for stomach, duodenum or bowel, and no estimate for liver failure.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "For constraint-setting, the GI fits are the actionable output: mean Rx 50 Gy in 3 to 6 fx modeled G≥3 GI risk <10%. The liver-enzyme model never established a dose response (P = .10), so QUANTEC MLD limits are reaffirmed rather than refined, and central tumors near the hilum still need organ-level GI planning."
+              "radonc": "The GI curves are based on target prescription dose, not organ dose, so tumours near the hilum or bowel are not captured. Liver failure was not modelled. Andolino et al saw it in 4 of 8 HCC pts with baseline Child-Pugh ≥8."
             },
             "open_questions": [
-              "Organ-level duodenal and gastric constraints for liver SBRT",
-              "Toxicity differences between HCC, IHC and liver metastases",
-              "MLD limits for Child-Pugh decline in cirrhotic HCC"
+              "Liver failure risk by dose in Child-Pugh B HCC",
+              "Separate NTCP models for HCC vs liver mets",
+              "GI organ dose limits for liver SBRT"
             ],
             "consort": null,
             "modality": "radiation",
@@ -1015,39 +1652,35 @@
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT04745390",
-                "brief_title": "Standard Versus Radiobiologically-Guided Dose Selected SBRT in Liver Cancer",
+                "nct": "NCT07033364",
+                "brief_title": "Functional Liver After SBRT",
                 "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 110,
+                "phase": null,
+                "enrollment_count": 15,
                 "primary_completion_date": "2026-04",
-                "brief_summary": "Radiation is a standard treatment option for patients with liver cancer. Unfortunately, the tumour grows after radiation in many patients and radiation can harm normal tissues. A new treatment using a specialized radiation procedure called Stereotactic body radiotherapy (SBRT) may increase the chance to control liver cancer and reduce the chance of harm to normal tissues. SBRT allows radiation treatments to be focused more precisely, and be delivered more accurately than with older treatments.…",
+                "brief_summary": "In this study, the investigators aim to determine the dose-effect relationship between radiation dose and liver function by performing a hepatobiliary scintigraphy (HEBIS) before and after stereotactic body radiotherapy (SBRT) for patients with liver metastases. HEBIS is a nuclear imaging technique to quantitatively assess liver function. It better predicts the risk of postsurgical liver failure compared to volumetry alone. To prevent liver failure after SBRT, current clinical dose constraints…",
                 "conditions": [
-                  "Hepatocellular Carcinoma",
                   "Liver Metastases"
                 ],
                 "interventions": [
                   {
-                    "name": "Radiation therapy",
-                    "type": "RADIATION"
+                    "name": "Functional liver imaging using hepatobiliary scintigraphy (HEBIS)",
+                    "type": "OTHER"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Eligible patients include patients with any of the following:\n\n   * Primary hepatobiliary cancer confirmed pathologically or,\n   * Non-lymphoma liver metastases confirmed pathologically or,\n   * Radiographic liver lesions most consistent with metastases, in a patient with…",
-                "answers_question": "MLD limits for Child-Pugh decline in cirrhotic HCC",
-                "relevance_phrase": "standard vs radiobiology-guided SBRT dose, HCC + mets"
+                "eligibility_brief": "Inclusion Criteria:\n\n* Patient treated for a liver metastasis with SBRT with treatment prescription of 3 x 20 Gy\n* Able to provide informed consent prior to any study specific procedure\n\nExclusion Criteria:\n\n* WHO \\> 2\n* Pregnancy\n* Prior radiation therapy of the liver\n* Lactation, unable to…",
+                "answers_question": "Separate NTCP models for HCC vs liver mets",
+                "relevance_phrase": "Liver mets 3x20 Gy: dose vs liver function on HEBIS"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "liver SBRT gastrointestinal toxicity",
-                "stereotactic radiotherapy liver metastases",
-                "hepatocellular carcinoma SBRT liver function"
+                "hepatocellular carcinoma SBRT",
+                "liver metastases stereotactic radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 40,
-              "fetched_at": "2026-11-20T09:06:31.927Z",
+              "candidates_returned": 36,
+              "fetched_at": "2026-12-09T21:23:48.746Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
@@ -1066,7 +1699,7 @@
       "clusters_total": 5,
       "studies_analyzed": 5,
       "dropped": [],
-      "ocr_available": true
+      "ocr_available": false
     }
   },
   "bookmarks": [],
@@ -1103,24 +1736,28 @@
     },
     {
       "id": 285,
-      "pmid": null,
-      "doi": "10.1016/j.euo.2018.06.013",
-      "pmc_id": null,
-      "title": "Phase 2 Multicenter Trial of Heterogeneous-dosing Stereotactic Body Radiotherapy for Low- and Intermediate-risk Prostate Cancer: 5-year Outcomes",
+      "pmid": "33358229",
+      "doi": "10.1016/j.ijrobp.2020.09.054",
+      "pmc_id": "PMC8053668",
+      "title": "Prostate Stereotactic Body Radiation Therapy: An Overview of Toxicity and Dose Response",
       "authors": [
-        "Fuller, Donald B.",
-        "Falchook, Aaron D.",
-        "Crabtree, Tami",
-        "Kane, Brent L.",
-        "Medbery, Clinton A.",
-        "Underhill, Kelly",
-        "Gray, James R.",
-        "Peddada, Anuj",
-        "Chen, Ronald C."
+        "Wang, Kyle",
+        "Mavroidis, Panayiotis",
+        "Royce, Trevor J",
+        "Falchook, Aaron D",
+        "Collins, Sean P",
+        "Sapareto, Stephen",
+        "Sheets, Nathan C",
+        "Fuller, Donald B",
+        "El Naqa, Issam",
+        "Yorke, Ellen",
+        "Grimm, Jimm",
+        "Jackson, Andrew",
+        "Chen, Ronald C"
       ],
-      "journal": "European Urology Oncology",
-      "pub_date": "2018-12",
-      "abstract": null,
+      "journal": "International Journal of Radiation Oncology, Biology, Physics",
+      "pub_date": "2021-05",
+      "abstract": "PURPOSE: Ultrahypofractionationed radiation therapy for prostate cancer is increasingly studied and adopted. The American Association of Physicists in Medicine Working Group on Biological Effects of Hypofractionated Radiotherapy therefore aimed to review studies examining toxicity and quality of life after stereotactic body radiation therapy (SBRT) for prostate cancer and model its effect.\n\nMETHODS AND MATERIALS: We performed a systematic PubMed search of prostate SBRT studies published between 2001 and 2018. Those that analyzed factors associated with late urinary, bowel, or sexual toxicity and/or quality of life were included and reviewed. Normal tissue complication probability modelling was performed on studies that contained detailed dose/volume and outcome data.\n\nRESULTS: We found 13 studies that examined urinary effects, 6 that examined bowel effects, and 4 that examined sexual effects. Most studies included patients with low-intermediate risk prostate cancer treated to 35-40 Gy. Most patients were treated with 5 fractions, with several centers using 4 fractions. Endpoints were heterogeneous and included both physician-scored toxicity and patient-reported quality of life. Most toxicities were mild-moderate (eg, grade 1-2) with a very low overall incidence of severe toxicity (eg, grade 3 or higher, usually <3%). Side effects were associated with both dosimetric and non-dosimetric factors.\n\nCONCLUSIONS: Prostate SBRT appears to be overall well tolerated, with determinants of toxicity that include dosimetric factors and patient factors. Suggested dose constraints include bladder V(Rx Dose)Gy <5-10 cc, urethra Dmax <38-42 Gy, and rectum Dmax <35-38 Gy, though current data do not offer firm guidance on tolerance doses. Several areas for future research are suggested.",
       "pdf_path": "data/obsidian/papers/prostate/2018-fuller-phase-2-multicenter-trial-heterogeneous-dosing.pdf",
       "source_url": null,
       "note": null,
@@ -1189,9 +1826,9 @@
     },
     {
       "id": 282,
-      "pmid": null,
-      "doi": null,
-      "pmc_id": null,
+      "pmid": "29482870",
+      "doi": "10.1016/j.ijrobp.2017.12.290",
+      "pmc_id": "PMC6095822",
       "title": "Radiation Dose-Volume Effects for Liver SBRT",
       "authors": [
         "Moyed Miften",

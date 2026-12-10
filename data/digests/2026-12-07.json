@@ -1,45 +1,278 @@
 {
   "date": "2026-12-07",
   "conference": null,
-  "generated_at": 1796720511787,
+  "generated_at": 1796867356329,
   "digest": {
-    "top_line": "Postop CRT in pN1-2 ESCC after upfront surgery: 5-yr OS 56.2% vs 43.4% with chemo vs 25.0% with surgery alone; design and allocation not stated in source.",
-    "tldr": "RT carried both sites today. In upper GI, postop CRT tracked with the best 5-yr OS in pN+ ESCC after upfront surgery, but without HR, adjusted analysis or RT parameters it reads as hypothesis-generating. In prostate, an ESTRO-EAU-EANM Delphi (35 experts, Lancet Oncol) agreed a negative post-RP PSMA PET should not lead to omitting salvage RT.",
+    "top_line": "Postop CRT in pN1-2 ESCC after upfront surgery: 5-yr OS 56.2% with CRT vs 43.4% with chemo vs 25.0% with surgery alone, allocation not stated.",
+    "tldr": "Adding RT to chemo after upfront surgery for pN1-2 ESCC: 5-yr OS 56.2% with CRT vs 43.4% with chemo alone. Allocation, RT dose and locoregional control were not reported. In prostate, an ESTRO-EAU-EANM Delphi panel said a negative PSMA PET after prostatectomy should not lead to omitting salvage RT.",
     "sites": [
       {
-        "disease_site": "prostate",
-        "intro": "Expert consensus, not outcome data: panel agreement is opinion measured against opinion and carries no SRT efficacy signal.",
+        "disease_site": "upper-gi",
+        "intro": null,
         "studies": [
           {
-            "name": "ESTRO-EAU-EANM Delphi: PSMA PET-CT in prostate radiotherapy",
-            "tldr": "Panel agreement 88% (PSA 0.2-0.3 ng/mL) and 85% (>0.5) that a negative post-prostatectomy PSMA PET should not lead to omitting salvage RT.",
+            "name": "Postoperative chemoradiotherapy for pN+ ESCC (iScience)",
+            "tldr": "5-yr OS 56.2% with chemoradiotherapy vs 43.4% with chemotherapy vs 25.0% with surgery alone.",
             "details": [
-              "🔍 ESTRO-EAU-EANM Delphi panel, 35 experts",
-              "📊 Consensus reached on 26 of 29 questions",
+              "🔍 Node-positive (pN1–2) ESCC after upfront surgery",
+              "🔍 3 arms: surgery alone (n=50), chemotherapy (n=48), chemoradiotherapy (n=47)",
+              "🔍 Median follow-up 55 mo",
               {
-                "text": "📊 Post-prostatectomy: agreement that a negative PSMA PET should not lead to omitting salvage RT, by PSA",
+                "text": "📊 5-yr OS by arm",
                 "table": {
                   "columns": [
-                    "PSA at PSMA PET",
-                    "Panel agreement"
+                    "Endpoint",
+                    "Chemoradiotherapy",
+                    "Chemotherapy",
+                    "Surgery alone"
                   ],
                   "rows": [
                     [
-                      "0.2-0.3 ng/mL",
+                      "5-yr OS",
+                      "56.2%",
+                      "43.4%",
+                      "25.0%"
+                    ]
+                  ]
+                }
+              },
+              "⚠️ Allocation method not stated in source. Randomisation not claimed",
+              "⚠️ No HR, CI or p-value given in source tweet",
+              "⚠️ RT dose, fractionation and target volume not reported in source",
+              "⚠️ Locoregional control and patterns of failure not reported in source",
+              "🔗 Upfront-surgery setting. Neoadjuvant CRT (CROSS, NEOCRTEC5010) is a different pathway, not tested here"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              97
+            ],
+            "slug": "pn-positive-escc-postop-crt",
+            "verdict": {
+              "soc_implication": "unclear",
+              "rationale": "Allocation method not stated. No HR, CI or p-value in source. Small arms. The truncated tweet does not give enough to judge the design.",
+              "audience": "pN1–2 ESCC after upfront surgery"
+            },
+            "significance": "Chemotherapy alone also beat surgery alone, so part of the survival gain is systemic. The difference between chemoradiotherapy and chemotherapy shows what RT adds. RT dose, target volume and local control were not reported.",
+            "monday_clinic": "This supports discussing postop CRT over chemo alone. It does not apply to pts who had neoadjuvant therapy.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": null,
+              "arms": [
+                {
+                  "name": "chemoradiotherapy",
+                  "regimen": null,
+                  "n": {
+                    "text": "47"
+                  },
+                  "n_label": null,
+                  "aliases": [
+                    "CRT"
+                  ]
+                },
+                {
+                  "name": "chemotherapy",
+                  "regimen": null,
+                  "n": {
+                    "text": "48"
+                  },
+                  "n_label": null,
+                  "aliases": [
+                    "chemo"
+                  ]
+                },
+                {
+                  "name": "surgery alone",
+                  "regimen": null,
+                  "n": {
+                    "text": "50"
+                  },
+                  "n_label": null
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Allocation not stated"
+              },
+              "topic_subject": "postop CRT in node-positive ESCC",
+              "question": "Does adding RT to postop chemo improve survival?",
+              "key_point": null,
+              "who": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Node-positive (pN1–2) ESCC after upfront surgery"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Hazard ratio or p-value"
+                },
+                {
+                  "text": "RT dose"
+                },
+                {
+                  "text": "Locoregional recurrence"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "arm_bars",
+                "title": "5-year overall survival by arm",
+                "caption": {
+                  "text": "Median follow-up 55 months."
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "5-year OS"
+                    },
+                    "stat": null,
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "chemoradiotherapy",
+                        "value": 56.2,
+                        "display": "56.2%"
+                      },
+                      {
+                        "arm": "chemotherapy",
+                        "value": 43.4,
+                        "display": "43.4%"
+                      },
+                      {
+                        "arm": "surgery alone",
+                        "value": 25,
+                        "display": "25.0%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "5-year OS 56.2% on chemoradiotherapy vs 43.4% on chemotherapy vs 25.0% on surgery alone. Pts had node-positive ESCC after upfront surgery. Allocation was not stated."
+              },
+              "folds": {
+                "more": [],
+                "sure": [
+                  {
+                    "text": "The source does not state how pts were allocated to arms, so selection bias is possible."
+                  },
+                  {
+                    "text": "The source gives no HR, CI or p-value for any comparison."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Median follow-up was 55 months."
+                  }
+                ]
+              },
+              "not_for_status": "unavailable"
+            },
+            "analysis_sections": [
+              {
+                "label": "Population & inclusion",
+                "body": "**Node-positive (pN1–2) ESCC** treated with upfront surgery."
+              },
+              {
+                "label": "Design",
+                "body": "Three arms: surgery alone (n=50), chemotherapy (n=48), chemoradiotherapy (n=47). Median follow-up 55 months. **Allocation method not stated.**"
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "RT dose, fractionation and target volume were not reported in the source."
+              },
+              {
+                "label": "vs leading data",
+                "body": "CROSS and NEOCRTEC5010 tested neoadjuvant CRT before surgery. These pts had upfront surgery, so this study does not compare adjuvant with neoadjuvant CRT."
+              },
+              {
+                "label": "Limitations",
+                "body": "The source tweet is truncated. Locoregional recurrence, toxicity and patterns of failure are not available."
+              }
+            ],
+            "interpretation": null,
+            "relevant_specialties": [
+              "radonc",
+              "medonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "The difference between chemoradiotherapy and chemotherapy shows what RT adds after surgery. RT dose, target volume and local control were not reported. Those details decide whether the result applies to your technique.",
+              "medonc": "Chemotherapy alone beat surgery alone, so adjuvant systemic therapy had a survival effect here. The regimen and number of cycles were not reported in the source."
+            },
+            "open_questions": [
+              "Does postop CRT improve locoregional control over chemo alone?",
+              "How does upfront surgery plus adjuvant CRT compare with neoadjuvant CRT?"
+            ],
+            "consort": null,
+            "modality": "combined",
+            "intent": "curative",
+            "methodology": null,
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "esophageal squamous adjuvant chemoradiotherapy",
+                "esophageal squamous neoadjuvant chemoradiotherapy"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 31,
+              "fetched_at": "2026-12-10T01:48:34.537Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_ids": [
+              {
+                "type": "tweet",
+                "id": 97
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "prostate",
+        "intro": null,
+        "studies": [
+          {
+            "name": "ESTRO-EAU-EANM Delphi: PSMA PET-CT in prostate radiotherapy",
+            "tldr": "The panel reached consensus on 26 of 29 questions. A negative PSMA PET after prostatectomy should not lead to omitting salvage RT.",
+            "details": [
+              "🔍 ESTRO-EAU-EANM Delphi, 35 experts",
+              "📊 Consensus reached on 26 of 29 questions",
+              "📊 After prostatectomy, a negative PSMA PET should not lead to omitting salvage RT",
+              {
+                "text": "📊 Figures given for the salvage RT statement, by PSA",
+                "table": {
+                  "columns": [
+                    "PSA (ng/mL)",
+                    "Reported %"
+                  ],
+                  "rows": [
+                    [
+                      "0.2-0.3",
                       "88%"
                     ],
                     [
-                      ">0.5 ng/mL",
+                      ">0.5",
                       "85%"
                     ]
                   ]
                 }
               },
-              "⚠️ The PSA 0.3-0.5 ng/mL band is not reported in the source tweet",
-              "⚠️ The 3 questions without consensus are not named in the source tweet",
-              "⚠️ Agreement is expert opinion, not an outcome; no SRT efficacy data in source",
-              "⚠️ Consensus threshold, number of rounds, and panel composition by specialty not reported in source",
-              "🔗 Published in Lancet Oncol per source tweet"
+              "⚠️ Source tweet does not define what the 88% and 85% measure",
+              "⚠️ Consensus threshold not stated in source",
+              "⚠️ No figure given in source for PSA 0.3-0.5 ng/mL",
+              "⚠️ Source tweet describes only the salvage RT statement. The other consensus items are not given",
+              "⚠️ Expert opinion only. No pt outcome data behind the statement in source"
             ],
             "figures": [],
             "nct": null,
@@ -50,28 +283,74 @@
             "slug": "estro-eau-eanm-psma-pet-rt-delphi",
             "verdict": {
               "soc_implication": "consensus",
-              "rationale": "Delphi panel of 35 experts; output is agreement, not a measured outcome. Changes the framing of PSMA-negative pts as SRT candidates, not survival evidence.",
-              "audience": "Post-prostatectomy, PSA 0.2-0.3 or >0.5 ng/mL, PSMA PET-negative"
+              "rationale": "Delphi expert consensus with no outcome endpoint. The source tweet describes only the salvage RT statement out of 29 questions.",
+              "audience": "Prostate cancer considered for RT, incl. post-prostatectomy salvage"
             },
-            "significance": "Agreement held across both PSA bands reported (88% at 0.2-0.3 ng/mL, 85% at >0.5), so the panel did not make salvage RT depend on a positive scan, even at the higher PSA. Any guidance on target volume or boost from PSMA findings, and the 3 questions without consensus, is not in the source tweet.",
-            "monday_clinic": "In a post-prostatectomy pt with PSA 0.2-0.3 ng/mL and a negative PSMA PET, this consensus supports keeping salvage RT on the table rather than deferring on the scan result; it does not address PSA 0.3-0.5 ng/mL or how a positive scan shapes the field.",
+            "significance": "The salvage RT statement had a figure at PSA 0.2-0.3 ng/mL (88%) and at >0.5 (85%). So it covers early salvage, not only higher PSA. The source does not describe statements on PSMA-guided target volumes or dose.",
+            "monday_clinic": "This helps counsel pts that a negative PSMA PET after prostatectomy is not a reason to skip salvage RT.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "35 experts, 29 questions",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "consensus",
+              "label_reason": {
+                "text": "Panel of 35 experts"
+              },
+              "topic_subject": "PSMA PET-CT in prostate RT",
+              "question": "How should PSMA PET-CT guide prostate radiotherapy decisions?",
+              "key_point": null,
+              "who": {
+                "text": "35 experts (ESTRO, EAU, EANM); consensus on 26 of 29 questions"
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Consensus threshold"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one expert statement, no outcome comparison."
+              },
+              "share_line": {
+                "text": "A 35-expert Delphi reached consensus on 26 of 29 questions. A negative PSMA PET after prostatectomy should not lead to omitting salvage RT (88% at PSA 0.2-0.3 ng/mL, 85% at >0.5)."
+              },
+              "folds": {
+                "more": [],
+                "sure": [
+                  {
+                    "text": "The source does not say what the 88% and 85% figures measure."
+                  },
+                  {
+                    "text": "No figure is given for PSA between 0.3 and 0.5 ng/mL."
+                  },
+                  {
+                    "text": "The source describes only the salvage RT statement of the 29 questions."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "ESTRO, EAU and EANM ran a Delphi with 35 experts."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**ESTRO-EAU-EANM Delphi** consensus, **35 experts**, 29 questions on PSMA PET-CT in prostate radiotherapy. Rounds and agreement threshold not stated in source."
+                "body": "ESTRO, EAU and EANM ran a **Delphi with 35 experts**. Consensus was reached on **26 of 29 questions**."
               },
               {
-                "label": "Results",
-                "body": "**Consensus on 26 of 29 questions.** Post-prostatectomy, a **negative PSMA PET should not lead to omitting salvage RT** (agreement by PSA in the detail table)."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents post-prostatectomy pts staged with PSMA PET-CT before salvage RT at PSA 0.2-0.3 or >0.5 ng/mL. Does not represent the PSA 0.3-0.5 ng/mL band or the other settings the panel covered, which the source tweet does not detail."
-              },
-              {
-                "label": "Discussion",
-                "body": "The position separates staging from treatment selection: a **negative scan is not grounds to withhold SRT**. The source tweet does not say how PSMA-positive findings should change target volume or dose."
+                "label": "Limitations",
+                "body": "The source does not define the 88% and 85% figures or the consensus threshold. No figure is given for PSA 0.3-0.5 ng/mL."
               }
             ],
             "interpretation": null,
@@ -79,53 +358,18 @@
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Agreement held across both PSA bands reported (88% at 0.2-0.3 ng/mL, 85% at >0.5), so the panel did not make salvage RT depend on a positive scan. Target-volume or boost guidance from PSMA findings is not in the source tweet."
+              "radonc": "The salvage RT statement had a figure at PSA 0.2-0.3 ng/mL (88%) and at >0.5 (85%). So it covers early salvage, not only higher PSA. The source does not describe statements on PSMA-guided target volumes or dose."
             },
             "open_questions": [
-              "Should PSMA-positive findings change salvage RT target volume or dose?",
-              "Does SRT benefit hold prospectively in PSMA PET-negative pts?"
+              "Salvage RT outcomes after a negative PSMA PET",
+              "Role of PSMA PET-guided boosts in salvage RT"
             ],
             "consort": null,
             "modality": "radiation",
-            "intent": "curative",
+            "intent": null,
             "methodology": "consensus-guideline",
             "significance_perspective": "Radiation oncology",
             "related_trials": [
-              {
-                "nct": "NCT03582774",
-                "brief_title": "Multicenter Randomized Trial of 68Ga-PSMA-11 PET/CT Based SRT After Radical Prostatectomy",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 193,
-                "primary_completion_date": "2027-07",
-                "brief_summary": "This phase III trial studies how well Gallium Ga 68-labeled PSMA-11 (68Ga-PSMA-11) positron emission tomography (PET)/computed tomography (CT) works in diagnosing participants with prostate cancer that has come back after surgery. 68Ga-PSMA-11 are taken up by cancer cells. Diagnostic procedures, such as PET/CT scans, may help find and diagnose prostate cancer and find out how far the disease has spread. Giving 68Ga-PSMA-11 with PET/CT may help doctors plan better for salvage radiation therapy…",
-                "conditions": [
-                  "Recurrent Prostate Carcinoma"
-                ],
-                "interventions": [
-                  {
-                    "name": "Best Practice",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Gallium Ga 68-labeled PSMA-11",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Positron Emission Tomography",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Histopathology proven prostate cancer.\n* Planned SRT for recurrence after primary prostatectomy.\n* Prostate-specific antigen (PSA) \\>= 0.1 ng/ml at time of enrollment.\n* Willingness to undergo radiotherapy.\n* Treating radiation oncologist intends to incorporate 68Ga-PSMA-11…",
-                "answers_question": "Should PSMA-positive findings change salvage RT target volume or dose?",
-                "relevance_phrase": "phase 3 RCT: PSMA-11 PET-planned SRT vs standard"
-              },
               {
                 "nct": "NCT04794777",
                 "brief_title": "Comparing \"Salvage\" Radiotherapy and Individualized PSMA PET/CT Targeted Treatment in With Relapsing Prostate Cancer",
@@ -150,204 +394,70 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Patients previously treated for prostate cancer with radical prostatectomy and now having a biochemical recurrence (BCR) defined as: PSA \\>0.2 \\<2.0 ng/mL, and increasing measured twice.\n* Multidisciplinary conference (MDK) decision to offer the patient SRT\n* Signed Informed…",
-                "answers_question": "Should PSMA-positive findings change salvage RT target volume or dose?",
-                "relevance_phrase": "phase 3: PSMA-individualized vs standard SRT"
+                "answers_question": "Role of PSMA PET-guided boosts in salvage RT",
+                "relevance_phrase": "phase 3 standard SRT vs PSMA PET/CT-targeted salvage"
               },
               {
-                "nct": "NCT04557501",
-                "brief_title": "PSMA PET/CT Guided Intensification of Therapy in Patients at Risk of Advanced Prostate Cancer",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 800,
-                "primary_completion_date": "2029-01",
-                "brief_summary": "Through the conduct of a Phase III randomized controlled trial, investigators plan to: 1) determine if PSMA PET/CT guided intensification of radiotherapy or surgery improves cancer outcomes compared to conventional imaging-guided therapy in patients at risk of advanced disease, 2) evaluate its impact on toxicity and quality of life, and 3) measure the cost-effectiveness of the PSMA PET/CT guided approach.\n\nParticipants with high-risk prostate cancer planned for curative-intent standard-of-care…",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "PSMA PET/CT guided intensification of therapy",
-                    "type": "DIAGNOSTIC_TEST"
-                  },
-                  {
-                    "name": "Control Arm",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Histological diagnosis of adenocarcinoma of the prostate planned for curative-intent standard-of-care radiotherapy (primary or salvage post prostatectomy) or radical prostatectomy with lymph node dissection.\n* Age ≥ 18\n* High risk of regional or distant metastases as defined…",
-                "answers_question": "Should PSMA-positive findings change salvage RT target volume or dose?",
-                "relevance_phrase": "PSMA-guided RT intensification incl. post-RP salvage"
-              },
-              {
-                "nct": "NCT07960342",
-                "brief_title": "Delayed Versus Early Salvage Radiotherapy for Low-Risk Biochemical Recurrence After Prostatectomy",
-                "overall_status": "NOT_YET_RECRUITING",
+                "nct": "NCT05328505",
+                "brief_title": "Molecular Imaging Informed Radiation Dose Escalation to Sites of Recurrent Disease and De-escalation to Uninvolved Areas in Salvage Radiotherapy for Prostate Cancer",
+                "overall_status": "RECRUITING",
                 "phase": [
                   "NA"
                 ],
-                "enrollment_count": 156,
-                "primary_completion_date": "2036-02",
-                "brief_summary": "Prostate-specific antigen (PSA) levels may increase after radical prostatectomy for prostate cancer, indicating a biochemical recurrence of the disease. Salvage radiotherapy is commonly used in this situation, but it may cause side effects that can affect patients' quality of life. For patients with a lower risk of disease progression and a negative PSMA PET scan, it is uncertain whether radiotherapy should be started early or whether it can be safely delayed.\n\nThis phase III randomized study…",
+                "enrollment_count": 80,
+                "primary_completion_date": "2028-08",
+                "brief_summary": "This is a Phase II prospective single-arm trial that is recruiting 80 participants from patients that have biochemical failure after radical prostatectomy with local or regional recurrence proven by PSMA PET. Participants of this study will receive molecular imaging informed radiation dose escalation to site of recurrent disease and de-escalation to uninvolved areas. Participants will be follow-up as per standard of care up to 5 years post-treatment.",
                 "conditions": [
                   "Prostate Cancer"
                 ],
                 "interventions": [
                   {
-                    "name": "Salvage radiotherapy",
+                    "name": "Image-guided Radiotherapy",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Men ≥ 18 years old with pathological diagnosis of adenocarcinoma of the prostate cancer previously treated with radical prostatectomy.\n* Performance Status (PS) 0-1.\n* PSA undetectable (\\<0.10 ng/mL) after prostatectomy.\n* Post prostatectomy biochemical recurrence (PSA 0.15…",
-                "answers_question": "Does SRT benefit hold prospectively in PSMA PET-negative pts?",
-                "relevance_phrase": "early vs delayed SRT, PSMA PET-negative low-risk BCR"
+                "eligibility_brief": "Inclusion Criteria:\n\n* Men older than 18 years old.\n* Histologically proven initial diagnosis of adenocarcinoma prostate cancer.\n* Previous radical prostatectomy.\n* Biochemical relapse with local or regional recurrence proven on PSMA PET.\n* Five or less positive nodes on the PSMA PET.\n* ECOG…",
+                "answers_question": "Role of PSMA PET-guided boosts in salvage RT",
+                "relevance_phrase": "dose escalation to PSMA PET-proven recurrence post-RP"
+              },
+              {
+                "nct": "NCT07515651",
+                "brief_title": "Molecular Imaging Informed Radiation Dose Escalation to Sites of Recurrent Disease and De-escalation to Uninvolved Areas in Salvage Radiotherapy Using SBRT for Prostate Cancer to Reduce Treatment Toxicity",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 50,
+                "primary_completion_date": "2035-01",
+                "brief_summary": "This is a single arm trial that is recruiting a total of 50 participants that have been diagnosed with prostate bed (where the prostate was taken out) or regional (surrounding lymph nodes) recurrence of a prostate cancer following surgery. Salvage radiation treatment represents the main treatment option, with long-term cure rates on the order of 70%. Currently, salvage radiation treatment to the prostate bed and the pelvic lymph nodes is delivered using external beam radiation therapy (EBRT) in…",
+                "conditions": [
+                  "Prostate Cancer (Adenocarcinoma)"
+                ],
+                "interventions": [
+                  {
+                    "name": "Image-guided Radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18 years old.\n* Histologically proven initial diagnosis of adenocarcinoma prostate cancer.\n* Radical prostatectomy \\> 6 months prior to commencing SBRT.\n* Biochemical relapse with local and/or regional recurrence proven with PSMA PET\n* ECOG 0-1.\n\nExclusion Criteria:\n\n*…",
+                "answers_question": "Role of PSMA PET-guided boosts in salvage RT",
+                "relevance_phrase": "salvage SBRT, escalated dose to PSMA PET-proven sites"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "PSMA PET salvage radiotherapy",
-                "PSMA negative salvage radiotherapy prostate"
+                "PSMA salvage radiotherapy",
+                "PSMA PET radiotherapy boost"
               ],
               "queries_failed": [],
-              "candidates_returned": 26,
-              "fetched_at": "2026-12-08T09:01:22.661Z",
+              "candidates_returned": 36,
+              "fetched_at": "2026-12-10T01:48:53.289Z",
               "rerank_outcome": "picked_N"
             },
             "source_ids": [
               {
                 "type": "tweet",
                 "id": 96
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
-        "disease_site": "upper-gi",
-        "intro": "Upfront-surgery cohort outside the neoadjuvant CROSS paradigm; RT dose, target volume and patterns of failure not reported in source.",
-        "studies": [
-          {
-            "name": "Postoperative CRT vs chemotherapy vs surgery alone, pN+ ESCC",
-            "tldr": "5-yr OS 56.2% with postop CRT vs 43.4% with chemo vs 25.0% with surgery alone in pN1–2 ESCC after upfront surgery.",
-            "details": [
-              {
-                "text": "📊 5-yr OS by postoperative arm",
-                "table": {
-                  "columns": [
-                    "Arm",
-                    "n",
-                    "5-yr OS"
-                  ],
-                  "rows": [
-                    [
-                      "Surgery alone",
-                      "50",
-                      "25.0%"
-                    ],
-                    [
-                      "Chemotherapy",
-                      "48",
-                      "43.4%"
-                    ],
-                    [
-                      "Chemoradiotherapy",
-                      "47",
-                      "56.2%"
-                    ]
-                  ]
-                }
-              },
-              "🔍 Node-positive (pN1–2) ESCC after upfront surgery, no neoadjuvant therapy",
-              "🔍 Median follow-up 55 months",
-              "⚠️ Design and arm allocation method not stated in source",
-              "⚠️ No HR, CI or p-value reported in source tweet",
-              "⚠️ No adjusted or matched analysis reported in source; selection of fitter pts for CRT not excluded",
-              "⚠️ RT dose, fractionation and target volume not reported in source",
-              "⚠️ No locoregional recurrence, pattern-of-failure or toxicity data in source",
-              "🔗 Upfront-surgery cohort, so not directly comparable with the neoadjuvant CRT (CROSS) paradigm"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": null,
-            "tweet_ids": [
-              97
-            ],
-            "slug": "pn-positive-escc-postop-crt",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Allocation method and design not stated; small arms with no HR, p-value or adjusted analysis in source, so the OS gradient may reflect selection.",
-              "audience": "Resected node-positive (pN1–2) ESCC after upfront surgery"
-            },
-            "significance": "The RT read is the CRT-vs-chemo contrast, 5-yr OS 56.2% vs 43.4%, which isolates what adjuvant RT adds over systemic therapy alone in pN1–2 ESCC. RT dose, field and locoregional failure data are not reported in source, so whether elective nodal coverage drives the gain cannot be judged.",
-            "monday_clinic": "In pN1–2 ESCC resected upfront without neoadjuvant therapy, this supports discussing postoperative CRT over chemo alone; it does not extend to pts who received neoadjuvant CRT or chemo before resection.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Design and allocation method **not stated in source**. Three-arm comparison published in iScience, median follow-up **55 months**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**Node-positive (pN1–2) ESCC** after **upfront surgery**. Arms: surgery alone n=50, chemotherapy n=48, chemoradiotherapy n=47."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Dose, fractionation, technique and target volume **not reported in source**."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The Western reference for resectable ESCC is neoadjuvant CRT (CROSS), so this upfront-surgery cohort answers a different question. It speaks to the pt who reaches pathology with nodal disease and no prior therapy."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents pN1–2 ESCC resected upfront without neoadjuvant therapy. Does not represent pts treated with neoadjuvant CRT or chemo before resection."
-              },
-              {
-                "label": "Limitations",
-                "body": "No toxicity, locoregional control or pattern-of-failure data in source. The source tweet is truncated, so further endpoints may exist but are not captured."
-              },
-              {
-                "label": "Discussion",
-                "body": "The stepwise OS gradient from surgery alone to chemo to CRT is **consistent with adjuvant RT adding over systemic therapy** in node-positive disease. Without allocation method or adjusted estimates, the size of the RT-attributable gain is not settled."
-              }
-            ],
-            "interpretation": null,
-            "relevant_specialties": [
-              "radonc",
-              "medonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "CRT vs chemo, 5-yr OS 56.2% vs 43.4%, is the RT-attributable contrast in pN1–2 ESCC after upfront surgery. Dose, field and locoregional failure are not reported in source, so the elective nodal question stays open.",
-              "medonc": "Chemo alone improved 5-yr OS over surgery alone (43.4% vs 25.0%), but the CRT arm reached 56.2%. For a med onc, this questions chemo alone as the adjuvant default in pN1–2 ESCC resected upfront."
-            },
-            "open_questions": [
-              "Does postop CRT gain come from locoregional or distant control?",
-              "How does postop CRT compare with neoadjuvant CRT?",
-              "Is the OS gain confirmed in a randomized trial?"
-            ],
-            "consort": null,
-            "modality": "combined",
-            "intent": "curative",
-            "methodology": null,
-            "significance_perspective": "Radiation oncology",
-            "related_trials": null,
-            "related_trials_provenance": {
-              "queries_fired": [
-                "esophageal squamous postoperative chemoradiotherapy",
-                "esophageal squamous neoadjuvant chemoradiotherapy"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 31,
-              "fetched_at": "2026-12-08T09:01:28.468Z",
-              "rerank_outcome": "abstained"
-            },
-            "source_ids": [
-              {
-                "type": "tweet",
-                "id": 97
               }
             ],
             "meeting": null
