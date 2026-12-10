@@ -18,7 +18,9 @@ export type SourceBasis =
   | 'title_only'; // a record with no abstract or text
 
 // Strongest first.
-export const BASIS_RANK: SourceBasis[] = ['full_text', 'abstract', 'meeting_abstract', 'news', 'post_slides', 'post', 'title_only'];
+// Slides are the presenter's own data; a news article is a journalist's account
+// of them, so post_slides outranks news (Codex method review 15).
+export const BASIS_RANK: SourceBasis[] = ['full_text', 'abstract', 'meeting_abstract', 'post_slides', 'news', 'post', 'title_only'];
 
 const FULL_TEXT_MIN = 3000;
 
@@ -51,7 +53,8 @@ export function studyBasis(bases: SourceBasis[]): SourceBasis {
 export function basisLabel(b: SourceBasis | null | undefined, slideCount = 0): string | null {
   switch (b) {
     case 'full_text':
-      return 'Full paper';
+      // The text is a selected excerpt of the paper, not the whole document.
+      return 'Full paper (excerpt)';
     case 'abstract':
       return 'Abstract only';
     case 'meeting_abstract':

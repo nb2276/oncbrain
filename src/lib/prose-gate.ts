@@ -77,6 +77,12 @@ export function gateStudyProse(study: ProseStudy, check: ProseCheck): string[] {
     notes.push('tldr: replaced by the grounded Result line (the card gate refused the TL;DR)');
     study.tldr = brief.share_line.text;
   }
+  // Both result candidates refused: the TL;DR must not carry the rejected
+  // claim onward to RSS, the share image or Phase 3 (Codex method review 1).
+  if (brief && !brief.share_line?.text && brief.result_from_tldr === false) {
+    notes.push('tldr: withheld (neither the Result line nor the TL;DR passed the card gate)');
+    study.tldr = `${study.name}: result withheld, it could not be checked against the source.`;
+  }
   study.tldr = field('tldr', study.tldr) ?? brief?.share_line?.text ?? study.name;
   study.significance = field('significance', study.significance);
   study.monday_clinic = field('monday_clinic', study.monday_clinic);

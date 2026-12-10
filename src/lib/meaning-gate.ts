@@ -23,9 +23,23 @@ const NUM = /(?<![\d.])-?\d*\.?\d+(?![\d.])/g;
 
 type ArmName = { canon: string; names: string[] };
 
+// Standard abbreviations a source uses for an arm the card spells out.
+const STANDARD_ALIASES: Record<string, string[]> = {
+  chemoradiotherapy: ['crt', 'chemoradiation'],
+  chemoradiation: ['crt', 'chemoradiotherapy'],
+  chemotherapy: ['chemo', 'ct'],
+  radiotherapy: ['rt', 'radiation'],
+  'stereotactic body radiotherapy': ['sbrt', 'sabr'],
+  observation: ['obs'],
+};
+
 export function armNames(arms: Array<{ name: string; aliases?: string[] }>): ArmName[] {
   return arms
-    .map((a) => ({ canon: normText(a.name).toLowerCase(), names: [a.name, ...(a.aliases ?? [])].map((x) => normText(x).toLowerCase()).filter((x) => x.length >= 2) }))
+    .map((a) => {
+      const canon = normText(a.name).toLowerCase();
+      const extra = STANDARD_ALIASES[canon] ?? [];
+      return { canon, names: [a.name, ...(a.aliases ?? []), ...extra].map((x) => normText(x).toLowerCase()).filter((x) => x.length >= 2) };
+    })
     .filter((a) => a.names.length > 0);
 }
 
@@ -49,6 +63,23 @@ function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string
   return best?.canon ?? null;
 }
 
+function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: number, arms: ArmName[]): string | null {
+  let best: { d: number; canon: string } | null = null;
+  for (const a of arms) {
+    for (const n of a.names) {
+      for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) {
+        const s0 = h.index!;
+        const e0 = s0 + h[0].length;
+        const between = s0 >= end ? masked.slice(end, s0) : masked.slice(e0, at);
+        if (/\d/.test(between)) continue;
+        const d = s0 >= end ? s0 - end : at - e0;
+        if (d >= 0 && (!best || d < best.d)) best = { d, canon: a.canon };
+      }
+    }
+  }
+  return best?.canon ?? null;
+}
+
 /** Mask arm names (their digits are names, not values: "V12 10 cc"). */
 function maskArms(t: string, arms: ArmName[]): string {
   let out = t;
@@ -56,7 +87,16 @@ function maskArms(t: string, arms: ArmName[]): string {
   return out;
 }
 
-export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>): string | null {
+// A per-arm RESULT: a rate (%) or a count of people or events. Statistics
+// (p, HR, CI), timepoints and doses are not per-arm results.
+function isArmResult(t: string, start: number, end: number): boolean {
+  const before = t.slice(Math.max(0, start - 12), start);
+  if (/(?:\bp\s*[=<>:]?\s*|\b(?:hr|or|rr|shr|ci)\b[^\d]{0,6})$/i.test(before)) return false;
+  const after = t.slice(end, end + 14);
+  return /^\s*%/.test(after) || /^\s*(?:of\s+\d|patients?\b|pts?\b|men\b|women\b|events?\b|deaths?\b|participants?\b)/i.test(after);
+}
+
+export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true): string | null {
   const an = armNames(arms);
   if (an.length < 2 || quotes.length === 0) return null;
   const t = normText(dataText(text)).toLowerCase();
@@ -64,6 +104,8 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
   const qs = quotes.map((q) => normText(q).toLowerCase());
   for (const m of masked.matchAll(NUM)) {
     const v = Math.abs(Number(m[0]));
+    // A timepoint ("5-year OS") belongs to every arm, not one.
+    if (/^\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/i.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 10))) continue;
     const armT = nearestArm(t, m.index!, m.index! + m[0].length, an);
     if (!armT) continue;
     let agrees = false;
@@ -73,12 +115,22 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       for (const k of qm.matchAll(NUM)) {
         if (Math.abs(Number(k[0])) !== v) continue;
         const armQ = nearestArm(q, k.index!, k.index! + k[0].length, an);
-        if (!armQ) continue;
-        if (armQ === armT) agrees = true;
-        else other = armQ;
+        if (armQ) {
+          if (armQ === armT) agrees = true;
+          else other = armQ;
+          continue;
+        }
+        // No arm in the value's clause: "For low-intermediate risk, 95%
+        // control ..." names it one comma earlier. For AGREEMENT only, take
+        // the nearest arm in the quote with no other number between.
+        if (nearestArmNoNumberBetween(qm, q, k.index!, k.index! + k[0].length, an) === armT) agrees = true;
       }
     }
     if (!agrees && other) return `${m[0]} sits beside ${armT} on the card but its quote gives it to ${other}`;
+    // Affirmative binding (Codex method review 2): a value the card ties to an
+    // arm must be tied to that arm in a quote; bare quotes ("60%", "40%") or a
+    // quote that names no arm cannot vouch for which arm got which value.
+    if (!agrees && affirmative && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;
 }
@@ -95,7 +147,8 @@ const UNIT_CLASSES: Array<[string, RegExp]> = [
   ['gray', /^\s*gy\b/i],
   ['fractions', /^\s*(?:fractions?\b|fx\b|#)/i],
   ['volume', /^\s*(?:cc\b|cm3\b|cm³|ml\b)/i],
-  ['length', /^\s*(?:cm\b|mm\b)/i],
+  ['cm', /^\s*cm\b/i],
+  ['mm', /^\s*mm\b/i],
 ];
 
 function unitAfter(t: string, end: number): string | null {
@@ -120,6 +173,26 @@ export function unitFailure(text: string, quotes: string[]): string | null {
     // A quote that prints the number with a DIFFERENT unit or noun, and never
     // with this one, gives it another meaning.
     if (named.length > 0 && named.length === qClasses.length) return `${m[0]} ${cls} on the card is ${m[0]} ${named[0]} in its quote`;
+  }
+  return null;
+}
+
+const BOUND_BEFORE = /(?:[<>≤≥]|\b(?:less|more|fewer|greater)\s+than|\bunder|\bover|\bat\s+(?:least|most)|\bup\s+to|\bbelow|\babove|\bexceed\w*)\s*$/i;
+
+/** A bound in the quote stays a bound on the card ("less than 5%" is not "5%"). */
+export function boundFailure(text: string, quotes: string[]): string | null {
+  if (quotes.length === 0) return null;
+  const t = normText(dataText(text));
+  const qs = quotes.map((q) => normText(q));
+  for (const m of t.matchAll(NUM)) {
+    const v = Math.abs(Number(m[0]));
+    // Rates and measured quantities only: "the 20 events the authors want" is
+    // a count threshold, not a measured value.
+    if (!/^\s*(?:%|gy\b|cm\b|mm\b|cc\b|ml\b|months?\b|years?\b)/i.test(t.slice(m.index! + m[0].length, m.index! + m[0].length + 8))) continue;
+    if (BOUND_BEFORE.test(t.slice(Math.max(0, m.index! - 16), m.index!))) continue;
+    const occ: boolean[] = [];
+    for (const q of qs) for (const k of q.matchAll(NUM)) if (Math.abs(Number(k[0])) === v) occ.push(BOUND_BEFORE.test(q.slice(Math.max(0, k.index! - 16), k.index!)));
+    if (occ.length > 0 && occ.every(Boolean)) return `${m[0]} is a bound in its quote ("less than", "over"...), not an exact value`;
   }
   return null;
 }
@@ -198,8 +271,15 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
   // the 300 characters before it: a paragraph often sets the timepoint once
   // ("Within 12 weeks, bowel ...; urinary ...").
   const lead = quotes.map((q) => leadIn(q, ctx)).join(' | ');
-  for (const m of l.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(?:year|yr|month|mo|week)s?\b/gi)) {
-    if (!numbersIn(`${hay} | ${lead}`).includes(Number(m[1]))) return `label "${label}" says ${m[0]}, which its value's quote does not`;
+  // The timepoint is printed AS a duration: "24-month" cannot come from "24%"
+  // (Codex method review 3).
+  for (const m of l.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(year|yr|month|mo|week)s?\b/gi)) {
+    const unit = m[2]!.toLowerCase().startsWith('y') ? '(?:years?|yrs?|y)\\b' : m[2]!.toLowerCase().startsWith('w') ? '(?:weeks?|wks?)\\b' : '(?:months?|mos?)\\b';
+    const re = new RegExp(`(?<![\\d.])${m[1]!.replace('.', '\\.')}\\s*-?\\s*${unit}`, 'i');
+    const word = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 10: 'ten' }[Number(m[1]) as 1] as string | undefined;
+    const reWord = word ? new RegExp(`\\b${word}[\\s-]+${unit}`, 'i') : null;
+    const all = `${hay} | ${lead}`;
+    if (!re.test(all) && !(reWord && reWord.test(all))) return `label "${label}" says ${m[0]}, which its value's quote does not`;
   }
   return null;
 }

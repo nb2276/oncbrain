@@ -230,7 +230,7 @@ describe('negative cases are refused for their stated reason', () => {
         quotes: ['For high risk, 95% control came at EQD2 102 Gy, or 38.7 Gy over 5 fractions', 'At 5 years', 'the HyTEC group ran the review'],
       };
     });
-    expect(notes.join('\n')).toMatch(/38\.7 is bound to low-intermediate risk/);
+    expect(notes.join('\n')).toMatch(/38\.7 is bound to low-intermediate risk|share_line withheld: .*sits beside low-intermediate risk/);
   });
 
   it('a model result says "the model estimated", never "needs" (Codex)', () => {
@@ -272,7 +272,7 @@ describe('negative cases are refused for their stated reason', () => {
     const notes = notesWith('retec', (c) => {
       c.chart.bound.display = 'Model: 50%';
     });
-    expect(notes.join('\n')).toMatch(/a bound must be labelled as a bound/);
+    expect(notes.join('\n')).toMatch(/a bound must be labelled as a bound|is a bound in its quote/);
   });
 
   it('a plotted value is the first number of its label', () => {

@@ -47,7 +47,7 @@ import {
   labelTokens,
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
-import { armFailure, unitFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
+import { armFailure, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
 import { sourceStatesPrimary, primaryEndpointMismatch } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
@@ -520,7 +520,15 @@ export function groundedFailure(g: G | string | null | undefined, opts: CardGrou
   const base = gFailure(g, opts.ctx) ?? comparatorFailure(gText(g), opts);
   if (base || typeof g === 'string' || !g.quotes || g.quotes.length === 0 || g.field === 'card') return base;
   // v0.66: the number keeps its meaning (meaning-gate.ts).
-  return armFailure(g.text, g.quotes, opts.designBrief?.arms ?? []) ?? unitFailure(g.text, g.quotes) ?? nonSigFailure(g.text, g.quotes);
+  return (
+    unitFailure(g.text, g.quotes) ??
+    armFailure(g.text, g.quotes, opts.designBrief?.arms ?? []) ??
+    boundFailure(g.text, g.quotes) ??
+    nonSigFailure(g.text, g.quotes) ??
+    // An item that names an endpoint or a timepoint must find it in its own
+    // quotes' sentences (Codex method review 2: a PFS quote vouched for OS).
+    chartLabelFailure(g.text, g.quotes, opts.ctx)
+  );
 }
 
 // Endpoint words. Wider after Codex showed "Biochemical failure" passing as a
@@ -1571,7 +1579,9 @@ export function emptyNotForText(status: CardBrief['not_for_status'], postOnly: b
   // Codex round 2: "None found" under a red cross read as a finding. Say what
   // the absence is: the source states no patient exclusion. v0.66: scoped to
   // what the card actually holds (abstract, article, post).
-  if (basis) return `No patient exclusions stated ${basisScope(basis)}.`;
+  // An empty list is what the model extracted, not proof the source is
+  // silent (Codex method review 12).
+  if (basis) return `None extracted from ${basisScope(basis).replace(/^in /, '')}.`;
   return postOnly ? 'No patient exclusions stated in the post.' : 'No patient exclusions stated in the paper.';
 }
 

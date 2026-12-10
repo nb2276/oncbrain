@@ -2209,7 +2209,9 @@ export function validateDesignBrief(
 function studySourceText(tweets: DigestInputTweet[]): string {
   // v0.66: sources are joined with a separator no quote can contain, so a
   // quote cannot start in one source and end in the next (adversarial 2.6).
-  return [...tweets.map((t) => t.note ?? ''), ...collectStudySourceFragments(tweets)].filter((x) => x.trim()).join('\n␞\n');
+  // v0.66 (Codex method review 10): curator notes are context for the model,
+  // never evidence a quote may cite.
+  return collectStudySourceFragments(tweets).filter((x) => x.trim()).join('\n␞\n');
 }
 
 // v0.65: ground the clinic-brief card (card-brief.ts). Runs post-cache, after

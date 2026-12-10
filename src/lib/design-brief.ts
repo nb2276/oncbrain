@@ -502,5 +502,6 @@ export function readDesignBrief(raw: unknown): DesignBrief | null {
 
 /** An arm's n carries no arm word of its own: bind it to the arm it belongs to. */
 function meaningArmFailure(nText: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, own: string): string | null {
-  return meaningArmFailureRaw(`${own} ${nText}`, quotes, arms);
+  // Contradiction only: an n is often printed per group ("306 to each group").
+  return meaningArmFailureRaw(`${own} ${nText}`, quotes, arms, false);
 }
