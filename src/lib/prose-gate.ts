@@ -16,6 +16,18 @@ import { namedTrialsIn } from './comparator-grounding.ts';
 
 export type ProseCheck = (text: string) => string | null;
 
+/**
+ * A question is not a claim: "Does local control hold at 10 years?" asks about
+ * a time, it asserts no result (Fable r2 C1.9). Durations in a question are
+ * not checked; any other number in it is ("Will HR 0.52 hold?").
+ */
+export function questionCheck(check: ProseCheck): ProseCheck {
+  return (text: string) =>
+    /\?\s*$/.test(text.trim())
+      ? check(text.replace(/\b\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' '))
+      : check(text);
+}
+
 type Detail = string | { text?: string; subdetails?: string[]; [k: string]: unknown };
 
 const ABBREV_END = /(?:\bvs|\be\.g|\bi\.e|\bet al|\bfig|\bno|\bapprox|\bca|\bcf|\bdr|\bref|\bmo|\byr|\bpts?)$/i;
@@ -104,7 +116,15 @@ export function gateStudyProse(study: ProseStudy, check: ProseCheck): string[] {
   }
   if (study.verdict && typeof study.verdict.audience === 'string') study.verdict.audience = field('verdict.audience', study.verdict.audience) ?? undefined;
   if (Array.isArray(study.open_questions)) {
-    const qs = study.open_questions.map((q) => field('open_questions', q)).filter((q): q is string => Boolean(q));
+    const qCheck = questionCheck(check);
+    const qs = study.open_questions
+      .map((q) => {
+        if (typeof q !== 'string' || !q.trim()) return q;
+        const r = gateText(q, qCheck);
+        for (const f of r.failed) notes.push(`open_questions: withheld a sentence with ${f}`);
+        return r.text.trim() ? r.text : null;
+      })
+      .filter((q): q is string => Boolean(q));
     study.open_questions = qs.length > 0 ? qs : null;
   }
   if (Array.isArray(study.analysis_sections)) {

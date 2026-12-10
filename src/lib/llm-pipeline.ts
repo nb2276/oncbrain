@@ -79,7 +79,7 @@ import { buildAssociationGraph, renderGroupsForPrompt } from './source-associati
 import { isPreprintSource, clampPreprintVerdict } from './preprint.ts';
 import { basisLabel, basisScope, postBasis, studyBasis, absenceClaimsAllowed, type SourceBasis } from './source-basis.ts';
 import { checkMethodology, capVerdict, isNewsText } from './evidence-caps.ts';
-import { gateStudyProse, gateText, attributionCheck, type ProseStudy } from './prose-gate.ts';
+import { gateStudyProse, gateText, attributionCheck, questionCheck, type ProseStudy } from './prose-gate.ts';
 import { normalizeItemDecimals, normalizeDecimalSeparators } from './decimal-separator.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -1594,7 +1594,7 @@ export async function buildDigest(
       site.intro = g.text.trim() || null;
     }
     if (Array.isArray(site.open_questions)) {
-      const qs = site.open_questions.map((q) => gateText(q, dayCheck)).filter((g) => {
+      const qs = site.open_questions.map((q) => gateText(q, questionCheck(dayCheck))).filter((g) => {
         for (const f of g.failed) console.warn(`  [phase3] site ${site.disease_site} question: withheld ${f}`);
         return g.text.trim();
       });
@@ -2427,7 +2427,8 @@ export function sourceNumberCheck(tweets: DigestInputTweet[]): (prose: string) =
   const sourceTokens = new Set((fragments.join(' ').match(tokenRe) ?? []).map(normalizeNumericToken));
   // "five fractions" in the source vouches for "5 fractions" in prose (Codex
   // method review 18): the same spelled-number reading the card gate uses.
-  for (const n of numbersIn(fragments.join(' '))) sourceTokens.add(normalizeNumericToken(String(n)));
+  // Fable r2 C1.8: spelled numbers count ("five fractions" -> 5).
+  for (const n of numbersIn(fragments.join(' '), true)) sourceTokens.add(normalizeNumericToken(String(n)));
   const sourcePairs = new Set<string>();
   for (const frag of fragments) {
     for (const key of sourceAdjacentNumberPairs(frag)) sourcePairs.add(key);

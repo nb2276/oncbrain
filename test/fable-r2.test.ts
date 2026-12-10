@@ -205,3 +205,20 @@ describe('Fable r2 D7: attribution only for trial names', () => {
     expect(c('SABR-COMET reported HR 0.57.')).toBeNull();
   });
 });
+
+import { gateStudyProse, questionCheck } from '../src/lib/prose-gate.ts';
+import { sourceNumberCheck } from '../src/lib/llm-pipeline.ts';
+
+describe('Fable r2 D8: open questions and spelled numbers', () => {
+  const check = sourceNumberCheck([{ id: 1, author: null, text: 'Patients received 36.25 Gy in five fractions.' } as never]);
+  it('a question about a time is kept; a question asserting an unsourced number is not', () => {
+    const s = { name: 'X', tldr: 'X.', open_questions: ['Does local control hold at 10 years?', 'Will the HR of 0.52 hold?', 'Is 36.25 Gy enough?'] } as never as { open_questions: string[] };
+    gateStudyProse(s as never, check);
+    expect(s.open_questions).toEqual(['Does local control hold at 10 years?', 'Is 36.25 Gy enough?']);
+    expect(questionCheck(check)('Local control at 10 years was 90%.')).not.toBeNull();
+  });
+  it('"5 fractions" in prose is vouched for by "five fractions"', () => {
+    expect(check('SBRT was given in 5 fractions.')).toBeNull();
+    expect(check('SBRT was given in 7 fractions.')).not.toBeNull();
+  });
+});
