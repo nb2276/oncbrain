@@ -19,8 +19,62 @@ import type { DesignArm } from './design-brief.ts';
 import type { CardBrief } from './card-brief.ts';
 import type { G } from './grounded-text.ts';
 
+// v0.66: "primary analysis" is a timing, not an endpoint, and "Site of
+// primary:" is a tumour (method reviews 2026-12-09).
 const SOURCE_STATES_PRIMARY =
-  /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?|aims?|analys[ie]s|variables?)\b|\bco-?primary\b|1°\s?(?:EP|end\s?point|outcome)|\bprimary\s*:|\bprimary\s+EP\b/i;
+  /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?|aims?|variables?)\b|\bco-?primary\b|1°\s?(?:EP|end\s?point|outcome)|(?<!\b(?:site|sites|origin|unknown)\s+of\s+)(?<!\btumou?r\s+)\bprimary\s*:|\bprimary\s+EP\b/i;
+
+/**
+ * The endpoint phrases the sources call primary: "the primary end point was
+ * X", "Primary: X" (a slide list, possibly on the next line), "1° EP: X".
+ */
+export function statedPrimaryPhrases(sourceText: string): string[] {
+  const out: string[] = [];
+  const t = sourceText.replace(/[•·▪●]/g, ' ');
+  const res = [
+    /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?)\s+(?:was|were|is|:|of\s+the\s+(?:study|trial)\s+was)\s*([^.;\n]{3,90})/gi,
+    /(?<!\b(?:site|sites|origin|unknown)\s+of\s+)\bprimary\s*:\s*\n?\s*([^\n.;]{3,80})/gi,
+    /1°\s?(?:EP|end\s?point|outcome)\s*[:=]?\s*([^\n.;]{3,80})/gi,
+    // A slide list: "Primary" (or "Primary endpoint") alone on a line, the
+    // endpoint on the next.
+    /(?:^|\n)\s*primary(?:\s+(?:end\s?-?points?|outcomes?|objectives?))?\s*:?\s*\n\s*([^\n]{3,60})/gi,
+  ];
+  for (const re of res) for (const m of t.matchAll(re)) out.push(m[1]!.trim());
+  return out;
+}
+
+const EP_WORDS: Array<[RegExp, string]> = [
+  [/\bicpfs\b|\bintracranial\s+(?:pfs|progression)/i, 'icpfs'],
+  [/\bos\b|\boverall\s+survival\b/i, 'os'],
+  [/\brpfs\b|\bradiographic\s+progression/i, 'rpfs'],
+  [/\bmpfs\b|\bmetastatic\s+progression/i, 'mpfs'],
+  [/(?<![a-z])pfs\b(?<!icpfs)(?<!rpfs)(?<!mpfs)|(?<!radiographic\s)(?<!intracranial\s)\bprogression[\s-]+free\b/i, 'pfs'],
+  [/\bdfs\b|\bdisease[\s-]+free\b/i, 'dfs'],
+  [/\brfs\b|\brecurrence[\s-]+free\b/i, 'rfs'],
+  [/\bmfs\b|\bmetastasis[\s-]+free\b/i, 'mfs'],
+  [/\bpcr\b|\bcomplete\s+(?:pathologic\w*\s+)?response\b/i, 'pcr'],
+  [/\blocal\s+control\b|\blc\b/i, 'lc'],
+  [/\btoxicit|\badverse\s+events?\b|\bctcae\b/i, 'tox'],
+  [/\bquality\s+of\s+life\b|\bqol\b|\bepic\b/i, 'qol'],
+];
+const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x)).map(([, k]) => k));
+
+/**
+ * Does the card's primary endpoint name match an endpoint the sources call
+ * primary? Unknown (no stated phrase, or no recognised endpoint word on
+ * either side) is not a mismatch.
+ */
+export function primaryEndpointMismatch(name: string | null | undefined, sourceText: string): string | null {
+  if (!name) return null;
+  const phrases = statedPrimaryPhrases(sourceText);
+  if (phrases.length === 0) return null;
+  const mine = epKeys(name);
+  if (mine.size === 0) return null;
+  const stated = new Set(phrases.flatMap((p) => [...epKeys(p)]));
+  if (stated.size === 0) return null;
+  for (const k of mine) if (stated.has(k)) return null;
+  return `the card's primary endpoint "${name}" is not the one the sources call primary ("${phrases[0]}")`;
+}
 
 export function sourceStatesPrimary(sourceText: string): boolean {
   return SOURCE_STATES_PRIMARY.test(sourceText);

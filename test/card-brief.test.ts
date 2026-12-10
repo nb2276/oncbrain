@@ -9,6 +9,7 @@ import {
   groundCardBrief,
   exclusionFailure,
   bindingFailure,
+  groundedFailure,
   comparatorFailure,
   chartFailure,
   stripCardBriefQuotes,
@@ -219,7 +220,7 @@ describe('negative cases are refused for their stated reason', () => {
         quotes: ['143 of 511 (28.0%) on PPN-SBRT', '118 of 555 (21.3%) on P-SBRT', 'Within 12 weeks', 'grade 2 or worse'],
       };
     });
-    expect(notes.join('\n')).toMatch(/share_line withheld: .*bound to/);
+    expect(notes.join('\n')).toMatch(/share_line withheld: .*(bound to|sits beside)/);
   });
 
   it('TCP: a high-risk dose is never bound to low-intermediate risk (Codex)', () => {
@@ -952,5 +953,19 @@ describe('v0.66: Not for from eligibility text, both directions (Fable probe2, O
       ['Age at least 75', 'aged 18 to 75 years were eligible'], ['ADT', 'without ADT'],
       ['Unfavorable intermediate-risk disease', 'favorable intermediate-risk disease'], ['Dose above 50 Gy', 'Doses ranged 30-50 Gy'],
     ]) expect(nf(t!, sp!), t).not.toBeNull();
+  });
+});
+
+describe('v0.66 meaning gate (Opus 2.2-2.9, 3.2)', () => {
+  const src = 'We treated 721 tumours in 642 patients. Median follow-up was 24 months; 2-year local control was 91%. Local failure at 2 years was 25% with SBRT and 12% with conventional RT (HR 2.1, 95% CI 1.2-3.6). Overall survival with SBRT vs observation: HR 0.85 (95% CI 0.70-1.03), p=0.09.';
+  const o = { ctx: makeGroundCtx(src), numberCheck: () => null, sourceText: src, designBrief: { arms: [{ name: 'SBRT' }, { name: 'conventional RT' }] } } as unknown as Parameters<typeof exclusionFailure>[2];
+  const g = (t: string, q: string[]) => groundedFailure({ text: t, quotes: q }, o as never);
+  it('refuses a changed unit, a swapped arm and a non-significant benefit; keeps the true lines', () => {
+    expect(g('Liver SBRT: 721 patients', ['721 tumours in 642 patients'])).toMatch(/lesions/);
+    expect(g('Median follow-up 91 months', ['2-year local control was 91%'])).toMatch(/percent/);
+    expect(g('SBRT cut 2-year local failure to 12% vs 25% with conventional RT', ['Local failure at 2 years was 25% with SBRT and 12% with conventional RT'])).toMatch(/quote gives it to/);
+    expect(g('SBRT improved overall survival (HR 0.85, 0.70-1.03)', ['HR 0.85 (95% CI 0.70-1.03)'])).toMatch(/non-significant/);
+    expect(g('2-year local control 91%', ['2-year local control was 91%'])).toBeNull();
+    expect(g('Local failure at 2 years: 25% with SBRT vs 12% with conventional RT', ['Local failure at 2 years was 25% with SBRT and 12% with conventional RT'])).toBeNull();
   });
 });

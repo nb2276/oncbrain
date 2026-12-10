@@ -35,6 +35,7 @@ import {
   numbersIn,
   parseG,
   sentenceOf,
+  wideSentenceOf,
   spanIn,
   stripG,
   type G,
@@ -46,6 +47,7 @@ import {
   labelTokens,
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
+import { armFailure, unitFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -452,7 +454,12 @@ const ABBREVIATIONS: Record<string, string> = {
 };
 function expandedInSource(tok: string, src: string): boolean {
   const full = ABBREVIATIONS[tok.toUpperCase()];
-  return !!full && new RegExp(`\\b${full.replace(/ /g, '[\\s\\u2010-\\u2015-]+')}`, 'i').test(src);
+  // The full form must stand alone: "disease-free survival" inside "invasive
+  // disease-free survival" is IDFS, not DFS; "locoregional recurrence" before
+  // "-free survival" is the reverse quantity (adversarial review 2.5).
+  const qualifier = '(?<!(?:invasive|distant|breast|local|loco-?regional|biochemical|intracranial|cancer|disease)[\\s\\u2010-\\u2015-]+)';
+  const tail = /free survival$/.test(full) ? '' : '(?![\\s\\u2010-\\u2015-]*free)';
+  return !!full && new RegExp(`${qualifier}\\b${full.replace(/ /g, '[\\s\\u2010-\\u2015-]+')}${tail}`, 'i').test(src);
 }
 
 export function comparatorFailure(text: string, opts: CardGroundOptions): string | null {
@@ -499,7 +506,10 @@ export function comparatorFailure(text: string, opts: CardGroundOptions): string
 /** Full check of a G: quote + number + hedge rules, then the comparator rule. */
 export function groundedFailure(g: G | string | null | undefined, opts: CardGroundOptions): string | null {
   if (g === null || g === undefined) return null;
-  return gFailure(g, opts.ctx) ?? comparatorFailure(gText(g), opts);
+  const base = gFailure(g, opts.ctx) ?? comparatorFailure(gText(g), opts);
+  if (base || typeof g === 'string' || !g.quotes || g.quotes.length === 0 || g.field === 'card') return base;
+  // v0.66: the number keeps its meaning (meaning-gate.ts).
+  return armFailure(g.text, g.quotes, opts.designBrief?.arms ?? []) ?? unitFailure(g.text, g.quotes) ?? nonSigFailure(g.text, g.quotes);
 }
 
 // Endpoint words. Wider after Codex showed "Biochemical failure" passing as a
@@ -1071,7 +1081,10 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
     const bad = opts.numberCheck(s);
     return bad !== null ? `${what}: "${bad}" not in source` : null;
   };
-  const caption = chart.kind !== 'abstain' ? groundedFailure(chart.caption, opts) : null;
+  const caption =
+    chart.kind !== 'abstain'
+      ? (groundedFailure(chart.caption, opts) ?? favoursFailure(`${chart.title} ${gText(chart.caption)}`, opts.ctx.source))
+      : null;
   if (caption) return `caption: ${caption}`;
   // On a modelling card the reader must see that the values are model
   // estimates, not observed results (holdout graders: dose rows looked like
@@ -1099,7 +1112,11 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
       if (chart.groups.length === 0) return 'no groups';
       if (chart.groups.reduce((n, g) => n + g.rows.length, 0) > MAX_CHART_ROWS) return `more than ${MAX_CHART_ROWS} rows is a table, not a card chart`;
       for (const g of chart.groups) {
-        const why = label(g.label) ?? groundedFailure(g.stat, opts) ?? groundedFailure(g.note, opts);
+        const why =
+          label(g.label) ??
+          groundedFailure(g.stat, opts) ??
+          groundedFailure(g.note, opts) ??
+          chartLabelFailure(gText(g.label), g.rows.flatMap((r) => r.quotes ?? []), opts.ctx);
         if (why) return `group "${g.label.text}": ${why}`;
         if (g.rows.length < 2) return `group "${g.label.text}": a single value has no comparator`;
         for (const r of g.rows) {
@@ -1126,7 +1143,7 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
     case 'ratio_forest': {
       if (chart.rows.length === 0) return 'no rows';
       for (const r of chart.rows) {
-        const why = label(r.label) ?? label(r.sub) ?? groundedFailure(r.warn, opts);
+        const why = label(r.label) ?? label(r.sub) ?? groundedFailure(r.warn, opts) ?? chartLabelFailure(r.label.text, r.quotes ?? [], opts.ctx);
         if (why) return `row "${r.label.text}": ${why}`;
         if (!Number.isFinite(r.lo) || !Number.isFinite(r.hi)) return `row "${r.label.text}": a forest row needs a CI`;
         const c = cellFailure(r.display, r, opts);
@@ -1143,6 +1160,16 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
         if (m) return `margin: ${m}`;
         if (!numbersIn(dataText(chart.margin.label.text)).includes(chart.margin.value)) return `margin: plotted ${chart.margin.value} but labelled ${chart.margin.label.text}`;
         if (!/non-?inferiority|margin/i.test(chart.margin.label.text)) return 'margin: the label must say it is a margin';
+        // The quote's own sentence must call it a noninferiority margin on a
+        // ratio scale: a CI bound or an absolute-difference margin drawn on
+        // the HR axis would read as a hazard-ratio limit (adversarial 2.2).
+        const msent = (chart.margin.label.quotes ?? []).map((q) => normText(wideSentenceOf(q, opts.ctx) ?? q)).join(' | ');
+        if (!/non-?inferior/i.test(msent)) return 'margin: its quote does not say noninferiority';
+        if (!/\b(?:HR|OR|RR|hazard\s+ratio|odds\s+ratio|relative\s+risk)\b/i.test(msent)) return 'margin: its quote does not put the margin on a ratio scale';
+        if (/%|\babsolute\b|\bdifference\b|\bpercentage\s+points?\b/i.test(`${chart.margin.label.text} ${msent}`) && !/\b(?:HR|hazard\s+ratio)\s+(?:of\s+)?\d/i.test(msent)) {
+          return 'margin: an absolute-difference margin cannot be drawn on a ratio axis';
+        }
+        if (chart.rows.some((r) => r.hi === chart.margin!.value || r.lo === chart.margin!.value)) return 'margin: the value is a confidence bound, not a margin';
       }
       return null;
     }
@@ -1380,7 +1407,10 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     const why =
       o.numberCheck(o.tldr) ??
       (cardNumbers(tl).find((x) => !keptNums.includes(x)) !== undefined ? `${cardNumbers(tl).find((x) => !keptNums.includes(x))} is not on the card` : null) ??
-      bindingFailure(originalChart, o.tldr, o.designBrief?.arms ?? []);
+      bindingFailure(originalChart, o.tldr, o.designBrief?.arms ?? []) ??
+      // The kept items' quotes vouch for the TL;DR's statistics: a benefit
+      // verb over a non-significant quote is refused here too (adversarial 3.2).
+      nonSigFailure(o.tldr, keptQuotes(out));
     out.result_from_tldr = why === null;
     if (why && !out.share_line) notes.push(`no Result line: share line withheld and the TL;DR failed (${why})`);
   }
@@ -1686,11 +1716,27 @@ export function isEligibilityContext(item: string, span: string, ctx: GroundCtx)
   }
   const itemCore = (normText(item).toLowerCase().match(/[a-z][a-z-]{2,}/g) ?? []).filter((w) => !FILLER.has(w) && !/^(?:over|above|under|below|than|higher|more|less)$/.test(w));
   return ctxs.some((c) => {
+    // A sentence about future or hypothetical trials is not this study's
+    // eligibility ("Future trials should enroll patients with no prior ...").
+    if (/\b(?:should|future|could|would|might|may\s+be|planned|ongoing\s+trials?|further\s+(?:trials?|studies))\b/i.test(c.sentence)) return false;
     const rest = c.sentence.toLowerCase().replace(needle, ' ');
     const restatesItem = itemCore.length > 0 && itemCore.every((w) => rest.includes(w.replace(/s$/, '')));
     if (restatesItem) return false;
     return ELIGIBILITY_SENTENCE.test(c.sentence) || headingAbove;
   });
+}
+
+/** Every quote on the kept card items (before they are stripped). */
+function keptQuotes(b: CardBrief): string[] {
+  const qs: string[] = [];
+  const add = (g: G | string | null | undefined) => {
+    if (g && typeof g !== 'string') qs.push(...(g.quotes ?? []));
+  };
+  add(b.share_line);
+  add(b.who);
+  for (const k of ['more', 'sure', 'compare', 'methods'] as const) for (const g of b.folds[k]) add(g);
+  for (const c of chartCells(b.chart)) qs.push(...((c as { quotes?: string[] }).quotes ?? []));
+  return qs;
 }
 
 /** Test and probe access to the anchor helpers. */

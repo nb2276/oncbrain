@@ -24,7 +24,7 @@
 // export continue to work without conditional logic.
 
 import { deriveSlug } from './slug.ts';
-import { stripUngroundedPrimaryClaims } from './primary-claim.ts';
+import { stripUngroundedPrimaryClaims, primaryEndpointMismatch } from './primary-claim.ts';
 import { parseDesignBrief, groundDesignBrief, fillArmsFromConsort, stripDesignBriefQuotes, readDesignBrief, type DesignBriefLike } from './design-brief.ts';
 import { parseCardBrief, groundCardBrief, cardDataText, stripCardBriefQuotes, type CardBrief } from './card-brief.ts';
 import { makeGroundCtx } from './grounded-text.ts';
@@ -1075,6 +1075,8 @@ export async function buildDigest(
               cluster.content_type === 'presentation' && FIRST_PERSON_TALK.test(t.text) ? t.author_name ?? null : undefined,
             ocr: t.image_ocr_texts ?? [],
             imgs: t.image_urls ?? [],
+            // v0.66 (adversarial 1.11): curator notes reach Phase 2 too.
+            note: t.note ?? null,
           })),
           model: opts.studyModel ?? opts.model ?? '',
           perspective: opts.perspectiveName ?? '',
@@ -1416,6 +1418,13 @@ export async function buildDigest(
       const relabeled = stripUngroundedPrimaryClaims(study as Parameters<typeof stripUngroundedPrimaryClaims>[0], src);
       if (relabeled.length > 0) {
         console.warn(`  [grounding] ${study.slug ?? study.name}: removed an unsourced "primary" label (${relabeled.join(', ')})`);
+      }
+      // v0.66: the headlined primary endpoint must be the one the sources call
+      // primary (Wait or Treat headlined a secondary result).
+      const pm = primaryEndpointMismatch(study.primary_endpoint?.name, src);
+      if (pm) {
+        console.warn(`  [grounding] ${study.slug ?? study.name}: primary_endpoint withheld: ${pm}`);
+        study.primary_endpoint = null;
       }
       if (study.discussed_trials && study.discussed_trials.length > 0) {
         const { kept, dropped: unsourced } = groundedTrialNames(study.discussed_trials, src);
@@ -2102,7 +2111,9 @@ export function validateDesignBrief(
 // The text every card-head gate reads: curator notes plus each source's text
 // and image OCR, as one string.
 function studySourceText(tweets: DigestInputTweet[]): string {
-  return [...tweets.map((t) => t.note ?? ''), ...collectStudySourceFragments(tweets)].join('\n');
+  // v0.66: sources are joined with a separator no quote can contain, so a
+  // quote cannot start in one source and end in the next (adversarial 2.6).
+  return [...tweets.map((t) => t.note ?? ''), ...collectStudySourceFragments(tweets)].filter((x) => x.trim()).join('\n␞\n');
 }
 
 // v0.65: ground the clinic-brief card (card-brief.ts). Runs post-cache, after

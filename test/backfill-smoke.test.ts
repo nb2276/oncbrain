@@ -192,7 +192,7 @@ describe('backfill smoke (v0.10 T16.5)', () => {
       pmid: '12345678',
       title: SAMPLE_PAPER_TITLE,
       bookmark_date: dateA,
-      abstract: 'Companion paper to the prostate trial.',
+      abstract: 'Companion paper to the prostate trial: a phase 3 randomized trial; a phase 2 trial is cited.',
       fetched_via: 'pubmed_efetch',
     });
     const sA1 = saveSlideUpload(db, {
@@ -207,7 +207,7 @@ describe('backfill smoke (v0.10 T16.5)', () => {
       bookmark_date: dateB,
       author_handle: '@drbar',
       author_name: 'Dr Bar',
-      tweet_text: 'Datopotamab in 2L TNBC: ORR 41%, durable.',
+      tweet_text: 'Datopotamab in 2L TNBC, phase 2 trial: ORR 41%, durable.',
       fetched_via: 'oembed',
     });
     const bB2 = saveBookmark(db, {
@@ -215,7 +215,7 @@ describe('backfill smoke (v0.10 T16.5)', () => {
       bookmark_date: dateB,
       author_handle: '@drbaz',
       author_name: 'Dr Baz',
-      tweet_text: 'SABR oligomet: 2-yr PFS 38%.',
+      tweet_text: 'SABR oligomet phase 3 randomized trial: 2-yr PFS 38%.',
       fetched_via: 'oembed',
     });
 

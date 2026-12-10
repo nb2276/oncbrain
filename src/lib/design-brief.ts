@@ -33,8 +33,9 @@
 // A failed arm withholds EVERY arm: half a comparison reads as a single-arm
 // study, which is a misstatement, where no arms line is only a gap.
 
+import { armFailure as meaningArmFailureRaw } from './meaning-gate.ts';
 import { getTagDefinition } from './tags.ts';
-import { gFailure, gText, numbersIn, parseG, stripG, type G, type GroundCtx } from './grounded-text.ts';
+import { gFailure, gText, normText, numbersIn, parseG, stripG, type G, type GroundCtx } from './grounded-text.ts';
 
 // v0.65: design_brief v2. An arm is an object: its name EXACTLY as the source
 // prints it (the same string the chart and the share line use), source
@@ -324,6 +325,35 @@ export function groundDesignBrief(
       break;
     }
   }
+  // v0.66 (adversarial review 2.8): each arm is named in the sources (by its
+  // name or an alias), and its n is the number its quote gives THAT arm, not
+  // the other arm's.
+  // Only object (v2) arms promise the source's exact spelling; a v1 string arm
+  // is a description ("Prostate SBRT 36.25 Gy/5 fx alone").
+  if (arms.length > 0 && ctx && arms.every((x) => typeof x === 'object')) {
+    const norm = normalizeArms(arms);
+    const src = ctx.source;
+    for (const a of norm) {
+      const named = [a.name, ...(a.aliases ?? [])].some((x) => {
+        const n = normText(x).toLowerCase();
+        return n.length >= 2 && new RegExp(`(?<![\\w-])${n.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&')}(?![\\w-])`).test(src);
+      });
+      if (!named) {
+        notes.push(`arms withheld: arm "${a.name}" is not named in the sources`);
+        arms = [];
+        head = null;
+        break;
+      }
+      const nq = a.n && typeof a.n !== 'string' ? a.n : null;
+      const swap = nq ? meaningArmFailure(nq.text, nq.quotes ?? [], norm.map((x) => ({ name: x.name, aliases: x.aliases })), a.name) : null;
+      if (swap) {
+        notes.push(`arms withheld: ${a.name} n: ${swap}`);
+        arms = [];
+        head = null;
+        break;
+      }
+    }
+  }
   if (head && arms.length > 0) {
     const why = armsHeadFailure(head, normalizeArms(arms), ctx, numberCheck);
     if (why !== null) {
@@ -468,4 +498,9 @@ export function readDesignBrief(raw: unknown): DesignBrief | null {
   const out: DesignBrief = { size: b.size, arms: normalizeArms(b.arms) };
   if (b.arms_head) out.arms_head = b.arms_head;
   return out;
+}
+
+/** An arm's n carries no arm word of its own: bind it to the arm it belongs to. */
+function meaningArmFailure(nText: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, own: string): string | null {
+  return meaningArmFailureRaw(`${own} ${nText}`, quotes, arms);
 }

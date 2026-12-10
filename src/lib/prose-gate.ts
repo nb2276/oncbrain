@@ -37,7 +37,8 @@ export function splitSentences(text: string): string[] {
 export function gateText(text: string, check: ProseCheck): { text: string; failed: string[] } {
   const failed: string[] = [];
   const kept = splitSentences(text).filter((s) => {
-    const bad = check(s);
+    // "1°" / "2°" are endpoint ranks, not data.
+    const bad = check(s.replace(/\b\d\s?°/g, ' '));
     if (bad) failed.push(`${bad} in "${s.length > 90 ? `${s.slice(0, 87)}...` : s}"`);
     return !bad;
   });

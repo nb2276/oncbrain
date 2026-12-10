@@ -1,0 +1,206 @@
+// v0.66: does a quoted number keep its MEANING on the card?
+//
+// The v0.65 gate proved that every number on the card sits in its own
+// verbatim quote. Both method reviews (Fable, Opus, 2026-12-09) showed it did
+// not check what the number is attached to: the Result line could swap arms
+// when the chart was not a bar chart, "91%" could become "91 months", "721
+// tumours" could become "721 patients", a forest row labelled OS could plot
+// the PFS hazard ratio, and "SBRT improved OS" passed on HR 0.85 (0.70-1.03).
+// These checks compare the card text with its own quotes:
+//   armFailure     the arm a number sits beside on the card is the arm its
+//                  quote gives it (when both name one)
+//   unitFailure    the unit or count noun after a number is the same class
+//   nonSigFailure  a benefit verb is refused when the cited quote is not
+//                  significant (p >= 0.05, a ratio CI that crosses 1, "NS")
+//   labelFailure   a chart label's endpoint and timepoint are in the sentence
+//                  of the value's own quote
+
+import { normText, numbersIn, dataText, wideSentenceOf, type GroundCtx } from './grounded-text.ts';
+
+const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+const CLAUSE = /;|,(?!\d)|\.(?!\d)|\bvs\.?(?=\s)|\bversus\b|\band\b|\bor\b|\bwhile\b|\bwhereas\b|\bcompared\s+with\b/gi;
+const NUM = /(?<![\d.])-?\d*\.?\d+(?![\d.])/g;
+
+type ArmName = { canon: string; names: string[] };
+
+export function armNames(arms: Array<{ name: string; aliases?: string[] }>): ArmName[] {
+  return arms
+    .map((a) => ({ canon: normText(a.name).toLowerCase(), names: [a.name, ...(a.aliases ?? [])].map((x) => normText(x).toLowerCase()).filter((x) => x.length >= 2) }))
+    .filter((a) => a.names.length > 0);
+}
+
+/** The arm named nearest a position, within its clause; null when none is. */
+function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string | null {
+  const bounds = [...t.matchAll(CLAUSE)].map((m) => m.index!);
+  const cs = Math.max(0, ...bounds.filter((b) => b < at));
+  const ce = Math.min(t.length, ...bounds.filter((b) => b >= end));
+  let best: { d: number; canon: string } | null = null;
+  for (const a of arms) {
+    for (const n of a.names) {
+      for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) {
+        const s = h.index!;
+        const e = s + h[0].length;
+        if (e <= cs || s >= ce || (s < end && e > at)) continue;
+        const d = s >= end ? s - end : at - e;
+        if (!best || d < best.d) best = { d, canon: a.canon };
+      }
+    }
+  }
+  return best?.canon ?? null;
+}
+
+/** Mask arm names (their digits are names, not values: "V12 10 cc"). */
+function maskArms(t: string, arms: ArmName[]): string {
+  let out = t;
+  for (const a of arms) for (const n of a.names) out = out.replace(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'), (m) => m.replace(/[\d.]/g, '#'));
+  return out;
+}
+
+export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>): string | null {
+  const an = armNames(arms);
+  if (an.length < 2 || quotes.length === 0) return null;
+  const t = normText(dataText(text)).toLowerCase();
+  const masked = maskArms(t, an);
+  const qs = quotes.map((q) => normText(q).toLowerCase());
+  for (const m of masked.matchAll(NUM)) {
+    const v = Math.abs(Number(m[0]));
+    const armT = nearestArm(t, m.index!, m.index! + m[0].length, an);
+    if (!armT) continue;
+    let agrees = false;
+    let other: string | null = null;
+    for (const q of qs) {
+      const qm = maskArms(q, an);
+      for (const k of qm.matchAll(NUM)) {
+        if (Math.abs(Number(k[0])) !== v) continue;
+        const armQ = nearestArm(q, k.index!, k.index! + k[0].length, an);
+        if (!armQ) continue;
+        if (armQ === armT) agrees = true;
+        else other = armQ;
+      }
+    }
+    if (!agrees && other) return `${m[0]} sits beside ${armT} on the card but its quote gives it to ${other}`;
+  }
+  return null;
+}
+
+const UNIT_CLASSES: Array<[string, RegExp]> = [
+  ['percent', /^\s*%/],
+  ['months', /^\s*-?\s*(?:months?|mos?\b|mo\.)/i],
+  ['years', /^\s*-?\s*(?:years?|yrs?\b|y\b)/i],
+  ['weeks', /^\s*-?\s*(?:weeks?|wks?\b)/i],
+  ['days', /^\s*-?\s*days?\b/i],
+  ['patients', /^\s*(?:patients?|pts?\b|men\b|women\b|participants?|subjects?|people\b|individuals\b|cases\b|children\b)/i],
+  ['lesions', /^\s*(?:tumou?rs?\b|lesions?\b|metastases\b|mets\b|nodules?\b|targets?\b|vertebrae\b|vertebral\b|levels?\b|cavities\b|sites?\b)/i],
+  ['studies', /^\s*(?:studies\b|trials\b|series\b|cohorts\b|papers\b|reports\b|articles\b|publications\b)/i],
+  ['gray', /^\s*gy\b/i],
+  ['fractions', /^\s*(?:fractions?\b|fx\b|#)/i],
+  ['volume', /^\s*(?:cc\b|cm3\b|cm³|ml\b)/i],
+  ['length', /^\s*(?:cm\b|mm\b)/i],
+];
+
+function unitAfter(t: string, end: number): string | null {
+  const tail = t.slice(end, end + 16);
+  for (const [cls, re] of UNIT_CLASSES) if (re.test(tail)) return cls;
+  return null;
+}
+
+export function unitFailure(text: string, quotes: string[]): string | null {
+  if (quotes.length === 0) return null;
+  const t = normText(dataText(text));
+  const qs = quotes.map((q) => normText(q));
+  for (const m of t.matchAll(NUM)) {
+    const v = Math.abs(Number(m[0]));
+    const cls = unitAfter(t, m.index! + m[0].length);
+    if (!cls) continue;
+    const qClasses: Array<string | null> = [];
+    for (const q of qs) for (const k of q.matchAll(NUM)) if (Math.abs(Number(k[0])) === v) qClasses.push(unitAfter(q, k.index! + k[0].length));
+    if (qClasses.length === 0) continue;
+    if (qClasses.includes(cls)) continue;
+    const named = qClasses.filter((c): c is string => c !== null);
+    // A quote that prints the number with a DIFFERENT unit or noun, and never
+    // with this one, gives it another meaning.
+    if (named.length > 0 && named.length === qClasses.length) return `${m[0]} ${cls} on the card is ${m[0]} ${named[0]} in its quote`;
+  }
+  return null;
+}
+
+const BENEFIT = /\b(?:improv\w*|reduc\w*|cut\b|cuts\b|lower(?:ed|s)?\b|better\b|superior\w*|benefit\w*|halv\w*|prolong\w*|extend(?:ed|s)?\b|raised?\b|increased?\s+(?:survival|control|response)|outperform\w*|beat\b)/i;
+const HEDGE = /\bnot\s+(?:statistically\s+)?significant|\bno\s+(?:statistically\s+)?significant|\bnon-?significant|\btrend|\bdid\s+not\b|\bno\s+(?:clear\s+)?difference|\bsimilar\b|\bnumerically\b|\bunderpowered\b|\bnot\s+(?:reach|met)\b/i;
+
+function quoteNotSignificant(q: string): boolean {
+  const t = normText(q);
+  if (/\bnot\s+(?:statistically\s+)?significant|\bnon-?significant|\bn\.?s\.?(?=[\s,;)]|$)/i.test(t)) return true;
+  const p = /\bp\s*(?:=|:)\s*(0?\.\d+)/i.exec(t);
+  if (p && Number(p[1]) >= 0.05) return true;
+  if (/\bp\s*>\s*0?\.05\b/i.test(t)) return true;
+  const ci = /\b(?:HR|OR|RR|SHR|IRR|hazard\s+ratio|odds\s+ratio|relative\s+risk)\b[^.;]{0,40}?(\d*\.\d+)[^.;]{0,30}?\(?\s*(?:95\s*%\s*C[Il]\s*[:,]?\s*)?(\d*\.\d+)\s*(?:-|–|to|,)\s*(\d*\.\d+)/i.exec(t);
+  if (ci) {
+    const [lo, hi] = [Number(ci[2]), Number(ci[3])];
+    if (lo < 1 && hi > 1) return true;
+  }
+  return false;
+}
+
+export function nonSigFailure(text: string, quotes: string[]): string | null {
+  if (!BENEFIT.test(text) || HEDGE.test(text) || quotes.length === 0) return null;
+  // Only quotes that carry a statistic decide; a rate quote alone says nothing
+  // about significance.
+  const stat = quotes.filter((q) => /\bp\s*[=<>:]|\b(?:HR|OR|RR|SHR)\b|\bhazard ratio\b|\bsignifican/i.test(q));
+  if (stat.length > 0 && stat.every(quoteNotSignificant)) return 'a non-significant result is stated as a benefit';
+  return null;
+}
+
+// Endpoints a chart label may name, abbreviation and full form.
+const ENDPOINTS: Array<[RegExp, RegExp]> = [
+  [/\bicPFS\b/, /\bintracranial\s+(?:pfs|progression[\s-]+free\s+survival)\b/i],
+  [/\bOS\b/, /\boverall\s+survival\b/i],
+  [/\bPFS\b/, /(?<!intracranial\s)\bprogression[\s-]+free\s+survival\b/i],
+  [/\bDFS\b/, /(?<!invasive\s)\bdisease[\s-]+free\s+survival\b/i],
+  [/\bIDFS\b/, /\binvasive\s+disease[\s-]+free\s+survival\b/i],
+  [/\bRFS\b/, /\brecurrence[\s-]+free\s+survival\b/i],
+  [/\bEFS\b/, /\bevent[\s-]+free\s+survival\b/i],
+  [/\bMFS\b/, /(?<!distant\s)\bmetastasis[\s-]+free\s+survival\b/i],
+  [/\bDMFS\b/, /\bdistant\s+metastasis[\s-]+free\s+survival\b/i],
+  [/\bBCSS\b/, /\bbreast\s+cancer[\s-]+specific\s+survival\b/i],
+  [/\bCSS\b/, /(?<!breast\s)\bcancer[\s-]+specific\s+survival\b/i],
+  [/\bLC\b/, /\blocal\s+control\b/i],
+  [/\bLRC\b/, /\bloco-?regional\s+control\b/i],
+  [/\bLF\b/, /\blocal\s+failure\b/i],
+  [/\bBCR\b/, /\bbiochemical\s+(?:recurrence|failure|relapse)\b/i],
+  [/\bpCR\b/, /\bpatholog\w*\s+complete\s+response\b/i],
+  [/\bORR\b/, /\bobjective\s+response\b/i],
+  [/\bQoL\b/i, /\bquality\s+of\s+life\b/i],
+];
+
+function leadIn(q: string, ctx: GroundCtx): string {
+  const src = ctx.sourceLines.replace(/\s+/g, ' ');
+  const at = src.toLowerCase().indexOf(normText(q).toLowerCase().replace(/\s+/g, ' '));
+  return at < 0 ? '' : src.slice(Math.max(0, at - 300), at);
+}
+
+export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): string | null {
+  if (quotes.length === 0) return null;
+  const sentences = quotes.map((q) => normText(wideSentenceOf(q, ctx) ?? q));
+  const hay = sentences.join(' | ');
+  const l = normText(label);
+  for (const [abbr, full] of ENDPOINTS) {
+    if (!(abbr.test(l) || full.test(l))) continue;
+    if (!(abbr.test(hay) || full.test(hay))) return `label "${label}" names ${l.match(abbr)?.[0] ?? l.match(full)?.[0]}, which its value's quote does not`;
+  }
+  // A timepoint in the label is printed in the value's quote sentence or in
+  // the 300 characters before it: a paragraph often sets the timepoint once
+  // ("Within 12 weeks, bowel ...; urinary ...").
+  const lead = quotes.map((q) => leadIn(q, ctx)).join(' | ');
+  for (const m of l.matchAll(/(\d+(?:\.\d+)?)\s*-?\s*(?:year|yr|month|mo|week)s?\b/gi)) {
+    if (!numbersIn(`${hay} | ${lead}`).includes(Number(m[1]))) return `label "${label}" says ${m[0]}, which its value's quote does not`;
+  }
+  return null;
+}
+
+/** "Favours X" in a title or caption must be printed in the sources. */
+export function favoursFailure(text: string, sourceHay: string): string | null {
+  const m = /\bfavou?rs?\s+[A-Za-z0-9-]+(?:\s+[A-Za-z0-9-]+)?/i.exec(text);
+  if (!m) return null;
+  const phrase = m[0].toLowerCase().replace(/favours/, 'favo(?:u)?rs').replace(/favors/, 'favo(?:u)?rs');
+  return new RegExp(phrase.replace(/\s+/g, '\\s+')).test(sourceHay) ? null : `"${m[0]}" is not printed in the sources`;
+}
