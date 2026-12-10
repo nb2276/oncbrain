@@ -70,15 +70,25 @@ cards_in() { node -e 'const j=JSON.parse(require("fs").readFileSync(require("pat
 # Preflight: every filed PDF must be reachable (this checkout, or the checkout
 # the symlinked DB lives in), or the PDF identity check cannot run and a
 # mismatched PDF (paper 19) would feed another trial's text (Codex v0.66 r4).
-DBROOT="$(dirname "$(realpath oncbrain.db)")"
+# Fails CLOSED: a missing or unreadable DB, or an empty papers table, stops
+# the run (Opus r4). Read-only, so sqlite3 never creates an empty DB.
+DB="${DB_PATH:-oncbrain.db}"
+[ -f "$DB" ] || { say "preflight: no database at $DB; stopping"; exit 2; }
+DBREAL="$(realpath "$DB")" || { say "preflight: cannot resolve $DB; stopping"; exit 2; }
+DBROOT="$(dirname "$DBREAL")"
+total="$(sqlite3 -readonly "$DB" "select count(*) from papers")" || { say "preflight: cannot read papers from $DB; stopping"; exit 2; }
+[ "${total:-0}" -gt 0 ] || { say "preflight: papers table is empty in $DB; stopping"; exit 2; }
+pdfs="$(sqlite3 -readonly "$DB" "select pdf_path from papers where pdf_path is not null and pdf_path <> ''")" || { say "preflight: cannot list filed PDFs; stopping"; exit 2; }
 missing=0
 while IFS= read -r p; do
+  [ -n "$p" ] || continue
   [ -f "$ROOT/$p" ] || [ -f "$DBROOT/$p" ] || missing=$((missing + 1))
-done < <(sqlite3 oncbrain.db "select pdf_path from papers where pdf_path is not null")
+done <<< "$pdfs"
 if [ "$missing" -gt 0 ]; then
   say "preflight: $missing filed PDF(s) not found under $ROOT or $DBROOT; stopping"
   exit 2
 fi
+say "preflight: $total papers, every filed PDF found"
 
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin

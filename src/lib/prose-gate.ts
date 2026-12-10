@@ -26,10 +26,13 @@ export function questionCheck(check: ProseCheck): ProseCheck {
     /\?\s*$/.test(text.trim())
       ? check(
           text
-            // "at 10 years", "beyond 5 years", "10-year OS": a time asked about.
-            // "median OS of 50 months" is a claimed result and stays checked (Codex r4).
-            .replace(/\b(?:at|beyond|after|by|past|through|until|within|over|to)\s+\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
-            .replace(/\b\d+(?:\.\d+)?-(?:year|month|week|day)\b/gi, ' '),
+            // A time the question asks about is exempt: "at 10 years", "beyond
+            // the first 10 years", "for 18 months", "6 months of ADT", "10-year
+            // OS". A claimed result is not: "improve to 50 months", "extended by
+            // 12 months", "median OS of 50 months" (Codex r4, Opus r4).
+            .replace(/\b(?:at|beyond|after|past|through|until|within|for)\s+(?:\w+\s+){0,2}?\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
+            .replace(/\b\d+(?:\.\d+)?\s*(?:years?|months?|weeks?|days?)\s+of\s+(?!follow)[a-z]/gi, ' ')
+            .replace(/\b\d+(?:\.\d+)?-(?:year|month|week|day)\s+(?=(?:os|pfs|dfs|mfs|efs|rfs|bcss|css|lc|lrc|ibtr|overall|progression|disease|metastasis|event|recurrence|local|survival|control|rate|risk|incidence|toxicity|outcomes?)\b)/gi, ' '),
         )
       : check(text);
 }
@@ -169,6 +172,33 @@ const NOT_TRIALS = new Set([
 const INSTRUMENTS = new Set(['QLQ-C30', 'QLQ-BR23', 'QLQ-PR25', 'QLQ-H&N35', 'EQ-5D', 'EQ-5D-5L', 'EPIC-26', 'EPIC-CP', 'FACT-G', 'FACT-B', 'FACT-P', 'PRO-CTCAE', 'MDASI-HN', 'DO-IMRT', 'SIB-IMRT', 'IMRT-SIB', 'MR-LINAC', 'CT-SIM', 'PSMA-PET', 'FDG-PET', 'PET-CT', 'CBCT-IGRT', 'SBRT-SIB', 'HDR-BT', 'LDR-BT']);
 const TRIAL_TOKEN = /\b[A-Z][A-Za-z0-9]*(?:-[A-Z0-9][A-Za-z0-9]*)+\b|\b[A-Z]{4,}[0-9]*\b/g;
 
+// Codex/Opus r4: which part of a sentence belongs to a trial name.
+// BEFORE the name, the clause starts after the nearest cut (, ; : ( ) and
+// while whereas vs versus) or the end of another trial's name. AFTER the name,
+// it runs to the next other trial name, the card's own study ("our trial",
+// "this study"), ; while whereas, or the sentence end: "SABR-COMET improved
+// OS and PFS (HR 0.35)" and "SABR-COMET reported a benefit, with HR 0.35"
+// attach 0.35 to SABR-COMET. One exception: "Unlike X, ..." ends at its comma.
+const OWN_PHRASE = /\b(?:our|this|the present|the current|the index)\s+(?:trial|study|analysis|cohort|series|report)\b|\bwe\b|\bhere\b/gi;
+function trialClause(sentence: string, tok: string, at: number, own: Set<string>): string {
+  const otherNames: Array<[number, number]> = [];
+  for (const m of sentence.matchAll(TRIAL_TOKEN)) {
+    const u = m[0].toUpperCase();
+    if (m.index === at || u === tok.toUpperCase()) continue;
+    if (own.has(u) || (!NOT_TRIALS.has(u) && !INSTRUMENTS.has(u) && namedTrialsIn(m[0]).length > 0)) otherNames.push([m.index!, m.index! + m[0].length]);
+  }
+  for (const m of sentence.matchAll(OWN_PHRASE)) otherNames.push([m.index!, m.index! + m[0].length]);
+  const before = [...sentence.matchAll(/;|,(?!\d)|:\s|\(|\)|\bwhile\b|\bwhereas\b|\band\b|\bvs\.?\b|\bversus\b/g)].map((m) => m.index! + m[0].length);
+  const cs = Math.max(0, ...before.filter((c) => c <= at), ...otherNames.map(([, e]) => e).filter((e) => e <= at));
+  const hard = [...sentence.matchAll(/;|\bwhile\b|\bwhereas\b/g)].map((m) => m.index!);
+  let ce = Math.min(sentence.length, ...hard.filter((c) => c > at), ...otherNames.map(([st]) => st).filter((st) => st > at));
+  if (/\b(?:unlike|compared with|in contrast to|versus|vs\.?)\s+(?:the\s+)?$/i.test(sentence.slice(Math.max(0, at - 25), at))) {
+    const comma = sentence.indexOf(',', at + tok.length);
+    if (comma >= 0) ce = Math.min(ce, comma);
+  }
+  return sentence.slice(cs, ce);
+}
+
 /**
  * v0.66 (Codex method review 13): a trial named in prose must be one the
  * sources name, and a number stated with it must share a source sentence with
@@ -210,12 +240,7 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
       // Numbers in the trial name's own clause only, never a year or a digit
       // inside a name ("Z11", "B-51", "GU005").
       const at = sentence.indexOf(tok);
-      // "SABR-COMET reported a benefit (HR 0.35)" and "SABR-COMET: HR 0.35"
-      // attach the statistic to the trial: no cut at a bracket or colon (Codex r4).
-      const cuts = [...sentence.matchAll(/;|,(?![^(]*\))(?!\d)|\bwhile\b|\bwhereas\b|\band\b/g)].map((m) => m.index!);
-      const cs = Math.max(0, ...cuts.filter((c) => c < at));
-      const ce = Math.min(sentence.length, ...cuts.filter((c) => c > at + tok.length));
-      const clause = sentence.slice(cs, ce);
+      const clause = trialClause(sentence, tok, at, own);
       const nums = [...clause.matchAll(/(?<![\w.]|[A-Za-z]-)\d+(?:\.\d+)?(?![\w])/g)].map((m) => m[0]).filter((n) => !/^(?:19|20)\d\d$/.test(n));
       if (nums.length === 0) continue;
       const withTok = sentences.filter((s) => s.includes(t));

@@ -230,12 +230,23 @@ function sentenceAround(q: string, ctx: GroundCtx): { s: string; off: number } |
   return { s: src.slice(a, b), off: i - a };
 }
 
+function bothArmWords(left: string, right: string, armNamesLower: string[]): boolean {
+  const words = (x: string) => x.toLowerCase().replace(/\d+[\s-]*(?:months?|mos?|years?|yrs?|weeks?|wks?)\b(?:\s+of)?/g, ' ').split(/\s+/).filter((w) => w.length > 1);
+  const inArm = (w: string) => armNamesLower.some((a) => new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`).test(a));
+  const lw = words(left), rw = words(right);
+  return lw.length > 0 && rw.length > 0 && inArm(lw[lw.length - 1]) && inArm(rw[rw.length - 1]);
+}
+
 export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true, ctx?: GroundCtx): string | null {
   const an = armNames(arms);
   if (an.length < 2 || quotes.length === 0) return null;
   // "PORT ± HT", "RT with or without ADT" names both arms at once: no value
   // beside it belongs to one arm (Fable r2 C1.1, POSEIDON).
-  const t = normText(dataText(text)).toLowerCase().replace(/\b[a-z][\w+-]*(?:\s+[a-z][\w+-]*)?\s*(?:±|\+\/-|\bwith or without\b)\s*[a-z][\w+-]*/g, (m) => ' '.repeat(m.length));
+  const t = normText(dataText(text)).toLowerCase().replace(/\b([a-z][\w+-]*(?:\s+[a-z][\w+-]*)?)\s*(?:±|\+\/-|\bwith or without\b)\s*((?:\d+[\s-]*(?:months?|mos?|years?|yrs?|weeks?|wks?)\b(?:\s+of)?\s+)?[a-z][\w+-]*)/g, (m, l: string, r: string) =>
+      // Both sides must be arm words: "RT ± 6 months ADT" names both arms;
+      // "SBRT ± boost" names one arm and must stay bound (Opus r4).
+      bothArmWords(l, r, an.flatMap((a) => a.names)) ? ' '.repeat(m.length) : m,
+    );
   const masked = maskArms(t, an);
   const qs = quotes.map((q) => normText(q).toLowerCase());
   // Each quote's source sentence, for a quote that names no arm (a PDF line
