@@ -25,7 +25,10 @@ const CACHE_VERSION = 'v3';
 // build (the 1am cron) or a `rebuild:queued`/`--backfill` refresh gets a fresh
 // build, so cached-but-time-varying data (ClinicalTrials.gov status) can't go
 // stale. 6h comfortably covers the ~5h claude-cli session window.
-const DEFAULT_TTL_MS = 6 * 60 * 60 * 1000;
+// v0.66: BUILD_CACHE_TTL_HOURS lengthens it for a corpus re-run, so a gate fix
+// found after the run replays from the cached answers (every v0.66 gate runs
+// AFTER the cache read) instead of paying for the model again.
+const DEFAULT_TTL_MS = (Number(process.env.BUILD_CACHE_TTL_HOURS) > 0 ? Number(process.env.BUILD_CACHE_TTL_HOURS) : 6) * 60 * 60 * 1000;
 
 // Fingerprint the prompt files so any prompt / VOICE / perspective edit
 // invalidates the whole cache — a prompt change must rebuild, not serve stale

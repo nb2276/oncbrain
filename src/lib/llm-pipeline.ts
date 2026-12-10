@@ -817,6 +817,78 @@ export type BuildOptions = {
 };
 
 const PROMPTS_DIR = resolve(__dirname, '../../prompts');
+const REPAIR_PROMPT_PATH = resolve(PROMPTS_DIR, 'digest-v5-repair.txt');
+
+const WITHHELD_NOTE = /withheld|no Result line|Not available/i;
+
+/**
+ * v0.66: one repair pass for a card head the gate cut (Fable method review:
+ * most false rejects are quote-selection errors, and the gate notes say
+ * exactly what failed). The model gets the sources, the card head as written
+ * and the notes, and returns a corrected head; the full gate then runs on it
+ * from scratch. The repaired head is kept only when it withholds less than
+ * the original. Model: DIGEST_REPAIR_MODEL (default sonnet); DIGEST_REPAIR=off
+ * disables it. Cached like a study answer.
+ */
+async function repairCardHead(
+  study: DigestStudy,
+  tweets: DigestInputTweet[],
+  client: LlmClient,
+  slug: string,
+  resumeCache: boolean,
+): Promise<DigestStudy> {
+  if (process.env.DIGEST_REPAIR === 'off' || study.content_type === 'presentation' || !study.card_brief) return study;
+  // Scripted-client tests do not expect an extra model call.
+  if (process.env.VITEST && process.env.DIGEST_REPAIR !== 'on') return study;
+  const before: string[] = [];
+  validateCardBrief(validateDesignBrief(structuredClone(study), tweets, undefined, before), tweets, undefined, before);
+  const failing = before.filter((n) => WITHHELD_NOTE.test(n));
+  if (failing.length === 0) return study;
+  const sources = tweets.map((t) => ({ id: t.id, text: t.text, slide_ocr: t.image_ocr_texts ?? [] }));
+  const briefs = { card_brief: study.card_brief, design_brief: study.design_brief ?? null };
+  const model = process.env.DIGEST_REPAIR_MODEL || 'sonnet';
+  const key = resumeCache ? buildCacheKey('repair', { briefs, failing, sources, model, prompt: readFileSync(REPAIR_PROMPT_PATH, 'utf8') }) : null;
+  let repaired: { card_brief: unknown; design_brief: unknown } | null = key ? readBuildCache(key) : null;
+  if (!repaired) {
+    const prompt = readFileSync(REPAIR_PROMPT_PATH, 'utf8')
+      .replace('{{NOTES}}', failing.map((n) => `- ${n}`).join('\n'))
+      .replace('{{BRIEFS_JSON}}', JSON.stringify(briefs, null, 1))
+      .replace('{{SOURCES_JSON}}', JSON.stringify(sources, null, 1));
+    try {
+      const { value } = await completeAndParse(
+        client,
+        [{ type: 'text', text: prompt }],
+        { model, maxTokens: 16000, temperature: 0 },
+        (raw) => {
+          const o = JSON.parse(raw.replace(/^```(?:json)?\s*|\s*```$/g, '').trim()) as Record<string, unknown>;
+          if (!o || typeof o !== 'object' || !o.card_brief) throw new Error('repair: no card_brief');
+          return { card_brief: o.card_brief, design_brief: o.design_brief ?? null };
+        },
+        1,
+        `repair:${slug}`,
+      );
+      repaired = value;
+      if (key) writeBuildCache(key, repaired);
+    } catch (err) {
+      console.warn(`  [repair:${slug}] skipped: ${(err as Error).message}`);
+      return study;
+    }
+  }
+  const candidate: DigestStudy = {
+    ...study,
+    card_brief: withoutTldrFlag(parseCardBrief(repaired.card_brief)) ?? study.card_brief,
+    design_brief: repaired.design_brief ? (parseDesignBrief(repaired.design_brief) ?? study.design_brief) : study.design_brief,
+  };
+  const after: string[] = [];
+  validateCardBrief(validateDesignBrief(structuredClone(candidate), tweets, undefined, after), tweets, undefined, after);
+  const afterFailing = after.filter((n) => WITHHELD_NOTE.test(n)).length;
+  if (afterFailing < failing.length) {
+    console.log(`  [repair:${slug}] withheld items ${failing.length} -> ${afterFailing}`);
+    return candidate;
+  }
+  console.log(`  [repair:${slug}] no gain (${failing.length} -> ${afterFailing}); original kept`);
+  return study;
+}
 const DEFAULT_PROMPTS = {
   grouping: resolve(PROMPTS_DIR, 'digest-v5-grouping.txt'),
   studyAgent: resolve(PROMPTS_DIR, 'digest-v5-study-agent.txt'),
@@ -1240,6 +1312,18 @@ export async function buildDigest(
       console.warn(`  [phase2:${entry.cluster.slug}] verdict capped: ${entry.study.verdict.soc_implication} -> ${cap.soc} (${cap.rationale})`);
       entry.study.verdict = { ...entry.study.verdict, soc_implication: cap.soc, rationale: cap.rationale };
     }
+  }
+
+  // v0.66: one repair pass per card head the gate cut, four at a time.
+  {
+    const queue = successful.filter((e) => e.study.card_brief && e.study.content_type !== 'presentation');
+    const workers = Array.from({ length: Math.min(4, queue.length) }, async () => {
+      for (let e = queue.shift(); e; e = queue.shift()) {
+        const studyTweets = e.cluster.tweet_ids.map((id) => tweetById.get(id)).filter((t): t is DigestInputTweet => Boolean(t));
+        e.study = await repairCardHead(e.study, studyTweets, client, e.cluster.slug, opts.resumeCache ?? false);
+      }
+    });
+    await Promise.all(workers);
   }
 
   for (const entry of successful) {
@@ -1874,12 +1958,16 @@ async function runStudyAgent(
   // in the cluster / not on the host allowlist; for survivors, drop the caption
   // when its numbers aren't traceable to that image's OCR (figure kept). When
   // OCR is globally unavailable, all figures are dropped (env-skew safety).
-  // Debug: keep the raw Phase 2 answer when PHASE2_RAW_DIR is set, so a field
-  // the gate withholds can be traced to what the model wrote. Local only.
-  if (process.env.PHASE2_RAW_DIR) {
+  // Keep the raw Phase 2 answer, with its quotes, so a field the gate withholds
+  // can be traced to what the model wrote. v0.66: on by default (Fable method
+  // review: save raw output before a corpus run), under the gitignored
+  // data/.cache/; PHASE2_RAW_DIR=off disables it. Local only: quotes are
+  // source excerpts.
+  const rawDir = process.env.PHASE2_RAW_DIR === 'off' ? null : (process.env.PHASE2_RAW_DIR ?? 'data/.cache/phase2-raw');
+  if (rawDir && !process.env.VITEST) {
     try {
-      mkdirSync(process.env.PHASE2_RAW_DIR, { recursive: true });
-      writeFileSync(`${process.env.PHASE2_RAW_DIR}/${cluster.slug}.json`, raw);
+      mkdirSync(rawDir, { recursive: true });
+      writeFileSync(`${rawDir}/${cluster.slug}-${createHash('sha256').update(JSON.stringify(cluster.tweet_ids)).digest('hex').slice(0, 8)}.json`, raw);
     } catch {
       // diagnostics only
     }
@@ -2096,6 +2184,7 @@ export function validateDesignBrief(
   study: DigestStudy,
   tweets: DigestInputTweet[],
   slug?: string,
+  notesOut?: string[],
 ): DigestStudy {
   if (!study.design_brief) return study;
   const sourceText = studySourceText(tweets);
@@ -2103,6 +2192,7 @@ export function validateDesignBrief(
   const ctx = makeGroundCtx(sourceText, cardDataText(study.related_trials, study.discussed_trials));
   const grounded = groundDesignBrief(study.design_brief, numberCheck, sourceText, ctx);
   if (slug) for (const n of grounded.notes) console.warn(`  [phase2:${slug}] design_brief ${n}`);
+  notesOut?.push(...grounded.notes.map((n) => `design_brief ${n}`));
   // v0.65: an arm with no n takes it from a coherent CONSORT flow, when every
   // CONSORT count is also a source number (design-brief.ts).
   const brief = fillArmsFromConsort(grounded.brief, study.consort, consortIsCoherent(study.consort), numberCheck);
@@ -2132,6 +2222,7 @@ export function validateCardBrief(
   study: DigestStudy,
   tweets: DigestInputTweet[],
   slug?: string,
+  notesOut?: string[],
 ): DigestStudy {
   if (!study.card_brief) return study;
   const sourceText = studySourceText(tweets);
@@ -2148,6 +2239,7 @@ export function validateCardBrief(
     sourceBasis: study.source_basis ?? null,
   });
   if (slug) for (const n of notes) console.warn(`  [phase2:${slug}] card_brief ${n}`);
+  notesOut?.push(...notes.map((n) => `card_brief ${n}`));
   // The card head's grounded Applies to / Not for replaces the free-text
   // "Applies to" analysis section, which never met the exclusion rule and
   // still published unsupported exclusions through the fold and the JSON API
