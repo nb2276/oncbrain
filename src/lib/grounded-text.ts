@@ -428,7 +428,12 @@ export function gFailure(g: G | string | null | undefined, ctx: GroundCtx): stri
   }
   // A range on the card is a range in the quote: never built from two
   // separate numbers ("PSA 0.3-0.5").
-  const qranges = qflat.replace(/\s*-\s*/g, '-');
+  // A confidence interval printed as "(0.21,0.59)" or "0.21 to 0.59" is the
+  // same printed range as "0.21-0.59" (a slide's table, Wait or Treat).
+  const qranges = qflat
+    .replace(/\(\s*(-?\d+(?:\.\d+)?)%?\s*,\s*(-?\d+(?:\.\d+)?)%?\s*\)/g, '($1-$2)')
+    .replace(/(\d+(?:\.\d+)?)\s+to\s+(\d+(?:\.\d+)?)/g, '$1-$2')
+    .replace(/\s*-\s*/g, '-');
   for (const m of text.matchAll(/\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?/g)) {
     if (!qranges.includes(m[0].replace(/\s*-\s*/g, '-').toLowerCase())) return `range ${m[0]} in "${item.text}" is not printed in its quote`;
   }

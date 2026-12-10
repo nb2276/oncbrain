@@ -429,6 +429,23 @@ const upperCount = (t: string) => (t.match(/[A-Z]/g) ?? []).length;
  * sources print and the card lists as discussed (ROADS passes; a shared word
  * such as "PSMA" does not).
  */
+// Standard abbreviations a source often prints only in full. A term the
+// model abbreviates is not a trial name when its full form is in the sources
+// (SENOMAC: "recurrence-free survival" printed 13 times, "RFS" never).
+const ABBREVIATIONS: Record<string, string> = {
+  OS: 'overall survival', PFS: 'progression free survival', DFS: 'disease free survival', RFS: 'recurrence free survival',
+  EFS: 'event free survival', MFS: 'metastasis free survival', DMFS: 'distant metastasis free survival',
+  BCSS: 'breast cancer specific survival', CSS: 'cancer specific survival', IDFS: 'invasive disease free survival',
+  LRR: 'loco-?regional recurrence', LC: 'local control', IBTR: 'ipsilateral breast tumou?r recurrence', BCR: 'biochemical recurrence',
+  DSMB: 'data (?:and )?safety monitoring (?:board|committee)', IDMC: 'independent data monitoring committee', ITT: 'intention to treat',
+  QOL: 'quality of life', AE: 'adverse event', ORR: 'objective response rate', PCR: 'pathologic(?:al)? complete response',
+  SLNB: 'sentinel (?:lymph )?node biopsy', ALND: 'axillary (?:lymph )?node dissection', ICR: 'intracranial response',
+};
+function expandedInSource(tok: string, src: string): boolean {
+  const full = ABBREVIATIONS[tok.toUpperCase()];
+  return !!full && new RegExp(`\\b${full.replace(/ /g, '[\\s\\u2010-\\u2015-]+')}`, 'i').test(src);
+}
+
 export function comparatorFailure(text: string, opts: CardGroundOptions): string | null {
   if (!hasDigit(dataText(text))) return null;
   const src = opts.ctx.source;
@@ -461,6 +478,7 @@ export function comparatorFailure(text: string, opts: CardGroundOptions): string
       // a description, not a trial name: check the term itself. A suffix
       // with a capital ("ORIOLE-II") is still part of the name.
       const base = part.replace(/(?:-[a-z]+)+$/, '');
+      if (expandedInSource(part, src)) continue;
       if (!src.includes(part.toLowerCase()) && !(base !== part && upperCount(base) >= 2 && base.length >= 3 && src.includes(base.toLowerCase()))) {
         return `${part} is named beside a number but never appears in the sources`;
       }
@@ -1083,7 +1101,8 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
         const c = cellFailure(r.display, r, opts);
         if (c) return `row "${r.label.text}": ${c}`;
         // "OR 4.2, 95% CI: 1.2-15.0": the 95 names the interval, it is not a bound.
-        const ns = numbersIn(dataText(r.display.replace(/\b9[059]\s*%\s*(?:CI|confidence\s+interval)\b:?/gi, ' '))).slice(0, 3);
+        // "C/" and "Cl" are how slide OCR prints "CI" (LBA8005, ASCO 2026).
+        const ns = numbersIn(dataText(r.display.replace(/\b9[059]\s*%\s*(?:C[Il1/|]|confidence\s+interval)(?![A-Za-z]):?/gi, ' '))).slice(0, 3);
         if (ns[0] !== r.est || ns[1] !== r.lo || ns[2] !== r.hi) return `forest: plotted ${r.est} (${r.lo}-${r.hi}) vs label ${r.display}`;
         if (!(r.lo > 0 && r.lo <= r.est && r.est <= r.hi)) return `forest: ${r.display} is not an estimate inside its interval`;
         if (r.hi / r.lo > 4096) return `forest: ${r.display} is too wide to draw`;

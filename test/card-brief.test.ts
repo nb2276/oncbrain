@@ -895,3 +895,17 @@ describe('Codex branch review r8: title-case anatomy', () => {
     expect(gFailure({ text: 'Tumor Bed: 60 Gy', quotes: ['The tumor bed received 60 Gy.'] }, c2)).toBeNull();
   });
 });
+
+describe('eval round (SENOMAC, LBA8005, Wait or Treat)', () => {
+  it('an abbreviation whose full form is sourced is not an unsourced trial name', () => {
+    const src = 'The 5-year recurrence-free survival was 89.7%. The independent data and safety monitoring board reviewed it.';
+    const o = { ctx: makeGroundCtx(src), numberCheck: () => null, sourceText: src } as unknown as Parameters<typeof exclusionFailure>[2];
+    expect(comparatorFailure('RFS was 89.7%.', o)).toBeNull();
+    expect(comparatorFailure('BCSS was 89.7%.', o)).toMatch(/BCSS/);
+  });
+  it('an interval printed "(0.21,0.59)" is a printed range', () => {
+    const ctx = makeGroundCtx('Sub-HR 0.35(0.21,0.59) for intracranial progression.');
+    expect(gFailure({ text: 'Sub-HR 0.35 (0.21-0.59)', quotes: ['0.35(0.21,0.59)'] }, ctx)).toBeNull();
+    expect(gFailure({ text: 'Sub-HR 0.35 (0.21-0.59)', quotes: ['0.35', '0.21', '0.59'] }, ctx)).toMatch(/range/);
+  });
+});
