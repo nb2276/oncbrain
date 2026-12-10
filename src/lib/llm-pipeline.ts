@@ -874,7 +874,13 @@ async function repairCardHead(
       repaired = value;
       if (key) writeBuildCache(key, repaired);
     } catch (err) {
-      console.warn(`  [repair:${slug}] skipped: ${(err as Error).message}`);
+      const msg = (err as Error).message;
+      // A usage limit is not a repair that failed: publishing the cut card
+      // would lose about half of what repair recovers (Fable r2 C3.2). Stop
+      // the build; the Phase 2 answers are cached, so a retry after the reset
+      // costs only the repairs.
+      if (SESSION_LIMIT_RE.test(msg)) throw new Error(`session limit during repair:${slug}: ${msg}`);
+      console.warn(`  [repair:${slug}] skipped: ${msg}`);
       return study;
     }
   }
@@ -893,6 +899,9 @@ async function repairCardHead(
   console.log(`  [repair:${slug}] no gain (${failing.length} -> ${afterFailing}); original kept`);
   return study;
 }
+/** The claude-cli / API usage-limit messages ("You've hit your 5-hour limit · resets 11:30am"). */
+export const SESSION_LIMIT_RE = /hit your (?:\d+-hour |weekly |usage )?limit|usage limit|session limit|rate.?limit|\b429\b|limit reached|resets? (?:at |in )?\d/i;
+
 const DEFAULT_PROMPTS = {
   grouping: resolve(PROMPTS_DIR, 'digest-v5-grouping.txt'),
   studyAgent: resolve(PROMPTS_DIR, 'digest-v5-study-agent.txt'),

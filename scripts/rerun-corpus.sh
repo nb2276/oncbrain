@@ -22,7 +22,11 @@
 #   - every RERUN_PUSH_EVERY dates: rebase on origin/main, astro build, push.
 #
 # Env: RERUN_DATES="d1 d2" (default: every data/digests date), RERUN_PUSH_EVERY
-# (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_LOG_DIR.
+# (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_MAX_DATES=N (stop
+# after N dates this run: the first-10 checkpoint), RERUN_LOG_DIR.
+#
+# First run: RERUN_NO_PUSH=1 RERUN_MAX_DATES=10 scripts/rerun-corpus.sh, grade
+# those 10 dates, then run again without either variable (done.txt resumes).
 set -uo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -71,8 +75,14 @@ if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEA
 fi
 
 since_push=0
+processed=0
 for d in $DATES; do
   grep -qx "$d" "$DONE" && continue
+  if [ -n "${RERUN_MAX_DATES:-}" ] && [ "$processed" -ge "$RERUN_MAX_DATES" ]; then
+    say "stopping after $processed dates (RERUN_MAX_DATES): checkpoint"
+    break
+  fi
+  processed=$((processed + 1))
   while :; do
     hm=$(date +%H%M)
     if [ "$hm" -ge 0040 ] && [ "$hm" -lt 0230 ]; then sleep 300; else break; fi
@@ -87,7 +97,10 @@ for d in $DATES; do
     npm run build:day --silent -- --date="$d" > "$log" 2>&1
     rc=$?
     [ $rc -eq 0 ] && break
-    if grep -qiE "usage limit|session limit|rate.?limit|\b429\b|hit your limit|limit reached|resets? (at|in)" "$log"; then
+    # The real CLI text: "You've hit your 5-hour limit · resets 11:30am" (Fable r2
+    # C3.1: the old pattern matched none of three real failure logs). A repair
+    # call at the limit stops the build with "session limit during repair".
+    if grep -qiE "hit your ([0-9]+-hour |weekly |usage )?limit|usage limit|session limit|rate.?limit|\b429\b|limit reached|resets? (at |in )?[0-9]" "$log"; then
       say "$d: session limit; waiting 30 minutes"
       sleep 1800
       attempt=$((attempt - 1))

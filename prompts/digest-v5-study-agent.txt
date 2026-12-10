@@ -28,8 +28,8 @@ The SOURCES block at the end is a JSON array. One item is one source:
 - `note` is the curator's remark: context for you, not a statement by the study.
 
 STUDY BASIS. The study's basis is its strongest source, in this order: Full paper,
-Abstract only, Meeting abstract, News article, X post with slides, X post (a `[SLIDE]`
-photo ranks with an X post). The card prints it ("Source: Abstract only"). It limits
+Abstract only, Meeting abstract, X post with slides, News article, X post (slides are the
+presenter's own data; a `[SLIDE]` photo ranks with an X post). The card prints it ("Source: Abstract only"). It limits
 what you may claim:
 - Only a Full paper lets you say that the study did not report or did not do something.
   On any other basis, silence proves nothing about the study: say nothing, or cite a
@@ -159,7 +159,9 @@ neither. It holds the question, not the answer: no outcome number.
   trials, cohorts, cases, lesions, tumours, metastases, experts, rounds). No design word,
   never a total you added up. null when no size is printed.
 - `arms_head`: G or null. The printed total the arm counts sit under: "583 randomised to
-  each" (its quote must say the pts were randomly assigned) or "model fit".
+  each" (each arm equals it), "86 randomised" (the arm counts add up to it), "2540 in the
+  per-protocol population" or "model fit". "randomised" needs a quote that says the pts
+  were randomly assigned. A head that fails the check is dropped alone; the arms stay.
 - `arms`: one object per arm, experimental arm first, at most 4:
   {"name", "aliases", "regimen": G|null, "n": G|null, "n_label"}
   - `name`: the arm as a source prints it ("PPN-SBRT", "Surgery alone"; a capital first
@@ -208,9 +210,10 @@ correct when they do not.
 
 Fields:
 - `label_reason`: at most 5 words, a G when it has a number: why the evidence label
-  applies. The label comes from your verdict; `early-signal` reads "Early follow-up" on a
-  trial or cohort and "Small study" on other kinds, `methodologically-limited` reads
-  "Weak design". Write a reason that fits ("Primary endpoint not met", "Allocation not
+  applies. The label comes from your verdict and the source basis; `early-signal` reads
+  "Early follow-up" on a trial or cohort and "Early signal" on other kinds ("Seen in a
+  post", "News report", "Model estimate" or "Pooled data" where those apply),
+  `methodologically-limited` reads "Weak design". Write a reason that fits ("Primary endpoint not met", "Allocation not
   stated"; for a pooled paper, what was pooled). null when it would repeat the subject.
 - `topic_subject`: at most 6 words that name the subject. No design word, no journal
   ("prostate SBRT ± pelvic nodes").
