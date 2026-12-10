@@ -112,6 +112,7 @@ const copyText = link ? `${shareLine} ${link.href}` : shareLine;
       {jy && <span class="cb-jy"><span class="cb-j">{jy.journal}</span>{jy.year && <span class="cb-y"> {jy.year}</span>}</span>}
       {link.nct && <a class="cb-reg" href={`https://clinicaltrials.gov/study/${link.nct}`} target="_blank" rel="noopener">{link.nct}</a>}
       {link.postHref && <a class="cb-post" href={link.postHref} target="_blank" rel="noopener">Post on X ↗</a>}
+      {link.searchHref && <a class="cb-post" href={link.searchHref} target="_blank" rel="noopener" title="A keyword search, not a paper ID">PubMed search ↗</a>}
     </div>
   )}
   {link?.warn && (
@@ -231,7 +232,8 @@ const copyText = link ? `${shareLine} ${link.href}` : shareLine;
   }
   .cb-links {
     display: flex;
-    flex-wrap: nowrap;
+    /* Wraps at phone width: "Post on X" was cut off on mRCAT-III at 390 px. */
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem 0.6rem;
     margin: 0.15rem 0 0.25rem;

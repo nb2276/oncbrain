@@ -5,7 +5,7 @@
 // | DOI on a source paper        | Paper ↗ (doi.org) · journal year · NCT  | none                           |
 // | PMID only                    | Paper ↗ (PubMed)                        | none                           |
 // | Paper, no ID                 | PubMed title search ↗                   | No DOI or PMID on file · <jrnl>|
-// | Posts only                   | PubMed keyword search ↗ + Post on X ↗   | No paper link in the post      |
+// | Posts only                   | Post on X ↗ + PubMed search ↗           | No paper link in the post      |
 // | Record is another paper      | PubMed keyword search ↗                 | ⚠ Linked record is another     |
 // |                              |                                         |   paper: <author year> ↗       |
 //
@@ -22,7 +22,7 @@ export type LinkPaper = {
 };
 
 export type PaperLink = {
-  kind: 'doi' | 'pmid' | 'title-search' | 'keyword-search';
+  kind: 'doi' | 'pmid' | 'title-search' | 'keyword-search' | 'post';
   href: string;
   label: string;
   /** Tooltip for a search button. */
@@ -32,6 +32,8 @@ export type PaperLink = {
   postHref: string | null;
   note: string | null;
   warn: { label: string; href: string } | null;
+  /** A secondary keyword search, shown after the primary button. */
+  searchHref?: string | null;
 };
 
 const isHttp = (u: string | null | undefined): u is string => typeof u === 'string' && /^https?:\/\//i.test(u);
@@ -153,6 +155,22 @@ export function buildPaperLink(input: {
       warn: null,
     };
   }
-  if (postHref) return keyword('No paper link in the post', null, null);
+  // A card built from posts only: the post IS the source, so it is the main
+  // button; the PubMed keyword search is the secondary link (six-card
+  // evaluation: readers went to a search that rarely finds a meeting abstract).
+  if (postHref) {
+    return {
+      kind: 'post',
+      href: postHref,
+      label: 'Post on X ↗',
+      hint: null,
+      journalYear: null,
+      nct,
+      postHref: null,
+      note: 'No paper link in the post',
+      warn: null,
+      searchHref: pubmedSearch(keywordTerm(input.studyName)),
+    };
+  }
   return null;
 }

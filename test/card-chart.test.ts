@@ -164,3 +164,16 @@ describe('long arm names stack instead of pushing the plot off the chart (Codex)
     expect(remeasureChart(svg)).toEqual([]);
   });
 });
+
+describe('noninferiority margin', () => {
+  it('draws the margin where its value sits, and the re-measure checks it', async () => {
+    const { renderChartSvg, remeasureChart } = await import('../src/lib/card-chart.ts');
+    const svg = renderChartSvg({
+      kind: 'ratio_forest', title: 'HR', caption: null,
+      rows: [{ label: { text: 'Overall' }, sub: null, warn: null, est: 0.89, lo: 0.66, hi: 1.19, display: '0.89 (0.66-1.19)' }],
+      margin: { value: 1.44, label: { text: 'Noninferiority margin HR 1.44' } },
+    } as never)!;
+    expect(svg).toMatch(/data-mark="margin" data-v="1.44"/);
+    expect(remeasureChart(svg)).toEqual([]);
+  });
+});

@@ -324,10 +324,12 @@ function rangeAxis(
 function ratioForest(c: Extract<CardChart, { kind: 'ratio_forest' }>, emarkFirst: boolean): string {
   const X0 = 12;
   const X1 = CHART_W - 8;
-  const dom = forestDomain(c.rows);
+  const margin = c.margin && c.margin.value > 0 ? c.margin : null;
+  const dom = forestDomain(margin ? [...c.rows, { lo: margin.value, hi: margin.value }] : c.rows);
   const X = logX(dom.lo, dom.hi, X0, X1);
   let out = `<g data-axis="log" data-lo="${dom.lo}" data-hi="${dom.hi}" data-x0="${X0}" data-x1="${X1}"></g>`;
   let y = 0;
+  const marginTop = y;
   c.rows.forEach((r, i) => {
     const label = gText(r.label);
     // The label wraps in the room the value leaves; a long value takes its own
@@ -358,8 +360,21 @@ function ratioForest(c: Extract<CardChart, { kind: 'ratio_forest' }>, emarkFirst
     out += '</g>';
     y += 20;
   });
+  if (margin) {
+    // The noninferiority margin: a dashed line through every row, labelled
+    // under the axis so it never collides with a row label.
+    const mx = X(margin.value);
+    out += `<line class="margin" data-mark="margin" data-v="${margin.value}" x1="${f2(mx)}" x2="${f2(mx)}" y1="${marginTop}" y2="${y}" stroke-dasharray="5 3"><title>${esc(gText(margin.label))}</title></line>`;
+  }
   out += `<line class="axis" x1="${X0}" x2="${X1}" y1="${y}" y2="${y}"/>`;
   for (const t of dom.ticks) out += T(X(t), y + 13, tickLabel(t), 10.5, 'mu tick', 'middle');
+  if (margin) {
+    const lbl = `┆ ${gText(margin.label)}`;
+    const w = textWidth(lbl, 11);
+    const lx = Math.min(Math.max(X(margin.value) - w / 2, 0), CHART_W - w);
+    out += T(lx, y + 29, lbl, 11, 'mu');
+    return svg(y + 34, out, c.title);
+  }
   return svg(y + 18, out, c.title);
 }
 
@@ -506,9 +521,10 @@ export function remeasureChart(svgText: string): string[] {
       if (!(close(s, X(l)) && close(e, X(h)))) errs.push(`interval drawn ${f1(s)}-${f1(e)}, values sit ${f1(X(l))}-${f1(X(h))}`);
       const t = numbersIn(m.title ?? '');
       if (!t.includes(l) || !t.includes(h)) errs.push(`interval ends ${l}-${h} not in its label`);
-    } else if (k === 'ref') {
+    } else if (k === 'ref' || k === 'margin') {
       const v = +a['data-v']!;
-      if (!(close(+a.x1!, X(v)) && close(+a.x2!, X(v)))) errs.push(`reference line not at ${v}`);
+      if (!(close(+a.x1!, X(v)) && close(+a.x2!, X(v)))) errs.push(`${k === 'ref' ? 'reference' : 'margin'} line not at ${v}`);
+      if (k === 'margin' && !numbersIn(m.title ?? '').includes(v)) errs.push(`margin ${v} not in its label`);
     } else if (k === 'zone') {
       const v = +a['data-v']!;
       if (!(close(+a.x!, +x0!) && close(+a.x! + +a.width!, X(v)))) errs.push(`no-data zone does not end at ${v}`);

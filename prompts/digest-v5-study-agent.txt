@@ -364,7 +364,9 @@ Fields:
      {"kind": "abstain", "reason": "No chart: one worked example, no comparison."}
   2. OR or HR with a printed 95% CI, 1 to 5 rows: "ratio_forest", rows
      [{"label": G, "sub": G, "warn": G|null, "est": 4.2, "lo": 1.2, "hi": 15.0,
-       "display": "OR 4.2 (1.2-15.0)", "quotes": ["..."]}]
+       "display": "OR 4.2 (1.2-15.0)", "quotes": ["..."]}],
+     and for a noninferiority trial the margin the source prints:
+     "margin": {"value": 1.44, "label": G "Noninferiority margin HR 1.44"}
   3. One printed interval and/or a printed bound on a % scale, with an
      optional cited reference value: "range_axis",
      {"label": "...", "ci": {"lo": 31, "hi": 95, "display": "95% CI 31%-95%", "quotes": [...]},
@@ -585,6 +587,24 @@ Hard rules:
   verbatim from the source, every comparator trial real and named only when you
   are certain it exists. A long section is more room to invent, not licence to.
   When you are unsure a comparison is real, make the point without it.
+- THE STATED PRIMARY ENDPOINT LEADS (six-card evaluation). When the sources
+  name a primary endpoint ("Primary: intracranial PFS", "the primary end
+  point was..."), the Result line and `primary_endpoint` report THAT
+  endpoint first, with its own effect size and p-value, even when it was not
+  met. A secondary or competing-risk result that looks better comes after
+  it and is labelled secondary. Never headline a secondary result as the
+  trial's answer.
+- SEARCH EVERY SOURCE BEFORE SAYING SOMETHING IS MISSING. Slide OCR is
+  scrambled: a table's header, values and CI can sit lines apart. Before you
+  write "not shown", "not reported", "no CI" or a Not-yet item, search all
+  the post text and every slide's OCR for the endpoint's name and its
+  abbreviation (icPFS, intracranial PFS). If the number is there, use it.
+- SLIDES OVER POSTS. A number printed on a slide outranks the poster's
+  rounded number in the post text; a claim only the poster makes ("phase 3",
+  "practice-changing") is attributed: "per the post".
+- A CASE REPORT IS A CASE. One patient is "a single case", never a series,
+  and Applies to describes that patient's actual situation (for example an
+  excised tumour with unknown margins), not the disease in general.
 - A TABLE VALUE NEEDS ITS HEADER QUOTED. When a number on the card is read
   from a table, quote the header row that names its column ("1 fx   3 fx
   5 fx") as well as the value row; a fraction count or timepoint that only

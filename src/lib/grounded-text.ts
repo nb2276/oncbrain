@@ -205,7 +205,18 @@ export type GroundCtx = {
   kind?: string | null;
 };
 
+/**
+ * X post text arrives with "⁰" (superscript zero) where the post had line
+ * breaks: "Randomized phase III⁰ChemoIO + TRT: n=115⁰ChemoIO". Read it as a
+ * line break when it touches a non-digit, so a quote can start or end there
+ * (LBA8005: the arms and n=115 were dropped).
+ */
+export function unglueSeparators(text: string): string {
+  return text.replace(/(?<=[^\d\s])⁰|⁰(?=[^\d\s])/g, '\n');
+}
+
 export function makeGroundCtx(sourceText: string, cardText = '', kind: string | null = null): GroundCtx {
+  sourceText = unglueSeparators(sourceText);
   return {
     source: haystack(sourceText),
     card: haystack(cardText),

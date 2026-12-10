@@ -97,7 +97,7 @@ type ChartCommon = { title: string; caption: G | null };
 export type CardChart =
   | { kind: 'abstain'; reason: string }
   | (ChartCommon & { kind: 'arm_bars'; groups: BarGroup[] })
-  | (ChartCommon & { kind: 'ratio_forest'; rows: ForestRow[] })
+  | (ChartCommon & { kind: 'ratio_forest'; rows: ForestRow[]; margin?: { value: number; label: G } | null })
   | (ChartCommon & { kind: 'range_axis'; label: string; ci: RangeCi | null; bound: RangeBound | null; ref: RangeRef | null })
   | (ChartCommon & {
       kind: 'dose_rows';
@@ -269,7 +269,13 @@ function parseChart(raw: unknown): CardChart {
         ...quotesOf(ro),
       });
     }
-    return { kind: 'ratio_forest', title, caption, rows };
+    // A noninferiority margin the source prints ("HR had to be below 1.44"),
+    // drawn as a dashed line (six-card evaluation: SENOMAC).
+    const mo = obj(o.margin);
+    const mv = mo ? num(mo.value) : null;
+    const ml = mo ? parseG(mo.label, 80) : null;
+    const margin = mv !== null && mv > 0 && ml ? { value: mv, label: ml } : null;
+    return { kind: 'ratio_forest', title, caption, rows, margin };
   }
   if (o.kind === 'range_axis') {
     const ci = obj(o.ci);
@@ -843,6 +849,11 @@ export function exclusionFailure(
       if (!ctxs.some((c) => itemRelatesTo(item.text, c.sentence, true))) return `"${item.text}" shares no word with its anchor sentence`;
       if (a.kind === 'quote' && !ctxs.some((c) => NOT_YET_WORDS.test(c.sentence))) return 'a "Not yet" quote must say the item is missing or immature';
     } else {
+      // The exact inverse of an eligibility line is a stated exclusion:
+      // "No positive lateral lymph node" -> "Positive lateral lymph nodes",
+      // "Completely asymptomatic BM" -> "Symptomatic BM", "Age 18-75 years" ->
+      // "Age over 75" (six-card evaluation: Not for emptied on 4 of 6 cards).
+      if (line === 'not_for' && ctxs.some((c) => !statesExclusion(c.unit)) && anchorLineTails(a.span, ctx).some((t) => isComplementOf(item.text, t))) return null;
       // Not for: most of the item's own words; Applies to: at least one.
       const related = ctxs.filter((c) => itemRelatesTo(item.text, c.unit, line === 'fits'));
       if (related.length === 0) return `"${item.text}" is not what its anchor clause is about`;
@@ -1107,6 +1118,12 @@ export function chartFailure(chart: CardChart, brief: CardBrief, opts: CardGroun
         if (!(r.lo > 0 && r.lo <= r.est && r.est <= r.hi)) return `forest: ${r.display} is not an estimate inside its interval`;
         if (r.hi / r.lo > 4096) return `forest: ${r.display} is too wide to draw`;
       }
+      if (chart.margin) {
+        const m = groundedFailure(chart.margin.label, opts);
+        if (m) return `margin: ${m}`;
+        if (!numbersIn(dataText(chart.margin.label.text)).includes(chart.margin.value)) return `margin: plotted ${chart.margin.value} but labelled ${chart.margin.label.text}`;
+        if (!/non-?inferiority|margin/i.test(chart.margin.label.text)) return 'margin: the label must say it is a margin';
+      }
       return null;
     }
     case 'range_axis': {
@@ -1368,7 +1385,7 @@ export function stripCardBriefQuotes(brief: CardBrief | null | undefined): CardB
         chart = { ...c, caption: stripG(c.caption), groups: c.groups.map((g) => ({ label: stripG(g.label), stat: stripG(g.stat), note: stripG(g.note), rows: g.rows.map(cell) })) };
         break;
       case 'ratio_forest':
-        chart = { ...c, caption: stripG(c.caption), rows: c.rows.map((r) => ({ ...cell(r), label: stripG(r.label), sub: stripG(r.sub), warn: stripG(r.warn) })) };
+        chart = { ...c, caption: stripG(c.caption), margin: c.margin ? { value: c.margin.value, label: stripG(c.margin.label)! } : null, rows: c.rows.map((r) => ({ ...cell(r), label: stripG(r.label), sub: stripG(r.sub), warn: stripG(r.warn) })) };
         break;
       case 'range_axis':
         chart = { ...c, caption: stripG(c.caption), ci: c.ci && cell(c.ci), bound: c.bound && cell(c.bound), ref: c.ref && cell(c.ref) };
@@ -1497,7 +1514,7 @@ export function cardBriefTexts(brief: CardBrief | null | undefined): string[] {
     push(c.title);
     push(c.caption);
     if (c.kind === 'arm_bars') for (const g of c.groups) { push(g.label); push(g.stat); push(g.note); for (const r of g.rows) push(`${r.arm} ${r.display}`); }
-    if (c.kind === 'ratio_forest') for (const r of c.rows) { push(r.label); push(r.sub); push(r.warn); push(r.display); }
+    if (c.kind === 'ratio_forest') { for (const r of c.rows) { push(r.label); push(r.sub); push(r.warn); push(r.display); } if (c.margin) push(c.margin.label); }
     if (c.kind === 'range_axis') { push(c.label); push(c.ci?.display); push(c.bound?.display); push(c.ref?.display); }
     if (c.kind === 'dose_rows') { push(c.axis_label); for (const g of c.groups) { push(g.label); for (const r of g.rows) push(`${r.arm} ${r.display} ${c.unit} ${r.conv}`); } }
     if (c.kind === 'icon_array') for (const g of c.groups) { push(g.label); push(g.right); }
@@ -1521,6 +1538,64 @@ export function cardDataText(
   );
   lines.push(`discussed: ${(discussed ?? []).join(', ')}`);
   return lines.join('\n');
+}
+
+/** The anchor span, and the span run on to the end of its source line or
+ *  clause: a model's anchor is often cut short ("No positive lateral lymph"). */
+function anchorLineTails(span: string, ctx: GroundCtx): string[] {
+  const out = [span];
+  const lines = ctx.sourceLines.split('\n');
+  const n = normText(span).toLowerCase().replace(/\s+/g, ' ');
+  for (const l of lines) {
+    const at = l.toLowerCase().indexOf(n);
+    if (at < 0) continue;
+    const tail = l.slice(at).split(/[;,.]/)[0]!.trim();
+    if (tail.length > span.length && tail.length <= span.length + 25) out.push(tail);
+    break;
+  }
+  return out;
+}
+
+const NEG_PREFIX = /^(?:a|non-?|un|in|im)(?=[a-z]{4,})/;
+/**
+ * Is the item the exact inverse of its anchor? The same content words with
+ * one negation toggled ("No X" / "X", "asymptomatic" / "symptomatic",
+ * "measurable" / "non-measurable"), or a number range's open side ("Age
+ * 18-75" -> "over 75" / "under 18").
+ */
+export function isComplementOf(item: string, anchor: string): boolean {
+  const words = (x: string) =>
+    (normText(x).toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').match(/[a-z][a-z-]*|\d+(?:\.\d+)?/g) ?? [])
+      .map((w) => spell(w).replace(/s$/, ''))
+      .filter((w) => !['patient', 'pt', 'tumour', 'tumor', 'the', 'with', 'of', 'and', 'or', 'any', 'status', 'completely', 'year', 'old', 'aged'].includes(w));
+  const iw = words(item);
+  const aw = words(anchor);
+  // Range complement.
+  const r = /(\d+(?:\.\d+)?)\s*[-–]\s*(\d+(?:\.\d+)?)/.exec(normText(anchor));
+  if (r) {
+    const [lo, hi] = [Number(r[1]), Number(r[2])];
+    const n = numbersIn(item)[0];
+    const rest = (x: string[]) => x.filter((w) => !/^\d/.test(w) && !/^(?:over|above|under|below|older|younger|than|more|less)$/.test(w));
+    const sameSubject = rest(iw).every((w) => rest(aw).includes(w)) && rest(iw).length > 0;
+    if (sameSubject && n !== undefined && ((n === hi && UP_WORDS.test(item)) || (n === lo && DOWN_WORDS.test(item)))) return true;
+  }
+  // Negation toggle.
+  const neg = (x: string[]) => x[0] === 'no' || x[0] === 'not' || x[0] === 'without';
+  const strip = (x: string[]) => (neg(x) ? x.slice(1) : x);
+  const ib = strip(iw);
+  const ab = strip(aw);
+  if (neg(iw) !== neg(aw) && ib.length > 0 && ib.length === ab.length && ib.every((w, i) => w === ab[i])) return true;
+  if (ib.length === ab.length && ib.length > 0) {
+    let diff = 0;
+    for (let i = 0; i < ib.length; i++) {
+      if (ib[i] === ab[i]) continue;
+      const [x, y] = [ib[i]!, ab[i]!];
+      if (x.replace(NEG_PREFIX, '') === y || y.replace(NEG_PREFIX, '') === x) diff += 1;
+      else return false;
+    }
+    return diff === 1;
+  }
+  return false;
 }
 
 /** Test and probe access to the anchor helpers. */

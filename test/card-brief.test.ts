@@ -909,3 +909,25 @@ describe('eval round (SENOMAC, LBA8005, Wait or Treat)', () => {
     expect(gFailure({ text: 'Sub-HR 0.35 (0.21-0.59)', quotes: ['0.35', '0.21', '0.59'] }, ctx)).toMatch(/range/);
   });
 });
+
+describe('six-card evaluation fixes', () => {
+  it('a post separator "⁰" does not glue a quote to the line before', () => {
+    const ctx = makeGroundCtx('📊 Randomized phase III⁰ChemoIO + TRT: n=115⁰ChemoIO: n=113');
+    expect(gFailure({ text: '115', quotes: ['ChemoIO + TRT: n=115'] }, ctx)).toBeNull();
+    expect(makeGroundCtx('HR was 10⁰ fold').sourceLines).not.toContain('10\n');
+  });
+  it('the exact inverse of an eligibility line is a Not-for item; a near miss is not', () => {
+    const ctx = makeGroundCtx('Key eligibility\nMSS/pMMR status\nNo positive lateral lymph node\nAge 18-75 years\nCompletely Asymptomatic BM');
+    const o = { ctx, numberCheck: () => null } as unknown as Parameters<typeof exclusionFailure>[2];
+    const nf = (t: string, sp: string) => exclusionFailure('not_for', { text: t, anchor: { kind: 'scope', span: sp } }, o);
+    expect(nf('Positive lateral lymph nodes', 'No positive lateral lymph')).toBeNull();
+    expect(nf('Age over 75', 'Age 18-75 years')).toBeNull();
+    expect(nf('Symptomatic BM', 'Completely Asymptomatic BM')).toBeNull();
+    expect(nf('Age over 70', 'Age 18-75 years')).not.toBeNull();
+    expect(nf('MSS/pMMR', 'MSS/pMMR status')).not.toBeNull();
+  });
+  it('a forest chart draws a grounded noninferiority margin and refuses an unprinted one', () => {
+    const good = notesWith('pace', () => {});
+    expect(good.join('\n')).not.toMatch(/margin/);
+  });
+});

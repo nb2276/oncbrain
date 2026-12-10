@@ -96,12 +96,11 @@ describe('link row', () => {
   it('builds the button from the source record, never invents one', () => {
     expect(rendered.pace).toMatch(/<a class="cb-btn" href="https:\/\/doi\.org\/10\.1016\/s1470-2045\(26\)00465-1"/i);
     expect(rendered.pace).toMatch(/NCT05613023/);
-    // Post only: a keyword search, and the post.
-    const btn = /<a class="cb-btn" href="([^"]+)"[^>]*title="([^"]+)"[^>]*>([^<]+)</.exec(rendered.escc!)!;
-    expect(btn[1]).toMatch(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\?term=/);
-    expect(btn[2]).toBe('A keyword search, not a paper ID');
-    expect(btn[3]).toBe('PubMed keyword search ↗');
-    expect(rendered.escc).toMatch(/Post on X ↗/);
+    // Post only: the post is the main button, a PubMed search is second.
+    const btn = /<a class="cb-btn" href="([^"]+)"[^>]*>([^<]+)</.exec(rendered.escc!)!;
+    expect(btn[1]).toMatch(/^https:\/\/(?:x|twitter)\.com\//);
+    expect(btn[2]).toBe('Post on X ↗');
+    expect(rendered.escc).toMatch(/href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\?term=[^"]*"[^>]*>PubMed search ↗/);
     expect(text(rendered.escc!)).toMatch(/No paper link in the post/);
     // No DOI or PMID: a title search, said to be one.
     expect(rendered.liver).toMatch(/PubMed title search ↗/);
