@@ -174,7 +174,7 @@ import { mkdirSync, existsSync, realpathSync, readdirSync, readFileSync, unlinkS
 import { writeFileAtomic } from '../src/lib/atomic-write.ts';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { filedPdfMismatch } from '../src/lib/pdf-identity.ts';
+import { filedPdfMismatch, findFiledPdf } from '../src/lib/pdf-identity.ts';
 
 // DIGEST_THINKING → Phase 2 extended-thinking budget (tokens). Accepts a number
 // (e.g. 8000) or a truthy flag (→ 8000 default). Clamped to the api minimum of
@@ -291,8 +291,13 @@ function papersToDigestInput(papers: Paper[], db?: Database.Database): DigestInp
   // v0.66 (Fable r2 D10): a filed PDF that is another paper (paper 19) feeds
   // no full text or figure text; the card rests on the record's abstract.
   const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  // The checkout that holds the real DB (a rerun worktree symlinks it) also
+  // holds the gitignored PDF vault.
+  const dbFile = resolve(process.env.DB_PATH || './oncbrain.db');
+  const dbRoot = existsSync(dbFile) ? dirname(realpathSync(dbFile)) : root;
   papers = papers.map((p) => {
-    const why = filedPdfMismatch(p, root);
+    if (p.pdf_path && !findFiledPdf(p.pdf_path, [root, dbRoot])) console.warn(`  [pdf-identity] paper #${p.id}: filed PDF not found on this machine; identity not checked`);
+    const why = filedPdfMismatch(p, [root, dbRoot]);
     if (!why) return p;
     console.warn(`  [pdf-identity] paper #${p.id}: ${why}; its full text and figure text are not used`);
     return { ...p, fulltext_excerpt_md: null, figure_ocr_md: null, figure_structured_md: null };

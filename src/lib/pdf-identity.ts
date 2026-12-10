@@ -23,14 +23,24 @@ const defaultReadFront: FrontReader = (absPath) => {
 };
 
 /** Why the filed PDF is not this paper, or null (it is, or it cannot be told). */
+/** The filed PDF's path when it is on this machine under one of the roots. */
+export function findFiledPdf(pdfPath: string | null | undefined, roots: string[]): string | null {
+  if (!pdfPath) return null;
+  return roots.map((r) => resolve(r, pdfPath)).find((a) => existsSync(a)) ?? null;
+}
+
 export function filedPdfMismatch(
   p: { title?: string | null; doi?: string | null; pdf_path?: string | null },
-  root: string,
+  roots: string | string[],
   readFront: FrontReader = defaultReadFront,
 ): string | null {
   if (!p.pdf_path || process.env.PDF_IDENTITY_CHECK === 'off') return null;
-  const abs = resolve(root, p.pdf_path);
-  if (!existsSync(abs)) return null;
+  // A rerun worktree shares the DB by symlink, but the gitignored vault stays
+  // in the original checkout: look in every root (Codex v0.66 r4).
+  const abs = (Array.isArray(roots) ? roots : [roots]).map((r) => resolve(r, p.pdf_path!)).find((a) => existsSync(a));
+  // Missing here: abstain (the text was extracted from it at enrich time), and
+  // let the caller warn; the corpus runner refuses to start without the vault.
+  if (!abs) return null;
   const front = readFront(abs);
   if (!front || front.trim().length < 200) return null;
   const fm = frontMatter(front);

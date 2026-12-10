@@ -67,6 +67,19 @@ push_main() {
 # Read with fs, by absolute path: require("data/...") resolves as a package name.
 cards_in() { node -e 'const j=JSON.parse(require("fs").readFileSync(require("path").resolve(process.argv[1]),"utf8"));let n=0;for(const s of j.digest.sites)n+=s.studies.length;console.log(n)' "$1" 2>/dev/null || echo 0; }
 
+# Preflight: every filed PDF must be reachable (this checkout, or the checkout
+# the symlinked DB lives in), or the PDF identity check cannot run and a
+# mismatched PDF (paper 19) would feed another trial's text (Codex v0.66 r4).
+DBROOT="$(dirname "$(realpath oncbrain.db)")"
+missing=0
+while IFS= read -r p; do
+  [ -f "$ROOT/$p" ] || [ -f "$DBROOT/$p" ] || missing=$((missing + 1))
+done < <(sqlite3 oncbrain.db "select pdf_path from papers where pdf_path is not null")
+if [ "$missing" -gt 0 ]; then
+  say "preflight: $missing filed PDF(s) not found under $ROOT or $DBROOT; stopping"
+  exit 2
+fi
+
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin
 if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then

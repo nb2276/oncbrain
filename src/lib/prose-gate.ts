@@ -24,7 +24,13 @@ export type ProseCheck = (text: string) => string | null;
 export function questionCheck(check: ProseCheck): ProseCheck {
   return (text: string) =>
     /\?\s*$/.test(text.trim())
-      ? check(text.replace(/\b\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' '))
+      ? check(
+          text
+            // "at 10 years", "beyond 5 years", "10-year OS": a time asked about.
+            // "median OS of 50 months" is a claimed result and stays checked (Codex r4).
+            .replace(/\b(?:at|beyond|after|by|past|through|until|within|over|to)\s+\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
+            .replace(/\b\d+(?:\.\d+)?-(?:year|month|week|day)\b/gi, ' '),
+        )
       : check(text);
 }
 
@@ -204,7 +210,9 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
       // Numbers in the trial name's own clause only, never a year or a digit
       // inside a name ("Z11", "B-51", "GU005").
       const at = sentence.indexOf(tok);
-      const cuts = [...sentence.matchAll(/;|,(?!\d)|:\s|\(|\)|\bwhile\b|\bwhereas\b|\band\b/g)].map((m) => m.index!);
+      // "SABR-COMET reported a benefit (HR 0.35)" and "SABR-COMET: HR 0.35"
+      // attach the statistic to the trial: no cut at a bracket or colon (Codex r4).
+      const cuts = [...sentence.matchAll(/;|,(?![^(]*\))(?!\d)|\bwhile\b|\bwhereas\b|\band\b/g)].map((m) => m.index!);
       const cs = Math.max(0, ...cuts.filter((c) => c < at));
       const ce = Math.min(sentence.length, ...cuts.filter((c) => c > at + tok.length));
       const clause = sentence.slice(cs, ce);

@@ -221,4 +221,25 @@ describe('Fable r2 D8: open questions and spelled numbers', () => {
     expect(check('SBRT was given in 5 fractions.')).toBeNull();
     expect(check('SBRT was given in 7 fractions.')).not.toBeNull();
   });
+  it('Codex r4: bracket/colon statistics, ± estimates, claimed durations in questions', async () => {
+    const { attributionCheck, questionCheck } = await import('../src/lib/prose-gate.ts');
+    const { armFailure } = await import('../src/lib/meaning-gate.ts');
+    const c = attributionCheck('Our trial reported HR 0.35. SABR-COMET reported HR 0.57.', ['Our trial']);
+    expect(c('SABR-COMET reported a benefit (HR 0.35).')).not.toBeNull();
+    expect(c('SABR-COMET reported: HR 0.35.')).not.toBeNull();
+    expect(c('SABR-COMET reported a benefit (HR 0.57).')).toBeNull();
+    const arms = [{ name: 'SBRT' }, { name: 'conventional RT' }];
+    const q = ['OS was 20 ± 2 months with SBRT and 10 ± 3 months with conventional RT'];
+    expect(armFailure('OS 10 ± 3 months with SBRT vs 20 ± 2 months with conventional RT', q, arms)).not.toBeNull();
+    expect(armFailure('OS 20 ± 2 months with SBRT vs 10 ± 3 months with conventional RT', q, arms)).toBeNull();
+    const base = (t: string) => (/\b50\b/.test(t) ? '50 is not in the sources' : null);
+    expect(questionCheck(base)('Will the median OS of 50 months hold with longer follow-up?')).not.toBeNull();
+    expect(questionCheck(base)('Does local control hold at 50 months?')).toBeNull();
+  });
+  it('Codex r4: a filed PDF missing from every root is reported, and the DB checkout is searched', async () => {
+    const { filedPdfMismatch, findFiledPdf } = await import('../src/lib/pdf-identity.ts');
+    expect(filedPdfMismatch({ title: 'X', pdf_path: 'data/obsidian/papers/none.pdf' }, ['/nonexistent-a', '/nonexistent-b'])).toBeNull();
+    expect(findFiledPdf('package.json', ['/nonexistent-a', process.cwd()])).toMatch(/package\.json$/);
+    expect(findFiledPdf('none.pdf', ['/nonexistent-a', process.cwd()])).toBeNull();
+  });
 });

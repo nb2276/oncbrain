@@ -235,7 +235,7 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
   if (an.length < 2 || quotes.length === 0) return null;
   // "PORT ± HT", "RT with or without ADT" names both arms at once: no value
   // beside it belongs to one arm (Fable r2 C1.1, POSEIDON).
-  const t = normText(dataText(text)).toLowerCase().replace(/[\w+-]+(?:\s+[\w+-]+)?\s*(?:±|\+\/-|\bwith or without\b)\s*[\w+-]+/g, (m) => ' '.repeat(m.length));
+  const t = normText(dataText(text)).toLowerCase().replace(/\b[a-z][\w+-]*(?:\s+[a-z][\w+-]*)?\s*(?:±|\+\/-|\bwith or without\b)\s*[a-z][\w+-]*/g, (m) => ' '.repeat(m.length));
   const masked = maskArms(t, an);
   const qs = quotes.map((q) => normText(q).toLowerCase());
   // Each quote's source sentence, for a quote that names no arm (a PDF line
