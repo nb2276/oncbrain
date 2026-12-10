@@ -281,7 +281,8 @@ function toDigestInput(bookmarks: Bookmark[]): DigestInputTweet[] {
       image_urls: parseImageUrls(b.image_urls),
       // Pipeline consumes just .text aligned to image_urls. Cache metadata
       // (hash, version) stays in the DB layer; the LLM doesn't need it.
-      image_ocr_texts: parseOcrEntries(b.image_ocr_texts).map((e) => e.text),
+      // Contact details on a slide never reach the model or the card (redact.ts).
+      image_ocr_texts: parseOcrEntries(b.image_ocr_texts).map((e) => redactContacts(e.text)),
     }));
 }
 
