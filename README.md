@@ -2,7 +2,7 @@
 
 Curated, AI-summarized digest of oncology meeting research and published studies. Continual cadence with prominence during major meetings (ASCO, ESMO, ASTRO, AACR, plus subspecialty meets), alongside newly published journal papers. One oncologist curates the sources; an AI pipeline summarizes each study with comparative-literature context and a standard-of-care verdict.
 
-**Live:** https://oncbrain.oncologytoolkit.com · **Source:** [github.com/nb2276/oncbrain](https://github.com/nb2276/oncbrain) · **Changelog:** [CHANGELOG.md](./CHANGELOG.md) · **Current version:** 0.63.1
+**Live:** https://oncbrain.oncologytoolkit.com · **Source:** [github.com/nb2276/oncbrain](https://github.com/nb2276/oncbrain) · **Changelog:** [CHANGELOG.md](./CHANGELOG.md) · **Current version:** 0.65.1
 
 ## Architecture
 
@@ -15,7 +15,7 @@ Telegram bot ─────┐      pull:telegram ─▶ inbox_items queue     
   PMIDs, trade-   │        oEmbed · PubMed · Crossref ·              │                  │
   press articles, │        trade-press HTML · meeting-portal         │                  ▼
   portal abstract │        abstract · PDF text + Apple Vision OCR    │           public reads
-  links, PDFs,    │                                                  │
+  links, PDFs,    │        PDF identity read from its own first page │
   slides          │                                                  │
 admin form @ 3001 ┘                       ▼                          │           static HTML +
                          SQLite (oncbrain.db): bookmarks /           │           RSS + JSON API
@@ -23,10 +23,15 @@ admin form @ 3001 ┘                       ▼                          │    
                                           │                          │           oncologytoolkit.com
                          build:day ─▶ 3-phase LLM (group →           │
                            per-study agent → synthesis) +            │
-                           SOC verdict + literature comparison       │
+                           SOC verdict + literature comparison;      │
+                           Phase 2 writes the card head as quoted    │
+                           items (card_brief, design_brief)          │
                                           │                          │
-                           grounding gate: withhold a number         │
-                             attached to an unsourced trial          │
+                           deterministic gates: every number,        │
+                             exclusion, arm and chart value must     │
+                             sit in its own verbatim source quote,   │
+                             else that item is withheld; quotes are  │
+                             stripped before anything is written     │
                            trial lineage: update / new card /        │
                              duplicate (auto-suppress OFF)           │
                                           │                          │
@@ -161,7 +166,8 @@ Organized by **disease site** (22-slug enum, see `DESIGN.md`), newest date first
 
 - **Top line** — one-sentence lede with the headline number.
 - **TL;DR** — 2-3 sentence cross-site synthesis (also the home-page hero).
-- **Per study card (triage-first, endpoint-forward):** rests at its triage layer — a **standard-of-care verdict** chip (practice-changing / challenges-SOC / confirmatory / early-signal / caveats-dominate / unclear), the trial name, the eligible population ("For …"), the **primary endpoint plus its effect size verbatim** with an endpoint-class chip (surrogate / local control / safety; dropped for overall survival, which needs no flag), a one-line **TL;DR**, and a **"Why it matters"** callout naming the decision the result moves. Figures sit in their own column on wide screens (under the triage layer on narrow ones). The depth folds behind a tap and reads as a labeled spec sheet — **Design · Population · Regimen · Radiotherapy · Endpoints · Results · Safety · vs leading data · Applies to · Limitations** — then the verdict rationale, the Monday-clinic line, and **Open questions**. **Sources** (🐦 📄 🩻) are a separate collapsible.
+- **Per study card (question-first, v0.65):** the card head answers, in order: what kind of evidence it is (an evidence label built from the verdict and the study kind, never by the model), the title, the **paper link** (the paper's own DOI or PMID; for a study seen only through X posts, the post itself, with a PubMed search second), **Asked** (the question), **Arms** (each arm with its regimen and n, named exactly as the source names it), **Who** was studied, **Applies to** and **Not for** (each tied to a sentence of the source that states it, or the exact inverse of an eligibility line), **Result** (one copyable line, the stated primary endpoint first), **one chart** from a closed set (arm bars, dose rows, range axis, ratio forest with an optional noninferiority margin, icon array; abstains when there is no grounded comparison), and **Not yet** (what the source does not report or model). Depth moves into three closed folds named as questions: *What else did it find? · How sure can we be? · How does it compare, and how was it done?* Every number in the head carries verbatim source quotes that the build checks and then strips; an item that fails is withheld, never guessed. A card without `card_brief` (built before v0.65) keeps the v0.64 layout below.
+- **v0.64 card (older cards):** rests at a **standard-of-care verdict** chip, the trial name, the eligible population ("For …"), the **primary endpoint plus its effect size verbatim** with an endpoint-class chip, a one-line **TL;DR**, and a **"Why it matters"** callout. The depth folds behind a tap as a labeled spec sheet — **Design · Population · Regimen · Radiotherapy · Endpoints · Results · Safety · vs leading data · Applies to · Limitations**. **Sources** (🐦 📄 🩻) are a separate collapsible.
   - On mobile the depth stays folded for the 90-second scan; on desktop (≥1024px) it auto-expands, and a sticky **triage rail** (≥1200px) lists every study by verdict for quick jumping.
   - **Focus on your specialty:** a header control lets a reader mark radiation / medical / surgical oncology. Studies relevant to none of the picks dim (they stay in view — a systemic trial can still move a radonc decision), and the "Why it matters" prose reframes to the picked specialty's decision lens. Saved in `localStorage`.
   - **Dark by default**, light via the header toggle, persisted and applied before first paint.
@@ -253,7 +259,7 @@ npm run test:watch # watch mode
 npx astro check    # type check (0 errors expected)
 ```
 
-2730 tests across 139 files: DB + schema migrations, ingestion (Telegram, PubMed, Crossref, trade-press article extraction, meeting-portal abstracts and confirm-only matching, PDF text + OCR), the three-phase LLM pipeline (incl. prompt caching + extended thinking), SSRF / DOI / paper-URL / HTML-meta helpers, conference auto-detect, Obsidian export, RSS + JSON API output, NCT + acronym cross-day dedup (coverage index, duplicate detector, drop-command), citation extraction, the v0.10 tag system, the v0.13 trials-to-watch + trade-press ingestion, the v0.30 endpoint-forward card, reader-selectable specialty relevance plus its per-specialty "why it matters", the v0.33-v0.36 effect-size marks (parser, geometry, corpus ruler, and the satori share-card renderer), and the v0.53-v0.55 trial-lineage and grounding work (the update/new-card/duplicate decision table, its authorization gate, comparator grounding, and the identity rules that decide when one card may replace another).
+2900+ tests across 144 files: DB + schema migrations, ingestion (Telegram, PubMed, Crossref, trade-press article extraction, meeting-portal abstracts and confirm-only matching, PDF text + OCR), the three-phase LLM pipeline (incl. prompt caching + extended thinking), SSRF / DOI / paper-URL / HTML-meta helpers, conference auto-detect, Obsidian export, RSS + JSON API output, NCT + acronym cross-day dedup (coverage index, duplicate detector, drop-command), citation extraction, the v0.10 tag system, the v0.13 trials-to-watch + trade-press ingestion, the v0.30 endpoint-forward card, reader-selectable specialty relevance plus its per-specialty "why it matters", the v0.33-v0.36 effect-size marks (parser, geometry, corpus ruler, and the satori share-card renderer), and the v0.53-v0.55 trial-lineage and grounding work (the update/new-card/duplicate decision table, its authorization gate, comparator grounding, and the identity rules that decide when one card may replace another).
 
 A vitest `globalSetup` builds `dist/` once before collection when it's missing or older than any build input (`src/`, `public/`, `data/digests/`, `data/overrides/`, the Astro config, `package.json`), so the dist-reading tests pass cold, after a branch switch, and after a new digest lands.
 
