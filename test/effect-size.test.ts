@@ -442,7 +442,8 @@ describe('the mark is wired into real date pages', () => {
     const markLine = card.split('\n').find((l) => l.includes('<EffectMark'));
     expect(markLine).toBeDefined();
     const idx = card.indexOf('<EffectMark');
-    const endpointOpen = card.indexOf('<div class="study-endpoint">');
+    // v0.64: the block's class is a class:list (it adds --quiet for a wordy stat).
+    const endpointOpen = card.search(/<div class(?::list=\{\['study-endpoint'|="study-endpoint")/);
     const figuresOpen = card.indexOf('<div class="study-figures">');
     expect(endpointOpen).toBeGreaterThan(-1);
     expect(idx).toBeGreaterThan(endpointOpen);

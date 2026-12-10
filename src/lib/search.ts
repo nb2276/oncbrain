@@ -14,6 +14,8 @@
 // outweighs one buried in the card body. Ties keep index order (newest first).
 
 import type { DigestDetail, DigestStudy } from './digest-data.ts';
+import { armTexts } from './design-brief.ts';
+import { cardBriefTexts } from './card-brief.ts';
 
 export type SearchEntry = {
   date: string;
@@ -63,11 +65,19 @@ function detailText(d: DigestDetail): string {
 }
 
 /** Every text surface of a card a reader could want to search. */
-export function studySearchBody(study: DigestStudy, meetingName?: string | null): string {
-  const parts: string[] = [study.tldr ?? ''];
+export function studySearchBody(study: DigestStudy, meetingName?: string | null, extra: string[] = []): string {
+  // `extra`: the source papers' author names, journal and year, so a search
+  // for "Miften" or "IJROBP 2021" finds the card (holdout round 2).
+  const parts: string[] = [study.tldr ?? '', ...extra];
   for (const d of study.details ?? []) parts.push(detailText(d));
   const pe = study.primary_endpoint;
   if (pe) parts.push(pe.name ?? '', pe.stat_value ?? '', pe.stat_detail ?? '');
+  // v0.64: the arms compared are what a reader searches by ("nodal SBRT").
+  const brief = study.design_brief;
+  if (brief) parts.push(brief.size ?? '', ...(Array.isArray(brief.arms) ? brief.arms.flatMap((a) => armTexts(a)) : []));
+  // v0.65: the clinic-brief card: question, subject, fits, exclusions, share
+  // line, chart labels, folds.
+  parts.push(...cardBriefTexts(study.card_brief));
   for (const a of study.analysis_sections ?? []) parts.push(a.label, a.body);
   if (study.significance) parts.push(study.significance);
   for (const v of Object.values(study.significance_by_specialty ?? {})) if (v) parts.push(v);
@@ -78,7 +88,12 @@ export function studySearchBody(study: DigestStudy, meetingName?: string | null)
   parts.push(...(study.discussed_trials ?? []));
   if (study.doi) parts.push(study.doi);
   if (meetingName) parts.push(meetingName);
-  return collapse(parts.filter(Boolean).join(' '));
+  const body = collapse(parts.filter(Boolean).join(' '));
+  // Hyphenated words are also indexed joined ("re-irradiation" ->
+  // "reirradiation"), and queries drop their hyphens, so either spelling finds
+  // the card.
+  const joined = [...new Set(body.match(/[A-Za-z0-9]+(?:-[A-Za-z0-9]+)+/g) ?? [])].map((w) => w.replace(/-/g, ''));
+  return joined.length > 0 ? `${body} ${joined.join(' ')}` : body;
 }
 
 export function queryTokens(query: string): string[] {
@@ -117,19 +132,24 @@ export function searchEntries(query: string, entries: SearchEntry[]): SearchHit[
     let score = 0;
     let bodyOnly: string | null = null;
     let ok = true;
-    for (const t of tokens) {
+    for (const raw of tokens) {
+      // Either hyphen spelling matches: "re-irradiation" finds "reirradiation"
+      // (the body also indexes joined forms), while "PACE-NODES" still matches
+      // the name as written (Codex: stripping the query hyphen lost those).
+      const alt = /[a-z0-9]-[a-z0-9]/.test(raw) ? raw.replace(/-/g, '') : raw;
+      const has = (field: string) => field.includes(raw) || (alt !== raw && field.includes(alt));
       let s = 0;
-      if (name.includes(t)) s += W_NAME;
-      if (nct.includes(t)) s += W_NCT;
-      if (tldr.includes(t)) s += W_TLDR;
-      if (site.includes(t)) s += W_SITE;
+      if (has(name)) s += W_NAME;
+      if (has(nct)) s += W_NCT;
+      if (has(tldr)) s += W_TLDR;
+      if (has(site)) s += W_SITE;
       const shown = s > 0;
-      if (body.includes(t)) s += W_BODY;
+      if (has(body)) s += W_BODY;
       if (s === 0) {
         ok = false;
         break;
       }
-      if (!shown && bodyOnly === null) bodyOnly = t;
+      if (!shown && bodyOnly === null) bodyOnly = body.includes(raw) ? raw : alt;
       score += s;
     }
     if (!ok) continue;

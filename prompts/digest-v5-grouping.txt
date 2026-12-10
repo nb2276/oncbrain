@@ -15,7 +15,7 @@ Do NOT analyze or summarize content here — that happens in Phase 2.
 
 For each cluster of tweets that discusses the SAME trial/study/finding, emit one study object with:
 - `slug`: short-kebab-case identifier. Trial acronym lowercased ("prestige-psma"), or NCT bare-digits ("nct04855643"), or disease+intervention ("rcc-sbrt-5y-lc"). Local to this build; not yet cross-day persistent.
-- `name`: specific human-readable name as it appears in the tweets (trial acronym, "PRESTIGE-PSMA"; not "Phase III update")
+- `name`: specific human-readable name as it appears in the tweets (trial acronym, "PRESTIGE-PSMA"; not "Phase III update"). For a paper in a named series or working-group set, keep the series name the source prints and add the first author, so a reader can search for it: "HyTEC liver SBRT normal tissue (Miften)", "HyTEC optic pathway SRS (Milano)". Use the same pattern for every paper of one series.
 - `disease_site`: ONE slug from the enum (see below). Pick the most specific.
 - `content_type`: `study_report` (default), `review`, or `presentation` — see OUTPUT SHAPE below.
 - `tweet_ids`: every tweet id in this cluster, including pure-commentary tweets.

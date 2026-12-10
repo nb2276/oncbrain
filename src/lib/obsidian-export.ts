@@ -10,6 +10,9 @@
 // Output is committed alongside the JSON. User points Obsidian at data/obsidian/
 // (open as vault, or symlink into an existing vault).
 
+import { armsLabel, armLine, designRowText, type DesignArm } from './design-brief.ts';
+import { exclusionLabels, notYetLabelText, emptyNotForText, type CardBrief } from './card-brief.ts';
+import { gText } from './grounded-text.ts';
 import { archivedMediaPath } from './tweet-media-archive.ts';
 
 export type DigestArtifactForExport = {
@@ -45,6 +48,9 @@ export type DigestArtifactForExport = {
         // v0.5+: typed source refs; renderer falls back to tweet_ids when absent.
         source_ids?: Array<{ type: 'tweet' | 'paper' | 'slide'; id: number }>;
         // v0.22: perspective-framed "Why it matters" prose + its lens label.
+        design_brief?: { size: string | null; arms: Array<DesignArm | string> } | null;
+        card_brief?: CardBrief | null;
+        methodology?: string | null;
         significance?: string | null;
         significance_perspective?: string | null;
         open_questions?: string[] | null;
@@ -247,6 +253,52 @@ function renderBody(artifact: DigestArtifactForExport): string {
       const nctSuffix = study.nct ? ` · [[${study.nct}]]` : '';
       lines.push(`### ${study.name}${nctSuffix}`, '');
       lines.push(`> ${wikilinkify(study.tldr)}`, '');
+
+      // v0.64: the trial question (arms, then study type + size), the same
+      // rows the card rests on. Absent on older artifacts.
+      const brief = study.design_brief;
+      if (brief && typeof brief === 'object') {
+        const arms = Array.isArray(brief.arms)
+          ? brief.arms.map((a) => armLine(a)).filter((a) => a.trim())
+          : [];
+        if (arms.length > 0) {
+          lines.push(`**${armsLabel({ arms }, study.content_type)}:** ${wikilinkify(arms.join(' vs '))}`);
+        }
+        const designLine = designRowText(study.methodology ?? null, brief.size);
+        if (designLine) lines.push(`**Design:** ${wikilinkify(designLine)}`);
+        if (arms.length > 0 || designLine) lines.push('');
+      }
+
+      // v0.65: the clinic brief, in the card's order: question, who, fits /
+      // not for, the chart's share line, not yet, then the three folds.
+      const cb = study.card_brief;
+      if (cb && typeof cb === 'object') {
+        const labels = exclusionLabels(cb.card_kind);
+        const postOnly = (study.source_ids ?? []).length > 0 && (study.source_ids ?? []).every((r) => r.type === 'tweet');
+        if (cb.question) lines.push(`**Asked:** ${wikilinkify(cb.question)}`);
+        if (cb.key_point) lines.push(`**Key point:** ${wikilinkify(cb.key_point)}`);
+        if (cb.who) lines.push(`**${cb.card_kind === 'consensus' ? 'Panel' : 'Who'}:** ${wikilinkify(gText(cb.who))}`);
+        if (cb.fits?.length) lines.push(`**${labels.fits}:** ${wikilinkify(cb.fits.map((f) => f.text).join(' · '))}`);
+        if (cb.card_kind !== 'editorial') {
+          lines.push(`**${labels.notFor}:** ${cb.not_for?.length ? wikilinkify(cb.not_for.map((f) => f.text).join(' · ')) : emptyNotForText(cb.not_for_status, postOnly)}`);
+        }
+        if (cb.share_line) lines.push(`**Result:** ${wikilinkify(gText(cb.share_line))}`);
+        if (cb.not_yet?.length) lines.push(`**${notYetLabelText(cb.not_yet_label, postOnly)}:** ${wikilinkify(cb.not_yet.map((f) => f.text).join(' · '))}`);
+        lines.push('');
+        const foldTitles: Array<[keyof CardBrief['folds'], string]> = [
+          ['more', 'What else did it find?'],
+          ['sure', 'How sure can we be?'],
+          ['compare', 'Compared with other work'],
+          ['methods', 'How it was done'],
+        ];
+        for (const [key, title] of foldTitles) {
+          const items = cb.folds?.[key] ?? [];
+          if (items.length === 0) continue;
+          lines.push(`**${title}**`);
+          for (const g of items) lines.push(`- ${wikilinkify(gText(g))}`);
+          lines.push('');
+        }
+      }
 
       // v0.22: perspective-framed "Why it matters" prose as an Obsidian callout,
       // heading carrying the active lens label when stamped. Faithful twin of

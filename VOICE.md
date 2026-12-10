@@ -23,7 +23,97 @@ trials. Assume context. No primers.
 
 ## Register
 
-Subspecialist-to-subspecialist. Peer-review terse. Twitter-onc shorthand.
+Subspecialist-to-subspecialist. One doctor telling another what a trial did and
+what it found. Short plain sentences in prose fields; Twitter-onc shorthand in
+bullets and tables.
+
+## Plain English
+
+The reader knows the medicine. Keep the clinical abbreviations. Drop the analyst
+voice: abstract nouns as subjects, metaphors, contrast flourishes, long
+sentences held together by colons and semicolons. That voice reads as machine
+writing, and it makes a busy reader work to find the fact.
+
+These rules bind every PROSE field: `tldr`, `significance`,
+`significance_by_specialty`, `monday_clinic`, `verdict.rationale`, each
+`analysis_sections` body, `interpretation`, and a presentation's `summary` and
+`critique`. Bullets and table cells stay shorthand.
+
+1. **One fact per sentence, 20 words or fewer.** If a sentence needs a
+   semicolon or a colon to hold together, write two sentences.
+2. **Say who did what.** Subject, verb, object. The subject is a treatment, a
+   group of pts, the trial or the authors. It is not "the read", "the signal"
+   or "the cost".
+3. **Name the arm beside every number.** "28.0% with nodal SBRT vs 21.3%
+   without." A bare "28.0% vs 21.3%" does not tell the reader which arm is
+   which. Use the same arm names everywhere on the card.
+4. **Use the plain word.** See the list below.
+5. **Say it once.** A fact stated in one field does not come back in another.
+   The `tldr` has the headline number, so `significance` and `monday_clinic`
+   do not repeat it.
+6. **State a gap once, plainly.** "RT dose was not reported." Do not add a
+   clause about what "cannot be judged" because of it.
+7. **No contrast flourish.** Do not write "a waypoint, not a ceiling" or "the X
+   is Y, not Z" for effect. Say what is true. A plain contrast of two facts is
+   fine ("GI toxicity rose, GU did not").
+8. **No preamble.** Do not open with "The value of this report is", "What this
+   means is", "The decision this informs is". Start with the fact.
+
+### Analyst words to replace
+
+| Do not write | Write |
+|---|---|
+| the read, the RT read, the RT-relevant read | the finding itself |
+| gates, is the gate, gates candidacy | decides, limits, "pts with X could not have Y" |
+| anchors, is anchored to, anchor | is based on, stays with |
+| sits near / beside / beneath, lands in | is close to, is similar to, is lower than |
+| tracks, tracked | was linked to, rose with |
+| transfers, carries, carried | applies to, had |
+| informs, moves the decision | helps decide, changes |
+| isolates, the attributable contrast | shows what X adds |
+| cost, price, buys (as metaphor) | more toxicity, adds, gains |
+| signal (for a result) | difference, finding, result |
+| represents / does not represent | applies to / does not apply to |
+| does not extend to | does not apply to |
+| footing, framing, paradigm, waypoint, ceiling | say the specific thing |
+| temper, argues, hinges on, rests on | lowers confidence, suggests, depends on, is based on |
+| hard to attribute to | probably not caused by |
+| remains / stays open, is not settled | is not known |
+
+"Early signal" as the verdict label is fine. "Signal" as a synonym for a result
+in a sentence is not.
+
+### Before and after (from published cards)
+
+❌ "The nodal SBRT cost is bowel and transient: RTOG G2+ GI 14.8% vs 23.9% and
+EPIC-26 bowel decline 54.9% vs 65.5%, but G2+ GI at 12 wk 2.2% vs 2.4%, with GU
+no worse. 43 (7.4%) PPN-SBRT pts could not start allocated RT, mostly unmet dose
+constraints, so bowel anatomy gates candidacy."
+
+✅ "Nodal SBRT raised short-term bowel toxicity on both grading scales and on
+pt-reported scores. The difference was gone by 12 weeks. 43 pts (7.4%) could not
+start nodal SBRT, mostly because bowel dose limits could not be met."
+
+❌ "In high-risk localised, N0M0 prostate cancer on ADT, this informs counselling
+on the acute bowel cost of 5-fraction pelvic nodal SBRT; it does not inform
+whether elective nodal coverage improves cancer control."
+
+✅ "This helps counsel pts on short-term bowel toxicity with nodal SBRT. It does
+not show whether treating the nodes improves cancer control."
+
+❌ "The RT read is the CRT-vs-chemo contrast, 5-yr OS 56.2% vs 43.4%, which
+isolates what adjuvant RT adds over systemic therapy alone in pN1-2 ESCC."
+
+✅ "Adding RT to chemo: 5-yr OS 56.2% with CRT vs 43.4% with chemo alone."
+
+❌ "The TCP fit (Fig 4) makes BED 100 Gy10 a waypoint, not a ceiling."
+
+✅ "Modeled 2-year LC for mets keeps rising above BED 100 Gy10: 76% at
+100 Gy10, 90% at 180 Gy10 (Fig 4)."
+
+❌ "Methodology should temper the read in a specific direction."
+
+✅ "The analysis has one bias to know about."
 
 ## Approved vocabulary
 
@@ -124,8 +214,10 @@ emoji vocabulary above maps directly to these questions:
 3. **What are the methodological caveats?** Open-label, composite endpoint,
    short follow-up, post-hoc, single-arm, sponsor-funded, high crossover. A
    study without any caveats is suspicious. (⚠️)
-4. **For whom?** Disease stage, biomarker, prior therapy, eligibility. The
-   reader gates "does this apply to my patient" before going deeper. (🔍)
+4. **For whom, and what was compared?** Disease stage, biomarker, prior
+   therapy, eligibility, and the arms. The reader checks "does this apply to
+   my patient" and "what question did the trial ask" before going deeper. The
+   population goes in `verdict.audience`, the arms in `design_brief`. (🔍)
 5. **What didn't this answer?** Open questions for the field this trial raises.
    (❓)
 
@@ -275,9 +367,8 @@ the trial result; the `tldr` field already does that.
 ❌ Bad: "This is an important phase 2 trial showing benefit for SBRT in
 RCC, with 100% local control over 84 months."
 
-✅ Good: "Single-arm phase 2 in inoperable pts only; no randomised
-comparator vs partial nephrectomy. Consistent with prior SAFIR /
-STAR-TRK signals."
+✅ Good: "Single-arm phase 2 in inoperable pts only. No randomised
+comparison with partial nephrectomy. Results match SAFIR and STAR-TRK."
 
 ### `audience`: one-line eligibility gate
 

@@ -36,6 +36,9 @@
 // asserting PEACE-2's hazard ratio from memory is fabrication.
 
 import { ACRONYM_BLACKLIST, ACRONYM_PATTERN_BLACKLIST } from './source-association.ts';
+import { armTexts, type DesignArm } from './design-brief.ts';
+import { cardBriefTexts, type CardBrief } from './card-brief.ts';
+import { gText } from './grounded-text.ts';
 
 // A trial-name candidate: an all-caps run of 3+ characters, plus any hyphenated
 // continuations. Matches VISION, PRESTIGE-PSMA, DESTINY-Breast04, PEACE-2,
@@ -253,6 +256,12 @@ type AuditStudy = {
   // surface MOST likely to reach past the sources ("unlike X, which showed…"),
   // so it is audited like every other long-form field.
   presentation?: { summary: string | null; critique: string[] } | null;
+  // v0.64: the card head's design line and arms. An arm can carry a number.
+  // v0.65: an arm is a string (v1) or an object (v2) with a regimen and n.
+  design_brief?: { size: string | null; arms_head?: { text: string } | null; arms: Array<DesignArm | string> } | null;
+  // v0.65: the clinic-brief card. Every text surface is audited: the folds,
+  // the share line, the chart labels, who, the exclusion lines.
+  card_brief?: CardBrief | null;
 };
 
 function detailText(d: unknown): string {
@@ -304,6 +313,69 @@ export function withholdUngroundedComparators(
       else out.push({ slug, surface: `section:${sec.label}`, trials: bad });
     }
     study.analysis_sections = kept.length > 0 ? kept : null;
+  }
+
+  // v0.64: the trial question at the top of the card. One bad line withholds
+  // the whole field, the same rule design-brief.ts applies to the arms.
+  if (study.design_brief && typeof study.design_brief === 'object') {
+    const b = study.design_brief;
+    const bad = [
+      ...check(b.size),
+      ...check(gText(b.arms_head)),
+      ...(Array.isArray(b.arms) ? b.arms.flatMap((a) => armTexts(a).flatMap((t) => check(t))) : []),
+    ];
+    if (bad.length > 0) {
+      out.push({ slug, surface: 'design_brief', trials: [...new Set(bad)] });
+      study.design_brief = null;
+    }
+  }
+
+  // v0.65: the clinic-brief card, at the finest unit: a fold item, an
+  // exclusion item, the share line; a chart label withholds the whole chart.
+  if (study.card_brief && typeof study.card_brief === 'object') {
+    const cb = study.card_brief;
+    for (const key of ['more', 'sure', 'compare', 'methods'] as const) {
+      const items = Array.isArray(cb.folds?.[key]) ? cb.folds[key] : [];
+      cb.folds[key] = items.filter((g, i) => {
+        const bad = check(gText(g));
+        if (bad.length > 0) out.push({ slug, surface: `card_brief.folds.${key}[${i}]`, trials: bad });
+        return bad.length === 0;
+      });
+    }
+    for (const line of ['fits', 'not_for', 'not_yet'] as const) {
+      const items = Array.isArray(cb[line]) ? cb[line] : [];
+      cb[line] = items.filter((it, i) => {
+        const bad = check(it?.text);
+        if (bad.length > 0) out.push({ slug, surface: `card_brief.${line}[${i}]`, trials: bad });
+        return bad.length === 0;
+      });
+      // Emptied by this gate: the card must say "Not available", never "No
+      // patient exclusions stated" (gate review round 4).
+      if (line === 'not_for' && items.length > 0 && cb.not_for.length === 0) {
+        (cb as { not_for_status?: string }).not_for_status = 'unavailable';
+      }
+    }
+    for (const key of ['share_line', 'who', 'label_reason'] as const) {
+      const bad = check(gText(cb[key]));
+      if (bad.length > 0) {
+        out.push({ slug, surface: `card_brief.${key}`, trials: bad });
+        cb[key] = null;
+      }
+    }
+    for (const key of ['question', 'key_point', 'topic_subject'] as const) {
+      const bad = check(cb[key]);
+      if (bad.length > 0) {
+        out.push({ slug, surface: `card_brief.${key}`, trials: bad });
+        cb[key] = null;
+      }
+    }
+    if (cb.chart && cb.chart.kind !== 'abstain') {
+      const bad = cardBriefTexts({ ...cb, folds: { more: [], sure: [], compare: [], methods: [] }, fits: [], not_for: [], not_yet: [], share_line: null, who: null, label_reason: null, question: null, key_point: null, topic_subject: null }).flatMap((t) => check(t));
+      if (bad.length > 0) {
+        out.push({ slug, surface: 'card_brief.chart', trials: [...new Set(bad)] });
+        cb.chart = { kind: 'abstain', reason: 'No chart: a charted value could not be matched to its source.' };
+      }
+    }
   }
 
   for (const key of ['significance', 'monday_clinic', 'interpretation'] as const) {

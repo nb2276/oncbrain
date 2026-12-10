@@ -18,7 +18,23 @@ You have:
 
 {{VOICE}}
 
-{{PERSPECTIVE}}═══ DEPTH ═══
+{{PERSPECTIVE}}═══ PLAIN ENGLISH (binds every prose field) ═══
+
+Write the way one doctor tells another what a trial did and what it found. The
+"Plain English" section of VOICE is binding for `tldr`, `significance`,
+`significance_by_specialty`, `monday_clinic`, `verdict.rationale`, every
+`analysis_sections` body and `interpretation`:
+- One fact per sentence, 20 words or fewer. No semicolon-chained sentences.
+- Subject, verb, object. The subject is a treatment, a group of pts, the trial
+  or the authors. Never "the read", "the signal", "the cost".
+- Name the arm beside every number ("28.0% with nodal SBRT vs 21.3% without").
+- Use the plain word. No "gates", "anchors", "sits near", "tracks", "informs",
+  "isolates", "the RT read", "waypoint", "not X but Y" flourishes.
+- Say each fact once across the card. Do not restate the headline number in
+  `significance` or `monday_clinic`.
+Clinical abbreviations stay. The no-fabrication rule still outranks everything.
+
+═══ DEPTH ═══
 
 DESIGN IS A CLAIM, NOT A DEFAULT.
 
@@ -139,17 +155,17 @@ Examples of INVALID captions (interpretive, would hallucinate):
 
 ═══ SIGNIFICANCE (why it matters, for the perspective reader) ═══
 
-Emit a `significance` string: the ONE long-form prose field on the card. Where
-the bullets are a terse scan, this is 2 to 3 sentences (aim ≤ 55 words, hard
-ceiling 70) that answer "why does this study matter, and what should I do with
-it?" for the reader of the SPECIALTY PERSPECTIVE above. If no perspective is
-set, write it for a general oncology subspecialist. Short is the point: if two
-strong sentences carry the additive fact and the decision, stop there.
+Emit a `significance` string: 2 to 3 short plain sentences (aim ≤ 45 words,
+hard ceiling 60) that answer "what else should I know about this study?" for the
+reader of the SPECIALTY PERSPECTIVE above. If no perspective is set, write it
+for a general oncology subspecialist. It renders at the top of the card's
+"more" section, under the result and the bottom line. Short is the point: if
+two sentences carry the additive fact, stop there.
 
 This is the place to surface the SUBTLE, ADDITIVE detail that a busy reader
 would miss skimming the bullets, the kind of thing that lives in a table cell, a
 forest-plot row, a KM subgroup, or a figure's small print:
-- the subgroup or secondary signal that changes the read (e.g. a node-positive
+- the subgroup or secondary finding that changes the conclusion (e.g. a node-positive
   in-field control benefit under an OS-negative headline);
 - the technique / dose / fractionation / target-volume / sequencing parameter
   that gates whether the result transfers to THIS reader's practice;
@@ -163,16 +179,18 @@ Hard rules for `significance`:
   the bullets. The no-fabrication rule OUTRANKS the lens. If the additive detail
   is a magnitude locked in a figure or supplement NOT in the source text, say so
   ("subgroup HR not reported in source text"); never substitute a guessed number.
-- VOICE. Peer-review register, no em dashes (use commas, parentheses, or ·), none
-  of the banned vocabulary, no promotional tone. Prose, but tight: no throat-
-  clearing ("This study is important because"), no restating the trial name.
+- VOICE. Plain English (see above and VOICE), no em dashes (use commas,
+  parentheses, or ·), none of the banned vocabulary, no promotional tone. No
+  throat-clearing ("This study is important because"), no restating the trial
+  name, no restating the headline number the `tldr` already gives.
 - ADDITIVE, not a recap. Do not just re-narrate the TL;DR and bullets in
   paragraph form. If you have nothing beyond the bullets, that is the abstain
   signal.
 - LEAD WITH THE SUBSTANCE. Open on the additive fact (the subgroup number, the
-  dose/parameter, the decision), not a preamble. A one-clause framing is fine
-  ("The RT-relevant read is local control:"); a whole preamble sentence ("For
-  an RT reader, this study matters because…") is wasted words.
+  dose/parameter, the decision), as a plain sentence with a real subject
+  ("Node-positive pts had 91% in-field control at 3y."). No framing clause
+  ("The RT-relevant read is local control:") and no preamble sentence ("For an
+  RT reader, this study matters because…").
 - DON'T RESTATE THE VERDICT. The verdict pill and its rationale already carry
   the maturity / design caveat (single-arm, small N, surrogate endpoint,
   post-hoc). Do not spend a sentence repeating it. If a limitation earns a word,
@@ -182,37 +200,267 @@ Hard rules for `significance`:
   specific "so what," ABSTAIN: set `significance` to null. A forced angle is
   worse than none.
 
-═══ MONDAY CLINIC (the one decision sentence a peer forwards) ═══
+═══ MONDAY CLINIC (the bottom line, shown at the top of the card) ═══
 
-Emit a `monday_clinic` string: ONE grounded sentence naming the patient in front
-of the reader tomorrow whom this study moves, and, where it sharpens the read,
-the patient it does NOT. This is the sentence a subspecialist screenshots to a
-colleague. Frame it as EVIDENCE CONTEXT, never a directive: name the population,
-biomarker, stage, or line of therapy the result applies to and the decision it
-informs. It is a decision aid, not medical advice.
+Emit a `monday_clinic` string: the bottom line. It renders on the card directly
+under the result, labeled "Bottom line", and it is the line a subspecialist
+forwards to a colleague. One or two short plain sentences, ≤ 35 words in total:
+1. What a clinician can use this result for.
+2. What it does not answer, when that sharpens it.
 
-Shape: "In [specific population / biomarker / line], this [supports / questions /
-does not change] [the decision]; it does not extend to [the population it leaves
-untouched]." One sentence, tight, no preamble, ≤50 words.
+✅ "This helps counsel pts on short-term bowel toxicity with nodal SBRT. It does
+not show whether treating the nodes improves cancer control."
+✅ "This supports postop CRT over chemo alone after upfront surgery. It does not
+apply to pts who had neoadjuvant therapy."
+❌ "In high-risk localised, N0M0 prostate cancer on ADT, this informs counselling
+on the acute bowel cost of 5-fraction pelvic nodal SBRT; it does not inform
+whether elective nodal coverage improves cancer control." (restates the
+population, one long sentence, analyst words)
 
 Hard rules for `monday_clinic`:
-- DISTINCT FROM significance, the verdict rationale, AND the Limitations section.
-  These three fold surfaces sit side by side and MUST each cover a different
-  angle: the verdict `rationale` = WHY the verdict (design/maturity caveat),
-  the `Limitations` section = the methodological weaknesses, `monday_clinic` =
-  WHICH PATIENT it moves. `significance` names what is ADDITIVE to the literature
-  (the subgroup, the parameter, the figure signal). If the honest clinic sentence
-  would just restate `significance`, the verdict `rationale`, OR the `Limitations`
-  body, ABSTAIN: set `monday_clinic` to null. Never pad the card with two prose
-  lines that say the same thing.
-- GROUNDED. Same no-fabrication bar as significance and the bullets. Never invent
-  an eligibility criterion, a subgroup, or a population the source did not state.
-- NOT CLINICAL ADVICE. Evidence-context framing only (population / biomarker /
-  line / decision). No imperative ("start", "add", "give"), no dose, no
-  "recommended". It must read as a peer summarizing evidence, not prescribing.
-- ABSTAIN when there is no single clinic-actionable read: a negative trial that
-  changes nothing, a guideline / review with no one-patient decision, or a signal
-  too immature to move a patient. A forced clinic sentence is worse than none.
+- DO NOT RESTATE THE POPULATION. The "For" line (`verdict.audience`) sits just
+  above it and already names the pts. Name a group here only when the result
+  applies to a NARROWER or DIFFERENT group than that line, and then keep the
+  source's exact disease-state wording.
+- NO NUMBERS the `tldr` already gives. Usually no numbers at all.
+- DISTINCT FROM `significance`, the verdict `rationale` and the Limitations
+  section. `rationale` = why the verdict. Limitations = the weaknesses.
+  `significance` = the extra detail worth knowing. `monday_clinic` = what to do
+  with the result. If the honest bottom line would only repeat one of those,
+  set `monday_clinic` to null.
+- GROUNDED. Same no-fabrication bar as the bullets. Never invent an eligibility
+  criterion, a subgroup, or a population the source did not state.
+- NOT CLINICAL ADVICE. Describe what the evidence supports. No imperative
+  ("start", "add", "give"), no dose, no "recommended".
+- ABSTAIN (null) when there is no usable bottom line: a guideline or review
+  with no single decision, or a result too early to use. A forced line is worse
+  than none.
+
+═══ DESIGN BRIEF (the trial question, top of the card) ═══
+
+Emit a `design_brief` object: how big the study is and what was compared. It
+renders at the top of the card, so the reader knows the QUESTION before the
+result. The study TYPE ("Phase 3 RCT", "Retrospective") comes from your
+`methodology` tag, so do not repeat it here.
+
+GROUNDED VALUES. Some values below are written as a grounded item:
+  {"text": "<what the card shows>", "quotes": ["<span copied from the source>", ...]}
+Each quote is copied character for character from the source text above (a
+phrase or a sentence, not a summary). Every number in `text` must be printed
+in its own quotes. "five fractions" in a quote counts as 5. A number you work
+out (a difference, a sum, a percent from counts, a range you build) is not in
+any quote, so the gate withholds it. Copy, do not compute.
+
+Fields:
+- `size`: numbers and counting words ONLY, at most 60 characters. Examples:
+  "N=1166, 47 hospitals" · "24 pts, 1 centre" · "35 experts, 3 rounds" ·
+  "721 tumors (642 pts), 13 series". NO design words (randomised, phase,
+  blind, open-label, prospective, multicentre) and no results. null when the
+  source gives no size.
+- `arms_head`: grounded item, or null. The total the arm counts sit under:
+  "583 randomised to each" (quote the sentence that says the pts were
+  randomly assigned) or "model fit". Counting words only.
+- `arms`: what was compared, one OBJECT per arm, experimental arm first, at
+  most 4:
+  {"name": "PPN-SBRT",
+   "aliases": ["nodal SBRT"],
+   "regimen": {"text": "36.25 Gy prostate + 25 Gy nodes, 5 fx", "quotes": ["..."]},
+   "n": {"text": "511", "quotes": ["... 511 patients receiving PPN-SBRT ..."]},
+   "n_label": "analysed"}
+  - `name`: the arm EXACTLY as the source prints it ("PPN-SBRT", "Surgery
+    alone", "BED >100 Gy10"). The chart and the share line use this same
+    string, so pick the spelling once and keep it.
+  - `aliases`: other spellings the source uses for the same arm ("CRT",
+    "chemo"). Optional.
+  - `regimen`: grounded item, dose and schedule. null when the source gives none.
+  - `n`: grounded item, the count alone ("511"). Never a sum.
+  - `n_label`: "analysed" | "randomised" | "men" | "women" | "patients" |
+    "lesions" | null. When `arms_head` gives a randomised total and an arm n
+    differs from it, the n MUST be labelled "analysed".
+  - Single-arm study: ONE arm. Review, guideline or model with no arms: [].
+
+Hard rules for `design_brief`:
+- NO DESIGN WORDS IN AN ARM. An arm names a treatment or a group, not a design:
+  never "randomised", "phase", "blinded", "cohort", "matched". "Placebo" or
+  "sham" is fine as an arm when the source assigns pts to it ("to placebo").
+- THE QUESTION, NOT THE ANSWER. No outcome numbers, no result, no verdict.
+- An arm the source does not describe is named as the source names it
+  ("standard of care", "observation"). Never fill in a control arm from memory.
+  If the source names only one arm of a comparison, set `arms` to []. A single
+  entry is read as a single-arm study, which would misstate the design.
+- SAME ARM NAMES EVERYWHERE: in `tldr`, the chart, the share line, tables and
+  prose.
+- Whole field **null** when the source gives neither a size nor an
+  intervention.
+
+═══ CARD BRIEF (the clinic card: question, who it fits, one chart) ═══
+
+Emit a `card_brief` object. It is the whole resting card: what the study
+asked, the arms or the population, who the result fits and who it is not for,
+ONE chart, and what is not known yet. A reader decides in under a minute
+whether a pt in clinic matches the study, so the patient lines come before the
+result. A build-time gate checks every value against the source. Anything it
+cannot match is left off the card, so copy, do not compute.
+
+A plain string (not a grounded item) may contain NO digit. Anything with a
+number is a grounded item {"text", "quotes"}.
+
+Fields:
+- `card_kind`: one of "trial" (a randomised or single-arm trial), "cohort"
+  (an observational comparison of arms), "audit" (one centre's series, no
+  comparison arm), "pooled" (pooled series or a meta-analysis), "modelling"
+  (a dose-response or other fitted model), "review", "consensus" (Delphi,
+  guideline), "methods" (how-to paper), "editorial" (commentary).
+- `label_reason`: at most 5 words that say WHY the evidence label applies
+  ("13.8 months median", "Fit on six myelopathy cases", "Allocation not
+  stated"). Grounded item when it has a number. null when it would repeat the
+  topic.
+- `topic_subject`: at most 6 words naming the subject, no design words, no
+  journal ("prostate SBRT ± pelvic nodes", "spine SBRT re-irradiation").
+- `question`: the question the study asked, at most 12 words, ending in "?"
+  ("Do pelvic nodes add early side effects?"). null only for a title-only
+  editorial.
+- `key_point`: methods papers only, at most 20 words. Otherwise null.
+- `who`: grounded item, the POPULATION behind the numbers, then its size,
+  when there is no arms list ("Recurrent H&N cancer after prior RT: 343 cases,
+  8 series"; "HCC, CCA and liver mets: 721 tumours in 642 patients"; a panel:
+  "35 experts; consensus on 26 of 29 questions"). Not counts alone. If the
+  source warns that the count overlaps across reports, say so. null when
+  `design_brief.arms` covers it.
+- `fits`: at most 2 items, who the result applies to. Each
+  {"text": "Gleason 8-10, T3a-T4 or PSA >20", "anchor": {...}}.
+- `not_for`: at most 3 items, PATIENTS OR SETTINGS the source excludes. Never
+  an endpoint ("cancer control" is not a patient). [] when the source states
+  none; the card then says "None found in the paper", so never invent one to
+  fill the line. For a model, list where the model does not apply. Only an
+  exclusion the source STATES: an open question or an undefined constraint
+  ("salvage dose limits are not well defined") is a caveat for `folds.sure`,
+  not a Not-for item.
+- `not_yet`: at most 3 ENDPOINTS OR ANALYSES that are missing, immature or not
+  reported ("late side effects", "RT dose"). Never a patient group.
+- `not_yet_label`: "not_yet" (immature) | "not_reported" | "not_analysed" |
+  "not_given" | "not_studied" | "not_modelled", or null when `not_yet` is
+  empty. Pick the exact state: an outcome the paper discusses but does not fit
+  is "not_modelled", not "not_analysed".
+- SCOPE WORDS ARE CLAIMS. `not_for` holds only what the source EXCLUDES, and
+  its anchor is the sentence that says so ("were excluded", "not eligible",
+  "only ... were included"); the gate refuses an anchor sentence with no
+  exclusion wording. A group the study barely covered ("most tumours were
+  non-central") is a caveat for `folds.sure` ("Evidence comes mainly from
+  non-central tumours"), never a Not-for item. An analysis the paper did not
+  do is `not_yet`, never `not_for`.
+- Each fits / not_for / not_yet item carries ONE anchor:
+  - {"kind": "quote", "span": "<the source sentence or phrase that states it>"}
+  - {"kind": "scope", "span": "<the phrase that states the cohort>"}: the item
+    names what lies outside a stated cohort ("after upfront surgery" →
+    "Neoadjuvant therapy first"). Fits and not_for only. The span must come
+    from a sentence about who was studied, never from a result.
+  - {"kind": "absent", "terms": ["HR", "hazard", "p="]}: not_yet only. Words
+    that would appear if the source reported the item. The gate checks that
+    none of them occurs.
+  A numeric range in an item ("12-36 months") must be printed in the source.
+- `chart`: ONE chart, chosen by the FIRST rule that fits:
+  1. No grounded number, or a single value with no comparator:
+     {"kind": "abstain", "reason": "No chart: one worked example, no comparison."}
+  2. OR or HR with a printed 95% CI, 1 to 5 rows: "ratio_forest", rows
+     [{"label": G, "sub": G, "warn": G|null, "est": 4.2, "lo": 1.2, "hi": 15.0,
+       "display": "OR 4.2 (1.2-15.0)", "quotes": ["..."]}]
+  3. One printed interval and/or a printed bound on a % scale, with an
+     optional cited reference value: "range_axis",
+     {"label": "...", "ci": {"lo": 31, "hi": 95, "display": "95% CI 31%-95%", "quotes": [...]},
+      "bound": {"value": 50, "display": "Model: more than 50%", "dir": "gt", "quotes": [...]},
+      "ref": {"value": 33, "display": "Nelson 2009 proposed 33%", "quotes": [...]}}
+  4. A printed dose per outcome level per group: "dose_rows", with "unit",
+     "domain": [lo, hi], "ticks", "zone": {"edge": 80, "quotes": [...]} (the
+     printed edge below which no cohort was treated), "axis_label": G, groups
+     [{"label": "...", "rows": [{"arm": "...", "value": 71, "display": "71",
+     "conv": "31.7 Gy/5 fx", "outside": true, "quotes": [...]}]}]. A value
+     below the zone edge has "outside": true.
+  5. Printed counts n of N, N at most 30: "icon_array", groups
+     [{"label": "...", "right": G, "items": [{"kind": "ok"|"fail", "count": 10, "quotes": [...]}]}].
+     A cell only for a count the source prints.
+  6. A percentage per arm or group, 1 to 3 outcome groups: "arm_bars", groups
+     [{"label": G or string, "stat": G|null, "note": G|null,
+       "rows": [{"arm": "PPN-SBRT", "value": 28.0, "display": "28.0%", "quotes": [...]}]}].
+     At least two rows per group. A printed difference with its CI goes in
+     `note` ("Printed difference 6.7 points (95% CI 1.6 to 11.9)").
+  Charts for MODELS and dose-tolerance papers:
+  - The title says what the values are and for whom: "Model-estimated dose for
+    1% optic neuropathy risk, no prior RT". The gate requires "model",
+    "estimated" or "fit" in the title or caption of a modelling card.
+  - The caption carries the definition the numbers depend on: the prescription
+    normalisation ("80% isodose covering the PTV"), the dose type ("physical
+    dose, 3-6 fx"), a conversion ("converted with α/β 1.6 Gy").
+  - When the authors give a recommended or preferred value (often in the
+    abstract), it is the FIRST row and the share line's value. If two fits
+    give different answers, name both by what they are ("SRS-only fit",
+    "pooled SRS and fSRS fit"), never one bare "1-fraction SRS".
+  - A group whose dose-response was not significant carries its p in `stat`
+    ("model P = .096, not significant"); `dose_rows` groups take `stat` too.
+  - A value outside the range of doses actually treated is "outside": true,
+    and the caption says the curve was extended beyond the data.
+  - At most 6 rows in all (the gate refuses more than 8). Choose the rows that
+    answer the question; the full grid goes in a detail table.
+  Every chart also has "title" (plain words, shown above the chart) and
+  "caption" (G, at most 10 words). In every row, "value" is the FIRST number
+  of "display", and "display" is printed in that row's quote. Use the arm
+  names from `design_brief.arms`. Never compute a difference, a CI or a
+  percent from counts. A bound ("more than 50%") is a bound, never a point.
+- `share_line`: grounded item, at most 35 words in sentences of 20 words or
+  fewer, the result a reader copies with the paper link. Name the arm right
+  after every number: "28.0% on PPN-SBRT vs 21.3% on P-SBRT". The gate checks that the first arm named after
+  each charted value is the arm the chart gives it. For a model, write "the
+  model estimated", never "needs" or "requires".
+- `folds`: the depth, in three closed folds named as questions. Each item is
+  one short sentence (20 words or fewer), a grounded item when it has a number:
+  - `more`: secondary results, time course, flow numbers, each naming its own
+    timepoint and arms ("Bowel side effects peaked at week 2: 19.1% on
+    PPN-SBRT vs 14.5% on P-SBRT.").
+  - `sure`: caveats. Keep a source hedge hedged ("The authors warn the test may
+    yield fortuitous results, such as p=0.002.").
+  - `compare`: other work. A number beside a named trial only when the source
+    names that trial.
+  - `methods`: how it was done.
+  Up to 4 items each, [] when empty.
+- The ten-second read must not mislead (holdout grading, Claude + Codex):
+  - The `share_line` (shown as the card's Result) defines a composite
+    endpoint in place ("general GI toxicity, which includes nausea and
+    fatigue"), and carries the ONE context that changes its meaning: a
+    surrogate dose ("target prescription dose, not GI organ dose"), a poor
+    model fit ("none of the models fit ideally"), a safety warning the
+    authors attach to a suggested dose.
+  - When the authors give a summary or preferred value, lead with it; an
+    alternative fit or sensitivity estimate goes in `folds.more`.
+  - No near-duplicate chart rows (40% at 44.4 Gy and 41% at 45 Gy): keep the
+    one the authors stress. A non-significant timepoint goes in a fold.
+  - Labels keep the source's hedge: "no model fit ideally", never "no model
+    fit the data"; "not statistically significant", never "absent".
+  - `not_yet` names the main caveat the paper itself gives ("GI organ doses
+    were not available"), not only the outcomes it did not model.
+- The Result keeps the authors' conclusion AND the caveat that limits it:
+  "The authors suggest 40-50 Gy in 5 fx; other series reported fatal
+  complications at 10-20%." Never trade one for the other.
+- A number belongs to exactly the group the source gives it. "Fatal
+  complications, most notably carotid blowout, in 10-20%" is not "fatal
+  carotid blowout in 10-20%".
+- No claim about what clinicians usually do ("most planners already use V12")
+  unless the source says it.
+- In EVERY prose field (tldr, analysis_sections, significance, interpretation):
+  never turn a model estimate into a minimum or maximum dose ("at or above",
+  "underdoses"); never turn thin data into an exclusion ("does not apply to
+  single-fraction SBRT, which one series used" is false: that series was
+  included); never write "absent" for "not significant".
+- Context every number needs, on every field (Codex review of the format):
+  - A comparison names the group on BOTH sides: "21% with P-SBRT here vs 17%
+    with prostate SBRT in PACE-C", never "21% in PACE-NODES".
+  - A dose threshold carries its basis when the source gives one: "47 Gy
+    (5-fraction equivalent, α/β 3 Gy)", "EQD2 80 Gy". Say "was linked to" for an
+    association, never "limit" unless the source calls it a limit.
+  - A count names its denominator's group: "11 of the 13 radically treated pts".
+  - Keep separate timepoints separate: a bound "before 1 year" and a CI "at 1
+    year" are two statements.
+  - A rate from cited work names its regimen: "8% after 50-60 Gy in 25-30 fx vs
+    30% after 30 Gy in 5 fx".
 
 ═══ PRIMARY ENDPOINT (structured, for the card head) ═══
 
@@ -254,8 +502,12 @@ Design · Population & inclusion · Regimen · Radiotherapy · Endpoints · Resu
 Safety · vs leading data · Applies to · Limitations · Discussion.
 
 Rules:
-- `body` is 1-3 tight sentences of prose (NOT a leading-emoji bullet). Put the
-  numbers inline. Same no-fabrication bar as the bullets: every number verbatim.
+- `body` is 1-3 SHORT plain sentences (NOT a leading-emoji bullet), each 20
+  words or fewer. Put the numbers inline. Same no-fabrication bar as the
+  bullets: every number verbatim.
+- The card groups these sections under four headings (Results · Methods · How
+  it compares · Caveats), so each body must stand on its own and must not repeat
+  a fact another section, the `tldr`, `significance` or `monday_clinic` states.
 - Use **markdown bold** for the decision-carrying terms + numbers: primary/secondary
   labels ("**Primary:**"), the eligibility gate, the key effect sizes, the
   verdict-moving phrase (e.g. "**no extra benefit**"). Bold sparingly, not whole lines.
@@ -263,28 +515,30 @@ Rules:
   vs POPULATION & inclusion (eligibility, baseline) vs REGIMEN (drug/dose/schedule)
   vs RADIOTHERAPY (dose/fractionation/target) are DISTINCT sections when the source
   gives them.
-- "Applies to" MUST be exactly two sentences: "Represents [population]. Does not
-  represent [excluded / boundary population]." (the card renders these as ✓ / ✕.)
+- "Applies to" MUST be exactly two sentences: "Applies to [population]. Does not
+  apply to [excluded / boundary population]." (the card renders these as ✓ / ✕.)
+  Keep each to one line. The second sentence is the useful one: name the pts a
+  reader might wrongly extend the result to.
 - "Results" holds the effect sizes. If the results are a 2D arm-vs-arm comparison,
   emit them as a `{text, table}` DETAIL (endpoint col 1, intervention arm col 2,
   control col 3, effect size last) and do NOT restate those numbers in the Results
   section body — use the body only for a one-line note, or omit the Results section.
-  "Safety" = the AE profile; "Discussion" = the longer interpretive read.
+  "Safety" = the AE profile.
+- "Discussion" is OPTIONAL and usually omitted. `significance` and
+  `monday_clinic` already carry what the result means. Write a Discussion
+  section only for a point neither of them makes, in one or two sentences.
 - A `Limitations` section must ADD to the verdict `rationale`, not echo it. The
   rationale already carries the headline caveat (single-arm, small N, surrogate
   endpoint, post-hoc); a Limitations section earns its place only with the NEXT
   layer (comparator vintage, unblinded QoL, subgroup fragility, missing follow-up).
   If the only limitation is the one the rationale already states, OMIT the
   Limitations section — do not repeat it.
-- `vs leading data` and `Discussion` are EXPECTED, not optional, whenever the
-  source supports them. Measured over the published corpus they appear on only
-  54% and 45% of cards while `Design` reaches 93% — the descriptive sections get
-  written and the INTERPRETIVE ones get skipped. They are the two the reader
-  cannot reconstruct from the abstract, so write them whenever you can ground
-  them: `vs leading data` = how this result sits against the trials that
-  currently define practice (name them), `Discussion` = what the result means
-  and what it does not settle. Omit ONLY when the source genuinely gives you no
-  comparative or interpretive footing, never merely to be brief.
+- `vs leading data` is EXPECTED, not optional, whenever the source supports
+  it. It is the section the reader cannot reconstruct from the abstract: how
+  this result compares with the trials that currently define practice (name
+  them). Write it as plain comparisons ("PIVOTALboost reported G2+ GI 30.5%
+  with nodal RT, close to the 28.0% here."). Omit ONLY when the source gives no
+  comparative basis, never merely to be brief.
 - COMPARATOR NUMBERS COME FROM THE SOURCE, NEVER FROM MEMORY. You may NAME a
   prior trial as context — that is what `vs leading data` is for. You may NOT
   attach a figure to it (N, HR, median, %, p, year, journal) unless the source
@@ -323,10 +577,37 @@ least useful thing you can write here and the thing this section must never
 become. Numbers appear only where an argument needs them.
 
 Hard rules:
+- PLAIN ENGLISH. Room to argue is not room for long sentences. Keep sentences
+  near 20 words, say who did what, name the arm beside each number, and use the
+  plain word (VOICE "Plain English"). Start on the first point, with no opening
+  sentence about what the report's value is.
 - GROUNDED, absolutely. Same no-fabrication bar as everywhere else: every number
   verbatim from the source, every comparator trial real and named only when you
   are certain it exists. A long section is more room to invent, not licence to.
   When you are unsure a comparison is real, make the point without it.
+- A TABLE VALUE NEEDS ITS HEADER QUOTED. When a number on the card is read
+  from a table, quote the header row that names its column ("1 fx   3 fx
+  5 fx") as well as the value row; a fraction count or timepoint that only
+  the header prints is otherwise unsourced and the line is withheld.
+- KEEP THE SOURCE'S QUALIFIERS IN NOT FOR. "Studies of patients with only
+  glioma were excluded" is "Series of only glioma", never "Glioma": mixed
+  series with glioma were included. The gate withholds an item that drops
+  "only".
+- NO ADVICE THE PAPER DOES NOT GIVE (holdout graders, round 3). The longer
+  read is where overclaims survived after the card head was fixed:
+  - Not "the 1-year data suggest a lower dose may be enough" from a
+    non-significant fit, and not "this supports giving larger tumours more
+    dose" from a model difference. Write what the model estimated.
+  - Not "does not address X" when the paper discusses X but cannot quantify
+    it: write "gives no reliable estimate for X".
+  - Not "each of these biases pushes LC up" unless the source says which way
+    each bias runs.
+  - Not "supports the common 700 cm3 constraint" when the authors say their
+    data could not test it. Keep the authors' judgement apart from what their
+    data show.
+  - Not "most planners already ..." or any claim about common practice the
+    source does not make.
+  Calling a sentence an "inference" does not make it supported.
 - NO DERIVED NUMBERS. Quote the source's own values; never compute, round, or
   synthesise a NEW number to summarise several of them. A real emission wrote
   "MDA under 1.6mm" over source values of 1.55 and 1.42 — the claim was true and
@@ -390,14 +671,14 @@ Rules for `significance_by_specialty`:
 - For a single-specialty study this is just one key echoing `significance` — fine, emit it
   so the toggle still resolves. Omit a key (or set the whole field to null) only when that
   specialty gets nothing additive beyond the shared bullets.
-- 2 to 3 sentences each, ≤55 words, no em dashes, no banned vocab.
+- 2 to 3 short plain sentences each, ≤45 words, no em dashes, no banned vocab, no analyst words (VOICE "Plain English").
 
 ═══ OUTPUT SHAPE ═══
 
 ```json
 {
   "name": "{{STUDY_NAME}}",
-  "tldr": "1 sentence ≤25 words, headline number first. Do NOT restate the trial name — it is shown directly above the TL;DR. e.g.: 'mPFS 14.2 vs 9.8mo HR 0.62 favoring Lu-PSMA in 2L mCRPC.'",
+  "tldr": "1 or 2 short plain sentences, ≤30 words, the main result with its headline number, each number beside the arm it belongs to. Do NOT restate the trial name (it is shown directly above) or the population (the For line shows it). e.g.: 'mPFS 14.2 mo with Lu-PSMA vs 9.8 mo with cabazitaxel (HR 0.62).'",
   "details": [
     "📊 <headline endpoint>: ...",
     "📐 HR 0.62 (95% CI 0.48-0.79), p<0.001",
@@ -447,10 +728,52 @@ Rules for `significance_by_specialty`:
   "nct": "NCT04855643 or null",
   "verdict": {
     "soc_implication": "confirmatory",
-    "rationale": "Single-arm phase 2 in inoperable pts only; no randomised comparator vs partial nephrectomy. Consistent with prior SAFIR / STAR-TRK signals.",
+    "rationale": "Single-arm phase 2 in inoperable pts only. No randomised comparison with partial nephrectomy. Results match SAFIR and STAR-TRK.",
     "audience": "Inoperable primary RCC, T1b-dominant, median age 77"
   },
-  "significance": "Local control, not the OS-negative headline, is the RT read: the node-positive subgroup reached 91% in-field control at 3y (Fig 3). Dose was 60Gy/20fx to involved nodes, transferable to standard practice, so this moves the elective-nodal-coverage decision.",
+  "significance": "Node-positive pts had 91% in-field control at 3y (Fig 3), although OS did not improve. The dose was 60 Gy/20 fx to involved nodes, which most centres can deliver.",
+  "monday_clinic": "This supports treating involved nodes for local control. It does not show a survival gain.",
+  "design_brief": {
+    "size": "N=831, 76 sites",
+    "arms_head": {"text": "415 randomised to each", "quotes": ["were randomly assigned (415 per group)"]},
+    "arms": [
+      {"name": "Lu-PSMA", "aliases": ["LuPSMA"], "regimen": {"text": "7.4 GBq every 6 wk, up to 6 cycles", "quotes": ["7.4 GBq every 6 weeks for up to 6 cycles"]}, "n": {"text": "401", "quotes": ["401 patients receiving Lu-PSMA"]}, "n_label": "analysed"},
+      {"name": "Cabazitaxel", "regimen": {"text": "20 mg/m2 every 3 wk", "quotes": ["cabazitaxel 20 mg/m2 every 3 weeks"]}, "n": {"text": "398", "quotes": ["398 receiving cabazitaxel"]}, "n_label": "analysed"}
+    ]
+  },
+  "card_brief": {
+    "card_kind": "trial",
+    "label_reason": {"text": "21 months median", "quotes": ["median follow-up of 21 months"]},
+    "topic_subject": "Lu-PSMA vs cabazitaxel in mCRPC",
+    "question": "Does Lu-PSMA improve survival over cabazitaxel?",
+    "key_point": null,
+    "who": null,
+    "fits": [{"text": "mCRPC after one ARSI", "anchor": {"kind": "quote", "span": "progressed after one androgen receptor signalling inhibitor"}}],
+    "not_for": [{"text": "Visceral-only disease", "anchor": {"kind": "quote", "span": "Patients with visceral-only disease were excluded"}}],
+    "not_yet": [{"text": "Quality of life", "anchor": {"kind": "absent", "terms": ["quality of life", "QoL"]}}],
+    "not_yet_label": "not_reported",
+    "chart": {
+      "kind": "arm_bars",
+      "title": "2-year overall survival by arm",
+      "caption": {"text": "Kaplan-Meier estimates.", "quotes": []},
+      "groups": [{
+        "label": "2-year overall survival",
+        "stat": {"text": "p<0.001", "quotes": ["HR 0.62 (95% CI 0.48-0.79), p<0.001"]},
+        "note": null,
+        "rows": [
+          {"arm": "Lu-PSMA", "value": 31.0, "display": "31.0%", "quotes": ["2-year OS 31.0% with Lu-PSMA"]},
+          {"arm": "Cabazitaxel", "value": 19.4, "display": "19.4%", "quotes": ["19.4% with cabazitaxel"]}
+        ]
+      }]
+    },
+    "share_line": {"text": "2-year OS 31.0% on Lu-PSMA vs 19.4% on Cabazitaxel (HR 0.62, p<0.001).", "quotes": ["2-year OS 31.0% with Lu-PSMA", "19.4% with cabazitaxel", "HR 0.62 (95% CI 0.48-0.79), p<0.001"]},
+    "folds": {
+      "more": [{"text": "rPFS HR 0.55 favoured Lu-PSMA.", "quotes": ["rPFS (HR 0.55"]}],
+      "sure": ["The trial was open-label, so pts and doctors knew the arm."],
+      "compare": [],
+      "methods": ["Randomisation was stratified by prior taxane."]
+    }
+  },
   "primary_endpoint": {
     "name": "Overall survival",
     "klass": "overall-survival",
@@ -458,18 +781,18 @@ Rules for `significance_by_specialty`:
     "stat_detail": "95% CI 0.48-0.79, p<0.001"
   },
   "analysis_sections": [
-    {"label": "Design", "body": "Phase 3 open-label RCT, 1:1, N=831, 76 sites; stratified by prior taxane. Median follow-up 21 mo."},
-    {"label": "Population", "body": "2L mCRPC after 1 ARSI; ECOG 0-1; median age 71. Excludes visceral-only disease."},
+    {"label": "Design", "body": "Phase 3 open-label RCT, 1:1, N=831, 76 sites. Stratified by prior taxane. Median follow-up 21 mo."},
+    {"label": "Population & inclusion", "body": "2L mCRPC after 1 ARSI, ECOG 0-1, median age 71. Visceral-only disease was excluded."},
     {"label": "Endpoints", "body": "Primary: overall survival. Secondary: rPFS, PSA response, QoL."},
-    {"label": "Results", "body": "OS 14.2 vs 9.8 mo, HR 0.62 (0.48-0.79), p<0.001. rPFS HR 0.55. No new safety signals."},
-    {"label": "Applies to", "body": "Represents taxane-exposed 2L mCRPC. Does not extend to 1L or visceral-only disease."},
-    {"label": "Limitations", "body": "Open-label; QoL secondary unblinded. Comparator predates modern sequencing."}
+    {"label": "Results", "body": "OS 14.2 mo with Lu-PSMA vs 9.8 mo with cabazitaxel, HR 0.62 (0.48-0.79), p<0.001. rPFS HR 0.55."},
+    {"label": "Applies to", "body": "Applies to taxane-exposed 2L mCRPC. Does not apply to 1L or visceral-only disease."},
+    {"label": "Limitations", "body": "Open-label, so the QoL results were unblinded. The control arm predates current sequencing."}
   ],
   "interpretation": "Taken against ARASENS and PEACE-1, this is the first trial to test the question in a population those two excluded, and the direction of the result is consistent with both rather than a departure from them. The magnitude is smaller than PEACE-1 reported, which is what one would expect given the comparator here is a modern backbone rather than the 2015-era control arm ... (350-600 words; interpretation, not a retelling)",
   "relevant_specialties": ["radonc", "medonc"],
   "significance_by_specialty": {
-    "radonc": "Local control is the RT read: the node-positive subgroup reached 91% in-field control at 3y (Fig 3) with 60Gy/20fx to involved nodes, transferable to standard practice, moving the elective-nodal-coverage decision.",
-    "medonc": "The systemic backbone was fixed (6mo ADT both arms), so the OS-negative headline reflects the RT question, not the regimen; for a med onc this reaffirms current sequencing rather than changing drug choice."
+    "radonc": "Node-positive pts had 91% in-field control at 3y (Fig 3) with 60 Gy/20 fx to involved nodes. Most centres can deliver that dose.",
+    "medonc": "Both arms had the same 6 mo of ADT, so the trial tested RT and not the drugs. Drug choice and sequencing do not change."
   },
   "modality": "radiation",
   "intent": "curative",
@@ -505,7 +828,9 @@ Rules for `significance_by_specialty`:
 
 Rules:
 - `name` echoes back the study name. Don't rename.
-- `tldr` ≤25 words, headline number first. Never begin with the trial name (it renders directly above the TL;DR); a distinguishing qualifier like "20yr" or "secondary analysis" is fine to lead with.
+- `tldr` is the RESULT line: 1 or 2 short plain sentences, ≤30 words, with the headline number. It follows the share-line rule: name the arm right after every number, using the arm names from `design_brief` ("28.0% on PPN-SBRT vs 21.3% on P-SBRT", never a bare "28.0% vs 21.3%"). The feed, the share image and search read it. Never begin with the trial name (it renders directly above); do not restate the population (the For line shows it) unless the result is for a subgroup. A distinguishing qualifier like "20yr" or "secondary analysis" is fine to lead with.
+- `design_brief` is the trial question for the top of the card (see the DESIGN BRIEF section above): `size` numbers and counting words only (≤60 chars), `arms` one object per arm with the name EXACTLY as the source prints it, a grounded regimen and n (experimental first; one entry for a single-arm study), no design words. Grounded, no results in it, **null** when the source gives neither.
+- `card_brief` is the resting card (see the CARD BRIEF section above). Every value with a number is {"text", "quotes"} with quotes copied verbatim; a plain string has no digit. Exactly one chart, chosen by the first rule that fits; abstain on a single value. Patients and settings go in `fits` / `not_for`, endpoints in `not_yet`. **null** for a speaker's talk (content_type presentation).
 - `details` typically 4-9 bullets. ONE idea per bullet: prefer several short bullets over a few dense ones, and split semicolon-chained run-ons (or group them under `{text, subdetails}`). Mix flat strings, `{text, subdetails}`, and `{text, table}` based on dimensionality. Flat strings ≤20 words. Subdetails rows and table cells can each be ≤20 words. Decompose what the source gives; never pad to hit a count or invent a fact to fill a bullet.
 - **Tables are required** when comparing 2+ trials/arms across 2+ endpoints/timepoints. Don't write "POP-RT HR 0.50; PEACE-2 HR 0.97; POP-RT cFFS HR 0.74..." as one string; emit a table.
 - counter/critique bullets are INLINE in details (with ⚠️ prefix), not a separate field.
@@ -517,9 +842,9 @@ Rules:
   retelling of the paper, not a longer `significance`. Grounded, no fabricated
   comparators, never a close paraphrase of the source text. **null** when the
   source gives no interpretive footing.
-- `significance` is the perspective-framed "why it matters" prose (see the SIGNIFICANCE section above). 2 to 3 sentences, aim ≤65 words (hard ceiling 75), written for the SPECIALTY PERSPECTIVE reader. Lead with the SUBTLE additive detail the bullets drop (subgroup/figure/table signal, technique parameter, local-regional endpoint) and name the decision it moves; do NOT restate the verdict's maturity caveat or open with a preamble sentence. Grounded (no fabricated numbers, no em dashes, no banned vocab). Set to **null** when there is nothing additive beyond the bullets or no specialty-specific "so what". A forced angle is worse than none.
-- `significance_by_specialty` is the per-specialty "why it matters" map (see that section above): one key per specialty in `relevant_specialties`, each 2 to 3 grounded sentences from that reader's decision lens, so the site can swap the prose to the reader's chosen field. Same no-fabrication bar as `significance`; entries must differ in emphasis, not just wording; null when nothing specialty-specific is additive.
-- `monday_clinic` is the one-sentence clinic-decision line, ≤50 words (see the MONDAY CLINIC section above): which patient this moves and, where it sharpens the read, which it does NOT. Evidence-context framing only, never a directive or dose (not medical advice). Grounded (no fabricated numbers/populations, no em dashes, no banned vocab). Set to **null** when it would just restate `significance` or when there is no single clinic-actionable read. A forced clinic sentence is worse than none.
+- `significance` is the perspective-framed "why it matters" prose (see the SIGNIFICANCE section above). 2 to 3 short plain sentences, aim ≤45 words (hard ceiling 60), written for the SPECIALTY PERSPECTIVE reader. Lead with the SUBTLE additive detail the bullets drop (subgroup/figure/table finding, technique parameter, local-regional endpoint); do NOT restate the headline number, the verdict's maturity caveat, or open with a preamble sentence. Grounded (no fabricated numbers, no em dashes, no banned vocab). Set to **null** when there is nothing additive beyond the bullets or no specialty-specific "so what". A forced angle is worse than none.
+- `significance_by_specialty` is the per-specialty "why it matters" map (see that section above): one key per specialty in `relevant_specialties`, each 2 to 3 short plain grounded sentences from that reader's decision lens, so the site can swap the prose to the reader's chosen field. Same no-fabrication bar as `significance`; entries must differ in emphasis, not just wording; null when nothing specialty-specific is additive.
+- `monday_clinic` is the bottom line shown under the result, ≤35 words in one or two short plain sentences (see the MONDAY CLINIC section above): what a clinician can use this for and what it does not answer. Do not restate the population or the headline number. Describes evidence, never a directive or dose (not medical advice). Grounded (no fabricated numbers/populations, no em dashes, no banned vocab). Set to **null** when it would just restate `significance` or when there is no usable bottom line. A forced line is worse than none.
 - `modality`, `intent`, `methodology`: cross-cutting tag fields, OPTIONAL — emit `null` when the source doesn't make the classification unambiguous. Pick exactly ONE value per field from the enums below; never invent a new value. These drive cross-corpus navigation pages (`/tags/<slug>/`), so a conservative null is much better than a guess that puts the study on a wrong landing page.
   - `modality`: the primary treatment modality being evaluated. Enum:
     - `radiation` — RT is a primary intervention or comparator (definitive, salvage, palliative, SBRT, brachytherapy, proton, hypofractionation studies, dose-escalation).
@@ -532,7 +857,7 @@ Rules:
     - `palliative` — symptom control or disease control without curative intent (advanced/metastatic, pain palliation, oligometastatic disease that is explicitly palliative-intent).
     - `supportive` — supportive care, symptom management, QoL, end-of-life, antiemetic, financial-toxicity, navigation, decision aid.
     - null — when the intent is mixed across arms (e.g. some curative + some palliative in a registry) or genuinely ambiguous.
-  - `methodology`: the study design archetype. Enum:
+  - `methodology`: the study design archetype. It is also the study-type label at the top of the card ("Phase 3 RCT"), so pick it from what the source STATES about this study's design. Enum:
     - `phase-3-rct` — randomized phase 3.
     - `phase-2-trial` — phase 2, randomized or single-arm.
     - `phase-1` — phase 1, including 1/2 dose-expansion.

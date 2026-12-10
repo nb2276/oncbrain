@@ -15,6 +15,8 @@ import { resolve, join } from 'node:path';
 import { assignSlugsForDate } from './slug-resolve.ts';
 import type { ModalityTag, IntentTag, MethodologyTag } from './tags.ts';
 import type { ContentType, StudyPresentation } from './content-type.ts';
+import type { DesignArm } from './design-brief.ts';
+import type { CardBrief } from './card-brief.ts';
 
 // Detail union (v0.4.0 → v0.4.2):
 //   - flat string for single statements
@@ -112,6 +114,15 @@ export type DigestStudy = {
     stat_value: string;
     stat_detail?: string | null;
   } | null;
+  // v0.64: the trial question for the card head (design + arms compared).
+  // Mirrored in llm-pipeline.ts:DigestStudy — keep the shape in lockstep.
+  // v0.65: arms are v1 strings or v2 objects (design-brief.ts DesignArm).
+  design_brief?: { size: string | null; arms_head?: { text: string } | null; arms: Array<DesignArm | string> } | null;
+  // v0.65: the clinic-brief card (card-brief.ts). Quote-free on disk.
+  // Mirrored in llm-pipeline.ts:DigestStudy — keep the shape in lockstep.
+  card_brief?: CardBrief | null;
+  // v0.65: curator flag: the source paper's DOI/PMID record is another paper.
+  record_mismatch?: boolean | null;
   // v0.37 (E5): the same trial's PREVIOUS reading of this same endpoint, when it
   // differs. Build-stamped by prior-estimate.ts, never LLM-generated, so no
   // prompt can invent one. Null/absent is the overwhelmingly common case.

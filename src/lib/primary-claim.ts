@@ -15,6 +15,10 @@
 // What counts as a source stating a primary. Deliberately phrase-level: the
 // bare word "primary" is everywhere in oncology ("primary tumour", "primary
 // RT", "primary prostate cancer") and says nothing about endpoints.
+import type { DesignArm } from './design-brief.ts';
+import type { CardBrief } from './card-brief.ts';
+import type { G } from './grounded-text.ts';
+
 const SOURCE_STATES_PRIMARY =
   /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?|aims?|analys[ie]s|variables?)\b|\bco-?primary\b|1°\s?(?:EP|end\s?point|outcome)|\bprimary\s*:|\bprimary\s+EP\b/i;
 
@@ -67,6 +71,8 @@ type StudyProse = {
   significance_by_specialty?: Record<string, string> | null;
   verdict?: { rationale?: string } | null;
   presentation?: { summary?: string | null; critique?: string[] } | null;
+  design_brief?: { size: string | null; arms: Array<DesignArm | string> } | null;
+  card_brief?: CardBrief | null;
 };
 
 /**
@@ -108,6 +114,69 @@ export function stripUngroundedPrimaryClaims(study: StudyProse, sourceText: stri
   if (study.significance_by_specialty) {
     for (const [k, v] of Object.entries(study.significance_by_specialty)) {
       study.significance_by_specialty[k] = fix(`significance:${k}`, v) as string;
+    }
+  }
+  // v0.64: the card head's design line and arms are prose surfaces too.
+  if (study.design_brief && typeof study.design_brief === 'object') {
+    const b = study.design_brief;
+    if (typeof b.size === 'string') b.size = (fix('design_brief.size', b.size) as string) || null;
+    if (Array.isArray(b.arms)) {
+      b.arms = b.arms.map((a, i) => {
+        if (typeof a === 'string') return fix(`design_brief.arms[${i}]`, a) as string;
+        // The arm NAME binds the chart and share line, so only the regimen is
+        // relabelled.
+        if (a && a.regimen && typeof a.regimen.text === 'string') {
+          return { ...a, regimen: { ...a.regimen, text: fix(`design_brief.arms[${i}].regimen`, a.regimen.text) as string } };
+        }
+        return a;
+      });
+    }
+  }
+  // v0.65: the clinic-brief card's prose surfaces.
+  if (study.card_brief && typeof study.card_brief === 'object') {
+    const cb = study.card_brief;
+    const fixG = (surface: string, g: G | null): G | null =>
+      g && typeof g.text === 'string' ? { ...g, text: fix(surface, g.text) as string } : g;
+    cb.share_line = fixG('card_brief.share_line', cb.share_line);
+    cb.who = fixG('card_brief.who', cb.who);
+    cb.question = (fix('card_brief.question', cb.question) as string | null) ?? null;
+    cb.key_point = (fix('card_brief.key_point', cb.key_point) as string | null) ?? null;
+    for (const key of ['more', 'sure', 'compare', 'methods'] as const) {
+      if (Array.isArray(cb.folds?.[key])) cb.folds[key] = cb.folds[key].map((g, i) => fixG(`card_brief.folds.${key}[${i}]`, g) as G);
+    }
+    for (const line of ['fits', 'not_for', 'not_yet'] as const) {
+      if (Array.isArray(cb[line])) cb[line] = cb[line].map((it, i) => ({ ...it, text: fix(`card_brief.${line}[${i}]`, it.text) as string }));
+    }
+    // Every other rendered surface of the card head (Codex: a chart titled
+    // "Primary endpoint: local control" survived). Arm names are left alone:
+    // they bind the chart to the share line.
+    const any = cb as unknown as Record<string, unknown>;
+    if (typeof any.topic_subject === 'string') any.topic_subject = fix('card_brief.topic_subject', any.topic_subject);
+    if (typeof any.label_reason === 'string') any.label_reason = fix('card_brief.label_reason', any.label_reason);
+    else if (any.label_reason && typeof any.label_reason === 'object') any.label_reason = fixG('card_brief.label_reason', any.label_reason as G);
+    const chart = any.chart as Record<string, unknown> | undefined;
+    if (chart && typeof chart === 'object') {
+      const fixAny = (surface: string, v: unknown): unknown =>
+        typeof v === 'string' ? fix(surface, v) : v && typeof v === 'object' && typeof (v as G).text === 'string' ? fixG(surface, v as G) : v;
+      for (const k of ['title', 'caption', 'reason', 'label', 'axis_label'] as const) {
+        if (k in chart) chart[k] = fixAny(`card_brief.chart.${k}`, chart[k]);
+      }
+      if (Array.isArray(chart.groups)) {
+        chart.groups = (chart.groups as Array<Record<string, unknown>>).map((g, i) => ({
+          ...g,
+          label: fixAny(`card_brief.chart.groups[${i}].label`, g.label),
+          stat: fixAny(`card_brief.chart.groups[${i}].stat`, g.stat),
+          note: fixAny(`card_brief.chart.groups[${i}].note`, g.note),
+        }));
+      }
+      if (Array.isArray(chart.rows)) {
+        chart.rows = (chart.rows as Array<Record<string, unknown>>).map((r, i) => ({
+          ...r,
+          label: fixAny(`card_brief.chart.rows[${i}].label`, r.label),
+          sub: fixAny(`card_brief.chart.rows[${i}].sub`, r.sub),
+          warn: fixAny(`card_brief.chart.rows[${i}].warn`, r.warn),
+        }));
+      }
     }
   }
   if (study.verdict && typeof study.verdict.rationale === 'string') {

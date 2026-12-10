@@ -1,0 +1,350 @@
+---
+// v0.65: the resting layer of the question-first card, for a study that
+// carries a grounded `card_brief`. Order (spec section 2): evidence label ·
+// title · topic · paper link · ASKED / KEY POINT / ON FILE · ARMS / GROUPS ·
+// WHO / PANEL · FITS · NOT FOR · the one chart · NOT YET. Patient lines come
+// before the result and endpoint lines after it, so the reader tests a pt
+// against the card before reading a number.
+//
+// Everything here is either grounded model text (card-brief.ts gate) or built
+// deterministically: the evidence label, the topic prefix (methodology tag),
+// the link row (paper-link.ts), ON FILE (the source title), the empty Not-for
+// sentence and every row label.
+import CardChart from './CardChart.astro';
+import { linkifyCitations } from '../lib/extract.ts';
+import { evidenceLabel, exclusionLabels, notYetLabelText, emptyNotForText, type CardBrief } from '../lib/card-brief.ts';
+import { readDesignBrief, armsRowLabel } from '../lib/design-brief.ts';
+import { chartSeries, unbreakableHtml } from '../lib/card-chart.ts';
+import { buildPaperLink } from '../lib/paper-link.ts';
+import { gText } from '../lib/grounded-text.ts';
+import { getTagDefinition } from '../lib/tags.ts';
+import type { DigestStudy, DigestArtifactPaper } from '../lib/digest-data.ts';
+
+interface Props {
+  study: DigestStudy;
+  brief: CardBrief;
+  papers: DigestArtifactPaper[];
+  postUrls: string[];
+  postOnly: boolean;
+  uid: string;
+}
+const { study, brief, papers, postUrls, postOnly, uid } = Astro.props as Props;
+
+const link = buildPaperLink({
+  papers,
+  postUrls,
+  studyName: study.name,
+  studyDoi: study.doi ?? null,
+  nct: study.nct ?? null,
+  mismatch: study.record_mismatch === true,
+});
+// A record that is another paper makes the evidence unclear, whatever the
+// verdict said.
+const ev = study.record_mismatch === true
+  ? { label: 'Unclear', tone: 'unclear' }
+  : evidenceLabel(study.verdict?.soc_implication ?? null, brief.card_kind);
+const reason = gText(brief.label_reason);
+
+const methodLabel = study.methodology ? getTagDefinition('methodology', study.methodology)?.label ?? null : null;
+const topic = brief.card_kind === 'editorial'
+  ? brief.topic_subject
+  : [methodLabel, brief.topic_subject].filter(Boolean).join(' · ') || null;
+
+// ON FILE: a title-only editorial. Built from the source record, never the model.
+const onFileTitle = !brief.question && brief.card_kind === 'editorial'
+  ? (papers.find((p) => typeof p.title === 'string' && p.title.trim())?.title ?? null)
+  : null;
+
+const design = study.content_type === 'presentation' ? null : readDesignBrief(study.design_brief);
+const arms = design?.arms ?? [];
+const armOrder = arms.map((a) => a.name);
+const series = chartSeries(brief.chart, armOrder, brief.card_kind);
+// Swatches only when the arm is drawn in the chart (same colour + shape).
+const chartArms = new Set(
+  brief.chart.kind === 'arm_bars'
+    ? brief.chart.groups.flatMap((g) => g.rows.map((r) => r.arm.toLowerCase()))
+    : brief.chart.kind === 'dose_rows'
+      ? brief.chart.groups.flatMap((g) => g.rows.map((r) => r.arm.toLowerCase()))
+      : [],
+);
+const hasRegimens = arms.some((a) => a.regimen);
+const armsKey = armsRowLabel(brief.card_kind);
+const armsHead = gText(design?.arms_head);
+const nText = (a: (typeof arms)[number]) => {
+  const n = gText(a.n);
+  if (!n) return '';
+  return a.n_label ? `${n} ${a.n_label}` : `n=${n}`;
+};
+
+const labels = exclusionLabels(brief.card_kind);
+const showExclusions = brief.card_kind !== 'editorial';
+const notForText = brief.not_for.length > 0 ? null : emptyNotForText(brief.not_for_status, postOnly);
+const join = (items: { text: string }[]) => {
+  const out = items.map((i) => i.text);
+  // Capitalise a plain lowercase first word ("protons"), never a term with
+  // its own case ("pN1-2", "mCRPC").
+  if (out[0] && /^[a-z]+(?:\s|$)/.test(out[0])) out[0] = out[0][0]!.toUpperCase() + out[0].slice(1);
+  return unbreakableHtml(out.join(' · '));
+};
+
+// The journal truncates on a phone; the year never does.
+const jy = link?.journalYear
+  ? (() => {
+      const m = /^(.*?)\s*((?:19|20)\d{2})$/.exec(link.journalYear!);
+      return m ? { journal: m[1]!, year: m[2]! } : { journal: link.journalYear!, year: null };
+    })()
+  : null;
+
+// Copy result: the grounded share line, else the title, plus the button's URL.
+const shareLine = gText(brief.share_line) || (brief.result_from_tldr ? study.tldr : '') || study.name;
+const copyText = link ? `${shareLine} ${link.href}` : shareLine;
+---
+
+<div class="cb" data-card-kind={brief.card_kind}>
+  <p class:list={['cb-ev', `cb-tone-${ev.tone}`]}>
+    <span class="cb-ev-label">{ev.label}</span>{reason && <span class="cb-ev-why" set:html={unbreakableHtml(reason)} />}
+  </p>
+  <h4 class="study-name cb-title">{study.name}</h4>
+  {topic && <p class="cb-topic" set:html={unbreakableHtml(topic)} />}
+  {link && (
+    <div class="cb-links" data-link-kind={link.kind}>
+      <a class="cb-btn" href={link.href} target="_blank" rel="noopener" title={link.hint ?? undefined}>{link.label}</a>
+      {jy && <span class="cb-jy"><span class="cb-j">{jy.journal}</span>{jy.year && <span class="cb-y"> {jy.year}</span>}</span>}
+      {link.nct && <a class="cb-reg" href={`https://clinicaltrials.gov/study/${link.nct}`} target="_blank" rel="noopener">{link.nct}</a>}
+      {link.postHref && <a class="cb-post" href={link.postHref} target="_blank" rel="noopener">Post on X ↗</a>}
+    </div>
+  )}
+  {link?.warn && (
+    <p class="cb-note cb-warn">⚠ Linked record is another paper: <a href={link.warn.href} target="_blank" rel="noopener">{link.warn.label} ↗</a></p>
+  )}
+  {link?.note && <p class="cb-note">{link.note}</p>}
+
+  {brief.question && <p class="cb-row cb-asked"><span class="cb-k">Asked</span> <span set:html={unbreakableHtml(brief.question)} /></p>}
+  {onFileTitle && <p class="cb-row cb-onfile"><span class="cb-k">On file</span> Title only: “{onFileTitle}”</p>}
+  {brief.key_point && <p class="cb-row cb-key"><span class="cb-k">Key point</span> <span set:html={unbreakableHtml(brief.key_point)} /></p>}
+
+  {arms.length > 0 && !hasRegimens && (
+    <p class="cb-row cb-arms-inline">
+      <span class="cb-k">{armsKey}</span>
+      {armsHead && <span class="cb-mu"> (<span set:html={unbreakableHtml(armsHead)} />)</span>}{' '}
+      {arms.map((a, i) => (
+        <Fragment>{i > 0 && <span class="cb-sep"> · </span>}<b set:html={linkifyCitations(a.name)} />{nText(a) && <span class="cb-n"> <span set:html={unbreakableHtml(nText(a))} /></span>}</Fragment>
+      ))}
+    </p>
+  )}
+  {arms.length > 0 && hasRegimens && (
+    <div class="cb-row cb-arms">
+      <span class="cb-k">{armsKey}</span>{armsHead && <span class="cb-mu"> (<span set:html={unbreakableHtml(armsHead)} />)</span>}
+      <ul>
+        {arms.map((a) => {
+          const s = series(a.name);
+          const drawn = chartArms.has(a.name.toLowerCase());
+          return (
+            <li data-arm={a.name}>
+              {drawn && (
+                <svg class="cb-key" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true">
+                  {s.shape === 'square'
+                    ? <rect class={`sw ${s.cls}`} x="0.5" y="0.5" width="9" height="9" />
+                    : <circle class={`sw ${s.cls}`} cx="5" cy="5" r="4.8" />}
+                </svg>
+              )}
+              <b set:html={linkifyCitations(a.name)} />{a.regimen && <span> <span set:html={unbreakableHtml(gText(a.regimen))} /></span>}{nText(a) && <Fragment> · <span class="cb-n" set:html={unbreakableHtml(nText(a))} /></Fragment>}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  )}
+  {brief.who && (
+    <p class="cb-row cb-who"><span class="cb-k">{brief.card_kind === 'consensus' ? 'Panel' : 'Who'}</span> <span set:html={unbreakableHtml(gText(brief.who))} /></p>
+  )}
+  {/* A withheld Who line says so: missing data renders as unknown, never as
+      an empty space a reader may not notice (holdout round 3, optic). */}
+  {!brief.who && brief.who_withheld && arms.length === 0 && (
+    <p class="cb-row cb-who cb-unknown"><span class="cb-k">{brief.card_kind === 'consensus' ? 'Panel' : 'Who'}</span> <span class="cb-mu">Unknown: the population line could not be checked against the source.</span></p>
+  )}
+
+  {showExclusions && brief.fits.length > 0 && (
+    <p class="cb-row cb-fit"><span class="cb-k"><i aria-hidden="true">✓</i> {labels.fits}</span> <span set:html={join(brief.fits)} /></p>
+  )}
+  {showExclusions && (
+    <p class="cb-row cb-nf" data-empty={notForText ? (brief.not_for_status ?? 'none') : undefined}>
+      <span class="cb-k"><i aria-hidden="true">✕</i> {labels.notFor}</span> {notForText ? notForText : <span set:html={join(brief.not_for)} />}
+    </p>
+  )}
+
+  {/* The result in one sentence, above its chart (holdout graders: with no
+      result sentence the reader had to decode the chart). Only the grounded
+      share line; never the title fallback. */}
+  {/* A result line on every card: the grounded share line, else the card's
+      TL;DR (holdout round 2: optic had no result once its share line was
+      withheld). */}
+  {(gText(brief.share_line) || (brief.result_from_tldr && study.tldr)) && (
+    <p class="cb-row cb-result"><span class="cb-k">Result</span> <span set:html={unbreakableHtml(gText(brief.share_line) || study.tldr)} /></p>
+  )}
+  <CardChart chart={brief.chart} armOrder={armOrder} cardKind={brief.card_kind} uid={uid} copyText={copyText} />
+
+  {brief.not_yet.length > 0 && (
+    <p class="cb-row cb-ny"><span class="cb-k"><i aria-hidden="true">○</i> {notYetLabelText(brief.not_yet_label, postOnly)}</span> <span set:html={join(brief.not_yet)} /></p>
+  )}
+</div>
+
+<style>
+  .cb {
+    font-variant-numeric: tabular-nums;
+  }
+  .cb-ev,
+  .cb-title {
+    /* the share button sits in the top-right corner (holdout round 2: it
+       overlapped the label and title at 390px) */
+    padding-right: 2.4rem;
+  }
+  .cb-ev {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 650;
+    color: var(--verdict-color, var(--fg-muted));
+  }
+  .cb-tone-none,
+  .cb-tone-unclear {
+    color: var(--fg-muted);
+  }
+  .cb-ev-why {
+    margin-left: 0.5rem;
+    color: var(--fg-muted);
+    font-family: var(--font-serif);
+    font-weight: 400;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.86rem;
+  }
+  .cb-title {
+    margin: 0.1rem 0 0.05rem;
+  }
+  .cb-topic {
+    margin: 0 0 0.3rem;
+    color: var(--fg-muted);
+    font-size: 0.9rem;
+  }
+  .cb-links {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    margin: 0.15rem 0 0.25rem;
+    font-size: 0.9rem;
+    min-width: 0;
+  }
+  .cb-btn {
+    display: inline-block;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    border-radius: 7px;
+    padding: 1px 9px;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cb-jy {
+    display: flex;
+    min-width: 0;
+    flex: 0 1 auto;
+    color: var(--fg);
+    white-space: nowrap;
+  }
+  .cb-j {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cb-y {
+    flex: none;
+    white-space: pre;
+  }
+  .cb-btn,
+  .cb-reg,
+  .cb-post {
+    flex: none;
+  }
+  .cb-reg,
+  .cb-post {
+    color: var(--accent);
+    white-space: nowrap;
+  }
+  .cb-note {
+    margin: 0 0 0.25rem;
+    font-size: 0.84rem;
+    color: var(--fg-muted);
+  }
+  .cb-warn {
+    color: var(--warn);
+  }
+  .cb-warn a {
+    color: inherit;
+    white-space: nowrap;
+  }
+  .cb-row {
+    margin: 0.25rem 0;
+    font-size: 0.97rem;
+    line-height: 1.33;
+  }
+  .cb-k {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    font-weight: 650;
+    margin-right: 0.2rem;
+    white-space: nowrap;
+  }
+  .cb-k i {
+    font-style: normal;
+    font-size: 0.82rem;
+  }
+  .cb-fit .cb-k i {
+    color: var(--fg);
+  }
+  .cb-nf .cb-k i {
+    color: var(--fail);
+  }
+  .cb-mu,
+  .cb-n {
+    color: var(--fg-muted);
+  }
+  .cb-n {
+    white-space: nowrap;
+  }
+  .cb-arms ul {
+    list-style: none;
+    margin: 0.1rem 0 0;
+    padding: 0;
+  }
+  .cb-arms li {
+    margin: 0.05rem 0;
+    padding-left: 16px;
+    text-indent: -16px;
+  }
+  .cb-key {
+    margin-right: 6px;
+    vertical-align: 0;
+  }
+  .cb-key .sw.a {
+    fill: var(--arm-a);
+  }
+  .cb-key .sw.b {
+    fill: var(--arm-b);
+  }
+  .cb-key .sw.o {
+    fill: var(--ord);
+  }
+  .cb b {
+    font-weight: 650;
+  }
+  .cb :global(.nw) {
+    white-space: nowrap;
+  }
+</style>

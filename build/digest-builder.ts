@@ -39,6 +39,7 @@ import { fetchTweet, TweetFetchError } from '../src/lib/twitter-fetch.ts';
 import { parseAllowedChatIds } from '../src/lib/telegram-ingest.ts';
 import {
   buildDigest,
+  stripPublishedQuotes,
   createRelatedTrialsRunCache,
   type DigestInputItem,
   type DigestInputTweet,
@@ -597,6 +598,10 @@ function readPublishedStudies(args: Args, date: string): DigestStudy[] {
 function writeArtifact(args: Args, artifact: DigestArtifact): { json: string; obsidian: string } {
   const jsonPath = resolve(args.outDir, `${artifact.date}.json`);
   if (!existsSync(dirname(jsonPath))) mkdirSync(dirname(jsonPath), { recursive: true });
+  // v0.65: card-head quotes are source excerpts and never leave the build.
+  // buildDigest already strips them; this is the last door before disk, for
+  // every caller of writeArtifact (rebuilds, backfills, overrides).
+  stripPublishedQuotes(artifact.digest);
   // Atomic: a torn artifact is a published date that no longer parses, and
   // every pass that reads it degrades to "no prior coverage" — the exact input
   // state that makes lineage treat a returning trial as brand new.

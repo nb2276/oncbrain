@@ -430,6 +430,8 @@ export type PubMedSummary = {
   journal: string | null;
   year: string | null;
   pub_date: string | null;
+  /** The article's own DOI from esummary articleids, when PubMed lists one. */
+  doi?: string | null;
 };
 
 // esummary: batch-fetch lightweight metadata (title, journal, year) for a set of
@@ -465,11 +467,13 @@ export async function summarizePmids(pmids: string[], opts: FetchOptions = {}): 
   const out: PubMedSummary[] = [];
   for (const uid of uids) {
     const r = result[uid] as
-      | { title?: string; fulljournalname?: string; source?: string; pubdate?: string }
+      | { title?: string; fulljournalname?: string; source?: string; pubdate?: string; articleids?: Array<{ idtype?: string; value?: string }> }
       | undefined;
     if (!r) continue;
     const pub_date = typeof r.pubdate === 'string' ? r.pubdate : null;
+    const doi = Array.isArray(r.articleids) ? r.articleids.find((a) => a?.idtype === 'doi')?.value ?? null : null;
     out.push({
+      doi,
       pmid: uid,
       title: r.title ? decodeHtmlEntities(stripTags(r.title)).trim() : '(no title)',
       journal: r.fulljournalname || r.source || null,

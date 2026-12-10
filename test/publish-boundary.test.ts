@@ -283,3 +283,64 @@ describe('effect-size mark input surface (v0.33)', () => {
     expect(src).not.toMatch(/import .*DigestStudy/);
   });
 });
+
+// v0.65: card-head quotes. A card_brief / design_brief `quotes` list and the
+// exclusion anchors are verbatim source spans, full text included, so they
+// are the same IP boundary as fulltext_excerpt_md. They exist only inside the
+// build: buildDigest strips them before returning, and writeArtifact strips
+// again before disk, so no artifact, API file, search index, feed or Obsidian
+// note can carry one.
+describe('card-head quote publish boundary (v0.65)', () => {
+  const root = resolve(process.cwd());
+  const QUOTE_KEYS = new Set(['quotes', 'quote', 'anchor', 'span', 'terms']);
+
+  function briefKeys(obj: unknown, acc: string[] = [], inBrief = false): string[] {
+    if (Array.isArray(obj)) {
+      for (const v of obj) briefKeys(v, acc, inBrief);
+    } else if (obj && typeof obj === 'object') {
+      for (const [k, v] of Object.entries(obj as Record<string, unknown>)) {
+        if (inBrief && QUOTE_KEYS.has(k)) acc.push(k);
+        briefKeys(v, acc, inBrief || k === 'card_brief' || k === 'design_brief');
+      }
+    }
+    return acc;
+  }
+
+  it('no committed artifact carries a quote or anchor inside card_brief / design_brief', () => {
+    const { readdirSync } = require('node:fs') as typeof import('node:fs');
+    const dir = resolve(root, 'data/digests');
+    for (const n of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      const leaks = briefKeys(JSON.parse(readFileSync(resolve(dir, n), 'utf-8')));
+      expect(leaks, `${n} leaks card-head quotes`).toEqual([]);
+    }
+  });
+
+  it('the deep walk catches a quote when one is present (guard is exercised)', () => {
+    expect(briefKeys({ digest: { sites: [{ studies: [{ card_brief: { share_line: { text: 'x', quotes: ['y'] } } }] }] } })).toEqual(['quotes']);
+    expect(briefKeys({ design_brief: { arms: [{ n: { text: '5', quotes: ['five'] } }] } })).toEqual(['quotes']);
+  });
+
+  it('buildDigest strips quotes before returning, and writeArtifact before disk', () => {
+    const pipeline = readFileSync(resolve(root, 'src/lib/llm-pipeline.ts'), 'utf-8');
+    const ret = pipeline.indexOf('top_line: synthesis.top_line,');
+    expect(pipeline.lastIndexOf('stripPublishedQuotes({ sites: sitesWithSourceIds });', ret)).toBeGreaterThan(0);
+    const builder = readFileSync(resolve(root, 'build/digest-builder.ts'), 'utf-8');
+    const w = builder.indexOf('function writeArtifact');
+    const strip = builder.indexOf('stripPublishedQuotes(artifact.digest);', w);
+    const write = builder.indexOf('writeFileAtomic(jsonPath', w);
+    expect(strip).toBeGreaterThan(w);
+    expect(strip).toBeLessThan(write);
+  });
+
+  it('a grounded loop card with quotes comes out of stripPublishedQuotes with none', async () => {
+    const { LOOP, groundFixture } = await import('./helpers/card-brief-fixtures.ts');
+    const { stripPublishedQuotes } = await import('../src/lib/llm-pipeline.ts');
+    for (const f of Object.values(LOOP)) {
+      const { design, card } = groundFixture(f);
+      const digest = { sites: [{ studies: [{ name: f.name, design_brief: design.brief, card_brief: card.brief }] }] };
+      expect(briefKeys(digest).length, `${f.id} has quotes before the strip`).toBeGreaterThan(0);
+      stripPublishedQuotes(digest as never);
+      expect(briefKeys(digest), f.id).toEqual([]);
+    }
+  });
+});

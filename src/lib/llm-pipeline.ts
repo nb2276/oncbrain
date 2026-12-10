@@ -25,8 +25,11 @@
 
 import { deriveSlug } from './slug.ts';
 import { stripUngroundedPrimaryClaims } from './primary-claim.ts';
+import { parseDesignBrief, groundDesignBrief, fillArmsFromConsort, stripDesignBriefQuotes, readDesignBrief, type DesignBriefLike } from './design-brief.ts';
+import { parseCardBrief, groundCardBrief, cardDataText, stripCardBriefQuotes, type CardBrief } from './card-brief.ts';
+import { makeGroundCtx } from './grounded-text.ts';
 import { consortIsCoherent } from './consort.ts';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { createHash } from 'node:crypto';
@@ -459,6 +462,21 @@ export type DigestStudy = {
   // reviews / single-arm / observational / abstract-only. Mirrored in
   // src/lib/digest-data.ts — keep the shape in lockstep.
   primary_endpoint?: PrimaryEndpoint | null;
+  // v0.64: the trial question for the card head — what kind of study and what
+  // was compared (see design-brief.ts). Numbers and design claims are grounded
+  // against source; null when the source gives neither. Mirrored in
+  // src/lib/digest-data.ts — keep the shape in lockstep.
+  design_brief?: DesignBriefLike | null;
+  // v0.65: the clinic-brief card (card-brief.ts): question, arms or population,
+  // fits / not for / not yet, one chart, a share line and three question
+  // folds. Grounded post-cache by validateCardBrief; every quote is stripped
+  // before the artifact is written (stripPublishedQuotes). Absent on older
+  // artifacts, which keep the v0.64 card. Mirrored in digest-data.ts.
+  card_brief?: CardBrief | null;
+  // v0.65: curator flag (override) that the source paper's DOI/PMID record is a
+  // different paper. The card's button becomes a PubMed keyword search and the
+  // record shows only inside a warning line. Mirrored in digest-data.ts.
+  record_mismatch?: boolean | null;
   // v0.37 (E5): the same trial's PREVIOUS reading of this same endpoint, when it
   // differs. Build-stamped by prior-estimate.ts, never LLM-generated, so no
   // prompt can invent one. Null/absent is the overwhelmingly common case.
@@ -1175,6 +1193,22 @@ export async function buildDigest(
     }
   }
 
+  // v0.64: ground the card-head trial question (design_brief) here, AFTER the
+  // resume cache, so a cached study always meets the current gate. Run inside
+  // runStudyAgent it was cached already gated, and a gate fix did not reach a
+  // study cached under the old one.
+  //
+  // v0.65: the card brief is grounded right after it, with the grounded arms
+  // (the chart and the share line bind values to those arm names).
+  for (const entry of successful) {
+    if (!entry.study.design_brief && !entry.study.card_brief) continue;
+    const studyTweets = entry.cluster.tweet_ids
+      .map((id) => tweetById.get(id))
+      .filter((t): t is DigestInputTweet => Boolean(t));
+    entry.study = validateDesignBrief(entry.study, studyTweets, entry.cluster.slug);
+    entry.study = validateCardBrief(entry.study, studyTweets, entry.cluster.slug);
+  }
+
   // v0.59: presentation grounding, post-cache and pre-synthesis (see
   // groundPresentationStudy). A card that still names a rejected speaker after
   // scrubbing is dropped here, so Phase 3 never reads it.
@@ -1371,6 +1405,9 @@ export async function buildDigest(
   for (const w of withheld) {
     console.log(`  [grounding] ${w.slug} · ${w.surface}: withheld — ${w.trials.join(', ')} not in source`);
   }
+  // v0.65: last step before the digest leaves buildDigest. Every later writer
+  // (artifact JSON, Obsidian, API, search) sees a quote-free card brief.
+  stripPublishedQuotes({ sites: sitesWithSourceIds });
 
   return {
     top_line: synthesis.top_line,
@@ -1750,6 +1787,16 @@ async function runStudyAgent(
   // in the cluster / not on the host allowlist; for survivors, drop the caption
   // when its numbers aren't traceable to that image's OCR (figure kept). When
   // OCR is globally unavailable, all figures are dropped (env-skew safety).
+  // Debug: keep the raw Phase 2 answer when PHASE2_RAW_DIR is set, so a field
+  // the gate withholds can be traced to what the model wrote. Local only.
+  if (process.env.PHASE2_RAW_DIR) {
+    try {
+      mkdirSync(process.env.PHASE2_RAW_DIR, { recursive: true });
+      writeFileSync(`${process.env.PHASE2_RAW_DIR}/${cluster.slug}.json`, raw);
+    } catch {
+      // diagnostics only
+    }
+  }
   const validatedFigures = validateFigures(
     study.figures ?? [],
     tweets,
@@ -1952,6 +1999,90 @@ export function validatePrimaryEndpoint(
     return { ...study, primary_endpoint: null };
   }
   return study;
+}
+
+// v0.64: ground `design_brief` (the "Compared" row and the size on the "Design"
+// row at the top of the card). Numbers go through the same verifier as the
+// tables; the size line may hold only counting words and an arm no design word.
+// See design-brief.ts for why the model writes no design words here.
+export function validateDesignBrief(
+  study: DigestStudy,
+  tweets: DigestInputTweet[],
+  slug?: string,
+): DigestStudy {
+  if (!study.design_brief) return study;
+  const sourceText = studySourceText(tweets);
+  const numberCheck = sourceNumberCheck(tweets);
+  const ctx = makeGroundCtx(sourceText, cardDataText(study.related_trials, study.discussed_trials));
+  const grounded = groundDesignBrief(study.design_brief, numberCheck, sourceText, ctx);
+  if (slug) for (const n of grounded.notes) console.warn(`  [phase2:${slug}] design_brief ${n}`);
+  // v0.65: an arm with no n takes it from a coherent CONSORT flow, when every
+  // CONSORT count is also a source number (design-brief.ts).
+  const brief = fillArmsFromConsort(grounded.brief, study.consort, consortIsCoherent(study.consort), numberCheck);
+  return { ...study, design_brief: brief };
+}
+
+// The text every card-head gate reads: curator notes plus each source's text
+// and image OCR, as one string.
+function studySourceText(tweets: DigestInputTweet[]): string {
+  return [...tweets.map((t) => t.note ?? ''), ...collectStudySourceFragments(tweets)].join('\n');
+}
+
+// v0.65: ground the clinic-brief card (card-brief.ts). Runs post-cache, after
+// validateDesignBrief, so the chart and share line bind to grounded arm names.
+// What fails is withheld at the finest unit (an item, the chart, the share
+// line) and logged; the curator DM reads the same notes from the build log.
+function withoutTldrFlag(b: CardBrief | null): CardBrief | null {
+  return b ? { ...b, result_from_tldr: false } : b;
+}
+
+export function validateCardBrief(
+  study: DigestStudy,
+  tweets: DigestInputTweet[],
+  slug?: string,
+): DigestStudy {
+  if (!study.card_brief) return study;
+  const sourceText = studySourceText(tweets);
+  const { brief, notes } = groundCardBrief(study.card_brief, {
+    ctx: makeGroundCtx(sourceText, cardDataText(study.related_trials, study.discussed_trials)),
+    numberCheck: sourceNumberCheck(tweets),
+    sourceText,
+    designBrief: readDesignBrief(study.design_brief),
+    registry: {
+      related: (study.related_trials ?? []).map((r) => ({ nct: r.nct, brief_title: r.brief_title })),
+      discussed: study.discussed_trials ?? [],
+    },
+    tldr: study.tldr,
+  });
+  if (slug) for (const n of notes) console.warn(`  [phase2:${slug}] card_brief ${n}`);
+  // The card head's grounded Applies to / Not for replaces the free-text
+  // "Applies to" analysis section, which never met the exclusion rule and
+  // still published unsupported exclusions through the fold and the JSON API
+  // (holdout round 2: liver "does not apply to single-fraction SBRT").
+  const sections = brief && Array.isArray(study.analysis_sections)
+    ? study.analysis_sections.filter((sec) => !/^applies/i.test(sec.label))
+    : study.analysis_sections;
+  if (slug && brief && sections && study.analysis_sections && sections.length < study.analysis_sections.length) {
+    console.warn(`  [phase2:${slug}] dropped the "Applies to" section; the card head's grounded lines replace it`);
+  }
+  return { ...study, card_brief: brief, analysis_sections: sections && sections.length > 0 ? sections : brief ? null : study.analysis_sections };
+}
+
+/**
+ * v0.65: the publish boundary for card-head quotes. `quotes` and exclusion
+ * anchors are verbatim source excerpts (full text included), so they never
+ * leave the build: every study in the digest is stripped before the artifact
+ * is written, the JSON API is derived, or the Obsidian note is rendered.
+ * Idempotent; safe to call on an artifact read back from disk.
+ */
+export function stripPublishedQuotes<T extends { sites: Array<{ studies: DigestStudy[] }> }>(digest: T): T {
+  for (const site of digest.sites ?? []) {
+    for (const study of site.studies ?? []) {
+      if (study.card_brief) study.card_brief = stripCardBriefQuotes(study.card_brief) ?? null;
+      if (study.design_brief) study.design_brief = stripDesignBriefQuotes(study.design_brief) ?? null;
+    }
+  }
+  return digest;
 }
 
 // v0.59: the post says the talk is the poster's OWN. Only then does the poster's
@@ -2292,6 +2423,12 @@ export function parseStudyAgentResponse(raw: string, cluster: StudyCluster): Dig
     // card's endpoint: a presentation never heads with one (nor a CONSORT
     // flow), so it never draws an effect mark or enters the compare tray.
     primary_endpoint: isPresentation ? null : parsePrimaryEndpoint(root.primary_endpoint),
+    // v0.64: a talk argues across many trials and has no arms of its own.
+    design_brief: isPresentation ? null : parseDesignBrief(root.design_brief),
+    // v0.65: a talk keeps its presentation block; the clinic brief is for
+    // studies, reviews and papers.
+    // The model never sets result_from_tldr; groundCardBrief computes it.
+    card_brief: isPresentation ? null : withoutTldrFlag(parseCardBrief(root.card_brief)),
     analysis_sections: parseAnalysisSections(root.analysis_sections),
     interpretation: parseInterpretation(root.interpretation),
     relevant_specialties: parseRelevantSpecialties(root.relevant_specialties),

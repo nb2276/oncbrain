@@ -252,3 +252,35 @@ export function initShareButtons(): void {
     setupShareButton(button, { statusSpan, recoveryInput });
   });
 }
+
+// v0.65: the card's "Copy result" button. Copies `data-copy` (the grounded
+// share line plus the paper link, composed at build) to the clipboard and
+// says "Copied" for a moment. Hidden until the Clipboard API is confirmed, the
+// same posture as the share button.
+export function setupCopyButton(button: HTMLButtonElement, deps: ShareDeps = {}): void {
+  const nav: ShareNav = deps.nav ?? (typeof navigator !== 'undefined' ? (navigator as ShareNav) : {});
+  if (typeof nav.clipboard?.writeText !== 'function') return;
+  const setTimeoutFn = deps.setTimeoutFn ?? ((cb, ms) => (globalThis.setTimeout as unknown as (cb: () => void, ms: number) => number)(cb, ms));
+  const label = button.textContent ?? 'Copy result';
+  button.hidden = false;
+  button.addEventListener('click', (event) => {
+    event.preventDefault?.();
+    const text = button.dataset.copy ?? '';
+    if (!text) return;
+    nav.clipboard!.writeText!(text).then(
+      () => {
+        button.textContent = 'Copied';
+        setTimeoutFn(() => (button.textContent = label), FLIP_COPIED_MS);
+      },
+      () => {
+        button.textContent = "Couldn't copy";
+        setTimeoutFn(() => (button.textContent = label), FLIP_FAILED_MS);
+      },
+    );
+  });
+}
+
+export function initCopyButtons(): void {
+  if (typeof document === 'undefined') return;
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((b) => setupCopyButton(b));
+}

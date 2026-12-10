@@ -161,6 +161,18 @@ const { namespaceMap, intersectionAllowlist } = tagFoundations();
         --citation-bg: #23211c;
         --font-serif: 'Newsreader Variable', 'Newsreader', 'Source Serif Pro', Charter, Georgia, 'Times New Roman', serif;
         --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        /* v0.65: card chart tokens. Arm, ordinal and failure hues are pairwise
+           different and never a verdict hue (test/card-chart.test.ts). Verdict
+           colour stays in the evidence label and the card's left border. */
+        --arm-a: #4f8fd9;
+        --arm-b: #d2b25c;
+        --ord: #86a9cf;
+        --fail: #e5675c;
+        --warn: #e0a458;
+        --band: #35567c;
+        --track: #2a2926;
+        --grid: #3d3b36;
+        --zone: #3a3833;
       }
       :root[data-theme='light'] {
         color-scheme: light;
@@ -172,6 +184,15 @@ const { namespaceMap, intersectionAllowlist } = tagFoundations();
         --accent: #0a4b8a;
         --accent-bg: #e8f1fa;
         --citation-bg: #f1ede1;
+        --arm-a: #2f6db8;
+        --arm-b: #8a6a12;
+        --ord: #4f7fae;
+        --fail: #b83a30;
+        --warn: #9a5b12;
+        --band: #c4d6ec;
+        --track: #efebe2;
+        --grid: #d5cfc1;
+        --zone: #e4dfd3;
       }
       /* v0.30 theme toggle in the header (sun shown in dark → click for light) */
       .theme-toggle {

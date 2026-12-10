@@ -11,6 +11,7 @@
 //   npm run override -- --date=2026-05-20 --edit=<slug> --tldr="..." [--name="..."] [--nct=NCT...]
 //   npm run override -- --date=2026-05-20 --edit=<slug> --curator-note="Your take on this study."
 //   npm run override -- --date=2026-05-20 --edit=<slug> --interpretation="..."   # empty clears it
+//   npm run override -- --date=2026-05-20 --edit=<slug> --size="N=1166, 47 hospitals" --arms="Arm A | Arm B"   # empty clears; the study type is --methodology
 //   npm run override -- --date=2026-05-20 --edit=<slug> --curator-note=    # empty clears the note
 //   npm run override -- --date=2026-05-20 --edit=<slug> --modality=radiation [--intent=palliative] [--methodology=phase-3-rct]
 //   npm run override -- --date=2026-05-20 --edit=<slug> --modality=    # empty value clears the LLM emission
@@ -206,6 +207,21 @@ function main(): void {
     // is also how you retract one wholesale.
     if (typeof args.interpretation === 'string') {
       edit.interpretation = args.interpretation.trim() === '' ? null : args.interpretation;
+    }
+    // v0.64: the card head's size line and arms. --size= and --arms= each
+    // replace ONE half and record only that half, so the other half keeps the
+    // generated value at build (applyOverrides merges a partial brief). Arms are
+    // separated by " | ". Empty values clear that half.
+    if (args.size === true || args.arms === true) {
+      console.error('Error: --size and --arms need a value (--size="N=120" or --size= to clear).');
+      process.exit(1);
+    }
+    if (typeof args.size === 'string' || typeof args.arms === 'string') {
+      const prior = (edit.design_brief ?? {}) as Partial<{ size: string | null; arms: string[] }>;
+      const next: Partial<{ size: string | null; arms: string[] }> = { ...prior };
+      if (typeof args.size === 'string') next.size = args.size.trim() || null;
+      if (typeof args.arms === 'string') next.arms = args.arms.split('|').map((a) => a.trim()).filter(Boolean);
+      edit.design_brief = next as { size: string | null; arms: string[] };
     }
     // v0.10: tag field overrides. parseTagFlag (shared with the unit tests
     // and with applyOverrides' sidecar-validation layer) handles case

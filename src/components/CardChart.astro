@@ -1,0 +1,169 @@
+---
+// v0.65: the card's one chart. Paints only: the geometry and the SVG markup
+// come from src/lib/card-chart.ts (pure, re-measured in tests). This wraps it
+// in a figure with its caption and the Copy result button, or renders the
+// abstain line when the chart abstains.
+import { renderChartSvg, unbreakableHtml } from '../lib/card-chart.ts';
+import { gText } from '../lib/grounded-text.ts';
+import type { CardChart } from '../lib/card-brief.ts';
+
+interface Props {
+  chart: CardChart;
+  armOrder: string[];
+  cardKind: string;
+  uid: string;
+  /** Share line + paper link. Absent: no Copy result button. */
+  copyText?: string | null;
+}
+const { chart, armOrder, cardKind, uid, copyText } = Astro.props as Props;
+const svg = renderChartSvg(chart, { armOrder, cardKind, uid });
+const caption = chart.kind === 'abstain' ? chart.reason : gText(chart.caption);
+---
+
+<figure class:list={['card-chart', !svg && 'card-chart--abstain']} data-kind={chart.kind}>
+  {/* The title was only an SVG aria label; its qualifier ("for brain
+      metastases", "model estimate") must be visible (holdout graders). */}
+  {svg && chart.kind !== 'abstain' && chart.title && <p class="cc-title" set:html={unbreakableHtml(chart.title)} />}
+  {svg && <Fragment set:html={svg} />}
+  <figcaption>
+    <span class="cc-caption" set:html={unbreakableHtml(caption)} />
+    {copyText && <button type="button" class="cc-copy" data-copy={copyText} hidden>Copy result</button>}
+  </figcaption>
+</figure>
+
+<style is:global>
+  .card-chart .cc-title {
+    margin: 0 0 0.3rem;
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+  .card-chart {
+    margin: 0.45rem 0 0.3rem;
+    padding: 0.45rem 0 0;
+    border-top: 1px solid var(--border);
+  }
+  .card-chart .cc-svg {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    overflow: visible;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-chart figcaption {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-top: 0.2rem;
+    font-size: 0.82rem;
+    color: var(--fg-muted);
+  }
+  .card-chart--abstain figcaption {
+    font-size: 0.88rem;
+    font-style: italic;
+  }
+  .card-chart .cc-copy {
+    flex: none;
+    font: inherit;
+    font-style: normal;
+    font-size: 0.8rem;
+    color: var(--fg-muted);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 1px 8px;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .card-chart .nw {
+    white-space: nowrap;
+  }
+  .card-chart .cc-copy[hidden] {
+    display: none;
+  }
+  .card-chart text {
+    fill: var(--fg);
+    font-family: var(--font-serif);
+  }
+  .card-chart text.mu {
+    fill: var(--fg-muted);
+  }
+  .card-chart text.wn {
+    fill: var(--warn);
+  }
+  .card-chart .track {
+    fill: var(--track);
+  }
+  .card-chart .grid {
+    stroke: var(--grid);
+    stroke-width: 1;
+  }
+  .card-chart .axis {
+    stroke: var(--fg-muted);
+    stroke-width: 1;
+  }
+  .card-chart .refl {
+    stroke: var(--fg-muted);
+    stroke-width: 1.2;
+  }
+  .card-chart .a {
+    fill: var(--arm-a);
+  }
+  .card-chart .b {
+    fill: var(--arm-b);
+  }
+  .card-chart .o {
+    fill: var(--ord);
+  }
+  .card-chart .dot.hollow {
+    fill: var(--bg-card);
+    stroke-width: 1.8;
+  }
+  .card-chart .dot.hollow.a {
+    stroke: var(--arm-a);
+  }
+  .card-chart .dot.hollow.b {
+    stroke: var(--arm-b);
+  }
+  .card-chart .dot.hollow.o {
+    stroke: var(--ord);
+  }
+  .card-chart .zone-bg {
+    fill: var(--track);
+  }
+  .card-chart .zone-line {
+    stroke: var(--zone);
+    stroke-width: 3;
+  }
+  .card-chart .band {
+    fill: var(--band);
+  }
+  .card-chart .bound {
+    stroke: var(--fg);
+    stroke-width: 2;
+    fill: none;
+  }
+  .card-chart .ci {
+    stroke: var(--fg);
+    stroke-width: 2;
+  }
+  .card-chart .est {
+    fill: var(--fg);
+  }
+  .card-chart .cell.ok,
+  .card-chart .leg.ok {
+    fill: var(--fg);
+  }
+  .card-chart .failc {
+    fill: none;
+    stroke: var(--fail);
+    stroke-width: 1.8;
+  }
+  .card-chart .failx {
+    stroke: var(--fail);
+    stroke-width: 1.8;
+  }
+</style>

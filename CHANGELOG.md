@@ -2,6 +2,172 @@
 
 All notable changes to oncbrain are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.65.0] - 2026-12-09
+
+### Added
+- **The question-first card (`card_brief`).** Phase 2 now writes a clinic
+  brief, and a study that has one rests at: evidence label ("Early
+  follow-up", "Small study", "Weak design", "Expert opinion", "Methods paper",
+  "Commentary"... built from the verdict and the card kind, never by the
+  model), title, topic (the study-type tag plus a short subject), the paper
+  link, ASKED (the question), ARMS or GROUPS (each arm with its regimen and n),
+  WHO or PANEL, FITS, NOT FOR, one chart, NOT YET. Who the result fits and
+  who it is not for come before the result; what is not known yet comes after
+  it. The depth moves into three closed folds named as questions: What else
+  did it find? · How sure can we be? · How does it compare, and how was it
+  done? Every v0.64 section lands in one of them.
+- **One grounded chart per card, from a closed set:** arm bars (a % per arm),
+  dose rows (a dose per outcome level, with the no-data zone and a hollow
+  dagger mark below it), range axis (a CI band, a bound drawn as an arrow, a
+  cited reference line), ratio forest (OR/HR with a 95% CI on a log axis) and
+  icon array (printed counts). A single value with no comparator abstains.
+  The geometry is pure (`src/lib/card-chart.ts`) and every mark carries its
+  value, so a test re-measures the drawing. New theme tokens `--arm-a`,
+  `--arm-b`, `--ord`, `--fail`, `--warn`, `--band`, `--track`, `--grid`,
+  `--zone`; a verdict hue never appears in a chart.
+- **Copy result.** Under the chart, a button copies the grounded share line
+  plus the paper link.
+- **Paper link row (`src/lib/paper-link.ts`).** "Paper ↗" from the source's
+  own DOI or PMID; a PubMed title search when the paper has no ID; a keyword
+  search plus "Post on X" when the only source is a post. A curator flag
+  (`record_mismatch` override) marks a source record that is another paper:
+  the button becomes a keyword search and the record shows only in a warning
+  line.
+- **`design_brief` v2.** An arm is an object: its name exactly as the source
+  prints it (the chart and the share line use the same string), aliases, a
+  grounded regimen and n, and an n label. An n printed beside a randomised
+  total must equal it or say "analysed". v1 string arms still parse and keep
+  their shape. A missing n can come from a coherent CONSORT flow when that
+  count is also a source number.
+
+### Grounding
+- Every value with a number is a grounded item: the text plus verbatim source
+  quotes. The gate (`src/lib/card-brief.ts`, a port of the design loop's
+  check.py) refuses a quote that is not a source span; a number not in its
+  own quote (so "3 questions" from 26 of 29, 6.8 from 28.0 minus 21.3, and
+  91% from 10/11 are all refused); a hedged source number ("such as
+  p=0.002") stated firmly; an acronym beside a number that the sources never
+  print (a registry line passes only for a trial the sources name); a model
+  result that "needs" a dose; an exclusion with no stated anchor, a "scope"
+  anchor taken from a result sentence, a built numeric range, an endpoint
+  under Not for, a patient group under Not yet; a chart cell whose plotted
+  value is not the first number of its label, a bound drawn as a point, a
+  forest row with no CI, a value below the no-data edge not marked as
+  outside; a share line that binds a value to an arm the chart does not give
+  it. One failing chart cell makes the chart abstain; a failing item is
+  dropped; a failing share line falls back to the title. An empty Not for
+  list reads "None found in the paper." (an empty list does not prove the
+  paper states none), and "Not available." when every listed item failed.
+- The gate runs after the resume cache in buildDigest, beside the design
+  brief. The comparator gate and the primary-claim relabel now scan every
+  card_brief surface, and so does the eval (it runs buildDigest).
+- **Publish boundary.** Quotes and anchors are source excerpts. buildDigest
+  strips them before returning and writeArtifact strips again before disk, so
+  no artifact, API file, search index, feed or Obsidian note carries one
+  (`test/publish-boundary.test.ts`).
+
+### Hardened (gate review rounds 4-6, holdout rounds 3-6)
+Every round of adversarial review on these gates found new ways through, and
+every tightening cost real content, so each round was measured both ways: the
+reviewer's attacks must be refused AND the holdout cards' true lines must
+still publish.
+- Numbers: a quote may not start or end inside a number run; signs are kept
+  ("-6.7" is not "6.7", a worded decrease may cite a negative change); a label
+  heading a percentage travels with its number; a dose convention (EQD2, BED,
+  Gy10) must sit beside the card's own number in the quote's sentence, in
+  letters or words, so a physical dose cannot be relabelled.
+- Exclusions: an anchor is read in its own clause of its own sentence
+  (criteria headings and unpunctuated list lines start a sentence; "vs." and
+  "e.g." do not end one); a negated exclusion does not count; the item must
+  be mostly about its anchor (word-start stems, setting nouns ignored, so
+  "Central tumours" no longer cites "tumors larger than 5 cm"); an exclusion
+  of "only glioma" series does not exclude glioma; Applies-to runs with its
+  clause and Not-for inverts only a restriction; Not-yet wording covers
+  "unclear", "incomplete", "not well defined", "not incorporated" and similar.
+- Arms: a share-line value binds to the nearest arm in its clause on either
+  side, ties broken by the clause's label-first or value-first order;
+  "respectively" lines and role-only arms do not bind; a chart row's own quote
+  may not give its value to another arm, a "respectively" sentence is read by
+  order across PDF line breaks; a bound is never drawn as a point; dropping a
+  single-value group that is an arm withholds the chart.
+- The TL;DR stands in for a withheld Result only when every number in it is
+  already on the card and it binds to the original chart.
+- The verdict rationale renders when the brief's caveats replace its group;
+  the v0.64 layout tests skip card_brief cards.
+- Charts no longer overprint at phone width (forest labels wrap around their
+  value; stacked dose rows leave room for the value label).
+- PDF identity comes from the PDF's own first page: a title and DOI the first
+  page does not print (a reference's) are dropped and the title is read from
+  the first page; a PMID needs its DOI, PMID or full title on page 1.
+- Holdout grading (5 unseen HyTEC cards; two independent graders):
+  round 3 6.8 -> round 6 7.2 mean, every card up, no invented number on any
+  card; the round-3 overclaims in the longer read ("lower dose may be enough",
+  "supports the 700 cm3 constraint") are gone.
+
+### Data
+- Paper 285 was the HyTEC prostate toxicity review (Wang et al., IJROBP 2021,
+  PMID 33358229) recorded as Fuller 2018, a trial in its references; corrected
+  from PubMed. Paper 271 (an NCCN 2023 talk deck) no longer carries the
+  Z0011 JAMA DOI. Three PMIDs that pointed at another paper were removed
+  earlier (2026-07-31, 09-20, 10-22). Paper 19's PDF is a CAN-2409 trial, not
+  the MROQC paper it is recorded as; its card is grounded in the MROQC
+  abstract and is unaffected, but the vault file is mislabelled.
+
+### Unchanged
+- A study without `card_brief` renders the v0.64 card. All 1558 built
+  HTML/JSON/XML files matched the pre-change build after whitespace and
+  asset-hash normalisation. The 314 published cards keep their layout until a
+  date is rebuilt.
+
+### Tests
+- The 10 design-loop studies as fixtures with SYNTHETIC source text
+  (`test/fixtures/card-brief-synthetic.json`: sentences invented for tests,
+  same numbers and design facts, no copied full text), every negative case in
+  the spec, chart geometry and colour
+  tokens, and render tests through Astro's container API
+  (`vitest.render.config.ts`, now part of `npm test`).
+
+## [0.64.0] - 2026-12-08
+
+### Changed
+- **The card says what the trial compared, at the top.** A new `design_brief`
+  field (Phase 2) gives the study type and size and the arms. The card head is
+  now three short rows: For (who was enrolled), Compared (each arm on its own
+  line with "vs"), Design (the study-type tag, e.g. "Phase 3 RCT", plus the
+  size, e.g. "N=1166, 47 hospitals"). PACE-NODES named its population and a
+  toxicity number but never said it compared prostate SBRT with and without
+  pelvic nodal SBRT. The model writes no design words in this field: five
+  review rounds (Codex and Claude) broke every attempt to ground free design
+  words such as "randomised" or "double-blind" in the source text. The size
+  line may hold only counts; an arm may hold no design word (placebo or sham
+  only when the source assigns pts to it); every number must be a source
+  number. One bad arm withholds every arm, because half a comparison reads as
+  a single-arm study. Curators can fix either half (`--size`, `--arms`).
+- **One resting prose line.** The bottom line (`monday_clinic`, now labeled
+  "Bottom line") rests under the result; "Why it matters" opens the fold. Both
+  used to rest, which with the endpoint block and the For line made five
+  stacked blocks before the fold. A card with no bottom line keeps "Why it
+  matters" in the open.
+- **The fold has five headings, not fourteen.** Up to eleven analysis sections
+  plus Enrolment, Rationale and Open questions each rendered as a ruled row.
+  They are now grouped: Why it matters · Results · Methods · How it compares ·
+  Caveats, with the old labels as run-in leads. The verdict rationale moves
+  into Caveats. Detail tables get their captions back (three PACE-NODES tables
+  had none). The fold summary names its groups instead of "6 details".
+- **Plain English.** VOICE.md gains a Plain English section (one fact per
+  sentence, 20 words or fewer; a real subject; the arm named beside every
+  number; a table of analyst words to replace, from published cards) and the
+  Phase 2 prompt applies it to every prose field. The TL;DR is labeled
+  "Result" and names each arm beside its number. The bottom line is 35 words or
+  fewer and does not restate the population. "Applies to" now reads "Applies
+  to X. Does not apply to Y." (older "Represents" wording is normalized on
+  render, split at the right sentence).
+- A primary endpoint with no number ("Not yet mature") renders at body size.
+
+### Rebuilt
+- The ten latest cards (2026-11-19 to 2026-12-07) with the new prompt. Slugs
+  held by slug persistence.
+
 ## [0.63.1] - 2026-10-26
 
 ### Fixed

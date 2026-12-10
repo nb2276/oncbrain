@@ -131,3 +131,24 @@ describe('queryTokens / highlightParts', () => {
     expect(parts.filter((p) => p.hit).map((p) => p.text)).toEqual(['(0.27']);
   });
 });
+
+describe('holdout round 2: search by author and across hyphens', () => {
+  it('indexes the paper authors passed in, and either hyphen spelling finds the card', async () => {
+    const { studySearchBody, queryTokens } = await import('../src/lib/search.ts');
+    const body = studySearchBody({ name: 'HyTEC H&N', tldr: 'SBRT re-irradiation for recurrence', details: [], nct: null, tweet_ids: [] } as never, null, ['Vargo JA', 'Int J Radiat Oncol Biol Phys', '2021']).toLowerCase();
+    expect(body).toContain('vargo');
+    expect(body).toContain('reirradiation');
+    expect(queryTokens('re-irradiation Vargo')).toEqual(['re-irradiation', 'vargo']);
+  });
+});
+
+describe('either hyphen spelling matches, and a hyphenated trial name still matches (Codex)', () => {
+  it('finds PACE-NODES by its name and re-irradiation by its joined form', async () => {
+    const { searchEntries } = await import('../src/lib/search.ts');
+    const entry = (name: string, body: string) => ({ date: '2026-11-28', site: 'prostate', site_label: 'Prostate', site_emoji: '', site_rationale: '', name, slug: 's', tldr: '', nct: null, body });
+    const entries = [entry('PACE-NODES', 'nodal sbrt'), entry('HyTEC H&N', 'sbrt re-irradiation reirradiation')];
+    expect(searchEntries('PACE-NODES', entries as never).map((h) => h.entry.name)).toEqual(['PACE-NODES']);
+    expect(searchEntries('reirradiation', entries as never).map((h) => h.entry.name)).toEqual(['HyTEC H&N']);
+    expect(searchEntries('re-irradiation', entries as never).map((h) => h.entry.name)).toEqual(['HyTEC H&N']);
+  });
+});

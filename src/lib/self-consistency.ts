@@ -77,6 +77,8 @@ type StudyLike = {
   details?: unknown[];
   analysis_sections?: unknown;
   primary_endpoint?: unknown;
+  design_brief?: unknown;
+  card_brief?: unknown;
   significance_by_specialty?: unknown;
   verdict?: unknown;
 };
@@ -98,6 +100,8 @@ function cardBody(study: StudyLike): string {
     study.significance_by_specialty ?? null,
     study.monday_clinic ?? null,
     study.primary_endpoint ?? null,
+    study.design_brief ?? null,
+    study.card_brief ?? null,
     study.verdict ?? null,
   ]);
 }

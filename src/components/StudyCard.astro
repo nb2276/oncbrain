@@ -17,6 +17,11 @@ import { effectForStudy, axisBucket, describeEffect } from '../lib/effect-size.t
 import { isSafeImageUrl } from '../lib/vision-ocr.ts';
 import { VERDICT_META, REVIEW_GLYPH, PRESENTATION_GLYPH } from '../lib/verdict.ts';
 import { tradePressLabel } from '../lib/paper-url.ts';
+import { readDesignBrief, armsLabel, armLine, designRowText } from '../lib/design-brief.ts';
+import CardBrief from './CardBrief.astro';
+import { parseCardBrief, type CardBrief as CardBriefData } from '../lib/card-brief.ts';
+import { gText, type G } from '../lib/grounded-text.ts';
+import { nowrapRuns } from '../lib/card-chart.ts';
 import {
   domainForMark,
   studyFigures,
@@ -183,11 +188,24 @@ function renderBrief(text: string): string {
 // v0.30: split an "Applies to" body ("Represents X. Does not represent Y.") into
 // the ✓ represents / ✕ excludes pair (mockup). Null when it doesn't match → prose.
 function splitApplies(body: string): { yes: string; no: string } | null {
-  const m = body.match(/^(.*?)(\bdoes\s+not\b[\s\S]*)$/i);
+  // Split at the SENTENCE that starts "Does not represent / apply to", so a
+  // "does not" inside the first sentence ("criteria the source does not
+  // specify") is not taken as the boundary. A body not in the two-sentence
+  // form renders as plain prose (null): a looser split produced "Applies to X
+  // but." and "Does not apply to does not specify." All 301 published bodies
+  // match this form.
+  const m = body.match(/^(.*?[.;])\s*(does\s+not\s+(?:represent|apply\s+to|extend\s+to)\b[\s\S]*)$/i);
   if (!m) return null;
-  const yes = m[1].replace(/^\s*represents\s*/i, '').replace(/[.;,\s]+$/, '').trim();
-  const no = m[2].trim();
-  return yes && no ? { yes, no } : null;
+  // v0.64: both halves read as plain sentences. The older wording
+  // ("Represents X. Does not represent Y.") is normalized to "Applies to X" /
+  // "Does not apply to Y" so every card says it the same way.
+  const yesBody = m[1].replace(/^\s*(?:represents|applies\s+to)\s*/i, '').replace(/[.;,\s]+$/, '').trim();
+  const noBody = m[2]
+    .replace(/^\s*does\s+not\s+(?:represent|apply\s+to|extend\s+to)\s*/i, '')
+    .replace(/[.;,\s]+$/, '')
+    .trim();
+  if (!yesBody || !noBody) return null;
+  return { yes: `Applies to ${yesBody}.`, no: `Does not apply to ${noBody}.` };
 }
 // v0.30: short label for the endpoint-class chip in the endpoint-forward head.
 function endpointClassLabel(k: string): string {
@@ -224,13 +242,8 @@ const mondayClinicText =
   typeof study.monday_clinic === 'string' && study.monday_clinic.trim()
     ? study.monday_clinic.trim()
     : null;
-const restingProse: { text: string; label: string; sublabel: string | null } | null = significanceText
-  ? { text: significanceText, label: 'Why it matters', sublabel: significanceLabel }
-  : mondayClinicText
-    ? { text: mondayClinicText, label: 'Monday clinic', sublabel: null }
-    : null;
 // v0.32: per-specialty "why it matters" variants. The default significance-block
-// (restingProse) stays the primary/fallback; when the reader picks their specialty
+// stays the primary/fallback; when the reader picks their specialty
 // in the header bar, the client hides the default and reveals the matching variant.
 // Only render variants when a real significance holds the resting slot (not the
 // promoted Monday-clinic line) and the map carries specialty-keyed entries.
@@ -264,30 +277,26 @@ function contentOverlap(a: string, b: string): number {
   return inter / Math.min(sa.size, sb.size);
 }
 const rationaleText = typeof study.verdict?.rationale === 'string' ? study.verdict.rationale : '';
-// v0.52: the clinic line rests on the card instead of folding into the depth.
+// v0.64: ONE prose line rests on the card, the bottom line.
 //
-// Measured over the built corpus, 105 of 117 cards buried it — the ONE sentence
-// naming which patient in front of you tomorrow this study moves, and which it
-// does not, hidden behind a disclosure while ~59 words of "why it matters" sat
-// in the open. For a reader scanning at 90 seconds that is the wrong sentence
-// to hide.
+// v0.52 rested two prose blocks (about 54 words of "why it matters" plus about
+// 39 of Monday clinic, corpus medians) under the TL;DR. With the endpoint block
+// and the For line that made five stacked blocks before the fold, and the
+// curator's read was "too many sections, too disjointed". The clinic line is
+// the shorter one and the one that says what to do with the result, so it
+// rests, labeled "Bottom line". "Why it matters" opens the fold instead, where
+// the reader who wants more finds it first.
 //
-// Showing both is not redundant: significance and monday_clinic have
-// essentially ZERO textual overlap (median Jaccard 0.000 over the corpus,
-// p90 0.04), because the Phase 2 rules force them onto different angles —
-// significance is what is ADDITIVE to the literature, monday_clinic is WHICH
-// PATIENT. The v0.26 rule that only one long-form surface may rest was written
-// when significance was the only such field; it costs ~39 words to keep both,
-// against a fold that now runs past 1000.
-//
-// Still exactly one render: when significance is ABSENT the clinic line already
-// occupies the resting slot via `restingProse`, so this block requires
-// significance to be present. The overlap guard against the verdict rationale
-// stays — a clinic line that just restates the rationale earns nothing.
-const restingClinic =
-  significanceText && mondayClinicText && contentOverlap(mondayClinicText, rationaleText) < 0.6
+// The clinic line rests when it adds to the verdict rationale (the v0.31
+// overlap guard), or when there is no significance to rest in its place. With
+// no bottom line, significance rests as before, so the slot is rarely empty and
+// neither text ever renders twice.
+const bottomLineText =
+  mondayClinicText && (!significanceText || contentOverlap(mondayClinicText, rationaleText) < 0.6)
     ? mondayClinicText
     : null;
+const significanceRests = Boolean(significanceText) && !bottomLineText;
+const significanceFolds = Boolean(significanceText) && Boolean(bottomLineText);
 
 // v0.51: the long-form read is on /study/<slug>/ and NOTHING advertised it.
 // 109 study pages carried a ~550-word interpretation while the date page — the
@@ -300,8 +309,8 @@ const restingClinic =
 // stray: sandwiched between prose and toggles it looked like a broken third
 // disclosure, and after the toggles it was buried below a fold most readers
 // never open. v0.58.2: appended INLINE onto the end of whichever resting
-// paragraph actually renders last (restingClinic when both it and
-// restingProse show, else restingProse) — the reader runs out of card and the
+// paragraph actually renders last (v0.64: the bottom line, else the resting
+// significance) — the reader runs out of card and the
 // offer is right there in the same sentence, the way a "Read more →" ends a
 // blog excerpt. Built as one HTML string (not a JSX sibling) because the
 // paragraph itself is set:html from linkifyCitations; a plain sibling anchor
@@ -377,6 +386,102 @@ const tableDetails = study.details.filter(
     typeof d === 'object' && d !== null && 'table' in d,
 );
 
+// v0.64: the trial question for the card head. `design_brief` is grounded at
+// build (design-brief.ts); read back through the same shape guard so a
+// hand-edited artifact cannot break the render. Absent on older artifacts: the
+// rows simply do not render, never a default.
+const designBrief = study.content_type === 'presentation' ? null : readDesignBrief(study.design_brief);
+const briefArms = designBrief?.arms ?? [];
+const briefArmsLabel = armsLabel(designBrief, study.content_type);
+// Design row: the study-type tag ("Phase 3 RCT") plus the grounded size. The
+// tag shows on cards without a design_brief too, so every study states its
+// type at the top, not only in the tag row at the bottom.
+const briefDesign = study.content_type === 'presentation' ? null : designRowText(study.methodology ?? null, designBrief?.size ?? null);
+// A primary endpoint whose "stat" is words ("Not yet mature") is not a headline
+// number. It keeps its place and its chip but drops the 1.9rem display size,
+// which made "Not yet mature" the largest text on the PACE-NODES card.
+const endpointIsQuiet = Boolean(study.primary_endpoint?.stat_value) && !/\d/.test(study.primary_endpoint!.stat_value);
+
+// v0.64: the fold groups its sections under a few headings.
+//
+// The Phase 2 agent writes up to eleven labeled sections (Design, Population &
+// inclusion, Regimen, Radiotherapy, Endpoints, Results, Safety, vs leading
+// data, Applies to, Limitations, Discussion). Each rendered as its own ruled
+// row, followed by Enrolment, Rationale and Open questions: up to fourteen
+// headings on one card, all open by default on desktop. Grouped, the same text
+// reads as five blocks (Why it matters, Results, Methods, How it compares,
+// Caveats) with the old labels as run-in leads inside each. No text is dropped:
+// a label that matches no group lands in Notes.
+type FoldGroupKey = 'take' | 'results' | 'methods' | 'context' | 'caveats' | 'notes';
+type FoldItem = { label: string | null; body: string; applies: { yes: string; no: string } | null };
+type FoldGroup = { key: FoldGroupKey; label: string; items: FoldItem[] };
+const FOLD_GROUP_OF: Array<[RegExp, FoldGroupKey]> = [
+  [/^(results?|efficacy|outcomes?|safety|toxicity|adverse)/i, 'results'],
+  [/^(design|population|eligib|inclusion|regimen|radiotherapy|intervention|treatment|endpoints?|methods?)/i, 'methods'],
+  [/^(vs\b|versus|compar|context)/i, 'context'],
+  [/^(limitations?|applies|caveats?)/i, 'caveats'],
+  [/^(discussion|interpretation)/i, 'take'],
+];
+const FOLD_GROUP_LABEL: Record<FoldGroupKey, string> = {
+  take: 'Why it matters',
+  results: 'Results',
+  methods: 'Methods',
+  context: 'How it compares',
+  caveats: 'Caveats',
+  notes: 'Notes',
+};
+const FOLD_GROUP_ORDER: FoldGroupKey[] = ['take', 'results', 'methods', 'context', 'caveats', 'notes'];
+function foldGroupKey(label: string): FoldGroupKey {
+  for (const [re, key] of FOLD_GROUP_OF) if (re.test(label.trim())) return key;
+  return 'notes';
+}
+// The run-in lead inside a group. Null when the section label would only repeat
+// the group heading above it.
+function runInLabel(label: string, key: FoldGroupKey): string | null {
+  const l = label.trim();
+  if (key === 'results' && /^results?$/i.test(l)) return null;
+  if (key === 'context') return null;
+  if (key === 'caveats' && /^limitations?$/i.test(l)) return null;
+  // Under "Why it matters" the folded significance has no lead; a Discussion
+  // section after it needs one so the reader can tell the two apart.
+  if (key === 'take') return significanceFolds ? 'Discussion' : null;
+  if (/^population/i.test(l)) return 'Population';
+  return l;
+}
+const foldGroupMap = new Map<FoldGroupKey, FoldItem[]>();
+for (const sec of analysisSections) {
+  const key = foldGroupKey(sec.label);
+  const applies = /^applies/i.test(sec.label) ? splitApplies(sec.body) : null;
+  const item: FoldItem = { label: applies ? null : runInLabel(sec.label, key), body: sec.body, applies };
+  foldGroupMap.set(key, [...(foldGroupMap.get(key) ?? []), item]);
+}
+if (hasAnalysisSections) {
+  // The verdict rationale is a caveat: it says why the study got its verdict.
+  // It was a standalone "Rationale" row at the bottom of the fold.
+  if (rationaleText.trim()) {
+    const lead = verdictMeta ? `Why ${verdictMeta.label.toLowerCase()}` : 'Verdict';
+    foldGroupMap.set('caveats', [...(foldGroupMap.get('caveats') ?? []), { label: lead, body: rationaleText.trim(), applies: null }]);
+  }
+  // Groups that hold only a non-prose block still need a heading to sit under.
+  if (significanceFolds && !foldGroupMap.has('take')) foldGroupMap.set('take', []);
+  if (tableDetails.length > 0 && !foldGroupMap.has('results')) foldGroupMap.set('results', []);
+  if (hasConsort && !foldGroupMap.has('methods')) foldGroupMap.set('methods', []);
+}
+const foldGroups: FoldGroup[] = FOLD_GROUP_ORDER.filter((k) => foldGroupMap.has(k)).map((k) => ({
+  key: k,
+  // A Discussion section with no folded significance above it is a discussion,
+  // not a "why it matters".
+  label: k === 'take' && !significanceFolds ? 'Discussion' : FOLD_GROUP_LABEL[k],
+  items: foldGroupMap.get(k)!,
+}));
+// A detail table's lead-in text is its caption. The structured fold rendered
+// the tables without it, so three tables on one card had no titles.
+function tableCaption(text: string): string {
+  return text.replace(/^\s*(?:📊|📐|🔍|💊|⚠️|⚠|🔗)\s*/u, '').trim();
+}
+// `result` for a study, `summary` for a review or a talk, which report no result.
+const tldrLabel = study.content_type === 'review' || study.content_type === 'presentation' ? 'Summary' : 'Result';
+
 // v0.10: figure gallery (KM curve, forest plot, results/AE table…). Normalizes
 // the v0.4 single-figure shape; re-applies the host allowlist at render time as
 // defense-in-depth (build already validated). First figure is the visual anchor;
@@ -399,7 +504,11 @@ const effect = effectForStudy(
 // domain, so equal domains is what actually guarantees the axes line up.
 const compareBucket = effect && effect.form === 'ratio' ? axisBucket(effect) : null;
 const compareDomain = effect && effect.form === 'ratio' ? domainForMark(effect) : null;
-const compareKey = compareBucket && compareDomain
+// v0.65: on a card-brief card the ratio mark sits in the first fold, and not
+// at all when the card's chart is already a forest (never the same ratio twice).
+const cardBriefData: CardBriefData | null = study.content_type === 'presentation' ? null : parseCardBrief(study.card_brief);
+const effectInFold = Boolean(cardBriefData && effect && effect.form === 'ratio' && cardBriefData.chart.kind !== 'ratio_forest');
+const compareKey = compareBucket && compareDomain && (!cardBriefData || effectInFold)
   ? `${compareBucket}|${compareDomain.lo}:${compareDomain.hi}`
   : null;
 
@@ -416,14 +525,20 @@ const hasAudience = Boolean(study.verdict?.audience);
 // Folded "depth" layer: everything past the triage essentials. Figures live in
 // their own column; audience is now in the head; CONSORT folds into Methods.
 const hasDepth =
+  significanceFolds ||
   hasAnalysisSections ||
   otherBullets.length > 0 ||
   hasOpenQuestions ||
   authors.length > 0 ||
   hasConsort;
-const depthSummary = otherBullets.length > 0
-  ? `${otherBullets.length} ${otherBullets.length === 1 ? 'detail' : 'details'}`
-  : 'Details';
+// v0.64: the fold's summary names what is inside ("Why it matters · Results ·
+// Methods · Caveats") instead of a bullet count ("6 details") that counted
+// bullets the structured fold does not even render.
+const depthSummary = foldGroups.length > 0
+  ? foldGroups.map((g) => g.label).join(' · ')
+  : otherBullets.length > 0
+    ? `${otherBullets.length} ${otherBullets.length === 1 ? 'detail' : 'details'}`
+    : 'Details';
 
 // v0.13: trials-to-watch grouping. Pre-compute the per-question lookup map
 // so the open-questions <ul> can find watchers for each <li> in O(1). The
@@ -492,13 +607,85 @@ const normTrial = (t: string) => t.trim().replace(/\s+/g, ' ').toUpperCase();
 // discussed trials (curator-approved). Drives the provenance pill that tells a
 // reader this study card appeared because a review named the trial.
 const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
+
+// ── v0.65: the question-first card (card_brief present) ──────────────────
+// The resting layer is CardBrief.astro. The depth goes into three closed folds
+// named as questions; every v0.64 section lands in one of them, so no text is
+// dropped: results + tables + significance → "What else did it find?";
+// caveats + verdict rationale + bottom line + open questions → "How sure can
+// we be?"; comparison + methods + discussion + CONSORT + sources → "How does it
+// compare, and how was it done?".
+const postOnly = bookmarks.length > 0 && papers.length === 0 && slides.length === 0;
+const cbUid = (anchorId ?? study.slug ?? study.name).replace(/[^a-zA-Z0-9-]/g, '').slice(0, 40) || 'card';
+// Number + unit and number ranges never break, in HTML text only (never in a
+// link or the copy text).
+function nb(html: string): string {
+  return html
+    .split(/(<a\b[^>]*>[\s\S]*?<\/a>|<[^>]+>)/gi)
+    .map((seg) => (!seg || seg.charAt(0) === '<' ? seg : nowrapRuns(seg)))
+    .join('');
+}
+const foldText = (g: G | string) => nb(linkifyCitations(gText(g)));
+const cbFolds = cardBriefData?.folds ?? { more: [], sure: [], compare: [], methods: [] };
+const groupItems = (k: FoldGroupKey) => foldGroupMap.get(k) ?? [];
+// On a card_brief card the brief's own fold items replace the matching
+// analysis sections: rendering both repeated the same facts in every fold
+// (holdout graders). A fold with no brief items still falls back to sections.
+const briefFoldFor: Partial<Record<FoldGroupKey, number>> = {
+  results: cbFolds.more.length,
+  caveats: cbFolds.sure.length,
+  context: cbFolds.compare.length,
+  methods: cbFolds.methods.length,
+  take: cbFolds.methods.length,
+  notes: cbFolds.methods.length,
+};
+const sectionItemsOf = (k: FoldGroupKey) =>
+  hasAnalysisSections && !(cardBriefData && (briefFoldFor[k] ?? 0) > 0) ? groupItems(k) : [];
+const q1Has =
+  cbFolds.more.length > 0 || effectInFold || Boolean(significanceText) || sectionItemsOf('results').length > 0 ||
+  tableDetails.length > 0 || (!hasAnalysisSections && resultsBullets.length > 0);
+const q2Has =
+  cbFolds.sure.length > 0 || sectionItemsOf('caveats').length > 0 || Boolean(rationaleText.trim()) ||
+  Boolean(mondayClinicText) || hasOpenQuestions || (!hasAnalysisSections && critiqueBullets.length > 0);
+const q3Compare = cbFolds.compare.length > 0 || sectionItemsOf('context').length > 0 || (!hasAnalysisSections && comparatorBullets.length > 0);
+const q3Methods =
+  cbFolds.methods.length > 0 || sectionItemsOf('methods').length > 0 || sectionItemsOf('take').length > 0 ||
+  sectionItemsOf('notes').length > 0 || hasConsort || (!hasAnalysisSections && (methodsBullets.length > 0 || notesBullets.length > 0)) ||
+  authors.length > 0 || hasSiblings;
+const q3Label = q3Compare && q3Methods ? 'How does it compare, and how was it done?' : q3Compare ? 'How does it compare?' : 'How was it done?';
+// The rationale reads as "Why <label>": the evidence label the card shows.
+const rationaleLead = verdictMeta ? `Why ${verdictMeta.label.toLowerCase()}` : 'Why this label';
+const detailHtml = (d: DigestDetail) => nb(linkifyCitations(typeof d === 'string' ? d : (d as { text: string }).text));
 ---
 
-<div class:list={['study', hasFigures && 'has-figures', study.verdict?.soc_implication && `verdict-${study.verdict.soc_implication}`]} id={anchorId} data-standalone={standalone || undefined} data-tags={dataTags || undefined} data-specialties={study.relevant_specialties && study.relevant_specialties.length > 0 ? study.relevant_specialties.join(' ') : undefined} data-compare-key={compareKey || undefined} data-compare-name={compareKey ? study.name : undefined} data-compare-stat={compareKey && effect ? describeEffect(effect) : undefined}>
+<div class:list={['study', hasFigures && 'has-figures', study.verdict?.soc_implication && `verdict-${study.verdict.soc_implication}`, cardBriefData && 'has-card-brief']} data-card-brief={cardBriefData ? cardBriefData.card_kind : undefined} id={anchorId} data-standalone={standalone || undefined} data-tags={dataTags || undefined} data-specialties={study.relevant_specialties && study.relevant_specialties.length > 0 ? study.relevant_specialties.join(' ') : undefined} data-compare-key={compareKey || undefined} data-compare-name={compareKey ? study.name : undefined} data-compare-stat={compareKey && effect ? describeEffect(effect) : undefined}>
   <div class="study-head">
   {/* ── Triage layer: always visible. v0.30: name + a compact verdict CHIP on
       one row (the mockup glance top); the verdict rationale moves into the fold
       so the head reads clean instead of a stacked pill + paragraph. ── */}
+  {cardBriefData && (
+    <Fragment>
+      <CardBrief study={study} brief={cardBriefData} papers={papers} postUrls={bookmarks.map((b) => b.url)} postOnly={postOnly} uid={cbUid} />
+      {study.is_preprint && (
+        <p class="preprint-badge" role="note" title="Preprint server (medRxiv / bioRxiv / Research Square). Findings are not yet peer-reviewed; the verdict is capped at early-signal.">
+          <span class="preprint-badge-tag">PREPRINT</span><span class="preprint-badge-text">not peer-reviewed</span>
+        </p>
+      )}
+      {study.supersedes && (
+        <p class="endpoint-prior study-supersedes">
+          supersedes the{' '}
+          {study.supersedes.auto_dropped === false ? (
+            <a href={`/study/${study.supersedes.date}-${study.supersedes.slug}/`}>{study.supersedes.date}</a>
+          ) : (
+            study.supersedes.date
+          )}{' '}
+          read
+          {study.supersedes.stat_value && <span class="prior-detail"> ({study.supersedes.stat_value})</span>}
+        </p>
+      )}
+    </Fragment>
+  )}
+  {!cardBriefData && (
   <div class="glance">
   <div class="glance-top">
     {verdictMeta && study.verdict && (
@@ -518,11 +705,40 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
       <span class="preprint-badge-tag">PREPRINT</span><span class="preprint-badge-text">not peer-reviewed</span>
     </p>
   )}
-  {hasAudience && (
-    <p class="study-audience study-audience-head"><span class="audience-label">For</span>{study.verdict!.audience}</p>
+  {/* v0.64: the question before the answer. Who was enrolled, what was
+      compared, what kind of study. One block, three short rows, so the reader
+      knows the trial's arms before reading a number that belongs to one. */}
+  {(hasAudience || briefArms.length > 0 || briefDesign) && (
+    <dl class="study-facts">
+      {hasAudience && (
+        <div class="fact fact-for">
+          <dt>For</dt>
+          <dd class="study-audience-head">{study.verdict!.audience}</dd>
+        </div>
+      )}
+      {briefArmsLabel && (
+        <div class="fact fact-arms">
+          <dt>{briefArmsLabel}</dt>
+          <dd>
+            {briefArms.map((arm, i) => (
+              <Fragment>
+                {i > 0 && <span class="arm-vs">vs</span>}
+                <span class="arm" set:html={linkifyCitations(armLine(arm))} />
+              </Fragment>
+            ))}
+          </dd>
+        </div>
+      )}
+      {briefDesign && (
+        <div class="fact fact-design">
+          <dt>Design</dt>
+          <dd set:html={linkifyCitations(briefDesign)} />
+        </div>
+      )}
+    </dl>
   )}
   {study.primary_endpoint && study.primary_endpoint.name && study.primary_endpoint.stat_value && (
-    <div class="study-endpoint">
+    <div class:list={['study-endpoint', endpointIsQuiet && 'study-endpoint--quiet']}>
       <div class="endpoint-head">
         <span class="endpoint-name">{study.primary_endpoint.name}</span>
         {/* The class chip flags a CAVEAT — a surrogate/proxy, local control, or a
@@ -587,8 +803,9 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
       {study.supersedes.stat_value && <span class="prior-detail"> ({study.supersedes.stat_value})</span>}
     </p>
   )}
-  <p class:list={['study-tldr', study.primary_endpoint?.stat_value && 'study-tldr--plain']}><span class="tldr-label">TL;DR</span><span set:html={emphasizeStats(linkifyCitations(stripStudyNamePrefix(study.tldr, study.name)), study.primary_endpoint?.stat_value)} /></p>
-  </div>{/* /.glance */}
+  <p class:list={['study-tldr', study.primary_endpoint?.stat_value && 'study-tldr--plain']}><span class="tldr-label">{tldrLabel}</span><span set:html={emphasizeStats(linkifyCitations(stripStudyNamePrefix(study.tldr, study.name)), study.primary_endpoint?.stat_value)} /></p>
+  </div>
+  )}{/* /.glance */}
   {provenanceOutlet && (
     <p class="study-provenance">
       <span class="provenance-icon" aria-hidden="true">{REVIEW_GLYPH}</span>
@@ -640,40 +857,37 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
       </p>
     </section>
   )}
-  {restingProse && (
+  {/* v0.64: the one resting prose line. The bottom line when the study has
+      one; otherwise "why it matters" keeps the slot. */}
+  {!cardBriefData && bottomLineText && (
+    <section class="clinic-block" aria-label="Bottom line">
+      <div class="clinic-label">Bottom line</div>
+      <p class="clinic-resting-text" set:html={linkifyCitations(bottomLineText) + longformLinkHtml} />
+    </section>
+  )}
+  {!cardBriefData && significanceRests && (
     <section
       class="significance-block"
       aria-label="Why this study matters"
       data-sig-default={significanceVariants.length > 0 ? '' : undefined}
     >
       <div class="significance-label">
-        {restingProse.label}{restingProse.sublabel && (
-          <Fragment><span class="significance-sep" aria-hidden="true"> · </span>{restingProse.sublabel}</Fragment>
+        Why it matters{significanceLabel && (
+          <Fragment><span class="significance-sep" aria-hidden="true"> · </span>{significanceLabel}</Fragment>
         )}
       </div>
-      <p
-        class="significance-text"
-        set:html={linkifyCitations(restingProse.text) + (restingClinic ? '' : longformLinkHtml)}
-      />
+      <p class="significance-text" set:html={linkifyCitations(significanceText!) + longformLinkHtml} />
     </section>
   )}
-  {restingClinic && (
-    <section class="clinic-block" aria-label="Monday clinic decision">
-      <div class="clinic-label">Monday clinic</div>
-      <p class="clinic-resting-text" set:html={linkifyCitations(restingClinic) + longformLinkHtml} />
-    </section>
-  )}
-  {/* Neither resting block rendered (no significance, no clinic line) but the
-      study still has a standalone page worth pointing to — the link needs
-      somewhere to land. Rare: most studies that clear the interpretation bar
-      also clear one of these two. */}
-  {!restingProse && !restingClinic && longformLinkHtml && (
+  {/* Neither rests (no clinic line, no significance) but the study still has a
+      standalone page worth pointing to. Rare. */}
+  {(cardBriefData ? Boolean(longformLinkHtml) : !bottomLineText && !significanceRests && longformLinkHtml) && (
     <p class="longform-link-standalone" set:html={longformLinkHtml} />
   )}
   {/* v0.32: hidden per-specialty variants; the SpecialtyBar reveals the one the
       reader picks and hides the default. Server-rendered so each keeps citation
       links + styling for free. */}
-  {significanceVariants.map((v) => (
+  {!cardBriefData && significanceRests && significanceVariants.map((v) => (
     <section
       class="significance-block significance-variant"
       aria-label={`Why this study matters for ${v.label.toLowerCase()}`}
@@ -692,7 +906,7 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
       <p class="curator-note-text" set:html={linkifyCitations(curatorNoteText)} />
     </section>
   )}
-  {comparatorBullets.length > 0 && !hasAnalysisSections && (
+  {!cardBriefData && comparatorBullets.length > 0 && !hasAnalysisSections && (
     <section class="comparator-block">
       <div class="comparator-label">vs leading data</div>
       <ul class="comparator-list">
@@ -815,7 +1029,7 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
   <div class="study-rest">
   {/* ── Depth layer: folded behind a tap. Bullets flow IMRD-style (Methods →
       Results → Critique → Notes), with CONSORT nested inside Methods. ── */}
-  {hasDepth && (
+  {!cardBriefData && hasDepth && (
     // Server-rendered open on the standalone page — no reason to wait for
     // Base.astro's viewport-based auto-expand (that script still runs and
     // would happily set it right back to open at desktop width; this just
@@ -831,59 +1045,73 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
           </Fragment>
         )}
       </summary>
-      {hasAnalysisSections && analysisSections.map((sec) => {
-        const isResults = /result/i.test(sec.label);
-        const applies = /^applies/i.test(sec.label) ? splitApplies(sec.body) : null;
-        return (
-          <section class="depth-section">
-            <div class="section-label">{sec.label}</div>
-            <div class="depth-section-body">
-              {applies ? (
-                <Fragment>
-                  <div class="rep yes"><span class="mark" aria-hidden="true">✓</span><span set:html={renderBrief(applies.yes)} /></div>
-                  <div class="rep no"><span class="mark" aria-hidden="true">✕</span><span set:html={renderBrief(applies.no)} /></div>
-                </Fragment>
-              ) : (
-                <p class="depth-prose" set:html={renderBrief(sec.body)} />
-              )}
-              {isResults && tableDetails.map((d) => (
+      {/* v0.64: legacy card (no structured sections) whose "why it matters"
+          folds: it still needs a home, ahead of the emoji buckets. */}
+      {!hasAnalysisSections && significanceFolds && (
+        <section class="depth-section" data-fold-group="take">
+          <div class="section-label">Why it matters</div>
+          <div class="depth-section-body">
+            <div class="significance-block significance-folded" data-sig-default={significanceVariants.length > 0 ? '' : undefined}>
+              {significanceLabel && <div class="significance-lens">{significanceLabel}</div>}
+              <p class="significance-text" set:html={linkifyCitations(significanceText!)} />
+            </div>
+            {significanceVariants.map((v) => (
+              <div class="significance-block significance-folded significance-variant" data-sig-for={v.specialty} hidden>
+                <div class="significance-lens">{v.label}</div>
+                <p class="significance-text" set:html={linkifyCitations(v.text)} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+      {hasAnalysisSections && foldGroups.map((g) => (
+        <section class="depth-section" data-fold-group={g.key}>
+          <div class="section-label">{g.label}</div>
+          <div class="depth-section-body">
+            {g.key === 'take' && significanceFolds && (
+              <Fragment>
+                <div class="significance-block significance-folded" data-sig-default={significanceVariants.length > 0 ? '' : undefined}>
+                  {significanceLabel && <div class="significance-lens">{significanceLabel}</div>}
+                  <p class="significance-text" set:html={linkifyCitations(significanceText!)} />
+                </div>
+                {significanceVariants.map((v) => (
+                  <div class="significance-block significance-folded significance-variant" data-sig-for={v.specialty} hidden>
+                    <div class="significance-lens">{v.label}</div>
+                    <p class="significance-text" set:html={linkifyCitations(v.text)} />
+                  </div>
+                ))}
+              </Fragment>
+            )}
+            {/* Unlabeled prose first (the group's own body), then its tables,
+                then the labeled run-ins, so Results reads note, data, safety. */}
+            {g.items.filter((it) => !it.label && !it.applies).map((it) => (
+              <p class="depth-prose" set:html={renderBrief(it.body)} />
+            ))}
+            {g.key === 'results' && tableDetails.map((d) => (
+              <div class="study-table-block">
+                {tableCaption(d.text) && <div class="table-caption" set:html={linkifyCitations(tableCaption(d.text))} />}
                 <div class="study-table-wrap">
                   <table class="study-table">
                     <thead><tr>{d.table.columns.map((c) => (<th set:html={linkifyCitations(c)} />))}</tr></thead>
                     <tbody>{d.table.rows.map((row) => (<tr>{row.map((cell) => (<td set:html={linkifyCitations(cell)} />))}</tr>))}</tbody>
                   </table>
                 </div>
-              ))}
-            </div>
-          </section>
-        );
-      })}
-      {hasAnalysisSections && tableDetails.length > 0 && !analysisSections.some((s) => /result/i.test(s.label)) && (
-        <section class="depth-section">
-          <div class="section-label">Results</div>
-          <div class="depth-section-body">
-            {tableDetails.map((d) => (
-              <div class="study-table-wrap">
-                <table class="study-table">
-                  <thead><tr>{d.table.columns.map((c) => (<th set:html={linkifyCitations(c)} />))}</tr></thead>
-                  <tbody>{d.table.rows.map((row) => (<tr>{row.map((cell) => (<td set:html={linkifyCitations(cell)} />))}</tr>))}</tbody>
-                </table>
               </div>
             ))}
+            {g.items.filter((it) => it.label && !it.applies).map((it) => (
+              <p class="depth-prose"><span class="run-in">{it.label}</span><span set:html={renderBrief(it.body)} /></p>
+            ))}
+            {g.items.filter((it) => it.applies).map((it) => (
+              <div class="applies">
+                <div class="rep yes"><span class="mark" aria-hidden="true">✓</span><span set:html={renderBrief(it.applies!.yes)} /></div>
+                <div class="rep no"><span class="mark" aria-hidden="true">✕</span><span set:html={renderBrief(it.applies!.no)} /></div>
+              </div>
+            ))}
+            {/* v0.47: the structured fold owns the CONSORT diagram too. */}
+            {g.key === 'methods' && hasConsort && <ConsortFlow consort={study.consort} />}
           </div>
         </section>
-      )}
-      {/* v0.47: the structured fold owns the CONSORT diagram too. It previously
-          rendered ONLY in the legacy branch below, which analysis_sections
-          switched off for 94% of cards — so 36 studies carried consort data and
-          none drew it. Its own labeled row rather than folded into Design,
-          because it is a diagram and the section bodies are prose. */}
-      {hasAnalysisSections && hasConsort && (
-        <section class="depth-section">
-          <div class="section-label">Enrolment</div>
-          <div class="depth-section-body"><ConsortFlow consort={study.consort} /></div>
-        </section>
-      )}
+      ))}
       {!hasAnalysisSections && depthSections.map((sec) => (
         <section class="depth-section">
           <div class="section-label">{sec.label}</div>
@@ -949,7 +1177,8 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
           </div>
         </section>
       ))}
-      {study.verdict?.rationale && (
+      {/* v0.64: with structured sections the rationale sits in Caveats. */}
+      {!hasAnalysisSections && study.verdict?.rationale && (
         <section class="depth-section">
           <div class="section-label">Rationale</div>
           <div class="depth-section-body"><p class="depth-prose">{study.verdict.rationale}</p></div>
@@ -1042,6 +1271,188 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
           </ul>
         </aside>
       )}
+    </details>
+  )}
+
+  {/* ── v0.65: three closed folds named as questions (card_brief cards). ── */}
+  {cardBriefData && q1Has && (
+    <details class="qfold" data-qfold="more">
+      <summary>What else did it find?</summary>
+      <div class="qfold-body">
+        {cbFolds.more.length > 0 && (
+          <ul class="qfold-list">{cbFolds.more.map((g) => <li set:html={foldText(g)} />)}</ul>
+        )}
+        {effectInFold && study.primary_endpoint && (
+          <div class="study-endpoint qfold-endpoint">
+            <div class="endpoint-head">
+              <span class="endpoint-name">{study.primary_endpoint.name}</span>
+              {study.primary_endpoint.klass !== 'overall-survival' && (
+                <span class:list={['endpoint-class', `ec-${study.primary_endpoint.klass}`]}>{endpointClassLabel(study.primary_endpoint.klass)}</span>
+              )}
+            </div>
+            <p class="endpoint-stat" set:html={emphasizeStats(linkifyCitations(study.primary_endpoint.stat_value))} />
+            {study.primary_endpoint.stat_detail && <p class="endpoint-sub" set:html={linkifyCitations(study.primary_endpoint.stat_detail)} />}
+            {effect && effect.form === 'ratio' && <EffectMark datum={effect} domain={domainForMark(effect)} prior={study.prior_estimate ?? null} />}
+            {compareKey && (
+              <button type="button" class="compare-toggle" data-compare-toggle hidden aria-pressed="false">compare</button>
+            )}
+            {study.prior_estimate && (
+              <p class="endpoint-prior">
+                updated from <strong>{study.prior_estimate.stat_value}</strong>
+                {study.prior_estimate.stat_detail && <span class="prior-detail"> ({study.prior_estimate.stat_detail})</span>}
+                {' · '}
+                <a href={`/study/${study.prior_estimate.date}-${study.prior_estimate.slug}/`}>{study.prior_estimate.date}</a>
+              </p>
+            )}
+          </div>
+        )}
+        {significanceText && (
+          <div class="significance-block significance-folded" data-sig-default={significanceVariants.length > 0 ? '' : undefined}>
+            <div class="significance-lens">Why it matters{significanceLabel && ` · ${significanceLabel}`}</div>
+            <p class="significance-text" set:html={linkifyCitations(significanceText)} />
+          </div>
+        )}
+        {significanceText && significanceVariants.map((v) => (
+          <div class="significance-block significance-folded significance-variant" data-sig-for={v.specialty} hidden>
+            <div class="significance-lens">Why it matters · {v.label}</div>
+            <p class="significance-text" set:html={linkifyCitations(v.text)} />
+          </div>
+        ))}
+        {sectionItemsOf('results').map((it) => (
+          <p class="depth-prose">{it.label && <span class="run-in">{it.label}</span>}<span set:html={renderBrief(it.body)} /></p>
+        ))}
+        {tableDetails.map((d) => (
+          <div class="study-table-block">
+            {tableCaption(d.text) && <div class="table-caption" set:html={linkifyCitations(tableCaption(d.text))} />}
+            <div class="study-table-wrap">
+              <table class="study-table">
+                <thead><tr>{d.table.columns.map((c) => (<th set:html={linkifyCitations(c)} />))}</tr></thead>
+                <tbody>{d.table.rows.map((row) => (<tr>{row.map((cell) => (<td set:html={linkifyCitations(cell)} />))}</tr>))}</tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+        {!hasAnalysisSections && resultsBullets.filter((d) => !(typeof d === 'object' && d !== null && 'table' in d)).length > 0 && (
+          <ul class="qfold-list">{resultsBullets.filter((d) => !(typeof d === 'object' && d !== null && 'table' in d)).map((d) => <li set:html={detailHtml(d)} />)}</ul>
+        )}
+      </div>
+    </details>
+  )}
+  {cardBriefData && q2Has && (
+    <details class="qfold" data-qfold="sure">
+      <summary>How sure can we be?</summary>
+      <div class="qfold-body">
+        {cbFolds.sure.length > 0 && (
+          <ul class="qfold-list">{cbFolds.sure.map((g) => <li set:html={foldText(g)} />)}</ul>
+        )}
+        {sectionItemsOf('caveats').filter((it) => !it.applies).map((it) => (
+          <p class="depth-prose">{it.label && <span class="run-in">{it.label}</span>}<span set:html={renderBrief(it.body)} /></p>
+        ))}
+        {sectionItemsOf('caveats').filter((it) => it.applies).map((it) => (
+          <div class="applies">
+            <div class="rep yes"><span class="mark" aria-hidden="true">✓</span><span set:html={renderBrief(it.applies!.yes)} /></div>
+            <div class="rep no"><span class="mark" aria-hidden="true">✕</span><span set:html={renderBrief(it.applies!.no)} /></div>
+          </div>
+        ))}
+        {/* The rationale rides in the caveats group only when that group
+            renders; when the brief's own caveats replace it, show it here
+            (Codex: new cards lost the verdict explanation). */}
+        {(!hasAnalysisSections || sectionItemsOf('caveats').length === 0) && rationaleText.trim() && (
+          <p class="depth-prose"><span class="run-in">{rationaleLead}</span><span set:html={linkifyCitations(rationaleText.trim())} /></p>
+        )}
+        {/* The bottom line and the applies pair repeat the card head on a
+            card_brief card; they show only when the brief has no caveats. */}
+        {mondayClinicText && cbFolds.sure.length === 0 && (
+          <p class="depth-prose"><span class="run-in">Bottom line</span><span set:html={linkifyCitations(mondayClinicText)} /></p>
+        )}
+        {!hasAnalysisSections && critiqueBullets.length > 0 && (
+          <ul class="qfold-list">{critiqueBullets.map((d) => <li set:html={detailHtml(d)} />)}</ul>
+        )}
+        {hasOpenQuestions && (
+          <div class="open-questions study-open-questions">
+            <div class="section-label">Open questions</div>
+            <ul>
+              {study.open_questions!.map((q) => {
+                const watching = trialsByQuestion.get(q) ?? [];
+                return (
+                  <li class:list={[watching.length > 0 && 'has-watching']}>
+                    <span class="open-question-text" set:html={linkifyCitations(q)} />
+                    {watching.length > 0 && (
+                      <div class="trials-watching" role="group" aria-label="Trials watching this question">
+                        {watching.map((t) => (
+                          <div class="trials-watching-row">
+                            <div class="trials-watching-line1">
+                              <span class="trial-status" aria-label={`Status: ${statusAriaLabel(t.overall_status)}`}>{statusPillText(t.overall_status)}</span>
+                              <a class="citation trial-nct" href={`https://clinicaltrials.gov/study/${t.nct}`} target="_blank" rel="noopener">{t.brief_title}</a>
+                              {formatPhaseChip(t.phase) && <span class="trial-phase-chip">{formatPhaseChip(t.phase)}</span>}
+                            </div>
+                            {hasTrialSubline(t) && <div class="trials-watching-line2">{formatTrialSubline(t)}</div>}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        )}
+      </div>
+    </details>
+  )}
+  {cardBriefData && (q3Compare || q3Methods) && (
+    <details class="qfold" data-qfold="compare">
+      <summary>{q3Label}</summary>
+      <div class="qfold-body">
+        {q3Compare && (
+          <Fragment>
+            {q3Methods && <h5 class="qfold-sub">Compared with other work</h5>}
+            {cbFolds.compare.length > 0 && <ul class="qfold-list">{cbFolds.compare.map((g) => <li set:html={foldText(g)} />)}</ul>}
+            {sectionItemsOf('context').map((it) => <p class="depth-prose" set:html={renderBrief(it.body)} />)}
+            {!hasAnalysisSections && comparatorBullets.length > 0 && (
+              <ul class="qfold-list">{comparatorBullets.map((d) => <li set:html={nb(linkifyCitations(stripComparatorEmoji(typeof d === 'string' ? d : d.text)))} />)}</ul>
+            )}
+          </Fragment>
+        )}
+        {q3Methods && (
+          <Fragment>
+            {q3Compare && <h5 class="qfold-sub">How it was done</h5>}
+            {cbFolds.methods.length > 0 && <ul class="qfold-list">{cbFolds.methods.map((g) => <li set:html={foldText(g)} />)}</ul>}
+            {[...sectionItemsOf('methods'), ...sectionItemsOf('take').map((it) => ({ ...it, label: it.label ?? 'Discussion' })), ...sectionItemsOf('notes')].map((it) => (
+              <p class="depth-prose">{it.label && <span class="run-in">{it.label}</span>}<span set:html={renderBrief(it.body)} /></p>
+            ))}
+            {!hasAnalysisSections && [...methodsBullets, ...notesBullets].length > 0 && (
+              <ul class="qfold-list">{[...methodsBullets, ...notesBullets].map((d) => <li set:html={detailHtml(d)} />)}</ul>
+            )}
+            {hasConsort && <ConsortFlow consort={study.consort} />}
+            {authors.length > 0 && (
+              <p class="study-authors">
+                Sourced from {authors.slice(0, 3).map((a, i) => (
+                  <Fragment>{i > 0 && ', '}<span class:list={['author-name', `author-${a.kind}`]}>{a.name}</span></Fragment>
+                ))}
+                {authors.length > 3 && <span class="author-more"> · +{authors.length - 3}</span>}
+              </p>
+            )}
+            {hasSiblings && (
+              <aside class="study-siblings">
+                <h4 class="section-label sibling-label">· Studies like this ·</h4>
+                <ul class="sibling-list">
+                  {visibleSiblings.map((sib) => (
+                    <li class="sibling-row">
+                      <a class="sibling-link" href={`/${sib.date}/#${sib.resolvedSlug}`}>
+                        {sib.verdictEmoji && <span class="sibling-emoji" aria-hidden="true">{sib.verdictEmoji}</span>}
+                        <span class="sibling-name">{sib.name}</span>
+                        <span class="sibling-tldr">{sib.tldr}</span>
+                        <span class="sibling-date">{sib.date}</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
+          </Fragment>
+        )}
+      </div>
     </details>
   )}
 
@@ -1275,27 +1686,6 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
     font-size: 0.82rem;
   }
   .author-more { color: var(--fg-muted); }
-
-  /* Audience gate: "FOR …" qualifier under the title. Serif description matches
-     the card's content voice (TL;DR, verdict, comparator); only the small FOR
-     tag stays sans, consistent with the other section labels. */
-  .study-audience {
-    margin: 0 0 0.55rem;
-    font-size: 0.95rem;
-    color: var(--fg-muted);
-    line-height: 1.45;
-  }
-  /* Shared meta-label rhythm (FOR / vs leading data) — one consistent treatment
-     so the card's small labels don't each look slightly different. */
-  .audience-label {
-    font-family: var(--font-sans);
-    font-weight: 700;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    font-size: 0.68rem;
-    color: var(--fg-muted);
-    margin-right: 0.5rem;
-  }
 
   /* v0.14.5 (E5): preprint caution flag. Caveats-amber so it reads as "treat
      with care" without being alarmist; sits under the name, above the verdict. */
@@ -1815,7 +2205,6 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
     border-bottom: 2px solid var(--verdict-color, var(--border));
     border-radius: 5px;
   }
-  .glance .study-audience { margin: 0.15rem 0 0.4rem; }
   .glance .study-endpoint {
     background: transparent;
     border: none;
@@ -2542,15 +2931,155 @@ const isReviewResolved = papers.some((p) => p.resolved_from_review === true);
     font-size: 0.78rem;
     margin-left: auto;
   }
+
+  /* v0.64: the facts block (For / Compared / Design) at the top of the card.
+     A two-column definition grid: a small sans label, then the value. Each arm
+     sits on its own line with a "vs" between, so a three-arm trial reads as a
+     list and a long arm name never runs into the next. No box, no fill: it
+     lives inside the glance wash. */
+  .study-facts {
+    margin: 0.4rem 0 0.6rem;
+    display: grid;
+    row-gap: 0.32rem;
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 4.9rem minmax(0, 1fr);
+    column-gap: 0.55rem;
+    align-items: baseline;
+  }
+  .fact dt {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    font-size: 0.62rem;
+    color: var(--fg-muted);
+  }
+  .fact dd {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: var(--fg);
+  }
+  .fact-design dd { color: var(--fg-muted); }
+  .arm { display: block; }
+  .arm-vs {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.58rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    line-height: 1.5;
+  }
+  /* A primary endpoint with no number ("Not yet mature") is a status, not a
+     headline. Body size, so it does not outweigh the result line below it. */
+  .study-endpoint--quiet .endpoint-head { margin-bottom: 0.05rem; }
+  .study-endpoint--quiet .endpoint-name { font-weight: 600; font-size: 0.92rem; }
+  .study-endpoint--quiet .endpoint-stat {
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: 0;
+    color: var(--fg-muted);
+  }
+  /* The bottom line is now the one resting prose line, so it reads at body
+     size with the accent rule the "why it matters" callout used to carry. */
+  .clinic-block {
+    border-left-color: var(--accent);
+    padding-left: 0.75rem;
+  }
+  .clinic-label { font-size: 0.64rem; color: var(--accent); }
+  .clinic-resting-text { font-size: 0.98rem; line-height: 1.5; }
+  /* Grouped fold: the old per-section labels become run-in leads. */
+  .run-in {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+    margin-right: 0.45rem;
+  }
+  .depth-section-body .depth-prose + .depth-prose,
+  .depth-section-body .study-table-block + .depth-prose,
+  .depth-section-body .significance-block + .depth-prose { margin-top: 0.45rem; }
+  .depth-section-body .applies { margin-top: 0.45rem; font-size: 0.92rem; }
+  .depth-section-body > .applies:first-child { margin-top: 0; }
+  .study-table-block { margin-top: 0.55rem; }
+  .depth-section-body > .study-table-block:first-child { margin-top: 0; }
+  .table-caption {
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--fg);
+  }
+  .study-table-block .study-table-wrap { margin-top: 0.25rem; }
+  .significance-folded { margin: 0; }
+  .significance-folded .significance-text { font-size: 0.92rem; line-height: 1.5; }
+  .significance-lens {
+    font-family: var(--font-sans);
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.1rem;
+  }
+
+  /* v0.65: the question-first card. The left border carries the verdict hue
+     for every verdict (the v0.64 card colours only the three attention ones). */
+  .study.has-card-brief {
+    border-left: 3px solid var(--verdict-color, var(--border));
+  }
+  .qfold {
+    border-top: 1px solid var(--border);
+    font-size: 0.97rem;
+  }
+  .qfold > summary {
+    cursor: pointer;
+    color: var(--accent);
+    padding: 0.4rem 0;
+  }
+  .qfold-body {
+    padding: 0 0 0.5rem;
+  }
+  .qfold-list {
+    margin: 0 0 0.5rem;
+    padding-left: 1.1rem;
+  }
+  .qfold-list li {
+    margin: 0.2rem 0;
+  }
+  .qfold-sub {
+    margin: 0.4rem 0 0.15rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .qfold-endpoint {
+    margin: 0.4rem 0;
+  }
+  .qfold :global(.nw) {
+    white-space: nowrap;
+  }
 </style>
 <script>
   // Wire the share buttons on this page. Astro hoists + dedupes identical
   // inline scripts, so this runs once per page regardless of how many
   // StudyCards (or home-feed share buttons) render.
-  import { initShareButtons } from '../lib/share-script.ts';
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initShareButtons);
-  } else {
+  import { initShareButtons, initCopyButtons } from '../lib/share-script.ts';
+  const initCardButtons = () => {
     initShareButtons();
+    initCopyButtons();
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCardButtons);
+  } else {
+    initCardButtons();
   }
 </script>

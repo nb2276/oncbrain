@@ -96,6 +96,7 @@ export function enforcePresentationInvariants(digest: {
       nct?: string | null;
       doi?: string | null;
       primary_endpoint?: unknown;
+      design_brief?: unknown;
       consort?: unknown;
       methodology?: string | null;
     }>;
@@ -105,10 +106,12 @@ export function enforcePresentationInvariants(digest: {
   for (const site of digest.sites) {
     for (const study of site.studies) {
       if (study.content_type !== 'presentation') continue;
-      if (study.nct || study.doi || study.primary_endpoint || study.consort || study.methodology) fixed++;
+      if (study.nct || study.doi || study.primary_endpoint || study.design_brief || study.consort || study.methodology) fixed++;
       study.nct = null;
       study.doi = null;
       study.primary_endpoint = null;
+      // v0.64: a talk has no arms or design of its own.
+      study.design_brief = null;
       study.consort = null;
       study.methodology = null;
     }

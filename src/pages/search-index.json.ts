@@ -30,6 +30,14 @@ export const GET: APIRoute = () => {
     // Disambiguate same-day slug collisions the same way [date].astro does,
     // so deep links into /<date>/#<slug> resolve to the right card.
     const allStudiesOnDate = artifact.digest.sites.flatMap((s) => s.studies);
+    // Paper metadata a reader searches by: authors, journal, year.
+    const paperById = new Map((artifact.papers ?? []).map((p) => [p.id, p]));
+    const paperTerms = (study: (typeof allStudiesOnDate)[number]): string[] =>
+      (study.source_ids ?? [])
+        .filter((r) => r.type === 'paper')
+        .map((r) => paperById.get(r.id))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+        .flatMap((p) => [...(p.authors ?? []).slice(0, 6), p.journal ?? '', (p.pub_date ?? '').slice(0, 4)]);
     const resolvedSlugs = assignSlugsForDate(allStudiesOnDate);
     let i = 0;
     for (const site of artifact.digest.sites) {
@@ -45,7 +53,7 @@ export const GET: APIRoute = () => {
           slug: resolvedSlugs[i++]!,
           tldr: trimTldr(stripStudyNamePrefix(study.tldr, study.name)),
           nct: study.nct,
-          body: studySearchBody(study, studyMeeting(study, artifact.conference)?.name),
+          body: studySearchBody(study, studyMeeting(study, artifact.conference)?.name, paperTerms(study)),
         });
       }
     }

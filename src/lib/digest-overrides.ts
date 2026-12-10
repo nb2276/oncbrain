@@ -4,6 +4,7 @@
 // build time and applied as the final step before the artifact is written, so
 // curator edits and removals are durable: suppress studies, override study text
 // (tldr / name / bullets / verdict), or override the cross-site top_line/tldr.
+import { parseDesignBrief } from './design-brief.ts';
 import { parsePresentation } from './content-type.ts';
 import { readFileSync, existsSync, mkdirSync } from 'node:fs';
 import { writeFileAtomic } from './atomic-write.ts';
@@ -61,6 +62,16 @@ const EDITABLE_STUDY_KEYS = [
   'modality',
   'intent',
   'methodology',
+  // v0.64: the card head's design line + arms. A wrong arm sits at the top of
+  // the card, so it must be fixable (or clearable with null) without a rebuild.
+  'design_brief',
+  // v0.65: the clinic card. Clear-only (null): the card falls back to the
+  // v0.64 layout. A hand-written brief would bypass the quote gate, which
+  // needs the sources, so editing it is not offered.
+  'card_brief',
+  // v0.65: the source record's DOI/PMID is another paper. The card's button
+  // becomes a PubMed keyword search and the record shows in a warning line.
+  'record_mismatch',
 ] as const;
 
 export type StudyEdit = Partial<Pick<DigestStudy, (typeof EDITABLE_STUDY_KEYS)[number]>>;
@@ -219,6 +230,48 @@ function pickEditable(edit: StudyEdit, slug: string): { picked: StudyEdit; warni
         continue;
       }
       out[k] = raw;
+    } else if (k === 'card_brief') {
+      if (edit[k] === null) out[k] = null;
+      else warnings.push(`${slug}: card_brief can only be cleared (null); dropped`);
+      continue;
+    } else if (k === 'record_mismatch') {
+      if (typeof edit[k] === 'boolean' || edit[k] === null) out[k] = edit[k];
+      else warnings.push(`${slug}: record_mismatch must be true, false or null; dropped`);
+      continue;
+    } else if (k === 'design_brief') {
+      // A partial brief ({design} or {arms}) replaces only that half; the
+      // other half keeps the generated value (merged where edits apply).
+      const raw = edit[k] as unknown;
+      if (raw === null) {
+        out[k] = null;
+        continue;
+      }
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+        warnings.push(`${slug}: invalid design_brief (needs an object); dropped`);
+        continue;
+      }
+      const r = raw as Record<string, unknown>;
+      const partial: Record<string, unknown> = {};
+      if ('size' in r) partial.size = r.size === null ? null : r.size;
+      if ('arms' in r) partial.arms = r.arms;
+      const probe = parseDesignBrief({ size: 'x', arms: [], ...partial });
+      const designOk =
+        !('size' in partial) ||
+        partial.size === null ||
+        (typeof partial.size === 'string' && probe?.size === partial.size.replace(/\s+/g, ' ').trim());
+      if ('size' in partial && typeof partial.size === 'string') partial.size = partial.size.replace(/\s+/g, ' ').trim();
+      // An empty arms list is a valid clear (--arms=), checked on its own: the
+      // probe can come back null when both halves are cleared (Codex review 3).
+      const armsOk =
+        !('arms' in partial) ||
+        (Array.isArray(partial.arms) &&
+          (partial.arms.length === 0 ||
+            parseDesignBrief({ size: 'x', arms: partial.arms })?.arms.length === partial.arms.length));
+      if (!designOk || !armsOk) {
+        warnings.push(`${slug}: invalid design_brief (size must be a short line, arms a list of up to 4 short strings); dropped`);
+        continue;
+      }
+      out[k] = partial;
     } else if (k === 'presentation') {
       // The sidecar is a trust boundary: shape-guard through the same parser
       // Phase 2 uses, so a malformed hand-edit can't reach the renderer.
@@ -781,6 +834,11 @@ export function applyOverrides(
             summary.edited.push(slug);
             const { picked, warnings } = pickEditable(edit, slug);
             if (warnings.length > 0) summary.tagWarnings.push(...warnings);
+            // v0.64: a partial design_brief merges with the generated one.
+            if (picked.design_brief && typeof picked.design_brief === 'object') {
+              const merged = { ...(next.design_brief ?? { size: null, arms: [] }), ...picked.design_brief };
+              picked.design_brief = merged.size || (merged.arms && merged.arms.length > 0) ? merged : null;
+            }
             next = { ...next, ...picked };
           }
           // v0.13: related-trials override applied AFTER the field edits, so
