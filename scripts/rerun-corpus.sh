@@ -1,0 +1,119 @@
+#!/usr/bin/env bash
+# v0.66: re-run the analysis on every published date in the current card format.
+#
+# Run it from a DEDICATED worktree on a branch of main, never the 1am cron's
+# checkout (adversarial review 1.10: the cron commits whatever it finds).
+#   git worktree add -b rerun/v066 ~/oncbrain-rerun origin/main
+#   (symlink node_modules, .env and oncbrain.db into it), then
+#   scripts/rerun-corpus.sh
+#
+# What it does, one date at a time, OLDEST first (prior-estimate stamps read
+# earlier dates, so those must be rebuilt first):
+#   - pauses 00:40-02:30 so the nightly cron gets the claude-cli session;
+#   - build:day with lineage off (no card carries a lineage stamp today, and the
+#     pass would DM the curator for every returning trial) and a 30-day cache,
+#     so a gate fix found later replays from the cached answers;
+#   - a session-limit failure waits 30 minutes and retries the SAME date; any
+#     other failure gets one retry, then is recorded in failed.txt and skipped
+#     (a rebuild of a published date with a dropped study fails BEFORE the
+#     write, so a failure never unpublishes anything);
+#   - checks the artifact (parses, no quote/span/anchor key, the card count did
+#     not fall) and commits ONLY that date's digest and Obsidian note;
+#   - every RERUN_PUSH_EVERY dates: rebase on origin/main, astro build, push.
+#
+# Env: RERUN_DATES="d1 d2" (default: every data/digests date), RERUN_PUSH_EVERY
+# (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_LOG_DIR.
+set -uo pipefail
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
+LOG_DIR="${RERUN_LOG_DIR:-$ROOT/data/.cache/rerun}"
+mkdir -p "$LOG_DIR"
+DONE="$LOG_DIR/done.txt"
+FAILED="$LOG_DIR/failed.txt"
+PROGRESS="$LOG_DIR/progress.txt"
+touch "$DONE" "$FAILED" "$PROGRESS"
+PUSH_EVERY="${RERUN_PUSH_EVERY:-3}"
+DATES="${RERUN_DATES:-$(ls data/digests/*.json | sed 's#.*/##; s#\.json$##' | sort)}"
+
+export TRIAL_LINEAGE=off
+export BUILD_CACHE_TTL_HOURS="${BUILD_CACHE_TTL_HOURS:-720}"
+
+say() { echo "$(date '+%Y-%m-%d %H:%M') $*" | tee -a "$PROGRESS"; }
+
+push_main() {
+  [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
+  if ! git pull -q --rebase origin main; then
+    say "push: rebase failed; aborting the rebase and stopping"
+    git rebase --abort 2>/dev/null
+    exit 2
+  fi
+  if ! npm run build --silent > "$LOG_DIR/site-build.log" 2>&1; then
+    say "push: astro build failed (see site-build.log); not pushing"
+    return 1
+  fi
+  if git push -q origin HEAD:main; then say "pushed $(git log --oneline -1 | cut -c1-60)"; else say "push failed"; fi
+}
+
+cards_in() { node -e 'const j=require(process.argv[1]);let n=0;for(const s of j.digest.sites)n+=s.studies.length;console.log(n)' "$1" 2>/dev/null || echo 0; }
+
+since_push=0
+for d in $DATES; do
+  grep -qx "$d" "$DONE" && continue
+  while :; do
+    hm=$(date +%H%M)
+    if [ "$hm" -ge 0040 ] && [ "$hm" -lt 0230 ]; then sleep 300; else break; fi
+  done
+  before=$(cards_in "data/digests/$d.json")
+  attempt=0
+  rc=1
+  while :; do
+    attempt=$((attempt + 1))
+    log="$LOG_DIR/$d.$attempt.log"
+    say "$d: build attempt $attempt"
+    npm run build:day --silent -- --date="$d" > "$log" 2>&1
+    rc=$?
+    [ $rc -eq 0 ] && break
+    if grep -qiE "usage limit|session limit|rate.?limit|\b429\b|hit your limit|limit reached|resets? (at|in)" "$log"; then
+      say "$d: session limit; waiting 30 minutes"
+      sleep 1800
+      attempt=$((attempt - 1))
+      continue
+    fi
+    if [ $attempt -ge 2 ]; then
+      say "$d: FAILED rc=$rc ($log)"
+      echo "$d rc=$rc $log" >> "$FAILED"
+      break
+    fi
+  done
+  [ $rc -eq 0 ] || { git checkout -q -- "data/digests/$d.json" data/obsidian 2>/dev/null; continue; }
+
+  after=$(cards_in "data/digests/$d.json")
+  if ! node -e 'const s=JSON.stringify(require(process.argv[1]));if(/"(quotes|span|anchor)":/.test(s))process.exit(1)' "data/digests/$d.json"; then
+    say "$d: REFUSED: a quote key reached the artifact"
+    echo "$d quote-leak" >> "$FAILED"
+    git checkout -q -- "data/digests/$d.json" data/obsidian
+    continue
+  fi
+  if [ "$after" -lt "$before" ]; then
+    say "$d: card count fell $before -> $after; kept for review, not committed"
+    echo "$d count $before->$after" >> "$FAILED"
+    cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
+    git checkout -q -- "data/digests/$d.json" data/obsidian
+    continue
+  fi
+  git add "data/digests/$d.json"
+  for f in data/obsidian/"$d"*.md; do [ -f "$f" ] && git add "$f"; done
+  if git diff --cached --quiet; then
+    say "$d: no change"
+  else
+    git commit -q -m "content: v0.66 re-run $d ($before cards)" && say "$d: committed ($before -> $after cards)"
+    since_push=$((since_push + 1))
+  fi
+  echo "$d" >> "$DONE"
+  if [ $since_push -ge "$PUSH_EVERY" ]; then
+    push_main && since_push=0
+  fi
+done
+[ $since_push -gt 0 ] && push_main
+say "rerun finished: $(wc -l < "$DONE") done, $(wc -l < "$FAILED") failed"
