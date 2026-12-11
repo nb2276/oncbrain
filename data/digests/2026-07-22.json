@@ -1,115 +1,242 @@
 {
   "date": "2026-07-22",
   "conference": null,
-  "generated_at": 1786400197275,
+  "generated_at": 1797029121661,
   "slug_aliases": [
     "prostate-sbrt-estro-consensus",
     "protect-cribriform"
   ],
   "digest": {
-    "top_line": "ESTRO Delphi locks prostate SBRT at 36.25 Gy/5 fx and votes 100% against elective pelvic nodal RT outside trial.",
-    "tldr": "Prostate carried the day from two directions. ESTRO's Delphi gives radiation oncologists an operational floor for SBRT (dose, SV coverage, motion management, no elective nodal RT, no spacer), while a ProtecT secondary analysis finds cribriform-negative pts (87% of reviewed slides) got no significant 15-yr metastasis reduction from early RP or EBRT + ADT, which is a selection question upstream of technique.",
+    "top_line": "ProtecT secondary analysis: in cribriform-negative prostate cancer, early radical treatment gave no statistically significant reduction in 15-year metastases vs active monitoring.",
+    "tldr": "In ProtecT cribriform-negative disease, early radical treatment gave no statistically significant reduction in 15-year metastases vs active monitoring. Cribriform-negative grade group two had the same metastasis risk as grade group one. An ESTRO Delphi consensus backed prostate SBRT as standard for ISUP 2 to 3, cT1c to cT2c, PSA <20 ng/mL, at 36.25 Gy in five fractions.",
     "sites": [
       {
         "disease_site": "prostate",
-        "intro": null,
+        "intro": "One study asks which pts gain from early radical treatment. The other sets how to deliver prostate SBRT.",
         "studies": [
           {
-            "name": "ProtecT (cribriform morphology secondary analysis)",
-            "tldr": "Secondary analysis: cribriform-negative disease (87% of reviewed cohort) got no significant 15-yr metastasis reduction from early radical treatment vs monitoring.",
+            "name": "ProtecT cribriform morphology and metastasis (Sushentsev)",
+            "tldr": "In cribriform-negative disease, early radical treatment gave no statistically significant reduction in 15-year metastases vs active monitoring. Cribriform-negative grade group two had the same metastasis risk as grade group one.",
             "details": [
-              "🔍 Secondary analysis of ProtecT (N=1,643 randomized to active monitoring, RP, or EBRT + 3-6mo neoadjuvant ADT)",
-              "🔍 Central pathology review of 712 pts with retrievable biopsy slides; regrading applied 2019 ISUP criteria over the trial's original 2005 grading",
-              "📊 Cribriform-positive on biopsy in roughly 13% of the reviewed cohort; 87% cribriform-negative",
-              "📊 1° outcome: metastases at 15-yr median follow-up",
-              "📊 In cribriform-negative pts, early radical treatment gave no statistically significant reduction in 15-yr metastases vs active monitoring, in BOTH ITT and per-protocol analyses",
-              "📊 On multivariable Cox (ITT), cribriform-negative grade group 2 carried the same long-term metastasis risk as grade group 1 / Gleason 6",
-              "⚠️ Cribriform status was not a randomization stratification factor; the presenter notes a chance imbalance toward higher cribriform prevalence in the RT + ADT arm",
-              "⚠️ Slides were retrievable for 712 of 1,643 pts (centralization still ongoing); randomization characteristics (age, PSA, revised Gleason) reported as not significantly different across arms in this subset",
-              "⚠️ No effect sizes (HRs, CIs, p-values, event counts) reported in the source excerpt, which is a video-interview transcript that cuts off mid-analysis",
-              "🔗 Context is ProtecT's 15-yr paradox: PCa-specific mortality under 3% and equal across all three arms, while early radical treatment did reduce metastases; this analysis asks who carried that metastasis risk",
-              "🔗 EAU already advises against active surveillance with any cribriform disease at diagnostic biopsy; ISUP and GUPS both recommend binary cribriform reporting on all needle and surgical specimens. Those positions were not built on prospective surveillance trials"
+              "🔍 Secondary analysis of ProtecT, per the article",
+              "🔍 Biopsy slides reviewed for 712 of 1,643 randomised pts",
+              "📊 Cribriform-positive on biopsy: roughly 13% of the reviewed cohort",
+              "📊 Cribriform-negative: no statistically significant reduction in 15-year metastases with early radical treatment vs active monitoring",
+              "📊 Cribriform-negative grade group two: same metastasis risk as grade group one (multivariable Cox)",
+              "⚠️ Cribriform-positive results not in the article text held"
             ],
             "figures": [],
             "nct": null,
+            "doi": null,
             "tweet_ids": [
               1000000058
             ],
             "slug": "protect-cribriform-metastasis",
             "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Post-hoc subgroup of a non-stratified variable in 712 of 1,643 pts, with a non-significant negative result and no effect sizes in the source.",
-              "audience": "PSA-screened clinically localized prostate cancer, cribriform status on diagnostic biopsy"
+              "soc_implication": "early-signal",
+              "rationale": "Known only from a video interview. Secondary analysis by a non-randomised factor, with slides reviewed for 712 of 1,643 pts.",
+              "audience": "PSA-screened, clinically localized prostate cancer"
             },
-            "significance": "For the RT reader this is a selection question, not a technique one: it asks whether cribriform status identifies the ProtecT subgroup that actually earned the metastasis reduction from radical treatment. RT here was EBRT with 3-6mo neoadjuvant ADT, a dated backbone. No subgroup HRs, CIs or event counts appear in the source excerpt.",
-            "monday_clinic": "In PSA-screened clinically localized disease with cribriform-negative grade group 2 on biopsy, this analysis supports treating long-term metastasis risk as comparable to grade group 1; it says nothing about cribriform-positive pts, where guidelines already discourage surveillance.",
+            "significance": "The RT arm used neoadjuvant ADT for three to six months. The speaker says cribriform disease was more common in that arm by chance. RT-specific metastasis estimates are not in the article text.",
+            "monday_clinic": "The finding concerns cribriform status on biopsy as a risk marker. It does not show how cribriform-positive pts fared with each approach.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "712 patients",
+              "arms": [
+                {
+                  "name": "Surgery",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null
+                },
+                {
+                  "name": "Radiotherapy with neoadjuvant ADT",
+                  "regimen": {
+                    "text": "Neoadjuvant ADT for three to six months"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "radiotherapy"
+                  ]
+                },
+                {
+                  "name": "Active monitoring",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Secondary analysis, news interview"
+              },
+              "topic_subject": "cribriform morphology and metastases in ProtecT",
+              "question": "Does cribriform morphology identify ProtecT pts at higher metastasis risk?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: metastases at 15-year median follow-up, result not shown in the article"
+              },
+              "follow_up": {
+                "text": "Median 15 years"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "PSA-screened, clinically localized prostate cancer"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Review of the remaining ProtecT biopsy slides"
+                }
+              ],
+              "not_yet_label": "not_yet",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: the article prints no effect size."
+              },
+              "share_line": {
+                "text": "In cribriform-negative disease, early radical treatment gave no statistically significant reduction in 15-year metastases vs active monitoring. Cribriform-negative grade group two had the same metastasis risk as grade group one."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Roughly 13% of the reviewed cohort had cribriform-positive disease on biopsy."
+                  },
+                  {
+                    "text": "The speaker says age, PSA and revised Gleason score did not differ significantly across the arms."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This is a secondary analysis of ProtecT, and cribriform morphology was not a randomisation factor."
+                  },
+                  {
+                    "text": "Biopsy slides were found for 712 of the 1,643 randomised pts."
+                  },
+                  {
+                    "text": "The article text held stops before the cribriform-positive results."
+                  },
+                  {
+                    "text": "The speaker says cribriform disease was more common by chance in the radiotherapy with ADT arm."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Per the speaker, prostate cancer mortality in ProtecT at 15 years did not differ across the three arms."
+                  },
+                  {
+                    "text": "Per the speaker, early radical treatment in ProtecT reduced the risk of metastases."
+                  },
+                  {
+                    "text": "Per the speaker, EAU advises against active surveillance with any cribriform disease on biopsy."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Biopsies were regraded to 2019 guidelines, replacing the original 2005 ISUP grading."
+                  },
+                  {
+                    "text": "Cribriform status was scored as binary: any cribriform disease present or not."
+                  },
+                  {
+                    "text": "Intention-to-treat and per-protocol analyses were both run, the latter accounting for crossover."
+                  },
+                  {
+                    "text": "Metastasis risk was modelled with multivariable Cox analysis."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Secondary pathological analysis of the **ProtecT** randomized trial (active monitoring vs radical prostatectomy vs EBRT with neoadjuvant ADT). Central review of biopsy slides retrieved for **712 of 1,643** randomized pts, with both **intention-to-treat and per-protocol** analyses, the latter accounting for crossover to radical treatment."
+                "body": "Secondary analysis of the ProtecT trial, per the article. Cribriform morphology was not a randomisation factor."
               },
               {
                 "label": "Population & inclusion",
-                "body": "PSA-screened men with clinically localized prostate cancer, the original ProtecT eligibility. Slides were regraded under **2019 ISUP** criteria rather than the trial-era 2005 criteria; the presenter reports regrading did not change the picture. Age, PSA and revised Gleason score did not differ significantly across arms in the reviewed subset."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "The RT arm was external-beam radiotherapy with **3 to 6 months of neoadjuvant ADT**. No dose, fractionation or target volume is given in the source. The presenter notes cribriform-positive disease was more prevalent in this arm, attributed to chance since cribriform status was not a randomization characteristic."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary: metastases at 15-year median follow-up**, analysed by cribriform status. Multivariable Cox modelling was used to compare metastasis risk across grade groups within the cribriform-negative stratum."
+                "body": "Biopsy slides were found for 712 of the 1,643 randomised pts. PSA-screened pts with clinically localized prostate cancer."
               },
               {
                 "label": "Results",
-                "body": "**Roughly 13%** of the reviewed cohort was cribriform-positive. Among the **87%** cribriform-negative, early radical treatment produced **no statistically significant reduction** in 15-year metastases vs active monitoring, in both ITT and per-protocol analyses. Cribriform-negative grade group 2 carried metastasis risk equivalent to grade group 1."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents PSA-screened, clinically localized prostate cancer with biopsy material available for central cribriform assessment. Does not represent cribriform-positive disease, MRI-targeted-biopsy cohorts, or higher-risk pts outside ProtecT eligibility."
+                "body": "In cribriform-negative disease, early radical treatment gave no statistically significant reduction in 15-year metastases vs active monitoring."
               },
               {
                 "label": "Limitations",
-                "body": "Slides were available for under half the randomized cohort, so the analysis rests on whichever centres have so far returned material. The source excerpt is a video interview that stops mid-presentation and reports no HRs, CIs or event counts, so the size of the null in the cribriform-negative group cannot be judged from it."
-              },
-              {
-                "label": "Discussion",
-                "body": "The interest here is the inverse of the usual cribriform argument. Rather than showing cribriform-positive pts do badly on surveillance, the useful signal is that cribriform-negative grade group 2 behaves like grade group 1 over 15 years, which is a **de-escalation** read. Whether the cribriform-positive stratum shows the reciprocal benefit is not in the source excerpt."
+                "body": "The article is a video interview. The text held stops before the cribriform-positive results."
               }
             ],
-            "interpretation": "ProtecT's 15-year result left the field with an awkward asymmetry: prostate-cancer-specific mortality was low and indistinguishable across active monitoring, surgery and radiotherapy, yet early radical treatment reduced metastases. That combination only makes sense if the metastasis benefit is concentrated in some identifiable minority rather than spread evenly across a screen-detected cohort. This analysis takes the most guideline-ready candidate marker, binary cribriform status, and asks whether it marks that minority. The framing is the right one, and it is worth noting that no prospective randomized cohort had previously been used to test the cribriform question in men actually managed with monitoring, which is precisely the population the EAU position affects.\n\nThe result reported in the source is the cribriform-negative half of the argument, and it is a null: no statistically significant reduction in 15-year metastases with early radical treatment in the 87% of reviewed pts without cribriform morphology, holding in both intention-to-treat and per-protocol analyses. The per-protocol concordance matters more than it might appear, because ProtecT's crossover from monitoring to radical treatment was substantial and any null in ITT alone would be open to a dilution objection. That the two analyses agree removes the easiest way to dismiss the finding.\n\nThe accompanying multivariable Cox result is the more provocative claim: cribriform-negative grade group 2 carried the same long-term metastasis risk as grade group 1. If that survives full publication with effect estimates attached, it argues that grade group 2 is not a single entity for counselling purposes, and that the cribriform-negative half of it belongs with Gleason 6 rather than with the intermediate-risk category that currently pushes men toward treatment. That is a de-escalation argument reached from a treatment trial, which is unusual and worth taking seriously.\n\nSeveral things should hold confidence back. Cribriform status was not a randomization characteristic, so this is a post-hoc stratification of a randomized trial, and the presenter concedes a prevalence imbalance favouring the radiotherapy arm that he attributes to chance. Slides were retrievable for 712 of the 1,643 randomized men, so the analysis rests on a subset defined by which centres have so far returned material, a selection mechanism unlikely to be related to outcome but not demonstrably unrelated to it either. The reassurance offered, that age, PSA and revised Gleason did not differ across arms in the reviewed subset, addresses balance between arms rather than representativeness of the whole trial. And the source here reports no hazard ratios, confidence intervals or event counts, so the width of this null cannot be assessed: with metastasis events sparse in a screen-detected cohort split by a 13% marker, a wide interval consistent with meaningful benefit is entirely plausible.\n\nFor a radiation oncologist the practical caution is generational. The ProtecT radiotherapy arm was external-beam radiotherapy with three to six months of neoadjuvant ADT, delivered to men diagnosed by systematic biopsy without MRI, and graded originally under 2005 criteria. Contemporary practice differs on every one of those axes, and the men who would be offered radiotherapy today after MRI-targeted biopsy are not the same men. What the analysis would change, if confirmed with numbers, is not how radiotherapy is delivered but who is offered it at all, and the direction is toward offering it to fewer.",
+            "interpretation": null,
             "relevant_specialties": [
               "radonc",
-              "medonc",
               "surgonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The decision this moves is whether to offer definitive RT at all, not how to deliver it: cribriform-negative grade group 2 showed metastasis risk equivalent to grade group 1 at 15 years. The RT arm was EBRT with 3-6mo neoadjuvant ADT in a pre-MRI, systematic-biopsy cohort, so transferability to current practice is limited. No subgroup effect sizes in source.",
-              "medonc": "Relevant to how neoadjuvant ADT exposure is weighed against a metastasis benefit that this analysis does not find in the 87% cribriform-negative majority. ProtecT's ADT was 3 to 6 months alongside EBRT. The result argues for a biomarker-gated rather than grade-group-gated treatment decision.",
-              "surgonc": "Bears on the counselling conversation before radical prostatectomy in grade group 2: cribriform-negative pts carried the same 15-year metastasis risk as grade group 1, supporting surveillance discussion in that stratum. Cribriform-positive disease is untouched by this read, and guidelines already discourage surveillance there."
+              "radonc": "The RT arm used neoadjuvant ADT for three to six months. Cribriform disease was more common in that arm by chance, per the speaker. RT-specific metastasis estimates are not in the article text.",
+              "surgonc": "Surgery and RT were grouped as early radical treatment in the cribriform-negative comparison. Surgery-specific metastasis estimates are not in the article text."
             },
             "open_questions": [
-              "Metastasis outcomes in the cribriform-positive stratum on active monitoring",
-              "Whether cribriform status holds as a marker in MRI-targeted biopsy cohorts",
-              "Reproducibility of binary cribriform calls across pathologists"
+              "Does early radical treatment reduce 15-year metastases in cribriform-positive disease?",
+              "Will the 20-year ProtecT follow-up confirm the cribriform findings?",
+              "Does cribriform-negative grade group two disease suit active monitoring?"
             ],
             "consort": null,
             "modality": null,
             "intent": "curative",
-            "methodology": "retrospective",
+            "methodology": null,
             "significance_perspective": "Radiation oncology",
-            "related_trials": null,
+            "related_trials": [
+              {
+                "nct": "NCT02044172",
+                "brief_title": "Prostate Testing for Cancer and Treatment",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 82849,
+                "primary_completion_date": "2020-11",
+                "brief_summary": "RATIONALE: Radical prostatectomy is surgery to remove the entire prostate. Radiation therapy uses high-energy x-rays or other types of radiation to kill tumor cells. Sometimes the tumor may not need treatment until it progresses. In this case, active surveillance may be sufficient. It is not yet known which treatment regimen is more effective for localized prostate cancer.\n\nPURPOSE: This randomized phase III trial is studying active monitoring to see how well it works compared with radical…",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "Radical prostatectomy",
+                    "type": "PROCEDURE"
+                  },
+                  {
+                    "name": "Conformal radiation therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Active monitoring",
+                    "type": "OTHER"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\nFit for the treatments and estimates life expectancy of 10 years Registration with eligible primary care practice\n\nExclusion Criteria:\n\nUnable to give written informed consent. Concomitant or past malignancy.",
+                "answers_question": "Will the 20-year ProtecT follow-up confirm the cribriform findings?",
+                "relevance_phrase": "ProtecT parent RCT: AM vs RP vs conformal RT"
+              }
+            ],
             "related_trials_provenance": {
               "queries_fired": [
-                "cribriform prostate active surveillance",
-                "cribriform MRI targeted biopsy prostate"
+                "cribriform prostate cancer",
+                "prostate cancer active surveillance"
               ],
               "queries_failed": [],
-              "candidates_returned": 3,
-              "fetched_at": "2026-08-10T22:16:06.415Z",
-              "rerank_outcome": "abstained"
+              "candidates_returned": 26,
+              "fetched_at": "2026-12-11T22:42:24.464Z",
+              "rerank_outcome": "picked_N"
             },
+            "source_basis": "news",
             "source_ids": [
               {
                 "type": "paper",
@@ -119,418 +246,296 @@
             "meeting": null
           },
           {
-            "name": "ESTRO Prostate SBRT Consensus Recommendations",
-            "tldr": "ESTRO Delphi: 36.25 Gy/5 fx standard, 100% vote against elective pelvic nodal RT with prostate SBRT outside trial.",
+            "name": "ESTRO prostate SBRT consensus recommendations (Draulans)",
+            "tldr": "Strong consensus backed prostate SBRT as standard for ISUP 2 to 3, cT1c to cT2c, PSA <20 ng/mL. The standard dose is 36.25 Gy in five fractions or 42.7 Gy in seven fractions.",
             "details": [
+              "🔍 ESTRO consensus with two web-based Delphi rounds",
+              "🔍 Consensus ≥75% agreement, strong consensus ≥90%",
+              "📊 Strong consensus: SBRT standard for ISUP 2 to 3, cT1c to cT2c, PSA <20 ng/mL",
               {
-                "text": "📊 Panel votes on SBRT as standard treatment outside a clinical trial, by risk feature (Q1, 13 votes)",
-                "table": {
-                  "columns": [
-                    "Category",
-                    "Recommend SBRT (% of votes)"
-                  ],
-                  "rows": [
-                    [
-                      "ISUP 2",
-                      "100% (13 votes)"
-                    ],
-                    [
-                      "ISUP 3",
-                      "100% (13 votes)"
-                    ],
-                    [
-                      "ISUP 4",
-                      "38% (5 votes)"
-                    ],
-                    [
-                      "ISUP 5",
-                      "0% (0 votes)"
-                    ],
-                    [
-                      "cT1c-cT2a",
-                      "100% (13 votes)"
-                    ],
-                    [
-                      "cT2b-cT2c",
-                      "100% (13 votes)"
-                    ],
-                    [
-                      "cT3a",
-                      "38% (5 votes)"
-                    ],
-                    [
-                      "cT3b",
-                      "0% (0 votes)"
-                    ],
-                    [
-                      "cT4",
-                      "0% (0 votes)"
-                    ],
-                    [
-                      "PSA <20 ng/mL",
-                      "100% (13 votes)"
-                    ],
-                    [
-                      "PSA 20-40 ng/mL",
-                      "8% (1 vote)"
-                    ],
-                    [
-                      "PSA >40 ng/mL",
-                      "0% (0 votes)"
-                    ]
-                  ]
-                },
+                "text": "Standard dose 36.25 Gy in five fractions, 40 Gy to 95% of prostate CTV",
                 "source_tier": "figure"
               },
+              "⚠️ Purposively selected European panel, partly overlapping the task force",
               {
-                "text": "📊 Controversy questions and where the panel landed",
+                "text": "Panel results by question",
                 "table": {
                   "columns": [
                     "Question",
-                    "Vote",
-                    "Level"
+                    "Panel result"
                   ],
                   "rows": [
                     [
-                      "Elective pelvic nodal RT with prostate SBRT (Q6)",
-                      "No 100% (12 votes)",
+                      "SBRT as standard, ISUP 2 to 3, cT1c to cT2c, PSA <20 ng/mL",
+                      "Strong consensus for"
+                    ],
+                    [
+                      "Elective pelvic nodal RT with prostate SBRT",
                       "Strong consensus against"
                     ],
                     [
-                      "Bladder/bowel prep protocol (Q8)",
-                      "Yes 100% (14 votes)",
-                      "Strong consensus"
+                      "ADT per existing guidelines, any fractionation",
+                      "Strong consensus for"
                     ],
                     [
-                      "ADT per existing guidelines, fractionation-independent (Q7)",
-                      "Yes 100% (13 votes)",
-                      "Strong consensus"
+                      "Bladder and bowel preparation",
+                      "Strong consensus for"
                     ],
                     [
-                      "Rectal spacer (Q9)",
-                      "No 85% (11 votes)",
+                      "SBRT after BPH surgery, selected pts after a wait",
+                      "Strong consensus for"
+                    ],
+                    [
+                      "Maximum IPSS cut-off",
+                      "Consensus for (median 17)"
+                    ],
+                    [
+                      "Rectal spacer",
                       "Consensus against"
                     ],
                     [
-                      "Max IPSS cut-off (Q3)",
-                      "Yes 85% (11 votes)",
-                      "Consensus; median 17, range 10-20"
+                      "Pre-treatment CBCT or fiducial IGRT, PTV margin ≥5 mm",
+                      "Consensus for"
                     ],
                     [
-                      "Max prostate volume cut-off (Q2)",
-                      "Yes 62% (8 votes)",
-                      "No consensus; median 90 cc, range 70-150"
-                    ],
-                    [
-                      "Prophylactic meds (α1-blockers etc, Q4)",
-                      "No 46% (6 votes)",
+                      "Prostate volume cut-off",
                       "No consensus"
                     ],
                     [
-                      "SBRT after BPH surgery (Q5)",
-                      "Selected pts with waiting period 100% (13 votes)",
-                      "Strong consensus; median wait 6 mo, range 2-12"
+                      "Prophylactic medication",
+                      "No consensus"
+                    ],
+                    [
+                      "Intra-fraction tracking, PTV margin below 5 mm",
+                      "No consensus"
                     ]
                   ]
-                },
-                "source_tier": "figure"
-              },
-              {
-                "text": "📐 Motion management by PTV margin (Q10a/Q10b)",
-                "subdetails": [
-                  "Margin ≥5 mm: CBCT soft-tissue or fiducial matching 79% (11 votes); + intra-fraction tracking 21% (3 votes)",
-                  "Margin <5 mm: pre-treatment matching + intra-fraction tracking 71% (10 votes); matching alone 21% (3 votes)",
-                  "Consensus for CBCT/fiducial matching at ≥5 mm; no consensus on tracking below 5 mm"
-                ]
-              },
-              {
-                "text": "🔍 Dose: 36.25 Gy/5 fx (7.25 Gy) to 95% PTV with 40 Gy to 95% of CTV, per PACE-B",
-                "source_tier": "figure"
-              },
-              "🔍 Alternative: 42.7 Gy in 7 fx of 6.1 Gy, the HYPO-RT-PC schedule",
-              {
-                "text": "🔍 SV handling: omit in low risk; proximal 1 cm included in PACE for all, proximal 2 cm to 30 Gy/5 fx in Gleason 4+3 or NCCN high risk",
-                "source_tier": "figure"
-              },
-              "🔍 Panel = 11 radiation oncologists, 3 medical physicists, 1 RTT from 9 European countries; 2 Delphi rounds",
-              "🔍 Consensus ≥75% agreement, strong consensus ≥90%, thresholds taken from APCCC",
-              "💊 ADT unchanged by fractionation: no evidence SBRT modifies the established ADT benefit",
-              {
-                "text": "🔗 NRG-GU005 (ASTRO 2025 preliminary): 36.25 Gy/5 fx gave lower side effects but possibly higher 3y biochemical relapse",
-                "source_tier": "figure"
-              },
-              "🔗 SHARP consortium showed inferior bRFS in high-risk pts when ADT was withheld; Jackson et al meta-regression found no ADT association",
-              "🔗 PARTIQoL phase III: no difference in outcomes or QoL between proton and IMRT, pencil beam scanning in only 48% of cases",
-              "⚠️ High-risk evidence is thin: HYPO-RT-PC is the only phase III with oncologic outcomes there, and high-risk pts were 11% of participants",
-              "⚠️ PACE-C has published toxicity but not yet oncological outcomes",
-              "⚠️ Post hoc PACE-B analysis found no significant association between urinary substructure dose and late urinary toxicity, so the urethra-sparing rationale is not settled",
-              "⚠️ Table 2 flags the PACE-B urethra PRV V42 <50% constraint as possibly too permissive",
-              {
-                "text": "⚠️ Small panel (13-14 voters per question), European only, so a 100% vote reflects narrow agreement not breadth",
-                "source_tier": "figure"
-              },
-              "📊 Late urinary symptom flare 6 to 18 months post-treatment in about 10% to 20% of pts, self-limiting"
+                }
+              }
             ],
             "figures": [],
             "nct": null,
+            "doi": "10.1016/j.radonc.2026.111710",
             "tweet_ids": [
               1000000059
             ],
             "slug": "estro-prostate-sbrt-consensus",
-            "significance": "Two operational lines move practice: elective pelvic nodal RT alongside prostate SBRT is rejected 100% (12 votes) outside a trial, and intra-fraction tracking is only carried by 71% (10 votes) once PTV margin drops below 5 mm, no consensus. Prior BPH surgery is permitted with a median 6-month wait (range 2-12).",
-            "monday_clinic": "In ISUP 2-3, cT1c-cT2c, PSA <20 ng/mL localised prostate cancer, this supports five-fraction SBRT as a standard option without elective pelvic nodal coverage or a rectal spacer; it does not extend to cT3b, ISUP 5, or pts needing nodal irradiation.",
+            "verdict": {
+              "soc_implication": "consensus",
+              "rationale": "Expert Delphi consensus from a purposively selected European panel. It gives recommendations, not new outcome data.",
+              "audience": "Localised prostate cancer, ISUP 2-3, cT1c-cT2c, PSA <20 ng/mL"
+            },
+            "significance": "After prior BPH surgery, the panel recommends SBRT only in selected pts after a waiting period. Its median recommended wait was 6 months, range 2 to 12. A strong consensus favoured ADT per existing guidelines, whatever the fractionation.",
+            "monday_clinic": "It sets out minimum standards for selection, contouring, dose constraints and image guidance in prostate SBRT. It reports no new outcome data.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "2 rounds",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "consensus",
+              "label_reason": {
+                "text": "Expert opinion, Delphi vote"
+              },
+              "topic_subject": "how to deliver prostate SBRT",
+              "question": "Which patients and techniques suit prostate SBRT, per an ESTRO panel?",
+              "key_point": null,
+              "who": {
+                "text": "Panel of eleven radiation oncologists, three medical physicists and one RTT, two survey rounds"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "ISUP grade 2-3, cT1c-cT2c, PSA <20 ng/mL"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Pts needing pelvic nodal RT (SBRT not routinely recommended)"
+                },
+                {
+                  "text": "Active or recent IBD (a relative contraindication)"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Optimal SBRT dose regimen"
+                },
+                {
+                  "text": "Outcome benefit of intra-fraction tracking"
+                },
+                {
+                  "text": "Benefit of online adaptive RT over non-adaptive RT"
+                }
+              ],
+              "not_yet_label": "not_yet",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: panel recommendations, not measurements."
+              },
+              "share_line": {
+                "text": "Strong consensus backed prostate SBRT as standard for ISUP 2 to 3, cT1c to cT2c, PSA <20 ng/mL. The standard dose is 36.25 Gy in five fractions or 42.7 Gy in seven fractions."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Strong consensus opposed elective pelvic nodal RT with prostate SBRT outside a trial, with 12 no votes."
+                  },
+                  {
+                    "text": "Consensus opposed routine rectal spacers for prostate SBRT, with 85% voting no."
+                  },
+                  {
+                    "text": "Consensus favoured a maximum IPSS cut-off, with a median recommended value of 17, range 10 to 20."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The panel was purposively selected and partly overlapped with the task force that drafted the text."
+                  },
+                  {
+                    "text": "Per the authors, HYPO-RT-PC is the only phase III trial with outcomes that included high-risk pts, 11% of participants."
+                  },
+                  {
+                    "text": "No consensus was reached on a prostate volume cut-off or on prophylactic medication."
+                  },
+                  {
+                    "text": "Per the authors, the PACE-B urethra constraint may be too permissive."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors base the standard dose prescription on PACE-B phase III data."
+                  },
+                  {
+                    "text": "Per the authors, preliminary NRG-GU005 data showed fewer side effects with 36.25 Gy in five fractions, possibly more biochemical relapse."
+                  },
+                  {
+                    "text": "Per the authors, a post hoc PACE-B analysis found no significant link between urinary substructure dose and late urinary toxicity."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "An ESTRO task force reviewed the literature and drafted the recommendations."
+                  },
+                  {
+                    "text": "Two web-based Delphi rounds put ten multiple-choice questions to the panel."
+                  },
+                  {
+                    "text": "Consensus required at least 75% agreement, and strong consensus at least 90%."
+                  },
+                  {
+                    "text": "Organ dose constraints are drawn mainly from the PACE-B protocol."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "ESTRO task force literature review, then two Delphi survey rounds with a purposively selected expert panel, refined at **ESTRO 2025 in Vienna**. Ten multiple-choice questions covered areas of controversy. Consensus was predefined at **≥75% agreement**, strong consensus at **≥90%**, thresholds borrowed from APCCC."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Panel: **eleven radiation oncologists, three medical physicists, one RTT** from nine European countries. Voting counts per question ran 12 to 14. Target patient population is localised prostate cancer, with **ISUP 2-3, cT1c-cT2c, PSA <20 ng/mL** carrying strong consensus for SBRT as standard treatment outside a trial."
+                "body": "An ESTRO task force drafted recommendations. A European expert panel voted on them in two Delphi rounds."
               },
               {
                 "label": "Radiotherapy",
-                "body": "Standard is **36.25 Gy in five fractions of 7.25 Gy to 95% of the PTV, with 40 Gy to 95% of the prostate CTV** (PACE-B), or **42.7 Gy in seven fractions of 6.1 Gy** (HYPO-RT-PC). Prostate is contoured on T2-weighted planning MRI registered to CT; seminal vesicles omitted in low risk, proximal 1 cm included for all in PACE, proximal 2 cm to 30 Gy/5 fx in Gleason 4+3 or NCCN high risk. Rectal, bladder, femoral head, bowel and optional urethra PRV / penile bulb / crura constraints are given for five-fraction schedules only."
-              },
-              {
-                "label": "Regimen",
-                "body": "**ADT per existing international guidelines, independent of the radiation schedule** (100%, 13 votes). Intermediate risk: short-term ADT with conventional fractionation improves overall and cancer-specific survival by 7%, with no added benefit beyond roughly four months. High risk: long-term ADT plus RT improves overall and disease-specific survival irrespective of dose escalation."
-              },
-              {
-                "label": "Endpoints",
-                "body": "No efficacy endpoint. The output is a set of recommendations plus per-question panel agreement percentages, so every \"result\" here is **opinion measured against opinion**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents localised ISUP 2-3, cT1c-cT2c, PSA <20 ng/mL prostate cancer treated with five-fraction gantry-based SBRT. Does not represent cT3b/cT4 or ISUP 5 disease, patients requiring pelvic nodal irradiation, or the postoperative and oligometastatic settings."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The dose recommendation tracks **PACE-B** rather than splitting the difference with **HYPO-RT-PC**, whose lower biologically effective dose was still non-inferior, which the authors read as evidence 40 Gy in five fractions may not be needed for everyone. The unresolved counterweight is **NRG-GU005**, presented in preliminary form at ASTRO 2025: 36.25 Gy in five fractions gave lower side effects but a slightly higher three-year biochemical relapse rate, cause not yet determined. On protons, **PARTIQoL** found no difference in outcomes or QoL versus IMRT, with pencil beam scanning in only 48% of cases."
+                "body": "The standard dose is 36.25 Gy in five fractions, with 40 Gy to 95% of the prostate CTV. The alternative is 42.7 Gy in seven fractions."
               },
               {
                 "label": "Limitations",
-                "body": "High-risk practice is running ahead of its evidence: HYPO-RT-PC is the only phase III reporting oncologic outcomes in high-risk pts and they were **11% of participants**, while PACE-C has published toxicity but not oncological outcomes. Urethral sparing is recommended on mechanistic and single-study grounds while a post hoc PACE-B analysis found **no significant association** between urinary substructure dose and late urinary toxicity, and the panel itself flags the PACE-B urethra V42 <50% constraint as possibly too permissive."
-              },
-              {
-                "label": "Discussion",
-                "body": "The document's real contribution is the negative recommendations: no elective pelvic nodal RT with prostate SBRT outside a trial (100%, 12 votes) and no routine rectal spacer (85%, 11 votes), both areas where practice has drifted ahead of randomised data. It does not settle prostate volume cut-off, prophylactic medication, or whether intra-fraction tracking is required below a 5 mm margin, all of which returned no consensus."
+                "body": "High-risk recommendations are based on limited trial data. Several technique questions reached no consensus."
               }
             ],
-            "interpretation": "The useful content of this document is not the dose recommendation, which simply codifies PACE-B and will surprise nobody, but the two things the panel voted against and the several it could not agree on. Elective pelvic nodal irradiation alongside prostate SBRT drew a unanimous no outside a clinical trial. That is a stronger position than it first appears: whole-pelvis coverage in conventionally fractionated high-risk disease is contested but actively practised, and the panel's line is that the SBRT evidence base offers no footing for extrapolating it. Rectal spacers were similarly rejected at 85%, with the panel acknowledging two randomised trials showing reduced gastrointestinal toxicity in conventional and hypofractionated schedules and declining to recommend the device anyway, on grounds of placement risk, training, and the absence of a large-scale risk-benefit analysis. Reading a consensus document for what it refuses to endorse is usually more informative than reading it for what it endorses, and that is the case here.\n\nThe dose question is genuinely open in a way the recommendation section understates. The panel names 36.25 Gy in five fractions as standard, then in the same passage notes that HYPO-RT-PC achieved non-inferiority with a lower biologically effective dose, and that NRG-GU005 in preliminary ASTRO 2025 form reported lower side effects with 36.25 Gy but a slightly higher three-year biochemical relapse rate, cause unexplained. Those two observations point in opposite directions about whether dose is currently set correctly, and the honest read is that the field has settled on a schedule by trial precedent rather than by having identified the therapeutic window. The concurrent trials in focal dose escalation to the imaging-defined GTV and de-escalation to non-suspicious prostate are the ones that will actually answer this, and the recommendation should be read as a floor to build from rather than a resolved question.\n\nThe weakest link is high-risk disease. The conclusion states SBRT is increasingly used in high-risk patients, while the evidence section concedes HYPO-RT-PC is the only phase III reporting oncologic outcomes there and high-risk patients made up 11% of it, with PACE-C toxicity published but oncologic outcomes still pending. The panel's own voting reflects this honestly: ISUP 4 and cT3a each drew only 38% support and ISUP 5, cT3b and cT4 drew none. A reader treating high-risk disease with five fractions is therefore working past the panel, not with it, which is worth knowing before quoting an ESTRO consensus in a tumour board.\n\nUrethral sparing deserves scepticism the document does not fully apply. The recommendation to minimise urethral hotspots rests on brachytherapy analogy and a single SBRT association study, while a post hoc PACE-B analysis found no significant association between urinary substructure dose and late urinary toxicity, and the panel flags its own PACE-B-derived V42 <50% constraint as possibly too permissive. Holding all three positions simultaneously is defensible but unstable, and a department investing in urethra delineation workflow should understand it is acting on a plausible mechanism rather than a demonstrated dose-toxicity relationship.\n\nFinally, the structural caveat. Twelve to fourteen voters from nine European countries produce 100% agreement quite easily, and unanimity in a small purposively selected panel measures homogeneity of the panel as much as strength of the evidence. The questions that returned no consensus, prostate volume cut-off, prophylactic medication, and intra-fraction tracking below a 5 mm margin, are the ones where that homogeneity broke down, which makes them the more interesting signals in the document.",
+            "interpretation": "This is an expert consensus, not a trial. An ESTRO task force reviewed the literature and drafted recommendations. A purposively selected European panel then voted in two web-based Delphi rounds. Some panel members also sat on the task force. Only the radiation oncologists and physicists voted. The stated country count does not match the list that follows. The firmest recommendations follow the trials the authors cite. The standard dose and most organ constraints come from the PACE-B protocol. The selection vote matches the setting the authors call best supported by evidence. Where evidence is thin, the panel split. It reached no consensus on a prostate volume cut-off or on prophylactic medication. It also reached none on intra-fraction tracking with PTV margins below 5 mm. High-risk disease is the weakest area. The authors say only one phase III trial reporting oncological outcomes included high-risk pts, and few of them. Panel support fell for ISUP 4 and cT3a disease. No expert backed SBRT as standard for cT3b. The ADT advice is based on trials of conventional and moderate hypofractionation. HYPO-RT-PC and PACE-B did not permit concomitant ADT. The authors name their own open points. They say the PACE-B urethra constraint may be too permissive. The benefit of adaptive RT, intra-fraction tracking and rectal spacers is not established. The document is strongest as a technical guide for five-fraction SBRT in the setting the panel endorsed.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The actionable lines are operational: no elective pelvic nodal RT with prostate SBRT outside a trial (100%, 12 votes), no routine rectal spacer (85%, 11 votes), and intra-fraction tracking only at 71% (10 votes) once PTV margin falls under 5 mm. Standard is 36.25 Gy/5 fx to 95% PTV with 40 Gy to 95% CTV."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Cause of higher 3y biochemical relapse with 36.25 Gy in NRG-GU005",
-              "Whether focal GTV dose escalation improves outcome in high-risk SBRT",
-              "Whether online adaptive RT improves toxicity over non-adaptive SBRT"
+              "Does SBRT suit high-risk prostate cancer with multiple high-risk factors?",
+              "Does intra-fraction tracking improve outcomes with PTV margins under 5 mm?",
+              "Does a lower five-fraction dose cut toxicity without more biochemical relapse?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": "curative",
             "methodology": "consensus-guideline",
-            "content_type": "review",
-            "discussed_trials": [
-              "PACE-B",
-              "PACE-C",
-              "HYPO-RT-PC",
-              "NRG-GU005",
-              "hypo-FLAME",
-              "MIRAGE",
-              "PARTIQoL"
-            ],
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT06330909",
-                "brief_title": "Image-guided Focal Dose Escalation- Primary pc Treated With Primary External Beam Hypofract.Stereotactic rt",
+                "nct": "NCT07189598",
+                "brief_title": "Phase III Adaptive Adaptive Stereostactic Body Radiotherapy (SBRT) With Dose Escalation for High-Risk Prostate Cancer",
                 "overall_status": "RECRUITING",
                 "phase": [
                   "NA"
                 ],
-                "enrollment_count": 374,
-                "primary_completion_date": "2025-08",
-                "brief_summary": "Technical advances in radiotherapy (RT) treatment planning and delivery have substantially changed RT concepts for primary prostate cancer (PCa) by (i) enabling a reduction of treatment time and by (ii) enabling a safe delivery of high RT doses. Several studies proposed a dose-response relationship for patients with primary prostate cancer (PCa) and especially in patients with high-risk features a dose escalation should lead to improved tumor control. In parallel to the improvements in RT…",
+                "enrollment_count": 390,
+                "primary_completion_date": "2033-04",
+                "brief_summary": "The aim of this clinical trial is to evaluate the efficacy of adaptive prostate Stereotatic Body RadioTherapy (SBRT), which integrates both Whole Pelvic RadioTherapy (WPRT) and dose escalation on the Dominant Intraprostatic Lesion (DIL), compared with standard radiotherapy. This will be assessed using a 5-year cost-utility analysis based on data from the clinical trial and the National Health Data System (NHDS).",
                 "conditions": [
-                  "Prostate Cancer"
+                  "High Risk Prostate Cancer"
                 ],
                 "interventions": [
                   {
-                    "name": "Radiotherapy (RT) Arm A - IMRT/IGRT/SBRT",
-                    "type": "RADIATION"
+                    "name": "Adaptive Stereostatic Body RadioTherapy (SBRT) including both Whole Pelvic RadioTherapy (WPRT) and dose-escalation on the Dominant Intraprostatic Lesion (DIL)",
+                    "type": "PROCEDURE"
                   },
                   {
-                    "name": "Radiotherapy (RT) Arm B - IMRT/IGRT",
-                    "type": "RADIATION"
+                    "name": "conventional or a moderately hypofractionated",
+                    "type": "PROCEDURE"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Histologically confirmed adenocarcinoma of the prostate (histological confirmation can be based on tissue taken at any time, but a re-biopsy should be considered if the biopsy is more than 12 months old)\n2. Primary localized PCa (cN0 and cM0 in mpMRI and PSMA PET):\n\n   *…",
-                "answers_question": "Whether focal GTV dose escalation improves outcome in high-risk SBRT",
-                "relevance_phrase": "randomised focal dose escalation vs no boost, cN0"
+                "eligibility_brief": "Inclusion Criteria:\n\n* Male.\n* Age ≥ 18 years\n* ECOG (Eastern Cooperative Oncology Group) performance status 0-2\n* Histologically proven prostate adenocarcinoma, not previously treated\n* High-risk or very high-risk according to the National Comprehensive Cancer Network (NCCN) :\n\n  * T3a / T3b…",
+                "answers_question": "Does SBRT suit high-risk prostate cancer with multiple high-risk factors?",
+                "relevance_phrase": "NCCN high/very high-risk: adaptive SBRT vs standard RT"
               },
               {
-                "nct": "NCT05851547",
-                "brief_title": "Dose Escalation For INtraprostatic LEsions",
+                "nct": "NCT07644598",
+                "brief_title": "MRI-based Focal Intraprostatic Simultaneous Integrated Boost (SIB) Intensification With De-escalated Adaptive-risk SBRT for Patients With Low to Intermediate Risk Prostate Cancer",
                 "overall_status": "RECRUITING",
                 "phase": [
                   "PHASE2"
                 ],
-                "enrollment_count": 54,
-                "primary_completion_date": "2027-06",
-                "brief_summary": "External beam radiotherapy combined with androgen deprivation therapy is a standard treatment option for localized prostate cancer. The current standard involves delivering radiotherapy uniformly throughout the prostate gland in daily fractions, five days per week, for approximately four weeks. In this study, radiotherapy will be delivered using an ultra-hypofractionated approach in three larger fractions on alternating days over one week Multiparametric magnetic resonance imaging will be used…",
+                "enrollment_count": 58,
+                "primary_completion_date": "2028-01",
+                "brief_summary": "The goal of this clinical trial is to determine the safety of stereotactic body radiation therapy (SBRT) microboost technique in patients with low to intermediate risk prostate cancer. The main question it aims to answer is: Is microboost SBRT with whole gland de-escalation both safe and effective in managing patients with low to intermediate-risk prostate cancer while maintaining acceptable toxicity levels? All patients will receive microboost SBRT at a dose of 45 Gy delivered in 5 fractions…",
                 "conditions": [
-                  "Prostatic Neoplasms"
+                  "Prostate Cancer",
+                  "Localized Prostate Carcinoma"
                 ],
                 "interventions": [
                   {
-                    "name": "Prostate SBRT with Focal Boost",
+                    "name": "Microboost SBRT",
                     "type": "RADIATION"
                   },
                   {
-                    "name": "Triptorelin Injection",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Histologically confirmed adenocarcinoma of the prostate\n* Unfavourable intermediate-risk or high-risk localized disease\n* Unfavourable intermediate-risk prostate cancer is defined as intermediate-risk prostate cancer \\[that is, no high-risk features and one or more…",
-                "answers_question": "Whether focal GTV dose escalation improves outcome in high-risk SBRT",
-                "relevance_phrase": "SBRT + mpMRI focal boost, unfavourable/high-risk"
-              },
-              {
-                "nct": "NCT06325046",
-                "brief_title": "Adaptive Radiation Therapy (ART) Stereotactic Ablative Body Radiotherapy (SABR) for Primary Localized Prostate Cancer",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 164,
-                "primary_completion_date": "2026-08",
-                "brief_summary": "This clinical trial evaluates changes in quality of life after two treatments with near margin-less adaptive radiation therapy (ART) compared to five treatments with standard stereotactic ablative body radiotherapy (SABR) in patients with prostate cancer that has not spread to other parts of the body (localized). ART is a type of radiation therapy that uses information gathered during the treatment cycle to inform, guide, and alter future radiation treatments with respect to location and dose.…",
-                "conditions": [
-                  "Localized Prostate Adenocarcinoma",
-                  "Stage I Prostate Cancer AJCC v8",
-                  "Stage II Prostate Cancer AJCC v8",
-                  "Stage III Prostate Cancer AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Cone-Beam Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Image-Guided Adaptive Radiation Therapy",
+                    "name": "Whole gland de-escalation 30 Gy",
                     "type": "RADIATION"
                   },
                   {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Stereotactic Ablative Radiotherapy",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Survey Administration",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Gender assigned male at birth: age ≥ 18 years\n* Histological confirmation of prostate adenocarcinoma\n* National Comprehensive Cancer Network (NCCN) (Prostate Cancer version 4.2022) low- to intermediate-risk prostate adenocarcinoma\n* Eastern Cooperative Oncology Group (ECOG)…",
-                "answers_question": "Whether online adaptive RT improves toxicity over non-adaptive SBRT",
-                "relevance_phrase": "margin-less adaptive 2 fx vs standard 5 fx SABR QoL"
-              },
-              {
-                "nct": "NCT06825091",
-                "brief_title": "Is Adaptive SBRT for Prostate vs Image-guided Radiotherapy a True Evolution (ASPIRE)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 320,
-                "primary_completion_date": "2030-02",
-                "brief_summary": "The ASPIRE study is a Phase III randomized, single-center study designed to evaluate whether adaptive stereotactic body radiotherapy (SBRT) offers superior clinical benefits compared to standard image-guided SBRT for patients with localized prostate cancer. It aims to explore whether adaptive SBRT can improve urinary outcomes while maintaining effective cancer control.\n\nThis interventional study is randomized, single-institution, and includes 320 participants with localized prostate cancer.…",
-                "conditions": [
-                  "Localized Prostate Cancer",
-                  "Stereotactic Body Radiotherapy"
-                ],
-                "interventions": [
-                  {
-                    "name": "SBRT",
+                    "name": "Whole gland de-escalation 35 Gy",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Age \\>18 years\n2. Histologic diagnosis of prostate adenocarcinoma\n3. Localized prostate cancer\n4. Low risk, intermediate risk, or high risk allowed\n5. Patient planned for prostate SBRT\n\nExclusion Criteria:\n\n1. Planned for elective nodal irradiation\n2. Contraindications to…",
-                "answers_question": "Whether online adaptive RT improves toxicity over non-adaptive SBRT",
-                "relevance_phrase": "phase 3 adaptive vs image-guided SBRT, urinary EP"
-              },
-              {
-                "nct": "NCT07276438",
-                "brief_title": "Image-Guidance and Online Adaptation With Stereotactic Body Radiation Therapy for the Treatment of Localized Prostate Cancer, MANTICORE Trial",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 186,
-                "primary_completion_date": "2031-12",
-                "brief_summary": "This clinical trial studies the side effects of image-guidance and online adaptation with stereotactic body radiation therapy (SBRT) for the treatment of patients with prostate adenocarcinoma that has not spread to other parts of the body (localized). Image-guided SBRT is a standard treatment for localized prostate cancer. This treatment uses imaging of the cancer within the body to define and localize the area to be treated with the radiation. Imaging can be obtained using either computed…",
-                "conditions": [
-                  "Localized Prostate Adenocarcinoma",
-                  "Stage I Prostate Cancer AJCC v8",
-                  "Stage II Prostate Cancer AJCC v8",
-                  "Stage III Prostate Cancer AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "Biospecimen Collection",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "CT-guided Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Inter-fraction Adaptation of Treatment Plan",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "MRI-guided Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Survey Administration",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Age ≥ 18\n* Histologically confirmed, clinically localized adenocarcinoma of the prostate\n* Staging workup as recommended by the National Comprehensive Cancer Network (NCCN) on the basis of risk grouping\n\n  * Advanced imaging studies (i.e. prostate-specific membrane antigen…",
-                "answers_question": "Whether online adaptive RT improves toxicity over non-adaptive SBRT",
-                "relevance_phrase": "online adaptation vs IGRT SBRT, toxicity endpoint"
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients age 18 or older.\n2. Patients with an Eastern Cooperative Oncology Group (ECOG) performance status of 0 to 2\n3. Patients with histologically confirmed adenocarcinoma of the prostate who have not received prior pelvic radiation therapy or prostatectomy.\n4. Patients…",
+                "answers_question": "Does a lower five-fraction dose cut toxicity without more biochemical relapse?",
+                "relevance_phrase": "5-fx whole-gland 30 or 35 Gy with 45 Gy microboost"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "focal boost prostate stereotactic radiotherapy",
-                "adaptive radiotherapy prostate MRI-guided"
+                "prostate cancer SBRT",
+                "prostate SBRT tracking",
+                "prostate SBRT dose"
               ],
               "queries_failed": [],
-              "candidates_returned": 38,
-              "fetched_at": "2026-08-10T22:16:19.685Z",
+              "candidates_returned": 34,
+              "fetched_at": "2026-12-11T22:44:30.995Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
