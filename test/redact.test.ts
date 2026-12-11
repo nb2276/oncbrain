@@ -54,4 +54,11 @@ describe('redactContacts', () => {
       'CD4 cell 350 (200-500) 410 (250-600)',
     ]) expect(r(keep)).toBe(keep);
   });
+  it('Opus r6: phones near an at-risk table are redacted; at-risk rows and lab values stay', () => {
+    expect(r('Overall survival\nNumber at risk\nSBRT 120 110 98 87\nObs 118 100 85 70\nContact: Tel. 020-87343088')).toMatch(/Tel\. \[phone\]$/);
+    expect(r('Overall survival\nNumber at risk\nSBRT 120 110 98 87\n415-555-0123')).toMatch(/\[phone\]$/);
+    expect(r('RT halves that risk\nTel: +34 932 275 400')).toMatch(/\[phone\]$/);
+    for (const [i, o] of [['Office: 020 8734 3088', 'Office: [phone]'], ['P: (415) 555 0123', 'P: [phone]'], ['M: 07700 900123', 'M: [phone]'], ['Direct line 0412 345 678', 'Direct line [phone]'], ['j.smith  @  mskcc.org', '[email]'], ['jsmith@mskcc .org', '[email]']]) expect(r(i!)).toBe(o);
+    for (const k of ['pH: 7.32 (7.28-7.36)', 'CD8+ T cell: 245 (180-310)', 'Cell: 350 (200-500)', 'Telephone: 81 (57.9) 86 (61.4)', 'Number at risk\nSBRT 120 110 98 87\nObs +118 100 85 70']) expect(r(k)).toBe(k);
+  });
 });
