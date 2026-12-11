@@ -236,10 +236,65 @@ describe('Fable r2 D8: open questions and spelled numbers', () => {
     expect(questionCheck(base)('Will the median OS of 50 months hold with longer follow-up?')).not.toBeNull();
     expect(questionCheck(base)('Does local control hold at 50 months?')).toBeNull();
   });
+  it('Opus r4: a trial clause runs past "and" and commas to the next trial name', async () => {
+    const { attributionCheck } = await import('../src/lib/prose-gate.ts');
+    // The source calls SABR-COMET a trial, so the gate treats the name as one.
+    const c = attributionCheck('ORIOLE-X reported HR 0.35. The SABR-COMET trial reported HR 0.57.', ['ORIOLE-X']);
+    // P1: another trial's number reached through "and" or a comma is refused
+    expect(c('SABR-COMET improved OS and PFS (HR 0.35).')).toMatch(/SABR-COMET/);
+    expect(c('SABR-COMET improved OS, with HR 0.35.')).toMatch(/SABR-COMET/);
+    // P2: each trial keeps its own number when both are named in one sentence
+    expect(c('Prior data agree (SABR-COMET HR 0.57, ORIOLE-X HR 0.35).')).toBeNull();
+    expect(c('ORIOLE-X: HR 0.35 vs SABR-COMET HR 0.57.')).toBeNull();
+    expect(c('Unlike SABR-COMET, ORIOLE-X reported HR 0.35.')).toBeNull();
+  });
+  it('Opus r4: a question may ask about a time, not claim a result', async () => {
+    const { questionCheck } = await import('../src/lib/prose-gate.ts');
+    const base = (t: string) => (/\b(?:50|18|6)\b/.test(t) ? 'a number is not in the sources' : null);
+    const q = questionCheck(base);
+    expect(q('Did median OS improve to 50 months?')).not.toBeNull();
+    expect(q('Should ADT continue for 18 months?')).toBeNull();
+    expect(q('Is 6 months of ADT enough?')).toBeNull();
+    expect(q('Does the benefit hold beyond 50 months?')).toBeNull();
+  });
+  it('Opus r4: "±" names both arms only when both sides are arms', async () => {
+    const { armFailure } = await import('../src/lib/meaning-gate.ts');
+    const arms = [{ name: 'SBRT' }, { name: 'conventional RT' }];
+    const q = ['OS was 20 months with SBRT and 10 months with conventional RT'];
+    expect(armFailure('OS was 10 months with SBRT ± boost', q, arms)).not.toBeNull();
+    expect(armFailure('OS was 20 months with SBRT ± boost', q, arms)).toBeNull();
+    const adt = [{ name: 'RT alone' }, { name: 'RT plus ADT' }];
+    const qa = ['10-year OS was 80% with RT alone and 82% with RT plus ADT'];
+    expect(armFailure('RT with or without 6 months of ADT: 10-year OS was 80% vs 82%', qa, adt)).toBeNull();
+    expect(armFailure('10-year OS was 82% with RT alone and 80% with RT plus ADT', qa, adt)).not.toBeNull();
+  });
   it('Codex r4: a filed PDF missing from every root is reported, and the DB checkout is searched', async () => {
     const { filedPdfMismatch, findFiledPdf } = await import('../src/lib/pdf-identity.ts');
     expect(filedPdfMismatch({ title: 'X', pdf_path: 'data/obsidian/papers/none.pdf' }, ['/nonexistent-a', '/nonexistent-b'])).toBeNull();
     expect(findFiledPdf('package.json', ['/nonexistent-a', process.cwd()])).toMatch(/package\.json$/);
     expect(findFiledPdf('none.pdf', ['/nonexistent-a', process.cwd()])).toBeNull();
+  });
+});
+
+describe('eval6: arm binding false rejects (SENOMAC, LBA8005, NRG-GY020)', () => {
+  const run = (text: string, quotes: string[], arms: Array<{ name: string }>) => armFailure(text, quotes, arms, true, makeGroundCtx(quotes.join('\n')));
+  it('an arm name broken at a dash in the PDF still binds; a swap is refused', () => {
+    const arms = [{ name: 'Sentinel-node biopsy only' }, { name: 'Dissection' }];
+    const q = ['The estimated 5-year overall survival was 92.9% (95% confidence interval [CI], 91.0 to 94.9) in the sentinel-node biopsy– only group', '92.0% (95% CI, 89.9 to 94.1) in the dissection group'];
+    expect(run('5-yr OS was 92.9% with sentinel-node biopsy only vs 92.0% with dissection.', q, arms)).toBeNull();
+    expect(run('5-yr OS was 92.0% with sentinel-node biopsy only vs 92.9% with dissection.', q, arms)).not.toBeNull();
+  });
+  it('a shorter arm name inside a longer one is the longer arm; HR, CI and p are the comparison\'s', () => {
+    const arms = [{ name: 'Chemoimmunotherapy plus TRT' }, { name: 'Chemoimmunotherapy' }];
+    const q = ['HR 1.14, 95% CI 0.84 - 1.56, p=0.40', 'Chemoimmunotherapy plus TRT 10.0 months 8.3 - 11.7', 'Chemoimmunotherapy\n11.8 months 10.0 - 13.6'];
+    expect(run('Median OS 10.0 months with Chemoimmunotherapy plus TRT vs 11.8 months with Chemoimmunotherapy (HR 1.14, p=0.40).', q, arms)).toBeNull();
+    expect(run('Median OS 11.8 months with Chemoimmunotherapy plus TRT vs 10.0 months with Chemoimmunotherapy.', q, arms)).not.toBeNull();
+  });
+  it('"RT alone" is "RT" in the source; "6 or 12" is still read', () => {
+    const arms = [{ name: 'RT+pembro' }, { name: 'RT alone' }];
+    const q = ['RFS3 was 73% for RT vs 70% for RT+pembro', 'p=0.68'];
+    expect(run('RFS at 3 years was 70% with RT+pembro vs 73% with RT alone (p=0.68).', q, arms)).toBeNull();
+    expect(run('RFS at 3 years was 73% with RT+pembro vs 70% with RT alone (p=0.68).', q, arms)).not.toBeNull();
+    expect(run('Grade 2 toxicity 12% with RT alone or 6% with RT+pembro', ['grade 2 toxicity was 6% for RT and 12% for RT+pembro'], arms)).not.toBeNull();
   });
 });

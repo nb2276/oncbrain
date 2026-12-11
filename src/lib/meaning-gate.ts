@@ -23,6 +23,24 @@ const NUM = /(?<![\d.])-?\d*\.?\d+(?![\d.])/g;
 
 type ArmName = { canon: string; names: string[] };
 
+// An arm name in text: words may be joined by spaces or hyphens ("sentinel-node
+// biopsy only" vs the PDF's "sentinel-node biopsy– only").
+const nameRe = (n: string) => new RegExp(`(?<![\\w-])${escapeRe(n).replace(/[-\s]+/g, '[\\s-]+')}(?![\\w-])`, 'g');
+type ArmHit = { s: number; e: number; canon: string };
+/**
+ * Every arm name in a text, longest first, never overlapping: "chemo-
+ * immunotherapy" inside "chemoimmunotherapy plus TRT" and "RT" inside
+ * "RT+pembro" belong to the longer arm (eval6: LBA8005, NRG-GY020).
+ */
+function armHits(t: string, arms: ArmName[]): ArmHit[] {
+  const all: ArmHit[] = [];
+  for (const a of arms) for (const n of a.names) for (const h of t.matchAll(nameRe(n))) all.push({ s: h.index!, e: h.index! + h[0].length, canon: a.canon });
+  all.sort((x, y) => y.e - y.s - (x.e - x.s) || x.s - y.s);
+  const out: ArmHit[] = [];
+  for (const h of all) if (!out.some((o) => h.s < o.e && h.e > o.s)) out.push(h);
+  return out.sort((x, y) => x.s - y.s);
+}
+
 // Standard abbreviations a source uses for an arm the card spells out.
 const STANDARD_ALIASES: Record<string, string[]> = {
   chemoradiotherapy: ['crt', 'chemoradiation'],
@@ -37,7 +55,9 @@ export function armNames(arms: Array<{ name: string; aliases?: string[] }>): Arm
   return arms
     .map((a) => {
       const canon = normText(a.name).toLowerCase();
-      const extra = STANDARD_ALIASES[canon] ?? [];
+      // "RT alone" is "RT" in most sources (eval6: NRG-GY020 "73% for RT").
+      const bare = canon.replace(/\s+(?:alone|only)$/, '').trim();
+      const extra = [...(STANDARD_ALIASES[canon] ?? []), ...(bare !== canon ? [bare, ...(STANDARD_ALIASES[bare] ?? [])] : [])];
       return { canon, names: [a.name, ...(a.aliases ?? []), ...extra].map((x) => normText(x).toLowerCase()).filter((x) => x.length >= 2) };
     })
     .filter((a) => a.names.length > 0);
@@ -57,33 +77,21 @@ function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string
   const cs = Math.max(0, ...bounds.filter((b) => b < at));
   const ce = Math.min(t.length, ...bounds.filter((b) => b >= end));
   let best: { d: number; canon: string } | null = null;
-  for (const a of arms) {
-    for (const n of a.names) {
-      for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) {
-        const s = h.index!;
-        const e = s + h[0].length;
-        if (e <= cs || s >= ce || (s < end && e > at)) continue;
-        const d = s >= end ? s - end : at - e;
-        if (!best || d < best.d) best = { d, canon: a.canon };
-      }
-    }
+  for (const { s, e, canon } of armHits(t, arms)) {
+    if (e <= cs || s >= ce || (s < end && e > at)) continue;
+    const d = s >= end ? s - end : at - e;
+    if (!best || d < best.d) best = { d, canon };
   }
   return best?.canon ?? null;
 }
 
 function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: number, arms: ArmName[]): string | null {
   let best: { d: number; canon: string } | null = null;
-  for (const a of arms) {
-    for (const n of a.names) {
-      for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) {
-        const s0 = h.index!;
-        const e0 = s0 + h[0].length;
-        const between = s0 >= end ? masked.slice(end, s0) : masked.slice(e0, at);
-        if (/\d/.test(between)) continue;
-        const d = s0 >= end ? s0 - end : at - e0;
-        if (d >= 0 && (!best || d < best.d)) best = { d, canon: a.canon };
-      }
-    }
+  for (const { s: s0, e: e0, canon } of armHits(t, arms)) {
+    const between = s0 >= end ? masked.slice(end, s0) : masked.slice(e0, at);
+    if (/\d/.test(between)) continue;
+    const d = s0 >= end ? s0 - end : at - e0;
+    if (d >= 0 && (!best || d < best.d)) best = { d, canon };
   }
   return best?.canon ?? null;
 }
@@ -91,7 +99,7 @@ function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: n
 /** Mask arm names (their digits are names, not values: "V12 10 cc"). */
 function maskArms(t: string, arms: ArmName[]): string {
   let out = t;
-  for (const a of arms) for (const n of a.names) out = out.replace(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'), (m) => m.replace(/[\d.]/g, '#'));
+  for (const { s, e } of armHits(t, arms)) out = out.slice(0, s) + out.slice(s, e).replace(/[\d.]/g, '#') + out.slice(e);
   return out;
 }
 
@@ -114,9 +122,7 @@ const COMPARISON = /\b(?:vs\.?|versus|compared|from|than|relative to|over)\b/i;
 const UNIT_OF = (t: string, end: number) => (/^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1] ?? '').toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
 
 function namedArms(t: string, arms: ArmName[]): Array<{ at: number; canon: string }> {
-  const hits: Array<{ at: number; canon: string }> = [];
-  for (const a of arms) for (const n of a.names) for (const h of t.matchAll(new RegExp(`(?<![\\w-])${escapeRe(n)}(?![\\w-])`, 'g'))) hits.push({ at: h.index!, canon: a.canon });
-  hits.sort((x, y) => x.at - y.at);
+  const hits = armHits(t, arms).map((h) => ({ at: h.s, canon: h.canon }));
   // One entry per arm, first mention (an alias repeated later is the same arm).
   const out: typeof hits = [];
   for (const h of hits) if (!out.some((o) => o.canon === h.canon)) out.push(h);
@@ -230,6 +236,8 @@ function sentenceAround(q: string, ctx: GroundCtx): { s: string; off: number } |
   return { s: src.slice(a, b), off: i - a };
 }
 
+const STAT_SPAN = /\b(?:a?hr|shr|or|rr|irr)\s*[=:]?\s*\d*\.\d+|\bp\s*[=<>≤≥]\s*\d*\.?\d+|(?:\d+(?:\.\d+)?\s*%\s*)?\bci\b[\s:,=\]]*-?\d*\.?\d+\s*(?:-|to|,)\s*-?\d*\.?\d+/gi;
+
 function bothArmWords(left: string, right: string, armNamesLower: string[]): boolean {
   const words = (x: string) => x.toLowerCase().replace(/\d+[\s-]*(?:months?|mos?|years?|yrs?|weeks?|wks?)\b(?:\s+of)?/g, ' ').split(/\s+/).filter((w) => w.length > 1);
   const inArm = (w: string) => armNamesLower.some((a) => new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`).test(a));
@@ -248,6 +256,11 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       bothArmWords(l, r, an.flatMap((a) => a.names)) ? ' '.repeat(m.length) : m,
     );
   const masked = maskArms(t, an);
+  // A ratio, p value or CI belongs to the comparison, not to one arm (eval6:
+  // "with A vs B (HR 1.14, 95% CI 0.84-1.56, p=0.40)"). Direction is
+  // favoursFailure's check. A ratio needs its decimal, so "6 or 12 months"
+  // is still read.
+  const statSpans = [...masked.matchAll(STAT_SPAN)].map((m) => [m.index!, m.index! + m[0].length] as const);
   const qs = quotes.map((q) => normText(q).toLowerCase());
   // Each quote's source sentence, for a quote that names no arm (a PDF line
   // break split "for primary liver tumors ... were" from "93%, 89%, 86%").
@@ -257,6 +270,7 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // A timepoint ("5-year OS", "at 24 months") belongs to every arm. A
     // median in months is a result and is checked (Fable r2 C2.1).
     if (isTimepoint(masked, m.index!, m.index! + m[0].length)) continue;
+    if (statSpans.some(([s, e]) => m.index! >= s && m.index! + m[0].length <= e)) continue;
     // "3/4" is read by its numerator; "1:1" is an allocation ratio.
     if (/\/\s*$/.test(masked.slice(Math.max(0, m.index! - 2), m.index!))) continue;
     if (/^\s*:\s*\d/.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 4)) || /\d\s*:\s*$/.test(masked.slice(Math.max(0, m.index! - 4), m.index!))) continue;
