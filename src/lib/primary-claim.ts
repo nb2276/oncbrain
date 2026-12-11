@@ -49,9 +49,9 @@ const EP_WORDS: Array<[RegExp, string]> = [
   // not icPFS (Fable r2 C2.2, Wait or Treat).
   [/\bintracranial\s+progression\b(?![\s-]+free)|\bcumulative\s+incidence\s+of\s+(?:intracranial|cns|brain)/i, 'icprog'],
   [/\bos\b|\boverall\s+survival\b/i, 'os'],
-  [/\brpfs\b|\bradiographic\s+progression/i, 'rpfs'],
-  [/\bmpfs\b|\bmetastatic\s+progression/i, 'mpfs'],
-  [/(?<![a-z])pfs\b(?<!icpfs)(?<!rpfs)(?<!mpfs)|(?<!radiographic\s)(?<!intracranial\s)\bprogression[\s-]+free\b/i, 'pfs'],
+  [/\brpfs\b|\bradiographic\s+(?:progression|pfs\b)/i, 'rpfs'],
+  [/\bmpfs\b|\bmetastatic\s+(?:progression|pfs\b)/i, 'mpfs'],
+  [/(?<![a-z])pfs\b(?<!icpfs)(?<!rpfs)(?<!mpfs)(?<!radiographic\spfs)(?<!metastatic\spfs)(?<!intracranial\spfs)|(?<!radiographic\s)(?<!intracranial\s)(?<!metastatic\s)\bprogression[\s-]+free\b/i, 'pfs'],
   [/\bdfs\b|\bdisease[\s-]+free\b/i, 'dfs'],
   [/\b(?:lr|lrr|l)?rfs\b|\brecurrence[\s-]+free\b/i, 'rfs'],
   [/\bmfs\b|\bmetastasis[\s-]+free\b/i, 'mfs'],

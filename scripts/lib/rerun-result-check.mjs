@@ -12,16 +12,23 @@ const studies = (p) => {
   }
 };
 const [oldPath, newPath] = process.argv.slice(2);
-const old = new Map(studies(oldPath).map((s) => [s.slug, s]));
+const oldStudies = studies(oldPath);
+const bySlug = new Map(oldStudies.map((s) => [s.slug, s]));
+const byName = new Map(oldStudies.map((s) => [String(s.name ?? '').toLowerCase(), s]));
+// A live card "had a result" when it had a Result line, or (an older card with
+// no card_brief) a TL;DR with a number. A live card with neither (a review
+// with no Result line) cannot lose one (Opus r6: unchanged dates were held).
+const hadResult = (p) => Boolean(p && (p.card_brief ? p.card_brief.share_line : /\d/.test(p.tldr ?? '') && !/withheld/i.test(p.tldr ?? '')));
 let lost = 0;
 for (const s of studies(newPath)) {
   if (s.content_type === 'presentation') continue;
   const withheld = /result withheld|withheld, it could not be checked/i.test(s.tldr ?? '');
-  const noResult = s.card_brief && !s.card_brief.share_line;
+  const noResult = Boolean(s.card_brief) && !s.card_brief.share_line;
   if (!withheld && !noResult) continue;
-  const prev = old.get(s.slug);
-  if (withheld || (prev && /\d/.test(prev.tldr ?? ''))) {
-    console.log(`${s.slug}: ${withheld ? 'TL;DR says the result was withheld' : 'no Result line'}${prev ? `; live TL;DR: ${String(prev.tldr).slice(0, 80)}` : ''}`);
+  // Matched by slug, else by name (a rebuilt card can get a new slug).
+  const prev = bySlug.get(s.slug) ?? byName.get(String(s.name ?? '').toLowerCase());
+  if (hadResult(prev)) {
+    console.log(`${s.slug}: ${withheld ? 'TL;DR says the result was withheld' : 'no Result line'}; live TL;DR: ${String(prev.tldr).slice(0, 80)}`);
     lost++;
   }
 }

@@ -34,7 +34,7 @@ export function questionCheck(check: ProseCheck): ProseCheck {
             // Only "the first / next / initial / further" may sit between the
             // word and the number: "beyond the observed 50 months" claims a
             // result (Opus r5).
-            .replace(/\b(?:at|beyond|after|past|through|until|within|for)\s+(?:(?:the\s+)?(?:first|next|initial|further)\s+)?\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
+            .replace(/\b(?:at|beyond|after|past|through|until|within|for)\s+(?:(?:the\s+)?(?:first|next|initial|further)\s+)?(?:(?:at\s+least|up\s+to|about|approximately|around|nearly|more\s+than|over|less\s+than)\s+)?\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
             // "6 months of ADT" names a treatment length; "14 months of added
             // survival" is a claimed result (Opus r5).
             .replace(/\b\d+(?:\.\d+)?\s*(?:years?|months?|weeks?|days?)\s+of\s+(?:adt|androgen|hormon\w*|endocrine|therapy|treatment|maintenance|adjuvant|neoadjuvant|immunotherapy|chemotherapy|chemo|radiotherapy|rt|abiraterone|enzalutamide|apalutamide|darolutamide|tamoxifen|\w+mab|\w+inib|\w+parib)\b/gi, ' ')
@@ -198,8 +198,12 @@ function trialClause(sentence: string, tok: string, at: number, own: Set<string>
   // A citation in brackets after the claim ("HR 0.62 (SABR-COMET)") owns the
   // claim before the bracket: run the clause back past the "(" to the last
   // hard cut (Opus r5).
+  // Only a bare citation: "(vs 42% in SABR-COMET)" or "(SABR-COMET: 42%)"
+  // holds its own comparison, and the claim before it is the study's own (Opus r6).
   const open = sentence.lastIndexOf('(', at);
-  const inParen = open >= 0 && !sentence.slice(open, at).includes(')');
+  const close = sentence.indexOf(')', at);
+  const inside = open >= 0 ? sentence.slice(open + 1, close < 0 ? sentence.length : close).replace(tok, ' ') : '';
+  const inParen = open >= 0 && !sentence.slice(open, at).includes(')') && !/\d|\b(?:vs\.?|versus|compared|than|unlike|whereas)\b|:/i.test(inside);
   const cuts = inParen
     ? [...sentence.slice(0, open).matchAll(/;|,(?!\d)|:\s|\bwhile\b|\bwhereas\b/g)].map((m) => m.index! + m[0].length)
     : before.filter((c) => c <= at);
@@ -216,7 +220,10 @@ function trialClause(sentence: string, tok: string, at: number, own: Set<string>
   const lead = sentence.slice(at + tok.length).search(/,/);
   // Only a COMPARISON lead-in: "In SABR-COMET, OS was 38%" gives 38 to it.
   const LEAD_IN = /^\s*(?:consistent with|in line with|in keeping with|like|as in|as with|as seen in|similar(?:ly)? to|building on|echoing|mirroring|following)\s+(?:the\s+)?(?:[\w-]+\s+)?$/i;
-  if (lead >= 0 && lead <= 25 && LEAD_IN.test(sentence.slice(0, at)) && !/\d/.test(sentence.slice(at + tok.length, at + tok.length + lead))) {
+  const afterComma = sentence.slice(at + tok.length + lead + 1);
+  // "Like SABR-COMET, which reported an HR of 0.62, ..." still describes the trial (Opus r6).
+  const relative = /^\s*(?:which|where|whose|who|that|with|reporting|showing|at|in\s+which|having|whereby)\b/i.test(afterComma);
+  if (lead >= 0 && lead <= 25 && !relative && LEAD_IN.test(sentence.slice(0, at)) && !/\d/.test(sentence.slice(at + tok.length, at + tok.length + lead))) {
     ce = Math.min(ce, at + tok.length + lead);
   }
   return sentence.slice(cs, ce);
@@ -281,6 +288,11 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
 // bullets (Fable r3 B1, Wait or Treat). A sentence that says the sources give
 // no <topic> numbers is removed when a card item prints a number for that
 // topic.
+// The topic may come after the noun ("no data on toxicity"). A sentence with
+// no topic, or a scope word (mature, long-term, subgroup, final, per arm), is a
+// caveat and stays (Opus r6).
+const ABSENCE_SCOPE = /\b(?:mature|immature|long-term|longer-term|subgroups?|final|per[- ]arm|by arm|updated|later)\b/i;
+const ABSENCE_AFTER = /\bno\s+(?:\w+\s+){0,2}?(?:numbers?|data|results?|figures?|values?|estimates?)\s+(?:on|for|about|of)\s+((?:[\w-]+\s*){1,4})/i;
 const ABSENCE = /\b(?:gives?|reports?|shows?|prints?|provides?|includes?|has|have|offers?)\s+no\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?|values?|estimates?)\b|\bno\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?)\s+(?:are|were|is|was)\s+(?:shown|given|reported|printed|available)\b/i;
 const topicKeys = (words: string): Set<string> => {
   const k = epKeys(words);
@@ -307,15 +319,21 @@ export function dropContradictedAbsence(study: ProseStudy & CardItems): string[]
     const kept = splitSentences(text).filter((sent) => {
       const m = ABSENCE.exec(sent);
       if (!m) return true;
-      const topic = (m[1] ?? m[2] ?? '').trim();
+      const topic = `${(m[1] ?? m[2] ?? '').trim()} ${ABSENCE_AFTER.exec(sent)?.[1] ?? ''}`.trim();
       const keys = topicKeys(topic);
-      const shown = topic ? items.some((t) => [...topicKeys(t)].some((k) => keys.has(k))) : true;
+      const shown = !ABSENCE_SCOPE.test(sent) && keys.size > 0 && items.some((t) => [...topicKeys(t)].some((k) => keys.has(k)));
       if (shown) notes.push(`${field}: removed "${sent.length > 90 ? `${sent.slice(0, 87)}...` : sent}" (the card prints those numbers)`);
       return !shown;
     });
     return kept.join(' ');
   };
-  if (study.verdict && typeof study.verdict.rationale === 'string') study.verdict.rationale = fix('verdict.rationale', study.verdict.rationale) || study.verdict.rationale;
+  if (study.verdict && typeof study.verdict.rationale === 'string') {
+    const before = notes.length;
+    const r = fix('verdict.rationale', study.verdict.rationale);
+    // A rationale is never left empty: keep it, and drop the note.
+    if (r) study.verdict.rationale = r;
+    else notes.length = before;
+  }
   study.significance = fix('significance', study.significance) ?? study.significance;
   study.interpretation = fix('interpretation', study.interpretation) ?? study.interpretation;
   if (Array.isArray(study.details)) study.details = study.details.map((d) => (typeof d === 'string' ? fix('details', d) ?? d : d)).filter((d) => d !== '');

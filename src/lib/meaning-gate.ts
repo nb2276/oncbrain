@@ -33,7 +33,7 @@ const namePattern = (n: string) => n.split(/\s*\+\s*/).map((part) => escapeRe(pa
 const nameRe = (n: string, loose = false) =>
   new RegExp(
     loose
-      ? `(?<!\\b(?:plus|and|then|by)\\s+)(?<!\\+\\s*)(?<![\\w-])${namePattern(n)}(?![\\w-])(?!\\s*(?:\\+|plus|with|and|followed\\s+by|then)\\s*[a-z])`
+      ? `(?<!\\b(?:plus|and|then|by)\\s+)(?<!\\+\\s*)(?<![\\w-])${namePattern(n)}(?![\\w-])(?!\\s*(?:\\+|plus|with|and|followed\\s+by|then)\\s*[a-z])(?![\\s-]+(?:dermatitis|pneumonitis|necrosis|proctitis|cystitis|enteritis|esophagitis|oesophagitis|mucositis|fibrosis|myelopathy|toxicit\\w*|oncolog\\w*|dose|doses|field|fields|plan\\w*|technique|induced|related|recall|injury|damage|exposure|naive|naïve|regimen|cycles?)\\b)`
       : `(?<![\\w-])${namePattern(n)}(?![\\w-])`,
     'g',
   );
@@ -101,7 +101,9 @@ export function armNames(arms: Array<{ name: string; aliases?: string[] }>): Arm
       const full = [a.name, ...(a.aliases ?? []), ...(STANDARD_ALIASES[canon] ?? [])].map((x) => normText(x).toLowerCase());
       // "RT alone" is "RT" in most sources (eval6: NRG-GY020 "73% for RT").
       const bare = canon.replace(/\s+(?:alone|only)$/, '').trim();
-      const loose = bare !== canon ? spellings(bare).concat(STANDARD_ALIASES[bare] ?? []).filter((x) => !full.includes(x)) : [];
+      // Only the bare name and its standard abbreviations, not the other
+      // spellings: "radiation" in "radiation dermatitis" is no arm (Opus r6).
+      const loose = bare !== canon ? [bare, ...(STANDARD_ALIASES[bare] ?? [])].filter((x) => !full.includes(x)) : [];
       const names = [...new Set([...full.flatMap(spellings), ...loose])].filter((x) => x.length >= 2);
       return { canon, names, loose: loose.filter((x) => x.length >= 2) };
     })
@@ -148,6 +150,8 @@ function leadingArm(t: string, at: number, arms: ArmName[]): string | null {
   if (!last) return null;
   const before = t.slice(start, start + last.s);
   const between = t.slice(start + last.e, at);
+  // "Compared with SBRT, the control arm reached 70%" names the OTHER arm (Opus r6).
+  if (/\b(?:compared|comparison|as|unlike|than|versus|contrast|relative)\s+(?:with|to)\s+(?:the\s+)?$/i.test(before)) return null;
   return /\b(?:with|in|for|after)\s+(?:the\s+)?$/i.test(before) && /^\s*,[^\d,;]{0,30}$/.test(between) ? last.canon : null;
 }
 
@@ -199,7 +203,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   // "Outcome SBRT Conventional RT" over "2-year local control (%) 85 70".
   const lineStart = t.lastIndexOf('\n', at) + 1;
   const lineEnd = t.indexOf('\n', end) < 0 ? t.length : t.indexOf('\n', end);
-  if (lineStart > 0) {
+  // Only when the value's own line names no arm: a slide title naming both
+  // arms over "19.0 months with SBRT" is not a header (Opus r6).
+  if (lineStart > 0 && namedArms(t.slice(lineStart, lineEnd), arms).length === 0) {
     const row = valuesWithUnit(lineStart, lineEnd);
     const lines = t.slice(0, lineStart - 1).split('\n');
     for (let i = lines.length - 1; i >= Math.max(0, lines.length - 3); i--) {

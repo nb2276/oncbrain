@@ -1402,7 +1402,9 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const body = gText(g).slice(prefix.length);
       const name = body.split(/[,(;:]|\.\s/)[0]!.trim();
       const stat = body.slice(name.length);
-      const sm = name && /\d/.test(stat) ? primaryStatMismatch({ name, stat_value: stat }, o.sourceText) : null;
+      // Timepoints ("12-month", "at 5 years") are not the statistic (Opus r6).
+      const statOnly = stat.replace(/\b\d+(?:\.\d+)?\s*-?\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b/gi, ' ');
+      const sm = name && /\d/.test(statOnly) ? primaryStatMismatch({ name, stat_value: statOnly }, o.sourceText) : null;
       if (sm) {
         const g2 = { ...(g as G), text: `${prefix}${name}` };
         if (!/\d/.test(name) && groundedFailure(g2, o) === null) {
@@ -1522,7 +1524,9 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     walk(out.chart);
     const shown = epKeys(labels.join(' '));
     const prev = (out.chart as { caption?: G | null }).caption ?? null;
-    if (stated.size > 0 && shown.size > 0 && ![...shown].some((k) => stated.has(k)) && !(prev && /not the primary endpoint/i.test(gText(prev)))) {
+    // A generic PFS label over a stated rPFS / mPFS / icPFS agrees (as in primaryStatMismatch; Opus r6).
+    const agrees = [...shown].some((k) => stated.has(k) || (k === 'pfs' && ['rpfs', 'mpfs', 'icpfs'].some((q) => stated.has(q))));
+    if (stated.size > 0 && shown.size > 0 && !agrees && !(prev && /not the primary endpoint/i.test(gText(prev)))) {
       const lead = 'Not the primary endpoint.';
       const caption: G = prev ? { ...(prev as G), text: `${lead} ${gText(prev)}` } : ({ text: lead, quotes: [] } as unknown as G);
       out.chart = { ...out.chart, caption } as typeof out.chart;
