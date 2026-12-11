@@ -24,7 +24,7 @@
 // export continue to work without conditional logic.
 
 import { deriveSlug } from './slug.ts';
-import { stripUngroundedPrimaryClaims, primaryEndpointMismatch, primaryStatMismatch } from './primary-claim.ts';
+import { stripUngroundedPrimaryClaims, primaryEndpointMismatch, primaryStatMismatch, statedPrimaryPhrases } from './primary-claim.ts';
 import { parseDesignBrief, groundDesignBrief, fillArmsFromConsort, stripDesignBriefQuotes, readDesignBrief, type DesignBriefLike } from './design-brief.ts';
 import { parseCardBrief, groundCardBrief, cardDataText, stripCardBriefQuotes, type CardBrief } from './card-brief.ts';
 import { makeGroundCtx, numbersIn } from './grounded-text.ts';
@@ -1544,7 +1544,21 @@ export async function buildDigest(
       }
       // v0.66: the headlined primary endpoint must be the one the sources call
       // primary (Wait or Treat headlined a secondary result).
-      const pm = primaryEndpointMismatch(study.primary_endpoint?.name, src) ?? primaryStatMismatch(study.primary_endpoint, src);
+      // The statistic is tested against the endpoint the SOURCES call primary
+      // when they state one, not the model's endpoint name (Fable checkpoint
+      // r4 P1: Wait or Treat kept "Intracranial PFS ... sub-HR 0.35").
+      const stated = statedPrimaryPhrases(src)[0];
+      let pm = primaryEndpointMismatch(study.primary_endpoint?.name, src) ?? primaryStatMismatch(study.primary_endpoint, src) ?? (stated && study.primary_endpoint ? primaryStatMismatch({ ...study.primary_endpoint, name: stated }, src) : null);
+      // ... and it must agree with the card: a Primary row whose statistic was
+      // removed, or a statistic neither the Primary row nor the Result line
+      // carries, is not the headline (share image, JSON API).
+      const cb = study.card_brief as { primary?: { text: string } | null; share_line?: { text: string } | null } | null | undefined;
+      const pv = study.primary_endpoint?.stat_value ?? '';
+      const nums = (x: string | undefined) => x?.match(/\d+(?:\.\d+)?/g) ?? [];
+      if (!pm && cb && pv && /\d/.test(pv)) {
+        const card = [...nums(cb.primary?.text), ...nums(cb.share_line?.text)];
+        if (card.length > 0 && !nums(pv).some((v) => card.includes(v))) pm = `its statistic "${pv}" is on neither the Primary row nor the Result line`;
+      }
       if (pm) {
         console.warn(`  [grounding] ${study.slug ?? study.name}: primary_endpoint withheld: ${pm}`);
         study.primary_endpoint = null;

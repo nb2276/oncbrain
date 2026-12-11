@@ -33,4 +33,20 @@ for (const s of studies(newPath)) {
     lost++;
   }
 }
+// A card the live site does not have is held for a person to decide (Fable
+// checkpoint r4 P2): no live card shares its slug, a slug alias, its name or
+// one of its sources. A title-only card is held too.
+const srcKey = (r) => `${r.type}:${r.id}`;
+const liveSources = new Set(oldStudies.flatMap((s) => (s.source_ids ?? []).map(srcKey)));
+const liveSlugs = new Set(oldStudies.flatMap((s) => [s.slug, ...(s.slug_aliases ?? [])]));
+for (const s of studies(newPath)) {
+  const matched = liveSlugs.has(s.slug) || (s.slug_aliases ?? []).some((a) => liveSlugs.has(a)) || byName.has(String(s.name ?? '').toLowerCase()) || (s.source_ids ?? []).some((r) => liveSources.has(srcKey(r)));
+  if (!matched) {
+    console.log(`${s.slug}: a new card the live site does not have ("${String(s.name ?? '').slice(0, 60)}")`);
+    lost++;
+  } else if (s.source_basis === 'title_only' && !bySlug.has(s.slug)) {
+    console.log(`${s.slug}: a title-only card`);
+    lost++;
+  }
+}
 process.exit(lost > 0 ? 1 : 0);
