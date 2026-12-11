@@ -61,4 +61,9 @@ describe('redactContacts', () => {
     for (const [i, o] of [['Office: 020 8734 3088', 'Office: [phone]'], ['P: (415) 555 0123', 'P: [phone]'], ['M: 07700 900123', 'M: [phone]'], ['Direct line 0412 345 678', 'Direct line [phone]'], ['j.smith  @  mskcc.org', '[email]'], ['jsmith@mskcc .org', '[email]']]) expect(r(i!)).toBe(o);
     for (const k of ['pH: 7.32 (7.28-7.36)', 'CD8+ T cell: 245 (180-310)', 'Cell: 350 (200-500)', 'Telephone: 81 (57.9) 86 (61.4)', 'Number at risk\nSBRT 120 110 98 87\nObs +118 100 85 70']) expect(r(k)).toBe(k);
   });
+  it('Opus r7: phone words beat an at-risk label; count rows, time axes, doses and hashtags stay', () => {
+    for (const [i, o] of [['Number at risk  Tel. +1 415 555 0123', 'Number at risk  Tel. [phone]'], ['Patients at risk: contact Tel: 020 8734 3088', 'Patients at risk: contact Tel: [phone]'], ['Number at risk\nSBRT 120 110 98 87\n+39 055 794 7264', 'Number at risk\nSBRT 120 110 98 87\n[phone]'], ['T: 020 8734 3088', 'T: [phone]']]) expect(r(i!)).toBe(o);
+    for (const k of ['M: 0 6 12 18 24 30 36', 'Direct: 45 46 47 48 49 50 51', 'Direct 120 110 98 87', 'P: 0.001', 'cohort A @ 12.mo', 'dose 70 Gy @ 2Gy.Total', '#ASCO24 @ASCO .org', 'Number at risk (censored)\nProstate RT 380(0) +363(10) 348(10) 331(11) 308(13)', 'No. at risk\nM: 241 230 211 190 170\nO: 239 220 190 160 130'])
+      expect(r(k)).toBe(k);
+  });
 });
