@@ -176,6 +176,21 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 // it (case-sensitive: "12 mo. with SRS" is one sentence), never after an
 // abbreviation ("vs.", "approx."; Opus r8, r9).
 const splitShareSentences = (text: string): string[] => text.split(/(?<!\b(?:[Vv]s|[Aa]pprox|[Cc]a|al|[Ff]ig|[Rr]ef|[Nn]o|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/);
+// Keeping sents[0..k) and dropping the rest is refused when the dropped part
+// qualifies the kept result (Opus r8, r9). Shared by the gate's trim and the
+// >45-word parse trim (opus r10: the parse trim had only the contrast check).
+function trimBlocked(sents: string[], k: number): boolean {
+  const kept = sents.slice(0, k).join(' ');
+  const dropped = sents.slice(k).join(' ');
+  const contrast = /^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k] ?? '');
+  const qualifier = /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b|\bp\s*[=<>≤≥]|\bHR\b|hazard|respectively|non-?inferior\w*|margin|favou?r\w*/i.test(dropped);
+  const ownStats = /\bp\s*[=<>≤≥]|\bCI\b|\bHR\b|significan|non-?inferior/i.test(kept);
+  const keptKeys = epKeys(kept);
+  const nonSigOfKept = sents.slice(k).some((x) => /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b/i.test(x) && (epKeys(x).size === 0 || [...epKeys(x)].some((y) => keptKeys.has(y))));
+  const sigOwn = /\bp\s*[=<>≤≥]|\bCI\b|significan/i.test(kept);
+  const scope = /\bonly\s+(?:in|among|for|when|if|after)\b|\b(?:confined|limited|restricted)\s+to\b|\bsubgroups?\b|per-?protocol|as-treated/i.test(dropped);
+  return contrast || scope || (qualifier && !ownStats) || (nonSigOfKept && !sigOwn);
+}
 
 function parseAnchor(raw: unknown): Anchor | undefined {
   const o = obj(raw);
@@ -427,7 +442,7 @@ export function parseCardBrief(raw: unknown): CardBrief | null {
     const sents = splitShareSentences(brief.share_line.text);
     let k = sents.length - 1;
     while (k >= 1 && words(sents.slice(0, k).join(' ')) > 45) k--;
-    const fits = k >= 1 && words(sents.slice(0, k).join(' ')) <= 45 && !/^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k] ?? '');
+    const fits = k >= 1 && words(sents.slice(0, k).join(' ')) <= 45 && !trimBlocked(sents, k);
     brief.share_line = fits ? { ...brief.share_line, text: sents.slice(0, k).join(' ') } : null;
   }
   return brief;
@@ -1577,11 +1592,15 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       // check above has bound it through them); only a value the chart alone
       // held is refused (2026-12-11 checkpoint: EORTC 22922 lost a quoted OS
       // result because the chart failed on a "respectively" sentence).
+      // opus r10: the quote rule already puts every number of the line in its
+      // own quotes, so "own quotes hold it" exempted every value. Exempt only
+      // a line whose quotes BIND each arm value to its arm (no proximity
+      // fallback): a line repeating the withheld chart's swap stays refused.
       (chartWhy &&
+      armFailure(g.text, g.quotes ?? [], armsForCheck(o), true, o.ctx, true) !== null &&
       chartCells(originalChart).some((c) => {
         const v = numbersIn(dataText(c.value))[0];
-        const own = (g.quotes ?? []).flatMap((q) => numbersIn(dataText(q)));
-        return v !== undefined && numbersIn(dataText(g.text)).includes(v) && !own.includes(v);
+        return v !== undefined && numbersIn(dataText(g.text)).includes(v);
       })
         ? 'it repeats a value from the withheld chart'
         : null);
@@ -1598,25 +1617,13 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       let kept: G | null = null;
       for (let k = sents.length - 1; k >= 1 && !kept; k--) {
         const cand: G = { ...out.share_line, text: sents.slice(0, k).join(' ') };
-        const dropped = sents.slice(k).join(' ');
         // Never drop a qualifier of the kept result (Opus r8): a dropped part
         // that opens with a contrast ("However", "But", "This"), or one that
         // carries significance, a p value, an HR, a margin or "respectively"
         // when the kept part has no statistic of its own. A kept line with its
         // own HR / p / CI may lose a sentence about other endpoints (EORTC
         // 22922, adjuvant bladder RT). The kept line must name an endpoint.
-        const contrast = /^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k]!);
-        const qualifier = /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b|\bp\s*[=<>≤≥]|\bHR\b|hazard|respectively|non-?inferior\w*|margin|favou?r\w*/i.test(dropped);
-        const ownStats = /\bp\s*[=<>≤≥]|\bCI\b|\bHR\b|significan|non-?inferior/i.test(cand.text);
-        // An HR alone does not say whether it was significant: a dropped
-        // "not significant" about the kept endpoint (or naming none) stays
-        // unless the kept line has its own p / CI / significance (Opus r9).
-        const keptKeys = epKeys(cand.text);
-        const nonSigOfKept = sents.slice(k).some((s) => /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b/i.test(s) && (epKeys(s).size === 0 || [...epKeys(s)].some((x) => keptKeys.has(x))));
-        const sigOwn = /\bp\s*[=<>≤≥]|\bCI\b|significan/i.test(cand.text);
-        // A dropped scope ("confined to", "only in", "per-protocol") narrows the kept result.
-        const scope = /\bonly\s+(?:in|among|for|when|if|after)\b|\b(?:confined|limited|restricted)\s+to\b|\bsubgroups?\b|per-?protocol|as-treated/i.test(dropped);
-        if (contrast || scope || (qualifier && !ownStats) || (nonSigOfKept && !sigOwn)) break;
+        if (trimBlocked(sents, k)) break;
         if (/\d/.test(cand.text) && epKeys(cand.text).size > 0 && shareWhy(cand) === null) kept = cand;
       }
       if (kept) {
