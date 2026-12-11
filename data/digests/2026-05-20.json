@@ -1,7 +1,7 @@
 {
   "date": "2026-05-20",
   "conference": null,
-  "generated_at": 1789442176574,
+  "generated_at": 1796969525254,
   "slug_aliases": [
     "breast-pmrt-proton-vs-photon-cc",
     "ls-sclc-54gy-hyperfractionated-rt",
@@ -18,80 +18,23 @@
     "rtog9804-e5194-tamoxifen"
   ],
   "digest": {
-    "top_line": "LS-SCLC phase 3: 54 Gy/30 fx BID SIB vs 45 Gy BID, mOS 60.7 vs 39.5 mo, HR 0.55 (0.37–0.72), p=0.003; similar toxicity, DSMB stopped at interim.",
-    "tldr": "Thoracic led: 54 Gy BID SIB improved OS (HR 0.55) and local PFS (HR 0.51) in LS-SCLC without added G3–4 oesophagitis or pneumonitis, stopped at interim. In breast, exploratory pooled data show tamoxifen cut 15-yr IBR to 11.4% vs 19.0% in unirradiated good-risk DCIS; retrospective proton PMRT capsular contracture HR 1.76 lost significance on MVA (P=.083).",
+    "top_line": "Yu LS-SCLC randomised phase 3: mOS 60.7 mo in the 54 Gy group vs 39.5 mo in the 45 Gy group (HR 0.55), trial stopped early at interim.",
+    "tldr": "Each of today's results carries a design caveat. In LS-SCLC, mOS was 60.7 mo in the 54 Gy group vs 39.5 mo in the 45 Gy group, but the trial stopped early at interim. Both breast analyses compare groups that were not randomised. One looks at optional tamoxifen in good-risk DCIS, the other at retrospective proton vs photon PMRT.",
     "sites": [
       {
         "disease_site": "breast",
-        "intro": "Two questions next to the RT decision, both from non-randomised comparisons: tamoxifen as the lever when good-risk DCIS skips RT, and whether PBS proton PMRT adds implant capsular contracture over IMRT.",
+        "intro": "Both breast studies compare groups that were not randomised: optional tamoxifen after lumpectomy for good-risk DCIS, and proton vs photon PMRT for capsular contracture.",
         "studies": [
           {
-            "name": "Pencil beam scanning proton vs IMRT photon PMRT: capsular contracture risk",
-            "tldr": "Proton vs photon PMRT CC HR 1.76 (0.93-3.32, P=.083) on MVA; 2-yr CC 50% with protons plus DTI.",
+            "name": "PBS proton vs photon PMRT capsular contracture (Zerey)",
+            "tldr": "CC risk was higher with Proton PMRT than Photon PMRT on univariate analysis (HR 2.3). On multivariable analysis it was not significant (HR 1.76, 95% CI 0.93-3.32).",
             "details": [
-              "🔍 Retrospective IRB-approved cohort, 2 centers within a single institution, Jan 2017 to Dec 2023",
-              "🔍 N=175: 89 PBS proton, 86 IMRT photon PMRT",
-              "🔍 Subpectoral 2-stage TE/I or DTI reconstruction; TE irradiated in all TE/I pts",
-              "🔍 Median age 49 (range 24-78); 63% Hispanic",
-              "⚠️ Cohorts imbalanced on reconstruction type (TE/I vs DTI, P<.001) and laterality (P<.001)",
-              {
-                "text": "📐 Factors associated with capsular contracture (Cox)",
-                "table": {
-                  "columns": [
-                    "Comparison",
-                    "Model",
-                    "HR (95% CI)",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "Proton vs photon",
-                      "Univariate",
-                      "2.3 (1.26-4.30)",
-                      ".007"
-                    ],
-                    [
-                      "Proton vs photon",
-                      "Multivariable",
-                      "1.76 (0.93-3.32)",
-                      ".083"
-                    ],
-                    [
-                      "DTI vs TE/I",
-                      "Multivariable",
-                      "3.0 (1.7-5.5)",
-                      "<.001"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 2-yr CC rate by modality and reconstruction type (overall P<.001)",
-                "table": {
-                  "columns": [
-                    "Reconstruction",
-                    "Proton",
-                    "Photon"
-                  ],
-                  "rows": [
-                    [
-                      "DTI",
-                      "50% (n=36)",
-                      "35% (n=15)"
-                    ],
-                    [
-                      "TE/I",
-                      "23% (n=53)",
-                      "12% (n=71)"
-                    ]
-                  ]
-                }
-              },
-              "📐 Median f/u 42 mo proton vs 47 mo photon",
-              "📐 CC by Kaplan-Meier; Cox results checked with binary logistic regression",
-              "⚠️ PMRT dose, fractionation and superficial dose constraints not reported in source abstract",
-              "⚠️ Photon DTI stratum only n=15; that 2-yr estimate is imprecise",
-              "⚠️ CC definition and grading scale not stated in source abstract"
+              "🔍 Retrospective, 2 centers within a single institution, 2017-2023",
+              "📊 CC, proton vs photon, univariate: HR 2.3 (1.26-4.30), P = .007",
+              "📐 Multivariable: HR 1.76 (0.93-3.32), P = .083, not significant",
+              "📊 DTI vs TE/I, multivariable: HR 3.0 (1.7-5.5), P < .001",
+              "📊 2-yr CC: 50% protons + DTI, 35% photons + DTI, 23% protons + TE/I, 12% photons + TE/I",
+              "⚠️ Groups unbalanced in reconstruction type and tumor laterality"
             ],
             "figures": [],
             "nct": null,
@@ -103,63 +46,184 @@
             "slug": "proton-vs-photon-pmrt-capsular-contracture",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Retrospective cohort with reconstruction type imbalanced between modalities (P<.001); proton effect lost significance on multivariable analysis, so the modality signal stays confounded.",
-              "audience": "Subpectoral implant reconstruction (TE/I or DTI) receiving PMRT"
+              "rationale": "Retrospective single-institution cohort. Proton and photon groups differed in reconstruction type, and the proton effect was not significant after adjustment.",
+              "audience": "Breast cancer, implant reconstruction, PMRT"
             },
-            "significance": "The proton excess persists within both reconstruction types (2-yr CC 23% vs 12% after TE/I, 50% vs 35% after DTI) even though the adjusted HR crossed 1. Dose, fractionation and superficial constraints are not reported in source, so the PBS planning lever behind it is unknown. It bears on proton selection for implant pts.",
-            "monday_clinic": "In a pt planned for subpectoral DTI reconstruction who is being considered for PBS proton PMRT, this questions that pairing (2-yr CC 50%); it does not address autologous or prepectoral reconstruction.",
+            "significance": "Reconstruction type had a larger effect than RT modality. DTI pts had higher CC risk than TE/I pts on multivariable analysis (HR 3.0). The authors suggest weighing reconstruction type and RT modality together, with pt input.",
+            "monday_clinic": "Useful when counselling implant reconstruction pts on PMRT modality and CC risk. It does not separate the proton effect from reconstruction type.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "175 patients, 2 centers",
+              "arms": [
+                {
+                  "name": "Proton PMRT",
+                  "regimen": null,
+                  "n": {
+                    "text": "89"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "pencil beam scanning proton",
+                    "proton",
+                    "protons"
+                  ]
+                },
+                {
+                  "name": "Photon PMRT",
+                  "regimen": null,
+                  "n": {
+                    "text": "86"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "photon",
+                    "photons"
+                  ]
+                }
+              ],
+              "arms_head": {
+                "text": "175 patients"
+              }
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Retrospective, unbalanced groups"
+              },
+              "topic_subject": "proton vs photon PMRT capsular contracture",
+              "question": "Does PBS proton PMRT raise capsular contracture risk vs IMRT photon?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "The median follow-up was 42 and 47 months for the proton and photon groups, respectively"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Breast cancer, subpectoral 2-stage TE/I or DTI reconstruction, then proton or photon PMRT"
+                },
+                {
+                  "text": "TE/I pts had the tissue expander irradiated"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Hazard ratios for capsular contracture (CC)",
+                "caption": {
+                  "text": "Retrospective cohort, not randomised."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "CC, univariate analysis"
+                    },
+                    "sub": {
+                      "text": "Proton vs photon"
+                    },
+                    "warn": null,
+                    "est": 2.3,
+                    "lo": 1.26,
+                    "hi": 4.3,
+                    "display": "HR 2.3 (1.26-4.30)"
+                  },
+                  {
+                    "label": {
+                      "text": "CC, multivariable model"
+                    },
+                    "sub": {
+                      "text": "Proton vs photon"
+                    },
+                    "warn": {
+                      "text": "Not significant (P = .083)"
+                    },
+                    "est": 1.76,
+                    "lo": 0.93,
+                    "hi": 3.32,
+                    "display": "HR 1.76 (0.93-3.32)"
+                  },
+                  {
+                    "label": {
+                      "text": "CC, multivariable analysis"
+                    },
+                    "sub": {
+                      "text": "DTI vs TE/I"
+                    },
+                    "warn": null,
+                    "est": 3,
+                    "lo": 1.7,
+                    "hi": 5.5,
+                    "display": "HR 3.0 (1.7-5.5)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "CC risk was higher with Proton PMRT than Photon PMRT on univariate analysis (HR 2.3, 95% CI 1.26-4.30). On multivariable analysis it was not significant (HR 1.76, 95% CI 0.93-3.32)."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The 2-year CC rate for patients treated with protons and DTI (n = 36), photons and DTI (n = 15), protons and TE/I (n = 53), and photons and TE/I (n = 71) was 50%, 35%, 23%, 12%, respectively (P < .001)"
+                  },
+                  {
+                    "text": "No other factors were significantly associated with CC."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This was a retrospective study at 2 centers within a single institution."
+                  },
+                  {
+                    "text": "The groups differed in tumor laterality and reconstruction type."
+                  },
+                  {
+                    "text": "The authors describe the proton result as a trend toward higher CC risk."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Pts were treated between January 2017 and December 2023."
+                  },
+                  {
+                    "text": "CC rates were estimated with the Kaplan-Meier method."
+                  },
+                  {
+                    "text": "Cox models gave HRs, and a logistic regression model checked the results."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**Retrospective**, IRB-approved cohort from 2 centers within a single institution, Jan 2017 to Dec 2023. Hypothesis stated a priori: **proton cohort would have higher CC**. Median follow-up 42 mo proton, 47 mo photon."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**Subpectoral 2-stage TE/I or DTI** reconstruction with PMRT; N=175 (89 proton, 86 photon). Median age 49 (range 24-78), 63% Hispanic. Groups balanced except **laterality and reconstruction type (both P<.001)**."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**Pencil beam scanning proton vs IMRT photon** PMRT; the TE was irradiated in all TE/I pts. Dose, fractionation, bolus and superficial dose constraints are **not reported in source**."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Capsular contracture** by Kaplan-Meier; associated factors by Cox proportional hazards, verified with binary logistic regression."
+                "body": "Retrospective study at 2 centers within a single institution. Pts had subpectoral TE/I or DTI reconstruction, then proton or photon PMRT."
               },
               {
                 "label": "Results",
-                "body": "Reconstruction type was the only factor that stayed associated on multivariable analysis; the proton effect **did not reach significance** after adjustment (see tables)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The source frames proton vs photon CC data as scarce and reports this as the **largest PBS PMRT reconstruction cohort** to date. RADCOMP compares proton vs photon breast RT on cardiac outcomes, not reconstruction complications, so it will not settle this question."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents subpectoral TE/I or DTI implant reconstruction receiving PBS proton or IMRT photon PMRT. Does not represent autologous or prepectoral reconstruction."
+                "body": "CC risk was higher with Proton PMRT on univariate analysis (HR 2.3). The multivariable HR was 1.76 and not significant (P = .083)."
               },
               {
                 "label": "Limitations",
-                "body": "Photon DTI stratum is only n=15, so the within-DTI modality contrast is underpowered. CC grading scale and RT planning parameters are absent from the abstract, which blocks translation to a specific planning change."
-              },
-              {
-                "label": "Discussion",
-                "body": "Adjusted proton HR 1.76 with an interval of **0.93-3.32** excludes neither no effect nor a large one; P=.083 is not reassurance. The consistent direction within both reconstruction types is the stronger signal, and **PBS plus DTI** is where the risk concentrates."
+                "body": "Reconstruction type and tumor laterality differed between groups. RT dose was not given in the abstract."
               }
             ],
-            "interpretation": "The takeaway most readers will carry, that protons raise capsular contracture risk, is weaker than the abstract's conclusion suggests. The univariate proton HR of 2.3 (1.26-4.30) falls to 1.76 (0.93-3.32) once covariates enter the model, and the only factor that kept a strong association was direct-to-implant reconstruction, HR 3.0 (1.7-5.5). That attenuation is the central methodological fact. Reconstruction type was unevenly distributed between cohorts (P<.001): 36 of the 89 proton pts had DTI against 15 of the 86 photon pts. An unadjusted modality comparison is therefore partly a comparison of reconstruction strategies.\n\nThe confidence interval tells a reader how to hold the adjusted result. An interval running from 0.93 to 3.32 rules out neither no effect nor a clinically large one, and with only 15 photon DTI pts the study cannot separate a modality effect within DTI from noise. Reading P=.083 as evidence that protons are safe with implants would be as wrong as reading the univariate HR as proof of harm. The stratified 2-yr rates are more persuasive than either model: the proton rate is higher within DTI (50% vs 35%) and within TE/I (23% vs 12%). Those are still unadjusted Kaplan-Meier estimates, and the overall P<.001 cannot by itself apportion the spread between modality and reconstruction type.\n\nThe abstract does not say why a proton excess would exist, and that limits what a radiation oncologist can do with it. A plausible mechanism would involve how PBS handles superficial dose around the implant and chest wall, but the source reports no dose, fractionation, bolus, skin constraint or planning technique. Without those, the finding cannot become a planning change, and a center with different superficial dose handling may or may not reproduce it. The laterality imbalance (P<.001) adds another layer. It plausibly reflects which pts were referred for protons, and referral patterns can carry confounders the model did not capture.\n\nThe source frames the case for proton PMRT around better cardiac and pulmonary dosimetry, and RADCOMP is testing that case on cardiac outcomes. This cohort offers a counterweight specific to implant reconstruction. It does not argue against protons in general. It argues that the reconstruction plan belongs in the modality decision, and that PBS combined with DTI is where the signal concentrates. Median follow-up of 42 and 47 months is not the weak point; confounding is. The finding would be wrong if the proton excess reflects referral pattern, surgical practice or era rather than dose. A cohort matched or stratified on reconstruction type, with superficial dose metrics reported, is what would settle it.",
+            "interpretation": null,
             "relevant_specialties": [
-              "radonc",
-              "surgonc"
+              "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The proton excess lost significance on MVA (HR 1.76, 0.93-3.32), but 2-yr CC stayed higher with protons after both TE/I (23% vs 12%) and DTI (50% vs 35%). Dose, fractionation and superficial constraints are not reported, so the planning lever is unknown. It bears on proton selection for implant pts.",
-              "surgonc": "Reconstruction type carried the strongest association: DTI vs TE/I HR 3.0 (1.7-5.5), P<.001, with the TE irradiated in all TE/I pts. For a pt expected to need PMRT, this bears on DTI vs 2-stage planning, especially when proton PMRT is anticipated."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does proton CC excess persist after matching on reconstruction type?",
-              "Which PBS superficial dose parameters drive capsular contracture?",
-              "Does prepectoral or autologous reconstruction change proton vs photon risk?"
+              "Does a proton CC excess persist in a cohort balanced for reconstruction type?",
+              "Which proton plan dose parameters are linked to CC risk?",
+              "Do prepectoral reconstructions show the same proton vs photon difference?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -169,14 +233,14 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "proton breast reconstruction",
-                "prepectoral reconstruction radiation"
+                "breast reconstruction proton"
               ],
               "queries_failed": [],
-              "candidates_returned": 5,
-              "fetched_at": "2026-09-15T03:12:42.128Z",
+              "candidates_returned": 2,
+              "fetched_at": "2026-12-11T06:09:48.729Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "abstract",
             "source_ids": [
               {
                 "type": "paper",
@@ -190,91 +254,14 @@
             "meeting": null
           },
           {
-            "name": "NRG/RTOG 9804 + E5194 combined analysis (tamoxifen after lumpectomy, DCIS)",
-            "tldr": "15-yr IBR 11.4% vs 19.0% with vs without tamoxifen in good-risk DCIS treated by lumpectomy without RT; invasive IBR HR 0.43.",
+            "name": "RTOG 9804 / E5194 combined analysis: tamoxifen after lumpectomy for good-risk DCIS",
+            "tldr": "Estimated 15-year IBR was 11.4% with tamoxifen vs 19.0% with no tamoxifen (multivariable HR 0.54, 95% CI 0.35-0.83). Tamoxifen use was optional, not randomised.",
             "details": [
-              "🔍 Exploratory pooled analysis: non-RT arm of NRG/RTOG 9804 (n=317) + E5194 good-risk cohort (n=561)",
-              "🔍 Good-risk: low/intermediate grade DCIS, ≤2.5 cm, excision margins ≥3 mm, no RT",
-              "💊 Tamoxifen optional in both trials: 43.1% overall, 65.6% RTOG 9804 vs 30.3% E5194",
-              "🔍 Median f/u 14.85 yr (13.87 RTOG 9804, 16.15 E5194); Fine-Gray models",
-              {
-                "text": "📊 IBR outcomes by tamoxifen use (117 IBRs: 65 invasive, 52 DCIS)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Tamoxifen",
-                    "No tamoxifen",
-                    "Effect"
-                  ],
-                  "rows": [
-                    [
-                      "Any IBR, 15-yr estimate",
-                      "11.4% (7.9-15.5)",
-                      "19.0% (15.3-22.9)",
-                      "p=0.001"
-                    ],
-                    [
-                      "Any IBR, multivariable",
-                      "n/a",
-                      "n/a",
-                      "HR 0.54 (0.35-0.83), p=0.0045"
-                    ],
-                    [
-                      "Invasive IBR",
-                      "not reported",
-                      "not reported",
-                      "p=0.0048; MVA HR 0.43 (0.24-0.77), p=0.0042"
-                    ],
-                    [
-                      "DCIS-IBR",
-                      "not reported",
-                      "not reported",
-                      "p=0.089"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "⚠️ Baseline imbalance: tamoxifen users skewed lower-risk",
-                "table": {
-                  "columns": [
-                    "Characteristic",
-                    "Tamoxifen",
-                    "No tamoxifen",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "Enrolled on NRG/RTOG 9804",
-                      "55.0%",
-                      "21.8%",
-                      "<0.0001"
-                    ],
-                    [
-                      "Non-white",
-                      "13.8%",
-                      "9.2%",
-                      "0.034"
-                    ],
-                    [
-                      "Negative re-excision",
-                      "27.2%",
-                      "10.6%",
-                      "<0.0001"
-                    ],
-                    [
-                      "Pathologic size ≤5 mm",
-                      "57.0%",
-                      "41.3%",
-                      "<0.0001"
-                    ]
-                  ]
-                }
-              },
-              "⚠️ Multivariable covariates not listed in source; trial membership co-varies with tamoxifen use",
-              "⚠️ Tamoxifen dose, duration, adherence not reported in source",
-              "⚠️ CBE and OS were estimated but results not in source text",
-              "🔗 RTOG 9804 RT arm not analyzed; no tamoxifen-alone vs RT comparison here"
+              "🔍 Exploratory combined analysis: no-RT arm of RTOG 9804 + E5194 good-risk cohort",
+              "🔍 878 pts analysed; tamoxifen optional in both trials",
+              "📊 Est 15-yr IBR 11.4% with tamoxifen vs 19.0% with no tamoxifen",
+              "📐 Any IBR HR 0.54 (0.35-0.83); invasive IBR HR 0.43 (0.24-0.77)",
+              "⚠️ Tamoxifen users differed at baseline: more RTOG 9804, negative re-excision, size ≤5 mm"
             ],
             "figures": [],
             "nct": null,
@@ -285,112 +272,173 @@
             "slug": "rtog9804-e5194-dcis-tamoxifen",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Exploratory ancillary analysis; tamoxifen optional, not randomized, and imbalanced by trial, re-excision and size. Parent RCT tested RT, not tamoxifen, so residual confounding limits causal read.",
-              "audience": "Good-risk DCIS, lumpectomy without RT, low/int grade, ≤2.5 cm, margins ≥3 mm"
+              "rationale": "Exploratory, non-randomised comparison of optional tamoxifen use. Users differed at baseline in trial of origin, re-excision and DCIS size.",
+              "audience": "Good-risk DCIS after lumpectomy without RT"
             },
-            "significance": "The association was confined to invasive events (DCIS-IBR p=0.089), which made up 65 of 117 IBRs. For the RT-omission discussion, the 11.4% 15-yr IBR on tamoxifen has no RT arm in this analysis to benchmark against, and which good-risk subgroups drive it sits in Fig 3, with subgroup HRs not in source text.",
-            "monday_clinic": "In low/intermediate-grade DCIS ≤2.5 cm with margins ≥3 mm managed without RT after lumpectomy, this supports tamoxifen as an invasive-IBR risk-reduction option in the omission discussion; it does not extend to high-grade DCIS or pts receiving RT.",
+            "significance": "Every pt had lumpectomy without RT. The result helps counsel pts who omit RT for good-risk DCIS about tamoxifen. Tamoxifen use was not significantly linked to DCIS-IBR (p=0.089).",
+            "monday_clinic": "Useful when counselling pts with good-risk DCIS who omit RT about tamoxifen. It does not compare tamoxifen with RT.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "N=878, 2 trials",
+              "arms": [
+                {
+                  "name": "Tamoxifen",
+                  "regimen": null,
+                  "n": {
+                    "text": "378"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "with tamoxifen",
+                    "tamoxifen use"
+                  ]
+                },
+                {
+                  "name": "No tamoxifen",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "without tamoxifen",
+                    "without"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Tamoxifen use not randomised"
+              },
+              "topic_subject": "tamoxifen after lumpectomy alone for DCIS",
+              "question": "Is tamoxifen use linked to lower IBR after lumpectomy without RT?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 14.85 years"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Good-risk DCIS treated with lumpectomy alone"
+                },
+                {
+                  "text": "Low/intermediate-grade DCIS, tumour size ≤ 2.5 cm"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Tamoxifen vs no tamoxifen: multivariable hazard ratios for IBR",
+                "caption": {
+                  "text": "Association from Fine-Gray models; tamoxifen was not randomised."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Any IBR (multivariable)"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.54,
+                    "lo": 0.35,
+                    "hi": 0.83,
+                    "display": "HR 0.54 (0.35-0.83)"
+                  },
+                  {
+                    "label": {
+                      "text": "Invasive IBR (multivariable)"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.43,
+                    "lo": 0.24,
+                    "hi": 0.77,
+                    "display": "HR 0.43 (0.24-0.77)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Estimated 15-year IBR was 11.4% with tamoxifen vs 19.0% with no tamoxifen. Multivariable HR 0.54 for tamoxifen vs no tamoxifen (95% CI 0.35-0.83). Tamoxifen use was optional, not randomised."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "There were 117 IBRs: 65 invasive and 52 DCIS."
+                  },
+                  {
+                    "text": "Tamoxifen use was 65.6% in RTOG 9804 and 30.3% in E5194."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors call this an ancillary exploratory analysis."
+                  },
+                  {
+                    "text": "Tamoxifen use was optional in both trials, so the groups were not randomised."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Data came from the no-RT arm of RTOG 9804 and the E5194 good-risk cohort."
+                  },
+                  {
+                    "text": "Fine-Gray regression models tested factors linked to each endpoint."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**Ancillary exploratory analysis** combining the non-RT arm of NRG/RTOG 9804, which randomized good-risk DCIS to RT or no RT, with the good-risk E5194 cohort observed without RT. **Tamoxifen was optional and not randomized** in either trial. Univariate and multivariable **Fine-Gray** models; median follow-up **14.85 yr**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**N=878** (317 RTOG 9804, 561 E5194); median age 59 (28-88). Good-risk: **low- or intermediate-grade, ≤2.5 cm, excision margins ≥3 mm**, lumpectomy without RT."
-              },
-              {
-                "label": "Regimen",
-                "body": "Tamoxifen, optional per trial; used by **43.1%** overall (65.6% RTOG 9804 vs 30.3% E5194). Dose, duration and adherence not reported in source."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**No RT** in the analyzed population. The RTOG 9804 RT arm is not part of this analysis, so tamoxifen alone is **not compared against RT** here."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**IBR** (any), invasive IBR, DCIS-IBR, contralateral breast event and overall survival. CBE and OS results are not reported in the source text."
+                "body": "The authors pooled the no-RT arm of RTOG 9804 with the E5194 good-risk cohort. Tamoxifen use was optional in both trials."
               },
               {
                 "label": "Results",
-                "body": "117 IBRs (65 invasive, 52 DCIS). The reduction tracked **invasive IBR, not DCIS-IBR**."
-              },
-              {
-                "label": "vs leading data",
-                "body": "NSABP B-24 randomized tamoxifen after lumpectomy plus RT, and the UK/ANZ DCIS trial randomized tamoxifen and RT in a factorial design. Here tamoxifen is examined **only in good-risk pts managed without RT**, and without randomization."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents low- or intermediate-grade DCIS ≤2.5 cm with margins ≥3 mm treated with lumpectomy without RT. Does not represent high-grade DCIS or pts who received RT after lumpectomy."
+                "body": "Estimated 15-year IBR was 11.4% with tamoxifen vs 19.0% with no tamoxifen. Tamoxifen use was linked to lower invasive IBR but not DCIS-IBR."
               },
               {
                 "label": "Limitations",
-                "body": "Multivariable covariates are not listed in source, and trial membership also differs in follow-up (13.87 vs 16.15 yr). The **DCIS-IBR result (p=0.089) rests on 52 events** and does not exclude an effect."
-              },
-              {
-                "label": "Discussion",
-                "body": "Tamoxifen use tracked **lower invasive recurrence** in good-risk DCIS managed without RT, consistent in direction with randomized tamoxifen data. It does not settle whether tamoxifen alone approaches RT, or how much of the gap reflects the lower-risk profile of users."
+                "body": "Tamoxifen use was not randomised. Users more often had a negative re-excision and DCIS of 5 mm or less."
               }
             ],
-            "interpretation": "RTOG 9804 and E5194 are the two datasets that made RT omission a defensible conversation in good-risk DCIS: one randomized RT against observation, the other followed a comparable cohort without RT. Neither was built to ask what tamoxifen contributes once RT is dropped, because both left endocrine therapy to choice. This combined analysis turns that choice into an exposure, across 878 pts with a median follow-up of 14.85 years, and finds lower ipsilateral recurrence among users, with 15-year IBR of 11.4% versus 19.0% and an adjusted invasive IBR HR of 0.43.\n\nAgainst the randomized tamoxifen evidence the direction is unsurprising. NSABP B-24 tested tamoxifen after lumpectomy plus RT, and the UK/ANZ DCIS trial examined tamoxifen and RT together in a factorial design. What this dataset adds is population and horizon rather than a new mechanism: a defined good-risk group (low or intermediate grade, size up to 2.5 cm, margins of at least 3 mm) managed without RT, followed long enough to capture late ipsilateral events. Agreement in direction with randomized data raises plausibility. It does not convert an observational contrast into a randomized estimate for this population.\n\nThe confidence a reader places in the magnitude should be tempered by who took the drug. Users were more often RTOG 9804 enrollees (55.0% vs 21.8%), more often had pathologic size ≤5 mm (57.0% vs 41.3%) and more often had a negative re-excision (27.2% vs 10.6%). Each of those plausibly lowers recurrence on its own. The Fine-Gray models adjust, but the source text does not list the covariates, and trial membership bundles differences a single term may not absorb, including follow-up length (13.87 years in RTOG 9804, 16.15 in E5194). Exposure is also coarse: dose, duration and adherence are not reported. Direction is more credible than size, and if residual confounding runs the expected way, the adjusted HRs sit on the favorable side of the true effect.\n\nThe split between recurrence types deserves attention. The association held for invasive IBR (p=0.0048) but not DCIS-IBR (p=0.089), with 65 and 52 events respectively. A non-significant result on 52 events is weak evidence of no effect, so the honest reading is that the analysis could not show a DCIS-IBR reduction, not that tamoxifen spares only invasive disease. If the invasive-only pattern is real, it is the more consequential direction for an omission discussion.\n\nFor a radiation oncologist, the decision this informs is how to frame RT omission. It quantifies what pts choosing tamoxifen without RT still carry, an 11.4% 15-year IBR estimate, but the analysis includes no RT arm, so it cannot say whether tamoxifen alone approaches RT or whether combining them would add further control. It also does not reach high-grade DCIS. The finding would be wrong in its magnitude if the lower-risk profile of users, not the drug, explains most of the gap; the subgroup forest plot (Fig 3, HRs not in source text) and the unreported contralateral and survival results are where that would show.",
+            "interpretation": null,
             "relevant_specialties": [
               "radonc",
               "medonc"
             ],
             "significance_by_specialty": {
-              "radonc": "For RT omission in good-risk DCIS, tamoxifen alone still left 15-yr IBR at 11.4%, and this analysis has no RT arm to benchmark it against. The reduction tracked invasive IBR (HR 0.43), while DCIS-IBR did not separate (p=0.089).",
-              "medonc": "In good-risk DCIS managed without RT, tamoxifen associated with lower invasive IBR (HR 0.43, 0.24-0.77) but not DCIS-IBR (p=0.089). Dose, duration and adherence are not reported, and contralateral breast event results, the other half of the endocrine rationale, are not in source text."
+              "radonc": "Every pt had lumpectomy without RT. The result helps counsel pts who omit RT for good-risk DCIS about tamoxifen. It does not compare tamoxifen with RT.",
+              "medonc": "Tamoxifen use was linked to lower invasive IBR but not significantly to DCIS-IBR (p=0.089). Users differed at baseline, so the size of the association is uncertain."
             },
             "open_questions": [
-              "Does tamoxifen alone approximate RT for IBR control in good-risk DCIS?",
-              "Which good-risk DCIS subgroups gain enough to justify tamoxifen?",
-              "Is the lack of DCIS-IBR reduction real or underpowered?"
+              "Does randomised tamoxifen reduce IBR in good-risk DCIS without RT?",
+              "Which good-risk DCIS pts gain most from tamoxifen when RT is omitted?"
             ],
             "consort": null,
             "modality": "systemic",
             "intent": "curative",
-            "methodology": "meta-analysis",
+            "methodology": null,
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT07762885",
-                "brief_title": "Omission of Adjuvant Radiotherapy in Low- and Intermediate-Risk Ductal Carcinoma In Situ After Breast-Conserving Surgery",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 636,
-                "primary_completion_date": "2031-06",
-                "brief_summary": "This is a prospective, multicenter, randomized, open-label, phase III non-inferiority trial designed to evaluate whether omission of postoperative radiotherapy is clinically acceptable in patients with low- and intermediate-risk ductal carcinoma in situ (DCIS) following breast-conserving surgery. Eligible patients include women aged ≥40 years with ER-positive, low- or intermediate-grade DCIS, tumor size ≤2.5 cm, negative surgical margins ≥3 mm, absence of comedo necrosis, and screen-detected…",
-                "conditions": [
-                  "Ductal Carcinoma In Situ, DCIS"
-                ],
-                "interventions": [
-                  {
-                    "name": "Adjuvant Radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "tamoxifen",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Female patients aged ≥40 years；\n2. Histologically confirmed low- or intermediate-grade ductal carcinoma in situ (DCIS) without invasive carcinoma, including incidental DCIS identified within benign breast lesions；\n3. Tumor size ≤2.5 cm on final pathology；\n4. Negative…",
-                "answers_question": "Does tamoxifen alone approximate RT for IBR control in good-risk DCIS?",
-                "relevance_phrase": "ph3 NI RT omission in ER+ low/int-grade DCIS, tamoxifen"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "DCIS radiotherapy omission",
                 "DCIS tamoxifen"
               ],
               "queries_failed": [],
-              "candidates_returned": 20,
-              "fetched_at": "2026-09-15T03:14:22.670Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 17,
+              "fetched_at": "2026-12-11T06:09:59.511Z",
+              "rerank_outcome": "abstained"
             },
+            "source_basis": "abstract",
             "source_ids": [
               {
                 "type": "paper",
@@ -404,146 +452,18 @@
       },
       {
         "disease_site": "thoracic",
-        "intro": "Unlike QD escalation in CONVERT and CALGB 30610/RTOG 0538, involved-field BID SIB escalation to 54 Gy improved OS; the 39.5 mo control arm beats prior 45 Gy BID arms, so transfer depends on selection (PET-staged, ECOG 0–1, age ≤70).",
+        "intro": null,
         "studies": [
           {
-            "name": "High-dose hyperfractionated SIB RT vs standard-dose RT for limited-stage SCLC",
-            "tldr": "mOS 60.7 vs 39.5 mo, HR 0.55 (0.37–0.72), p=0.003 with 54 Gy/30 fx BID SIB vs 45 Gy/30 fx BID in LS-SCLC; toxicity similar.",
+            "name": "High-dose hyperfractionated SIB vs standard-dose RT in LS-SCLC (Yu)",
+            "tldr": "Median OS was 60.7 months in the 54 Gy group vs 39.5 months in the 45 Gy group (HR 0.55, 95% CI 0.37-0.72). The trial stopped early at interim.",
             "details": [
-              "🔍 Open-label randomised phase 3, 16 hospitals in China, N=224 (108 vs 116), median f/u 46 mo",
-              "🔍 54 Gy/30 fx SIB to GTV/IGTV (PTV 45 Gy) vs 45 Gy/30 fx, both BID VMAT over 3 wks",
-              "🔍 Involved field only: PET-CT-positive primary + nodes, no elective nodal irradiation",
-              "💊 Concurrent cisplatin or carboplatin + etoposide × 4, TRT started 0–42 days after cycle 1",
-              {
-                "text": "📊 Efficacy, ITT (54 Gy vs 45 Gy)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "54 Gy SIB",
-                    "45 Gy",
-                    "HR (95% CI), p"
-                  ],
-                  "rows": [
-                    [
-                      "Median OS (primary)",
-                      "60.7 mo (49.2–62.0)",
-                      "39.5 mo (27.5–51.4)",
-                      "0.55 (0.37–0.72), p=0.003"
-                    ],
-                    [
-                      "2-yr OS",
-                      "76%",
-                      "54%",
-                      "p=0.001"
-                    ],
-                    [
-                      "Median PFS",
-                      "30.5 mo (14.5–46.5)",
-                      "16.7 mo (10.7–22.7)",
-                      "0.70 (0.49–0.99), p=0.044"
-                    ],
-                    [
-                      "Median local PFS",
-                      "Not reached",
-                      "40.6 mo (22.8–58.4)",
-                      "0.51 (0.33–0.78), p=0.002"
-                    ],
-                    [
-                      "Median MFS",
-                      "40.2 mo (26.6–53.8)",
-                      "23.8 mo (10.1–37.5)",
-                      "0.81 (0.57–1.16), p=0.248"
-                    ],
-                    [
-                      "DCR",
-                      "97%",
-                      "93%",
-                      "p=0.218"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Acute G3–4 toxicity, as-treated",
-                "table": {
-                  "columns": [
-                    "Event",
-                    "54 Gy",
-                    "45 Gy",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "Oesophagitis",
-                      "14 (13%)",
-                      "14 (12%)",
-                      "0.84"
-                    ],
-                    [
-                      "Pneumonitis",
-                      "5 (5%)",
-                      "7 (6%)",
-                      "0.663"
-                    ],
-                    [
-                      "Neutropenia",
-                      "48 (44%)",
-                      "48 (41%)",
-                      "0.64"
-                    ],
-                    [
-                      "Thrombocytopenia",
-                      "14 (13%)",
-                      "17 (14%)",
-                      "0.71"
-                    ]
-                  ]
-                }
-              },
-              "⚠️ DSMB stopped at interim (88 deaths, 224 of 326 planned): HR 0.50 (0.32–0.78), p=0.002",
-              "⚠️ Control mOS 39.5 mo exceeds prior 45 Gy BID arms (20.8–30 mo): age 18–70, ECOG 0–1, PET-staged",
-              {
-                "text": "🔗 Dose escalation vs 45 Gy BID across randomised trials, as cited in source",
-                "table": {
-                  "columns": [
-                    "Trial",
-                    "Escalated schedule",
-                    "Endpoint",
-                    "Escalated arm",
-                    "45 Gy BID arm"
-                  ],
-                  "rows": [
-                    [
-                      "This trial (phase 3)",
-                      "54 Gy/30 fx BID SIB",
-                      "mOS · 2-yr OS",
-                      "60.7 mo · 76%",
-                      "39.5 mo · 54%"
-                    ],
-                    [
-                      "CONVERT (phase 3)",
-                      "66 Gy/33 fx QD",
-                      "mOS · 2-yr OS",
-                      "25 mo · 51%",
-                      "30 mo · 56%"
-                    ],
-                    [
-                      "CALGB 30610/RTOG 0538 (phase 3)",
-                      "70 Gy QD",
-                      "Median survival · 5-yr OS",
-                      "28.5 mo · 29%",
-                      "30.1 mo · 32%"
-                    ],
-                    [
-                      "Northern European randomised phase 2",
-                      "60 Gy/40 fx BID",
-                      "2-yr OS",
-                      "74.2%",
-                      "48.1%"
-                    ]
-                  ]
-                }
-              }
+              "🔍 Open-label randomised phase 3, 16 hospitals in China, N=224",
+              "💊 54 Gy SIB to GTV vs 45 Gy, both 30 twice-daily fx with platinum-etoposide",
+              "📊 mOS 60.7 mo in the 54 Gy group vs 39.5 mo in the 45 Gy group, HR 0.55 (0.37-0.72), p=0.003",
+              "📊 mPFS 30.5 mo in the 54 Gy group vs 16.7 mo in the 45 Gy group, HR 0.70 (0.49-0.99)",
+              "⚠️ Stopped early at interim after 224 of 326 planned pts",
+              "⚠️ Age 18-70 only, no central RT quality assurance"
             ],
             "figures": [],
             "nct": "NCT03214003",
@@ -554,91 +474,240 @@
             "slug": "china-hyperfractionated-sib-ls-sclc",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Stopped at interim for benefit with 224 of 326 planned accrued; truncated RCTs tend to overstate effect. Single-country, open-label, no central RT QA, age ≤70.",
-              "audience": "LS-SCLC (VALSG), age 18–70, ECOG 0–1, PET-CT and brain MRI staged"
+              "rationale": "Randomised phase 3 stopped early at a planned interim analysis with 224 of 326 planned pts. Open-label, no central RT quality assurance, single country.",
+              "audience": "LS-SCLC, aged 18-70, ECOG 0-1, PET-CT staged"
             },
-            "significance": "Escalation is a GTV/IGTV-only SIB (PTV held at 45 Gy) within the same 30 fx, 3-week BID course on PET-defined involved fields. Local PFS separated (HR 0.51) while MFS did not (HR 0.81), fitting an in-field effect. The decision it moves is BID dose, 45 vs 54 Gy, not BID vs once daily.",
-            "monday_clinic": "In PET-CT and brain-MRI staged LS-SCLC, age 18–70 and ECOG 0–1, planned for concurrent platinum-etoposide with BID thoracic RT, this supports 54 Gy SIB as an alternative to 45 Gy; it does not extend to pts over 70, ECOG 2, or once-daily schedules.",
+            "significance": "The 54 Gy boost went to the GTV only. The PTV received 45 Gy in both groups, in 30 twice-daily fractions over 3 weeks. Fields covered PET-CT-positive disease only, with no elective nodal RT.",
+            "monday_clinic": "Gives randomised data on a GTV boost within twice-daily thoracic RT for LS-SCLC. It does not cover older or less fit pts.",
             "primary_endpoint": {
               "name": "Overall survival",
               "klass": "overall-survival",
               "stat_value": "HR 0.55",
-              "stat_detail": "95% CI 0.37–0.72, p=0.003 · mOS 60.7 vs 39.5 mo"
+              "stat_detail": "95% CI 0.37-0.72, p=0.003"
+            },
+            "design_brief": {
+              "size": "N=224, 16 hospitals",
+              "arms": [
+                {
+                  "name": "54 Gy group",
+                  "regimen": {
+                    "text": "54 Gy in 30 fx twice daily, VMAT with SIB"
+                  },
+                  "n": {
+                    "text": "108"
+                  },
+                  "n_label": "randomised"
+                },
+                {
+                  "name": "45 Gy group",
+                  "regimen": {
+                    "text": "45 Gy in 30 fx twice daily, VMAT"
+                  },
+                  "n": {
+                    "text": "116"
+                  },
+                  "n_label": "randomised"
+                }
+              ],
+              "arms_head": {
+                "text": "224 randomised"
+              }
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Stopped early at interim"
+              },
+              "topic_subject": "LS-SCLC thoracic RT dose escalation",
+              "question": "Does a simultaneous integrated boost to the GTV improve overall survival?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: overall survival (HR 0.55, 95% CI 0.37-0.72, p=0.003)"
+              },
+              "follow_up": {
+                "text": "Median 46 months"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Confirmed LS-SCLC, aged 18-70 years"
+                },
+                {
+                  "text": "ECOG performance status 0-1"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Outside “patients aged 18-70 years, with histologically or cytologically confirmed LS-SCLC”"
+                },
+                {
+                  "text": "ECOG performance status 2"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "HRQOL outcomes"
+                },
+                {
+                  "text": "Subgroup analyses"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "54 Gy group vs 45 Gy group: hazard ratios",
+                "caption": {
+                  "text": "Overall survival was the primary endpoint."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Overall survival"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.55,
+                    "lo": 0.37,
+                    "hi": 0.72,
+                    "display": "HR 0.55 (0.37-0.72)"
+                  },
+                  {
+                    "label": {
+                      "text": "Progression-free survival"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.7,
+                    "lo": 0.49,
+                    "hi": 0.99,
+                    "display": "HR 0.70 (0.49-0.99)"
+                  },
+                  {
+                    "label": {
+                      "text": "Local progression-free survival"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.51,
+                    "lo": 0.33,
+                    "hi": 0.78,
+                    "display": "HR 0.51 (0.33-0.78)"
+                  },
+                  {
+                    "label": {
+                      "text": "Metastatic-free survival"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not significant (p=0.248)"
+                    },
+                    "est": 0.81,
+                    "lo": 0.57,
+                    "hi": 1.16,
+                    "display": "HR 0.81 (0.57-1.16)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Median OS was 60.7 months in the 54 Gy group vs 39.5 months in the 45 Gy group (HR 0.55, 95% CI 0.37-0.72). The trial stopped early at a planned interim analysis."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "2-year OS was greater in the 54 Gy group than in the 45 Gy group (76% vs 54%)."
+                  },
+                  {
+                    "text": "Chest failure as first relapse did not differ significantly between the groups."
+                  },
+                  {
+                    "text": "Late grade 3 pneumonitis occurred in two pts in the 54 Gy group and three in the 45 Gy group."
+                  },
+                  {
+                    "text": "One treatment-related death, a myocardial infarction, occurred in the 54 Gy group."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The trial stopped early at a planned interim analysis, after 224 of 326 planned pts."
+                  },
+                  {
+                    "text": "The trial was open-label, with no centralised quality assurance."
+                  },
+                  {
+                    "text": "Tumour volume and RT volumes were not controlled for in randomisation."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite a Northern European randomised phase 2 trial: 60 Gy in 40 twice-daily fx improved 2-year OS over 45 Gy."
+                  },
+                  {
+                    "text": "In CONVERT, 66 Gy in 33 once-daily fx was not superior to 45 Gy in 30 twice-daily fx."
+                  },
+                  {
+                    "text": "In CALGB 30610/RTOG 0538, 70 Gy once daily did not improve outcomes over 45 Gy twice daily."
+                  },
+                  {
+                    "text": "Median OS in the 45 Gy group, 39.5 months, was longer than in prior studies (20.8-30 months), per the authors."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "The GTV included the primary tumour and PET-CT-positive nodes, with no elective nodal RT."
+                  },
+                  {
+                    "text": "The CTV added a 5 mm margin to each GTV."
+                  },
+                  {
+                    "text": "Pts received four courses of cisplatin or carboplatin with etoposide."
+                  },
+                  {
+                    "text": "Pts with responsive disease received PCI, 25 Gy in 10 fx."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
             },
             "analysis_sections": [
               {
-                "label": "Design",
-                "body": "**Open-label randomised phase 3**, 1:1, 16 public hospitals in China, N=224 (108 vs 116) enrolled June 2017 to April 2021. Stratified by ECOG, stage, prior chemo courses and platinum choice. **Stopped early by the DSMB** at the interim after 88 deaths; median follow-up 46 mo."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**Age 18–70, ECOG 0–1**, LS-SCLC by VALSG staging, with mandatory whole-body **PET-CT and brain MRI**. Untreated or after 1–2 courses of platinum-etoposide. Median age 64; 86% stage III; 79% current or former smokers."
-              },
-              {
-                "label": "Regimen",
-                "body": "Cisplatin 75 mg/m² or carboplatin AUC 5 plus etoposide 100 mg/m² days 1–3, 4 courses every 3 weeks; almost 99% received all 4. PCI 25 Gy/10 fx for responders (82% vs 81%)."
-              },
-              {
                 "label": "Radiotherapy",
-                "body": "**54 Gy/30 fx SIB to GTV/IGTV with PTV at 45 Gy** vs 45 Gy/30 fx, both VMAT, BID at least 6 h apart, 5 days/wk for 3 weeks, starting 0–42 days after chemo cycle 1. Involved field: PET-positive primary and nodes, CTV = GTV + 5 mm, **no elective nodal irradiation**. Constraints included MLD ≤15 Gy, lung V20 <30%, cord max ≤40 Gy."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** OS in ITT, measured from chemo start. **Secondary:** PFS, local PFS, MFS, DCR, acute and late toxicity (CTCAE v5.0), HRQOL (to be reported separately). Powered on HR 0.65 at 81% power, target 326 pts."
-              },
-              {
-                "label": "Results",
-                "body": "Primary endpoint crossed the interim boundary and held at the January 2023 cutoff, with 40 (37%) vs 66 (57%) deaths. Arm-level estimates are in the efficacy table."
-              },
-              {
-                "label": "Safety",
-                "body": "Acute G3–4 RT toxicity similar between arms. No late G3 oesophagitis or stricture in either arm; late G3 pneumonitis in 2 vs 3 pts, no G3 pulmonary fibrosis. **One treatment-related death** (myocardial infarction) in the 54 Gy arm."
-              },
-              {
-                "label": "vs leading data",
-                "body": "INT-0096 set 45 Gy/30 fx BID as the reference. **CONVERT** (66 Gy/33 fx QD) and **CALGB 30610/RTOG 0538** (70 Gy QD) escalated dose without acceleration or hyperfractionation and did not beat it; the Northern European randomised phase 2 of 60 Gy/40 fx BID was the only prior BID escalation signal. The authors describe this as the first phase 3 to escalate while keeping BID delivery."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents fit, PET-CT and brain-MRI staged LS-SCLC pts aged 18–70 with ECOG 0–1 receiving concurrent platinum-etoposide. Does not represent pts over 70, ECOG 2, or anyone staged without PET-CT."
+                "body": "Both groups received 30 twice-daily fractions over 3 weeks with VMAT. The 54 Gy group had a simultaneous integrated boost to the GTV, with the PTV at 45 Gy."
               },
               {
                 "label": "Limitations",
-                "body": "Control mOS of 39.5 mo beat the 24 mo design assumption and prior 45 Gy BID arms (20.8–30 mo), marking a selected cohort. Tumour and RT volumes were not controlled, and the interim analysis is listed as the only protocol amendment despite being described as preplanned. Reporting inconsistencies: median age given as both 64 and 62, and the OS CI upper bound (62.0) sits just above the 60.7 mo median."
-              },
-              {
-                "label": "Discussion",
-                "body": "The authors credit **local control** for the OS gain, but first-relapse rates were near identical (59 [55%] vs 65 [56%]) and chest-first failure **did not differ significantly**, so patterns of failure do not yet show where the benefit arises. Subgroup and HRQOL results are unreported."
+                "body": "The trial stopped at a planned interim analysis after 224 of 326 planned pts. There was no centralised quality assurance."
               }
             ],
-            "interpretation": "For a radiation oncologist who already treats limited-stage disease twice daily, the escalation question has mostly been tested sideways. INT-0096 made 45 Gy in 30 BID fractions the reference, and the two phase 3 attempts to improve on it, CONVERT at 66 Gy in 33 once-daily fractions and CALGB 30610/RTOG 0538 at 70 Gy once daily, raised dose while giving up acceleration and hyperfractionation. Neither improved survival, which left unresolved whether dose was the wrong lever or whether abandoning the short BID course cancelled any gain. This trial isolates the variable: same 30 fractions, same three weeks, same 45 Gy PTV, with only the GTV/IGTV boosted to 54 Gy. The Northern European randomised phase 2 of 60 Gy in 40 BID fractions pointed the same way, so the direction is now supported by two randomised datasets.\n\nThe magnitude deserves less trust than the direction. The DSMB stopped the trial after 88 deaths with 224 of 326 planned pts accrued, when the interim HR was 0.50; with follow-up to January 2023 it sat at 0.55. Trials truncated for benefit tend to overstate effect, and drift toward the null as events accrue is the expected pattern. An upper CI bound of 0.72 leaves room for a real benefit even if the estimate shrinks further, but the 21.2-month median gain the authors cite should not be carried to tumor board as a stable figure.\n\nThe control arm is the second caution. Standard-dose pts reached a median OS of 39.5 mo, against 20.8–30 mo in earlier 45 Gy BID cohorts and a 24-month design assumption. The authors point to VALSG staging, mandatory PET-CT and brain MRI, and exclusion of ECOG 2 and anyone over 70, in a disease whose NCDB median age is 67. Selection does not bias the randomised contrast, but absolute medians will not transfer, and the relative benefit is untested in the older, less fit pts seen in practice. Open-label assessment matters little for OS but more for investigator-read PFS and local PFS, and with no central RT quality assurance across 16 centres, contour and delivered-dose consistency are unverified.\n\nThe mechanism is plausible but not closed. Local PFS favoured 54 Gy (HR 0.51) while MFS did not separate (HR 0.81, p=0.248), which fits an in-field effect. Yet first-relapse rates were 55% vs 56% and chest-first failure did not differ significantly, so the local-control story is not visible in first-site failure data, which record where relapse began rather than later in-field progression. Toxicity parity is the other half of the case: G3–4 acute oesophagitis 13% vs 12%, against the 32% the authors cite from INT-0096, delivered with VMAT, 4D-CT, cone-beam verification and involved fields. That parity likely depends on a GTV-only boost within PET-restricted volumes and may not hold with elective nodal fields or larger boost volumes.\n\nWhat it moves: for a fit, PET-staged pt already planned for concurrent chemo with BID thoracic RT, a 54 Gy SIB is a defensible alternative to 45 Gy. What it leaves open: whether 54 Gy in 30 fractions matches or beats 60 Gy in 40 BID fractions, whether benefit survives beyond age 70, and how a higher GTV dose behaves alongside consolidation immunotherapy, which was not part of this chemo-only protocol.",
+            "interpretation": "The trial compared two twice-daily schedules with the same 30 fractions over 3 weeks, the same 45 Gy PTV dose and the same platinum-etoposide backbone. The planned difference is the GTV boost to 54 Gy. That makes the dose contrast clean. Overall treatment time did not change. The authors suggest the OS gain may come from better local control. Several features lower confidence in the size of the effect. The data safety monitoring board stopped the trial at the planned interim analysis, with 224 of 326 planned pts enrolled. The reported analysis extends follow-up past that stop. The trial was open-label. There was no centralised quality assurance, so plan quality reflects each centre's practice. The authors also note that tumour and RT volumes were not controlled for in randomisation. The population is narrow. Pts were aged 18-70, ECOG 0-1, and staged with PET-CT and brain MRI. Targets covered PET-CT-positive disease only, without elective nodal RT. The authors concede that the control arm lived longer than in earlier studies. They suggest differences in enrolment might explain this. The pattern of failure is harder to read. Local PFS was significantly longer in the 54 Gy group. First relapse rates and chest-first failure did not differ significantly. Metastatic-free survival was not significantly different. Toxicity was similar between the groups. The authors place the result beside CONVERT and CALGB 30610/RTOG 0538, where once-daily dose escalation did not beat 45 Gy twice daily. They also cite a Northern European phase 2 trial of 60 Gy twice daily. Subgroup analyses and quality-of-life results are not yet reported.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "A GTV/IGTV-only boost to 54 Gy with PTV at 45 Gy keeps 30 fx BID over 3 weeks on involved PET-defined fields, with G3–4 acute oesophagitis 13% vs 12%. The actionable choice is BID dose, 45 vs 54 Gy, for fit PET-staged pts; once-daily escalation is not addressed."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does the 54 Gy SIB benefit hold in pts older than 70 or ECOG 2?",
-              "54 Gy/30 fx SIB BID vs 60 Gy/40 fx BID or high-dose once-daily?",
-              "Does higher thoracic dose add benefit alongside consolidation immunotherapy?"
+              "Does a 54 Gy GTV boost help pts over 70?",
+              "Which subgroups gain most from the 54 Gy boost?",
+              "Does the 54 Gy boost change quality of life?"
             ],
             "consort": {
-              "enrolled": 235,
+              "enrolled": 224,
               "excluded": 11,
               "randomized": 224,
               "arms": [
                 {
-                  "label": "54 Gy SIB",
+                  "label": "54 Gy group",
                   "allocated": 108,
                   "analyzed": 108,
-                  "outcome": "mOS 60.7 mo"
+                  "outcome": "Median OS 60.7 months"
                 },
                 {
-                  "label": "45 Gy",
+                  "label": "45 Gy group",
                   "allocated": 116,
                   "analyzed": 116,
-                  "outcome": "mOS 39.5 mo"
+                  "outcome": "Median OS 39.5 months"
                 }
               ]
             },
@@ -646,50 +715,17 @@
             "intent": "curative",
             "methodology": "phase-3-rct",
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT07015892",
-                "brief_title": "Dose-Escalation Radiotherapy in Limited-Stage Small Cell Lung Cancer: A Phase III Randomized Trial",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 300,
-                "primary_completion_date": "2028-09",
-                "brief_summary": "This is a phase III clinical trial that aims to evaluate whether increasing the dose of radiotherapy given twice a day can improve treatment outcomes in patients with localized small cell lung cancer (SCLC). All patients will receive standard chemotherapy with cisplatin and etoposide and will be randomly assigned to one of three radiotherapy regimens.\n\nThe main objective is to determine whether this intensified radiotherapy improves progression-free survival and overall survival. The study will…",
-                "conditions": [
-                  "Small Cell Lung Carcinoma"
-                ],
-                "interventions": [
-                  {
-                    "name": "Thoracic Radiotherapy 45 Gy BID",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Thoracic Radiotherapy 60 Gy BID",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Thoracic Radiotherapy SIB 45-54 Gy BID",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Histologically confirmed diagnosis of small cell lung cancer (SCLC)\n* Limited-stage disease (Stage I-III; any T, any N, M0), eligible for definitive radiotherapy\n* Measurable disease according to RECIST 1.1\n* Age ≥18 years\n* ECOG performance status 0-2\n* No prior thoracic…",
-                "answers_question": "54 Gy/30 fx SIB BID vs 60 Gy/40 fx BID or high-dose once-daily?",
-                "relevance_phrase": "phase 3: SIB 45-54 Gy vs 60 Gy vs 45 Gy BID, LS-SCLC"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "SCLC thoracic radiotherapy elderly",
-                "SCLC hyperfractionated thoracic radiotherapy",
-                "SCLC radiotherapy immunotherapy"
+                "small cell lung radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 44,
-              "fetched_at": "2026-09-15T03:15:31.532Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-11T06:11:17.987Z",
+              "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
