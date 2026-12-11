@@ -93,6 +93,14 @@ say "preflight: $total papers, every filed PDF found"
 # with PDF_IDENTITY_CHECK=off, or on unreadable files (Opus r5).
 canary="$(DB_PATH="$DB" npx tsx build/pdf-identity-canary.ts 2>&1)" || { say "preflight: PDF identity check is not running ($canary); stopping"; exit 2; }
 say "preflight: $canary"
+# Vision OCR must run: the compiled helper is gitignored, so a new worktree
+# has none, and every post image is then dropped from its card (the first
+# checkpoint run, 2026-12-10). Link it from the main checkout.
+if [ "$(uname)" = Darwin ]; then
+  ocr="$(scripts/vision-ocr test/fixtures/ocr-canary.png 2>/dev/null)"
+  printf '%s' "$ocr" | grep -q "canary" && printf '%s' "$ocr" | grep -q "0.62" || { say "preflight: scripts/vision-ocr missing or misreads the canary (ln -s <checkout>/scripts/vision-ocr scripts/vision-ocr); stopping"; exit 2; }
+  say "preflight: Vision OCR reads the canary"
+fi
 
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin
