@@ -1,256 +1,335 @@
 {
   "date": "2026-07-01",
   "conference": null,
-  "generated_at": 1789441579142,
+  "generated_at": 1797027150960,
   "digest": {
-    "top_line": "RTOG 1112: SBRT + sorafenib mOS 15.8 vs 12.3 mo, HR 0.77 (90% CI 0.59-1.01), not significant; mPFS HR 0.55 in locally advanced HCC.",
-    "tldr": "RT was the question at both sites. RTOG 1112 adds SBRT to sorafenib in locally advanced HCC: OS missed its unadjusted test (HR 0.77, 1-sided P=.06), mPFS HR 0.55; accrual stopped early after systemic SOC changed. ReCOG HNSCC reirradiation consensus hit ≥85% agreement on 24/31 statements (no ENI, definitive IMRT ~66 Gy), none backed by randomised data.",
+    "top_line": "NRG Oncology/RTOG 1112: mOS 15.8 mo with SBRT and sorafenib vs 12.3 mo with sorafenib alone (HR 0.77, 90% CI 0.59-1.01) in locally advanced HCC, not statistically significant.",
+    "tldr": "Both studies address RT, in hepatobiliary and head-neck cancer. In locally advanced HCC, adding SBRT to sorafenib did not significantly improve mOS. mPFS was 9.2 mo with SBRT and sorafenib vs 5.5 mo with sorafenib alone (HR 0.55), and accrual stopped early. A panel of 17 radiation oncologists reached high consensus on 24 of 31 HNSCC reirradiation statements.",
     "sites": [
       {
-        "disease_site": "head-neck",
-        "intro": "ReCOG ties curative reRT to Ward RPA class and to cumulative OAR EQD2 limits (carotid 120-125 Gy, mandible 114-119 Gy). Agreement was weakest on the cord and brainstem limits.",
+        "disease_site": "hepatobiliary",
+        "intro": null,
         "studies": [
           {
-            "name": "ReCOG HNSCC Reirradiation Consensus",
-            "tldr": "24 of 31 (77%) statements reached ≥85% agreement: no ENI, definitive IMRT ~66 Gy, postop ~60 Gy, SBRT ~40 Gy in five fractions.",
+            "name": "NRG Oncology/RTOG 1112 (Dawson)",
+            "tldr": "Median OS was 15.8 months with SBRT and sorafenib vs 12.3 months with sorafenib alone (HR 0.77, 90% CI 0.59-1.01). This was not statistically significant.",
             "details": [
-              "🔍 One formal voting round, 17 radiation oncologists; no-opinion votes kept in the denominator",
+              "🔍 Phase 3 RCT, 1:1, SBRT then sorafenib vs sorafenib alone",
+              "🔍 Locally advanced HCC unsuitable for or refractory to local-regional therapy",
+              "📊 mOS 15.8 mo with SBRT and sorafenib vs 12.3 mo with sorafenib alone, HR 0.77 (90% CI 0.59-1.01)",
+              "📊 mPFS 9.2 mo with SBRT and sorafenib vs 5.5 mo with sorafenib alone, HR 0.55 (95% CI 0.40-0.75)",
+              "⚠️ Accrual stopped early after a change in SOC systemic therapy"
+            ],
+            "figures": [],
+            "nct": "NCT01730937",
+            "doi": "10.1001/jamaoncol.2024.5403",
+            "tweet_ids": [
+              1000000054
+            ],
+            "slug": "rtog-1112",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Phase 3 RCT closed early after standard systemic therapy changed. Primary OS endpoint not statistically significant. The PFS gain is a secondary endpoint.",
+              "audience": "Locally advanced HCC, unsuitable for/refractory to local therapy, first-line"
+            },
+            "significance": "Most pts (74.0%) had macrovascular invasion, so the data mainly cover vascular-invasive HCC. SBRT dose was personalised, 27.5 to 50 Gy in 5 fractions.",
+            "monday_clinic": null,
+            "primary_endpoint": {
+              "name": "Overall survival",
+              "klass": "overall-survival",
+              "stat_value": "HR 0.77",
+              "stat_detail": "90% CI 0.59-1.01, 1-sided, not met"
+            },
+            "design_brief": {
+              "size": "N=193",
+              "arms": [
+                {
+                  "name": "SBRT and sorafenib",
+                  "regimen": {
+                    "text": "SBRT 27.5 to 50 Gy in 5 fractions, then sorafenib"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "SBRT followed by sorafenib",
+                    "SBRT + sorafenib"
+                  ]
+                },
+                {
+                  "name": "Sorafenib alone",
+                  "regimen": null,
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "sorafenib",
+                    "sorafenib group"
+                  ]
+                }
+              ],
+              "arms_head": {
+                "text": "193 randomised"
+              }
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Stopped early, OS not significant"
+              },
+              "topic_subject": "SBRT plus sorafenib for HCC",
+              "question": "Does adding SBRT to sorafenib improve overall survival in locally advanced HCC?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: overall survival, not met (HR 0.77, 90% CI 0.59-1.01)"
+              },
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "HCC unsuitable for or refractory to local-regional therapy, first-line systemic candidate"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "SBRT and sorafenib vs sorafenib alone: hazard ratios",
+                "caption": {
+                  "text": "Overall survival was the primary endpoint."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Overall survival"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not statistically significant"
+                    },
+                    "est": 0.77,
+                    "lo": 0.59,
+                    "hi": 1.01,
+                    "display": "HR 0.77 (90% CI 0.59-1.01)"
+                  },
+                  {
+                    "label": {
+                      "text": "Overall survival"
+                    },
+                    "sub": {
+                      "text": "Adjusted for stratification factors"
+                    },
+                    "warn": null,
+                    "est": 0.72,
+                    "lo": 0.52,
+                    "hi": 0.99,
+                    "display": "HR 0.72 (95% CI 0.52-0.99)"
+                  },
+                  {
+                    "label": {
+                      "text": "Progression-free survival"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.55,
+                    "lo": 0.4,
+                    "hi": 0.75,
+                    "display": "HR 0.55 (95% CI 0.40-0.75)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Median OS was 15.8 months with SBRT and sorafenib vs 12.3 months with sorafenib alone (HR 0.77, 90% CI 0.59-1.01). The authors call this not statistically significant."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Median PFS was improved from 5.5 months with sorafenib to 9.2 months with SBRT and sorafenib (HR 0.55)."
+                  },
+                  {
+                    "text": "Treatment-related deaths: 1 with SBRT and sorafenib (lung infection), 2 with sorafenib alone."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Accrual was stopped early after a change in standard-of-care systemic therapy."
+                  },
+                  {
+                    "text": "The primary OS test used a 90% CI and a 1-sided P value."
+                  },
+                  {
+                    "text": "Of 193 randomised pts, 177 were eligible and included."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Randomisation was stratified by performance status, liver function, degree of metastases and macrovascular invasion."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
+            "analysis_sections": [
               {
-                "text": "🔍 Patient selection statements",
+                "label": "Design",
+                "body": "Multicentre phase 3 randomised trial, 1:1 to sorafenib or SBRT followed by sorafenib. Accrual stopped early after standard systemic therapy changed."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Personalised SBRT, 27.5 to 50 Gy in 5 fractions."
+              },
+              {
+                "label": "Safety",
+                "body": "Treatment-related grade 3 or higher AEs: 47% with SBRT and sorafenib vs 42% with sorafenib alone."
+              }
+            ],
+            "interpretation": null,
+            "relevant_specialties": [
+              "radonc",
+              "medonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Most pts (74.0%) had macrovascular invasion, so the data mainly cover vascular-invasive HCC. SBRT dose was personalised, 27.5 to 50 Gy in 5 fractions.",
+              "medonc": "The control was sorafenib alone. Accrual stopped early after standard first-line systemic therapy changed. The trial did not test SBRT with newer first-line systemic regimens."
+            },
+            "open_questions": [
+              "Does SBRT add survival benefit with newer first-line systemic therapy for HCC?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": "phase-3-rct",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT06739317",
+                "brief_title": "SBRT Combined with Camrelizumab and Apatinib for Conversion Therapy in Patients with Unresectable Hepatocellular Carcinoma.",
+                "overall_status": "NOT_YET_RECRUITING",
+                "phase": [
+                  "PHASE2",
+                  "PHASE3"
+                ],
+                "enrollment_count": 398,
+                "primary_completion_date": "2030-12",
+                "brief_summary": "•This is a randomized, open-label, multi-center, phases 2 and phase 3 trial to evaluate the efficacy and safety of SBRT combined with Camrelizumab and Apatinib as conversion therapy versus Camrelizumab combined with Apatinib as first-Line therapy for unresectable hepatocellular carcinoma.",
+                "conditions": [
+                  "Unresectable Hepatocellular Carcinoma (HCC)"
+                ],
+                "interventions": [
+                  {
+                    "name": "Radiation",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "First line therapy",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "First line therapy",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "operation",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Signed Informed Consent Form (ICF).\n* Aged 18 years or older.\n* Hepatocellular carcinoma confirmed by histology/cytology. Cirrhosis meets the clinical diagnostic criteria for hepatocellular carcinoma of the American Association for the Diagnosis of Liver Diseases (AASLD).\n*…",
+                "answers_question": "Does SBRT add survival benefit with newer first-line systemic therapy for HCC?",
+                "relevance_phrase": "randomised SBRT+camrelizumab/apatinib vs drugs alone"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "hepatocellular carcinoma SBRT"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-11T22:10:38.698Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_basis": "abstract",
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 54
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "head-neck",
+        "intro": null,
+        "studies": [
+          {
+            "name": "ReCOG reirradiation for recurrent HNSCC consensus (Biau)",
+            "tldr": "An expert panel reached high consensus on 24 of 31 reirradiation statements. The authors present dose thresholds as pragmatic planning objectives, not strict evidence-based limits.",
+            "details": [
+              "🔍 Consensus statement: 17 radiation oncologists, one formal voting round",
+              "📊 High consensus on 24 of 31 statements (77%)",
+              "⚠️ Moderate consensus on dose statements: 66 Gy IMRT (82%), SBRT ~40 Gy in five fractions (76%)",
+              {
+                "text": "Key RT statements (consensus, evidence level)",
                 "table": {
                   "columns": [
+                    "Setting",
                     "Statement",
                     "Consensus",
                     "Evidence level"
                   ],
                   "rows": [
                     [
-                      "Review prior RT plan: in-field vs marginal failure",
-                      "High (100%)",
-                      "3"
-                    ],
-                    [
-                      "Recurrence <6 mo: generally not advised, except urgent palliation",
-                      "High (100%)",
-                      "2"
-                    ],
-                    [
-                      "Recurrence 6-12 mo: only small, localised, outside high-dose regions, after MDT",
-                      "High (88%)",
-                      "2"
-                    ],
-                    [
-                      "RPA I with positive margins or ECE: consider postop reRT",
-                      "High (100%)",
-                      "2"
-                    ],
-                    [
-                      "R0 unlikely even without clearly positive margins: reRT can be considered",
-                      "Moderate (82%)",
+                      "Definitive IMRT",
+                      "66 Gy commonly used",
+                      "moderate (82%)",
                       "4"
                     ],
                     [
-                      "RPA III: generally no curative-intent reRT",
-                      "Moderate (76%)",
-                      "3"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "💊 Technique statements",
-                "table": {
-                  "columns": [
-                    "Statement",
-                    "Consensus",
-                    "Evidence level"
-                  ],
-                  "rows": [
-                    [
-                      "Postop: normofractionated IMRT preferred over SBRT",
-                      "High (94%)",
+                      "Postoperative",
+                      "60 Gy commonly used",
+                      "high (94%)",
                       "3"
                     ],
                     [
-                      "RPA II unresected ≤25 cc (cT1-T2): IMRT or SBRT similar",
-                      "High (88%)",
+                      "SBRT",
+                      "~40 Gy in five fractions",
+                      "moderate (76%)",
                       "3"
                     ],
                     [
-                      "RPA II unresected >25 cc: IMRT over SBRT",
-                      "High (88%)",
-                      "3"
-                    ],
-                    [
-                      "SBRT with caution for unresected larynx or hypopharynx",
-                      "High (94%)",
-                      "3"
-                    ],
-                    [
-                      "Concomitant chemo case by case, large tumours in fit pts",
-                      "High (88%)",
-                      "3"
-                    ],
-                    [
-                      "Protons in selected cases to spare OARs",
-                      "High (88%)",
-                      "3"
-                    ],
-                    [
-                      "Brachy for <25 cc oral cavity or oropharynx, expert centres",
-                      "High (88%)",
-                      "3"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📐 Delineation and dose statements",
-                "table": {
-                  "columns": [
-                    "Statement",
-                    "Consensus",
-                    "Evidence level"
-                  ],
-                  "rows": [
-                    [
-                      "Definitive: CTV = GTV + 5 mm",
-                      "High (94%)",
+                      "Definitive CTV",
+                      "GTV + 5 mm",
+                      "high (94%)",
                       "4"
                     ],
                     [
-                      "Postop high-risk CTV: same rules as primary RT",
-                      "Moderate (82%)",
-                      "4"
-                    ],
-                    [
-                      "No elective nodal irradiation",
-                      "High (100%)",
+                      "Elective nodal irradiation",
+                      "not recommended",
+                      "high (100%)",
                       "3"
                     ],
                     [
-                      "Definitive IMRT: 66 Gy commonly used",
-                      "Moderate (82%)",
-                      "4"
-                    ],
-                    [
-                      "Hyperfractionated IMRT: an option, no clear benefit",
-                      "Moderate (76%)",
+                      "Carotid",
+                      "cumulative EQD2 >120–125 Gy (α/β=2) avoided when feasible",
+                      "high (94%)",
                       "3"
                     ],
                     [
-                      "Postop: 60 Gy commonly used",
-                      "High (94%)",
-                      "3"
-                    ],
-                    [
-                      "SBRT: ~40 Gy in five fractions",
-                      "Moderate (76%)",
-                      "3"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "⚠️ Cumulative OAR constraint statements",
-                "table": {
-                  "columns": [
-                    "Statement",
-                    "Consensus",
-                    "Evidence level"
-                  ],
-                  "rows": [
-                    [
-                      "Carotid: avoid cumulative EQD2 >120-125 Gy (α/β=2)",
-                      "High (94%)",
-                      "3"
-                    ],
-                    [
-                      "Carotid encasement >180° or prior ulceration raises blowout risk",
-                      "High (100%)",
-                      "3"
-                    ],
-                    [
-                      "Mandible: ORN risk rises above cumulative EQD2 114-119 Gy",
-                      "High (100%)",
-                      "3"
-                    ],
-                    [
-                      "Cord/brainstem recovery factors (10-25%): caution, document",
-                      "High (88%)",
-                      "4"
-                    ],
-                    [
-                      "Target cumulative EQD2 D0.1 cc ≤50 Gy cord, ≤55 Gy brainstem",
-                      "Moderate (70%)",
-                      "4"
-                    ],
-                    [
-                      "~60 Gy at cord or brainstem surface, case by case",
-                      "High (94%)",
+                      "Spinal cord / brainstem",
+                      "cumulative EQD2 D0.1 cc ≤50 Gy / ≤55 Gy as target",
+                      "moderate (70%)",
                       "4"
                     ]
                   ]
                 }
               },
-              {
-                "text": "🔗 Ward RPA classes behind the selection algorithm",
-                "table": {
-                  "columns": [
-                    "RPA class",
-                    "Definition",
-                    "n",
-                    "2-yr OS"
-                  ],
-                  "rows": [
-                    [
-                      "I",
-                      "Recurrence >2 yr after RT, salvage surgery",
-                      "91",
-                      "61.9%"
-                    ],
-                    [
-                      "II",
-                      "Unresected >2 yr, or <2 yr without organ dysfunction",
-                      "230",
-                      "40.0%"
-                    ],
-                    [
-                      "III",
-                      "<2 yr plus feeding tube or tracheostomy dependence",
-                      "81",
-                      "16.8%"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Caudell cohort (n=505): definitive reRT dose vs 2-yr OS",
-                "table": {
-                  "columns": [
-                    "Dose",
-                    "2-yr OS"
-                  ],
-                  "rows": [
-                    [
-                      "≥66.0 Gy",
-                      "49.3%"
-                    ],
-                    [
-                      "60.0-65.9 Gy",
-                      "34.2%"
-                    ],
-                    [
-                      "<60.0 Gy",
-                      "30.4%"
-                    ]
-                  ]
-                }
-              },
-              "🔗 Vargo 2018 (n=414): RPA II 2-yr OS 35.4% IMRT vs 18.6% SBRT, p<0.001",
-              "🔗 No OS difference in RPA II for ≤25 cc targets given SBRT ≥35 Gy (n=142)",
-              "⚠️ Every statement rated evidence level 2-4; none rests on randomised data",
-              "⚠️ Lowest agreement (70%) on cumulative cord and brainstem limits"
+              "⚠️ No randomised data on sequencing reirradiation with first-line systemic therapy"
             ],
             "figures": [],
             "nct": null,
@@ -259,59 +338,150 @@
               1000000036
             ],
             "slug": "hnscc-reirradiation-consensus",
-            "significance": "Subsite, not only volume, gates SBRT: in Vargo's 291-pt series severe toxicity reached up to 50% for laryngeal or hypopharyngeal recurrences vs 6-20% at other subsites, which is the basis for the 94% caution statement. Postop SBRT data are thin (n=28), which is why IMRT is preferred after salvage surgery.",
-            "monday_clinic": "For a recurrence 6-12 months after prior RT, this supports reirradiation only when disease is small, localised, and outside high-dose regions after MDT review; it does not extend to recurrence within 6 months outside urgent palliation, or to nasopharyngeal primaries.",
+            "significance": "The panel advises against reirradiation within 6 months of prior RT, except in urgent palliation. For RPA class II unresected tumours over 25 cc, IMRT appears to give better outcomes than SBRT. At 25 cc or smaller, outcomes appear similar.",
+            "monday_clinic": "The statements give a common reference for selection, technique, dose summation and cumulative organ limits. They do not show that following them improves survival.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "17 experts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Expert opinion, retrospective evidence"
+              },
+              "topic_subject": "reirradiation for recurrent HNSCC",
+              "question": "How should recurrent HNSCC be selected, planned and dosed for reirradiation?",
+              "key_point": null,
+              "who": {
+                "text": "ReCOG panel of 17 radiation oncologists, single voting round"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Recurrent or second primary HNSCC"
+                },
+                {
+                  "text": "Definitive or postoperative reirradiation"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Nasopharyngeal cancer"
+                },
+                {
+                  "text": "Rare histologies"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Randomised data on sequencing with first-line systemic therapy"
+                }
+              ],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: recommendations, not measurements."
+              },
+              "share_line": {
+                "text": "The panel reached high consensus on 24 of 31 statements. The authors present dose thresholds as pragmatic planning objectives, not strict evidence-based limits."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "For definitive IMRT, the panel says 66 Gy is commonly used (moderate consensus, 82%)."
+                  },
+                  {
+                    "text": "The panel generally recommends about 40 Gy in five fractions for SBRT (moderate consensus, 76%)."
+                  },
+                  {
+                    "text": "After surgery, the panel says 60 Gy is commonly used (high consensus, 94%)."
+                  },
+                  {
+                    "text": "The panel does not recommend elective nodal irradiation, citing no survival gain and more toxicity."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Agreement came from a single formal voting round, with no further rounds."
+                  },
+                  {
+                    "text": "Seven statements reached only moderate consensus, clustered around areas of clinical uncertainty."
+                  },
+                  {
+                    "text": "The lowest agreement concerned cumulative dose constraints for the spinal cord and brainstem."
+                  },
+                  {
+                    "text": "Apart from Ward and colleagues, little evidence addresses pts in RPA class II and III."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "In the Ward RPA model, 2-year OS was 61.9% in class I, 40.0% in class II, 16.8% in class III."
+                  },
+                  {
+                    "text": "Vargo, RPA class II: 2-year OS 35.4% with IMRT vs 18.6% with SBRT (p<0.001)."
+                  },
+                  {
+                    "text": "Caudell cohort: 2-yr OS 49.3% with ≥66.0 Gy, 34.2% with 60.0-65.9 Gy, 30.4% with <60.0 Gy."
+                  },
+                  {
+                    "text": "In RTOG 9610, grade 3 or higher late toxicity occurred in 26% of pts."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "The authors searched PubMed for papers from Jan 1, 2000, to Dec 31, 2025."
+                  },
+                  {
+                    "text": "Each statement was rated agree, disagree or no opinion, with no-opinion votes kept in the denominator."
+                  },
+                  {
+                    "text": "Consensus thresholds were predefined as high, moderate or low."
+                  },
+                  {
+                    "text": "Evidence levels ran from level 1 (randomised evidence) to level 4 (expert consensus), adapted from the Oxford Centre for Evidence-Based Medicine."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "International expert consensus: a ReCOG core group drafted statements, then a **17-member radiation oncology panel** voted once on **31 statements**. Thresholds were high ≥85%, moderate 70-84%, low <70%, with no-opinion votes counted in the denominator. **24 (77%)** reached high consensus."
+                "body": "A core ReCOG group drafted the statements from a PubMed review. A panel of 17 radiation oncologists then voted once."
               },
               {
                 "label": "Population & inclusion",
-                "body": "Recurrent or second primary **HNSCC in a previously irradiated field**, covering definitive and postoperative reirradiation. **Nasopharyngeal cancer and rare histologies excluded.** Evidence levels adapted from Oxford CEBM, level 1 (randomised) to level 4 (expert consensus)."
+                "body": "The statements cover recurrent or second primary HNSCC. Nasopharyngeal cancer and rare histologies are excluded."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**Definitive:** CTV = GTV + 5 mm, no ENI, IMRT ~66 Gy for >25 cc, IMRT or SBRT for ≤25 cc, SBRT ~40 Gy in five fractions. **Postoperative:** primary-RT CTV rules, IMRT preferred, ~60 Gy. Cumulative doses in **EQD2 with α/β 2-3 Gy**, voxel-wise summation with DIR when available, with conservative manual point-dose addition acceptable otherwise."
-              },
-              {
-                "label": "Safety",
-                "body": "**Carotid:** avoid cumulative EQD2 >120-125 Gy (α/β=2); encasement >180° and prior ulceration add risk. **Mandible:** ORN risk rises above 114-119 Gy EQD2. **Cord/brainstem:** D0.1 cc ≤50 and ≤55 Gy as targets, ~60 Gy at the surface case by case, recovery factors (10-25%) only with caution."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Split-course chemo-reRT in RTOG 9610 and RTOG 9911 gave 2-year OS of 15.2% and 25.9%, with grade 3-4 toxicity up to 34% and treatment-related mortality around 8%. The IMRT-era Ward cohort (n=412) reported median OS 16.5 mo with fatal toxicity in 1%. **GORTEC-GETTEC** (n=130), the randomised postop trial, improved locoregional control and RFS with **no OS benefit**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents recurrent or second primary non-nasopharyngeal HNSCC in an irradiated field treated with definitive or postoperative reirradiation. Does not represent nasopharyngeal cancer, rare histologies, or recurrence within 6 months outside urgent palliation."
+                "body": "The panel advises caution with SBRT for unresected laryngeal or hypopharyngeal recurrences. Proton therapy and brachytherapy are options in selected cases."
               },
               {
                 "label": "Limitations",
-                "body": "Guidance for RPA class II and III rests largely on one retrospective RPA model, since most reirradiation outcome data come from RPA class I pts. The IMRT vs SBRT split and the dose statements come from non-randomised multi-institutional cohorts. The 10-25% recovery factor has very low evidence."
-              },
-              {
-                "label": "Discussion",
-                "body": "The seven moderate-consensus statements cluster on poor-prognosis subgroups, dose and fractionation, and SBRT, and the **lowest agreement (70%)** falls on cord and brainstem cumulative limits. The authors present dose thresholds and OAR constraints as pragmatic targets rather than validated limits. Sequencing reirradiation against first-line ICI has **no randomised data**."
+                "body": "No statement is graded on randomised evidence. The authors call the evidence for tissue recovery factors very low."
               }
             ],
-            "interpretation": "This statement mostly codifies practice that changed with IMRT; it does not propose new practice. The split-course chemoradiation of RTOG 9610 and RTOG 9911 carried treatment-related mortality around 8%, and the conformal-era retrospective series that followed reported lower severe and fatal toxicity. The panel's algorithm is built on those later series. Its practical contribution is a sequence a department can adopt and cite. Selection is gated on interval since prior RT, resection status, and organ dysfunction using the Ward RPA classes, technique follows target volume and subsite, and the plan is built against cumulative EQD2 limits. A reader already treating with IMRT to 60-66 Gy without elective nodes will find that most statements confirm current practice.\n\nThe main caution is that agreement and evidence are separate axes. The paper reports both, and they should be read separately. Elective nodal omission reached 100% agreement at evidence level 3, and it rests largely on one multi-institutional retrospective cohort of 505 pts. That cohort also supplies the 66 Gy dose statement. A dose gradient in a retrospective reirradiation series is open to confounding by indication: pts with smaller targets, better performance status, and more distance from critical organs are the ones who can be taken to full dose. The 2-year OS spread of 49.3% vs 34.2% vs 30.4% across dose bands likely mixes a dose effect with selection. That fits the moderate 82% agreement and the authors' preference for a dose corridor over a single number.\n\nThe IMRT vs SBRT split follows the same logic. In the Vargo multi-institutional comparison, the RPA class II OS gap favoring IMRT (35.4% vs 18.6%) disappeared once SBRT was restricted to 35 Gy or more on small targets. That fits SBRT losing efficacy as volume rises. It fits equally well with the unrestricted SBRT group carrying lower doses and less favorable pts. The 25 cc cut is therefore a defensible working boundary, not a demonstrated threshold. It does not show SBRT fails on a target just above it, only that no one has shown it works there. The caution for larynx and hypopharynx is the firmer constraint, because that toxicity signal is large and specific to subsite, not a between-technique comparison.\n\nThe organ-at-risk panel is where the document is weakest, and it says so. Cord and brainstem cumulative limits drew the lowest agreement (70%), recovery factors carry very low evidence, and the carotid thresholds come from retrospective series. Because no-opinion votes counted against agreement, a moderate label may reflect abstention as much as dissent. These numbers work best as planning targets to document deviations against, not as tolerance data.\n\nWhat the statement leaves open is as useful as what it settles. It does not answer how to sequence reirradiation with first-line checkpoint inhibition, how protons compare with IMRT, or whether hyperfractionation helps outside nasopharynx, and it excludes nasopharyngeal disease entirely. The evidence most likely to move its moderate-consensus statements would be a prospective comparison of SBRT and IMRT stratified by volume, or prospective cumulative-dose toxicity data for serial organs.",
+            "interpretation": "This is a consensus statement, so its outputs are recommendations, not measured outcomes. Its agreement figures measure expert opinion, not patient results. A core ReCOG group drafted the statements from a PubMed review and the authors' own files. A panel of 17 radiation oncologists then voted once. No further rounds were done. Each statement is reported with its observed agreement. Each statement carries an evidence level adapted from Oxford CEBM. No statement in the panels is graded level 1, randomised evidence. The technique and dose statements are based mainly on retrospective cohorts the authors cite. Examples are Vargo and colleagues on IMRT versus SBRT, and Caudell and colleagues on dose. Those cohorts compared groups that were not randomised. The authors name where agreement was weaker. Seven statements reached only moderate consensus. They cover margin-uncertain postoperative cases, RPA class III selection and postoperative CTV rules. They also cover the 66 Gy IMRT dose, hyperfractionation, the SBRT dose, and spinal cord and brainstem limits. The spinal cord and brainstem constraints drew the lowest agreement. By the authors' account, data are thin for RPA class II and III pts beyond the Ward model. Most supporting data come from pts with favourable features. The 10-25% tissue recovery factor comes from expert opinion, and the authors call that evidence very low. Nasopharyngeal cancer and rare histologies are outside the scope. No randomised data guide sequencing with first-line immune checkpoint inhibitors.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Subsite, not only volume, gates SBRT: in Vargo's 291-pt series severe toxicity reached up to 50% for laryngeal or hypopharyngeal recurrences vs 6-20% at other subsites. Postop SBRT data are thin (n=28), so IMRT is preferred after salvage surgery."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Sequencing of reirradiation vs first-line immune checkpoint inhibitors",
-              "Proton therapy vs IMRT outcomes in reirradiation",
-              "Validated cumulative cord and brainstem constraints and recovery factors"
+              "When should reirradiation precede or follow first-line immunotherapy in recurrent HNSCC?",
+              "Does a tissue recovery factor safely allow higher cumulative spinal cord dose?",
+              "Does SBRT match IMRT for small RPA class II recurrences in a randomised trial?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": "curative",
-            "methodology": "consensus-guideline",
+            "methodology": null,
             "content_type": "review",
             "discussed_trials": [
               "RTOG 9610",
@@ -366,305 +536,25 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Written informed consent obtained from the subject prior to performing any protocol-related procedures.\n* Age ≥ 18 years at time of study entry.\n* Eastern Cooperative Oncology Group (ECOG) performance status of 0, 1 or 2.\n* Locoregionally recurrent or second primary HNSCC.\n*…",
-                "answers_question": "Sequencing of reirradiation vs first-line immune checkpoint inhibitors",
-                "relevance_phrase": "phase 3 re-RCT then pembro vs pembro ± chemo, OS"
+                "answers_question": "When should reirradiation precede or follow first-line immunotherapy in recurrent HNSCC?",
+                "relevance_phrase": "phase 3 re-RCT then pembro vs pembro ± chemo"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "reirradiation head neck immunotherapy",
-                "proton reirradiation head neck"
+                "head neck reirradiation immunotherapy",
+                "head neck reirradiation SBRT"
               ],
               "queries_failed": [],
-              "candidates_returned": 12,
-              "fetched_at": "2026-09-15T03:05:32.460Z",
+              "candidates_returned": 11,
+              "fetched_at": "2026-12-11T22:11:51.283Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
                 "id": 36
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
-        "disease_site": "hepatobiliary",
-        "intro": "Randomised phase 3 testing what SBRT adds to sorafenib in HCC unsuitable for local-regional therapy, 74% with macrovascular invasion; sorafenib is no longer the systemic SOC.",
-        "studies": [
-          {
-            "name": "NRG Oncology/RTOG 1112",
-            "tldr": "mOS 15.8 vs 12.3 mo with SBRT + sorafenib vs sorafenib, HR 0.77 (90% CI 0.59-1.01), not significant; mPFS HR 0.55 in locally advanced HCC.",
-            "details": [
-              {
-                "text": "📊 SBRT + sorafenib vs sorafenib alone (177 eligible)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "SBRT + sorafenib",
-                    "Sorafenib",
-                    "Effect size"
-                  ],
-                  "rows": [
-                    [
-                      "Median OS (1° EP)",
-                      "15.8 mo (90% CI 11.4-19.2)",
-                      "12.3 mo (90% CI 10.6-14.3)",
-                      "HR 0.77 (90% CI 0.59-1.01), 1-sided P=.06"
-                    ],
-                    [
-                      "OS, adjusted for stratification factors",
-                      "n/a",
-                      "n/a",
-                      "HR 0.72 (95% CI 0.52-0.99), 2-sided P=.04"
-                    ],
-                    [
-                      "Median PFS",
-                      "9.2 mo (95% CI 7.5-11.9)",
-                      "5.5 mo (95% CI 3.4-6.3)",
-                      "HR 0.55 (95% CI 0.40-0.75), P<.001"
-                    ],
-                    [
-                      "G3+ treatment-related AEs",
-                      "39/83 (47%)",
-                      "37/88 (42%)",
-                      "P=.52"
-                    ],
-                    [
-                      "Improved QoL at 6 mo",
-                      "6/17 (35%)",
-                      "2/20 (10%)",
-                      "not reported"
-                    ]
-                  ]
-                }
-              },
-              "🔍 Phase 3 RCT, multicenter, 1:1; 193 randomized, 177 eligible",
-              "⚠️ Accrual stopped early after the standard-of-care systemic therapy changed",
-              {
-                "text": "🔍 Population",
-                "subdetails": [
-                  "HCC unsuitable for or refractory to standard local-regional therapies",
-                  "Candidates for first-line systemic therapy",
-                  "Macrovascular invasion 131 (74.0%)",
-                  "Median age 66 (IQR 60-72), 84.7% male"
-                ]
-              },
-              "💊 Personalized SBRT 27.5-50 Gy in 5 fx, followed by sorafenib",
-              "⚠️ OS significant only after stratification adjustment; unadjusted primary test not significant",
-              "⚠️ Local control and in-liver failure patterns not reported in source text",
-              "⚠️ QoL signal rests on 17 and 20 evaluable pts at 6 mo",
-              "🔗 Radioembolization trials vs or with sorafenib (SARAH, SIRveNIB, SORAMIC) showed no OS gain"
-            ],
-            "figures": [],
-            "nct": "NCT01730937",
-            "doi": "10.1001/jamaoncol.2024.5403",
-            "tweet_ids": [
-              1000000054
-            ],
-            "slug": "rtog-1112",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Primary OS missed after accrual stopped early; positive OS read depends on stratification-adjusted analysis, with PFS the only unadjusted win.",
-              "audience": "Locally advanced HCC, 74.0% MVI, local-regional tx unsuitable/refractory"
-            },
-            "significance": "PFS carries the RT signal: HR 0.55 (95% CI 0.40-0.75) with personalized 27.5-50 Gy in 5 fractions, in a cohort with 74.0% macrovascular invasion and no rise in G3+ TRAE (47% vs 42%). In-liver control and failure patterns are not reported in source text, so the case for liver SBRT rests on PFS plus an adjusted OS HR.",
-            "monday_clinic": "In locally advanced HCC with macrovascular invasion, unsuitable for or refractory to local-regional therapy, this supports weighing liver SBRT with first-line systemic therapy for progression control; it does not extend to pts on the newer systemic standard that ended accrual.",
-            "primary_endpoint": {
-              "name": "Overall survival",
-              "klass": "overall-survival",
-              "stat_value": "HR 0.77",
-              "stat_detail": "90% CI 0.59-1.01, 1-sided P=.06, not statistically significant"
-            },
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "**Phase 3 randomized**, multicenter, 1:1, stratified by performance status, liver function, degree of metastases and macrovascular invasion. **193 randomized, 177 eligible**; data collected April 2013 to March 2021. **Accrual stopped early** after a change in standard-of-care systemic therapy."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "HCC **unsuitable for or refractory to standard local-regional therapies**, candidates for first-line systemic therapy. Median age 66 (IQR 60-72), 84.7% male, **macrovascular invasion 74.0%**."
-              },
-              {
-                "label": "Regimen",
-                "body": "**Sorafenib** in both arms; the experimental arm received SBRT followed by sorafenib."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**Personalized SBRT, 27.5 to 50 Gy in 5 fractions.** Dose-selection rules, target volumes and OAR constraints not reported in source text."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** overall survival. **Secondary:** PFS, adverse events, quality of life."
-              },
-              {
-                "label": "Results",
-                "body": "Primary OS **not statistically significant** on the unadjusted test; significant after stratification-factor adjustment. **PFS clearly improved** with SBRT; values in the table above."
-              },
-              {
-                "label": "Safety",
-                "body": "G3+ treatment-related AEs **not increased** with SBRT. Treatment-related deaths: 2 with sorafenib (death NOS, liver failure), 1 with SBRT plus sorafenib (lung infection)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Radioembolization trials against or combined with sorafenib (SARAH, SIRveNIB, SORAMIC) did not show an OS gain. START, which tested TACE plus RT against sorafenib in macrovascular invasion, favored the radiation-containing arm, and RTOG 1112 points the same direction with stereotactic delivery."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents locally advanced HCC unsuitable for or refractory to local-regional therapy, 74.0% with macrovascular invasion, starting first-line sorafenib. Does not represent pts eligible for standard local-regional therapy or on newer first-line systemic regimens."
-              },
-              {
-                "label": "Limitations",
-                "body": "Analysis restricted to **177 eligible** of 193 randomized. **Local control and in-liver failure patterns not reported in source text**, and personalized 27.5-50 Gy dosing confounds any dose-response read. QoL rests on **17 and 20 evaluable pts**."
-              },
-              {
-                "label": "Discussion",
-                "body": "The authors call the OS gain **clinically important but not statistically significant**; adjusted OS and PFS point the same way, so underpowering after early closure is a more plausible reason for the miss than absence of effect. It does not settle whether SBRT adds to the systemic standard that replaced sorafenib."
-              }
-            ],
-            "interpretation": "RTOG 1112 asked whether liver SBRT extends survival when added to first-line sorafenib in locally advanced HCC that local-regional therapy could not address, a population in which intrahepatic progression is the usual way the disease declares itself. On its own primary test the answer is no: OS HR 0.77 with a 90% CI of 0.59-1.01 and a one-sided P=.06. Every other efficacy read points the same way, though. Median OS moved from 12.3 to 15.8 mo, the stratification-adjusted OS HR was 0.72 (95% CI 0.52-0.99), and the PFS HR of 0.55 had an upper bound of 0.75. A trial that misses its primary endpoint while its secondary estimates cohere is more plausibly underpowered than null, and here there is a concrete reason for underpowering: accrual closed early when the systemic standard changed.\n\nThat reading still has limits a skeptic would press. The adjusted OS analysis is a secondary lens, and a reader should not promote it to the primary result because it crossed 0.05. The analysis covers 177 eligible pts out of 193 randomized, a departure from intention-to-treat whose direction of bias the source does not let us judge. The source also does not state how progression was assessed or whether imaging review was blinded, and post-SBRT liver changes can complicate response calls, which matters because PFS carries the strongest signal.\n\nFor a radiation oncologist the population is the point. Macrovascular invasion was present in 74.0%, the phenotype in which tumor thrombus threatens liver function and where systemic therapy alone has historically struggled to hold intrahepatic disease. The PFS gain is consistent with SBRT controlling the dominant liver burden, but local control and patterns of failure are not reported in source text, so that mechanism is inferred rather than shown. Dosing was personalized across 27.5 to 50 Gy in 5 fractions, which speaks to feasibility across a range of liver function but prevents any dose-response read. Toxicity did not obviously rise: grade 3+ treatment-related AEs were 47% vs 42% (P=.52), with 1 treatment-related death after SBRT plus sorafenib against 2 with sorafenib alone. The quality-of-life difference, 35% vs 10% improved at 6 mo, sits on 17 and 20 evaluable pts and should be read as hypothesis only.\n\nAgainst prior liver-directed radiation data, the result lines up with START, which tested TACE plus RT against sorafenib in macrovascular invasion and favored the radiation-containing arm, and departs from the radioembolization trials SARAH, SIRveNIB and SORAMIC, none of which showed an OS gain against or alongside sorafenib. RTOG 1112 is a multicenter phase 3 test of stereotactic external-beam delivery in this setting, so its direction deserves attention even with the missed P value.\n\nThe open problem is transfer. The increment was measured against sorafenib, and the change in systemic standard that ended accrual means its size on a newer backbone is unknown. A more active systemic regimen could shrink the benefit by controlling liver disease itself, or enlarge it by holding extrahepatic disease long enough that intrahepatic control decides survival. That question, more than this trial's P value, determines whether liver SBRT becomes routine in first-line advanced HCC.",
-            "relevant_specialties": [
-              "radonc",
-              "medonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Personalized 27.5-50 Gy in 5 fractions was deliverable in a cohort with 74.0% macrovascular invasion without more G3+ TRAE (47% vs 42%, P=.52). PFS HR 0.55 is the RT-attributable read; local control and in-liver failure patterns are not reported in source text, and the dose range blocks any dose-response read.",
-              "medonc": "SBRT followed by sorafenib extended median PFS from 5.5 to 9.2 mo with G3+ TRAE 47% vs 42% (P=.52), so it did not compromise systemic tolerability. The trial closed after the first-line systemic standard changed, leaving the increment over newer backbones untested and the sequencing with systemic therapy an open planning question."
-            },
-            "open_questions": [
-              "Does SBRT add OS benefit over current first-line systemic therapy?",
-              "Local control and in-liver failure patterns after SBRT",
-              "Optimal dose within the personalized 27.5-50 Gy range"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": "palliative",
-            "methodology": "phase-3-rct",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT07166406",
-                "brief_title": "Testing Immunotherapy With or Without Stereotactic Body Radiation Therapy in Patients With Advanced Liver Cancer, HELIO-RT Trial",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 226,
-                "primary_completion_date": "2029-03",
-                "brief_summary": "This phase III trial compares the effect of immunotherapy (IO) with stereotactic body radiation therapy (SBRT) to IO alone in treating patients with liver cancer (hepatocellular cancer) that may have spread from where it first started to nearby tissue, lymph nodes, or distant parts of the body (advanced). The usual approach is treatment with IO-based drug combinations, such as atezolizumab and bevacizumab, durvalumab and tremelimumab, or ipilimumab and nivolumab. IO with monoclonal antibodies,…",
-                "conditions": [
-                  "Advanced Hepatocellular Carcinoma",
-                  "Stage III Hepatocellular Carcinoma AJCC v8",
-                  "Stage IV Hepatocellular Carcinoma AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "Atezolizumab",
-                    "type": "BIOLOGICAL"
-                  },
-                  {
-                    "name": "Bevacizumab",
-                    "type": "BIOLOGICAL"
-                  },
-                  {
-                    "name": "Biospecimen Collection",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Durvalumab",
-                    "type": "BIOLOGICAL"
-                  },
-                  {
-                    "name": "Ipilimumab",
-                    "type": "BIOLOGICAL"
-                  },
-                  {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Nivolumab",
-                    "type": "BIOLOGICAL"
-                  },
-                  {
-                    "name": "Positron Emission Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Questionnaire Administration",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Tremelimumab",
-                    "type": "BIOLOGICAL"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* PRIOR TO STEP 1 REGISTRATION:\n* Diagnosis of hepatocellular carcinoma (HCC) by at least 1 criterion listed below:\n\n  * Pathologically (histologically or cytologically) proven diagnosis of HCC (strongly recommended)\n  * Radiographically proven (American Association for the…",
-                "answers_question": "Does SBRT add OS benefit over current first-line systemic therapy?",
-                "relevance_phrase": "phase 3 IO-based 1L ± SBRT, advanced HCC"
-              },
-              {
-                "nct": "NCT06739317",
-                "brief_title": "SBRT Combined with Camrelizumab and Apatinib for Conversion Therapy in Patients with Unresectable Hepatocellular Carcinoma.",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE2",
-                  "PHASE3"
-                ],
-                "enrollment_count": 398,
-                "primary_completion_date": "2030-12",
-                "brief_summary": "•This is a randomized, open-label, multi-center, phases 2 and phase 3 trial to evaluate the efficacy and safety of SBRT combined with Camrelizumab and Apatinib as conversion therapy versus Camrelizumab combined with Apatinib as first-Line therapy for unresectable hepatocellular carcinoma.",
-                "conditions": [
-                  "Unresectable Hepatocellular Carcinoma (HCC)"
-                ],
-                "interventions": [
-                  {
-                    "name": "Radiation",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "First line therapy",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "First line therapy",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "operation",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Signed Informed Consent Form (ICF).\n* Aged 18 years or older.\n* Hepatocellular carcinoma confirmed by histology/cytology. Cirrhosis meets the clinical diagnostic criteria for hepatocellular carcinoma of the American Association for the Diagnosis of Liver Diseases (AASLD).\n*…",
-                "answers_question": "Does SBRT add OS benefit over current first-line systemic therapy?",
-                "relevance_phrase": "randomised 1L camrelizumab/apatinib ± SBRT"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "hepatocellular SBRT immunotherapy",
-                "hepatocellular stereotactic body radiotherapy"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 31,
-              "fetched_at": "2026-09-15T03:05:28.456Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 54
               }
             ],
             "meeting": null
