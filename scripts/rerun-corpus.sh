@@ -119,7 +119,14 @@ fi
 wait_for_cron() {
   while :; do
     hm=$(date +%H%M)
-    if [ "$hm" -ge "${RERUN_PAUSE_FROM:-0040}" ] && [ "$hm" -lt 0230 ]; then sleep 300; else break; fi
+    from="${RERUN_PAUSE_FROM:-0040}"
+    # The window may cross midnight (RERUN_PAUSE_FROM=2000 pauses 20:00-02:30).
+    if [ "$from" -gt 0230 ]; then
+      { [ "$hm" -ge "$from" ] || [ "$hm" -lt 0230 ]; } && { sleep 300; continue; }
+    else
+      [ "$hm" -ge "$from" ] && [ "$hm" -lt 0230 ] && { sleep 300; continue; }
+    fi
+    break
   done
 }
 
@@ -168,15 +175,19 @@ for d in $DATES; do
     git checkout -q -- "data/digests/$d.json" data/obsidian
     continue
   fi
-  if [ "$after" -lt "$before" ]; then
-    say "$d: card count fell $before -> $after; kept for review, not committed"
-    echo "$d count $before->$after" >> "$FAILED"
+  # The baseline is the LIVE site (origin/main), not this branch: a card the
+  # curator unpublished must not come back, and a content-free card must not
+  # be added (Fable checkpoint r4 P2: 05-18 and 05-30 each gained a card).
+  git show "origin/main:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
+  live=$(cards_in "$LOG_DIR/$d.live.json")
+  if [ "$after" -ne "$live" ]; then
+    say "$d: card count changed $live (live) -> $after; kept for review, not committed"
+    echo "$d count $live->$after" >> "$FAILED"
     cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
     git checkout -q -- "data/digests/$d.json" data/obsidian
     continue
   fi
   # A card that lost its result is held like a fallen card count (Fable r3 B3).
-  git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
   if ! lostres="$(node scripts/lib/rerun-result-check.mjs "$LOG_DIR/$d.live.json" "data/digests/$d.json")"; then
     say "$d: a card lost its result; kept for review, not committed: $lostres"
     echo "$d lost-result" >> "$FAILED"
