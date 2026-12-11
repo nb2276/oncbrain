@@ -30,7 +30,20 @@ export type G = {
  * lowercase when they compare.
  */
 export function normText(s: string): string {
-  let t = String(s).normalize('NFKC');
+  // Stored abstracts can carry HTML entities ("15&#xb7;1 months", RADIOSA):
+  // decode numeric and common named ones before anything else (2026-12-11 rerun).
+  let t = String(s)
+    .replace(/&#x([0-9a-f]{1,6});/gi, (_m, h: string) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d{1,7});/g, (_m, d: string) => String.fromCodePoint(Number(d)))
+    .replace(/&(?:nbsp|thinsp|ensp|emsp);/g, ' ')
+    .replace(/&middot;/g, '·')
+    .replace(/&ndash;|&minus;/g, '-')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&le;/g, '≤')
+    .replace(/&ge;/g, '≥')
+    .replace(/&amp;/g, '&')
+    .normalize('NFKC');
   t = t
     .replace(/·/g, '.')
     .replace(/[   ⁠]/g, ' ')

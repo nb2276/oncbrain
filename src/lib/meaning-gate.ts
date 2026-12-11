@@ -320,6 +320,19 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
       }
     }
     if (/\brespectively\b/i.test(t)) {
+      // A bracket that holds the value and its own "respectively" list is the
+      // list: "BR was 79.6% (92% v 68.3% in the experimental v control arm,
+      // respectively)" (2026-12-11 rerun, ARTO). Its arms must be the arms
+      // named in it, in order.
+      for (const p of t.matchAll(/\(([^()]*\brespectively\b[^()]*)\)/gi)) {
+        const ps = p.index! + 1;
+        const pe = ps + p[1]!.length;
+        if (at < ps || end > pe) continue;
+        const inside = namedArms(p[1]!, arms);
+        const vals = valuesWithUnit(ps, pe);
+        const i = vals.findIndex((k) => k.at === at);
+        return inside.length >= 2 && vals.length === inside.length && i >= 0 ? inside[i]!.canon : 'unbound';
+      }
       const vals = valuesWithUnit(0, t.length);
       const i = vals.findIndex((k) => k.at === at);
       if (vals.length === named.length && i >= 0) return named[i]!.canon;
