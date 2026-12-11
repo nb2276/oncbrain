@@ -2,6 +2,63 @@
 
 All notable changes to oncbrain are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.66.0] - 2026-12-10
+
+Method release for the corpus rerun: the card says how strong its source is,
+and a number keeps its meaning (arm, unit, endpoint, trial) from source to card.
+
+### Added
+- **Source basis** (`src/lib/source-basis.ts`). Each study is stamped from what
+  the build actually read: full text, abstract, meeting abstract, news report,
+  post with slides, post only, title only. The evidence label and the Phase 2
+  input both carry it ("Seen in a post", "News report", "Title only").
+- **Evidence caps** (`src/lib/evidence-caps.ts`). A methodology tag needs a
+  design statement in the evidence (phase 3, randomised, RCT; a prior trial's
+  design never counts), and the verdict is capped by basis and design: a post,
+  news report or title-only record is capped at early signal; practice-changing
+  needs a phase 3 RCT or a meta-analysis.
+- **Meaning gate** (`src/lib/meaning-gate.ts`). On every grounded card item:
+  the arm beside a number is the arm its quote gives it (order lists, tables
+  under an arm header, "(A vs B)", "respectively", ± and "with or without"
+  only when both sides are arms); the unit class is the same; a bound stays a
+  bound; a non-significant ratio is never a gain; a chart label's endpoint and
+  timepoint are in its own quote's sentence. Ratios, p values and CIs belong to
+  the comparison, not to an arm. The longest arm name wins ("Chemoimmunotherapy"
+  inside "Chemoimmunotherapy plus TRT"), "RT alone" is "RT", and a name broken
+  at a PDF dash still binds.
+- **Prose gate** (`src/lib/prose-gate.ts`). TL;DR, bullets, analysis sections,
+  verdict rationale and open questions: a number must be in a source; a trial
+  named with a number must own that number in a source sentence (the clause
+  runs to the next trial name); a question may ask about a time but not claim a
+  result.
+- **Primary endpoint rows.** Primary, Follow-up and Safety rows; the Result line
+  leads with the endpoint the sources call primary and owns its statistic.
+- **Not for, from eligibility.** Exclusion anchors read the nearest eligibility
+  heading, guideline scope, contraindications and patient history.
+- **One repair pass** per card head with withheld items, with the gate notes as
+  input; the repaired head is kept only when it withholds fewer items.
+- **Raw answers kept** (`PHASE2_RAW_DIR`, default `data/.cache/phase2-raw`) so
+  every gate change replays at no model cost; configurable build-cache TTL.
+- **Corpus rerun runner** (`scripts/rerun-corpus.sh`, plan in
+  `docs/plans/v0.66-corpus-rerun.md`): resumable, waits on the real usage-limit
+  message, `RERUN_MAX_DATES` / `RERUN_NO_PUSH` checkpoints, and a PDF preflight
+  that stops when the database or a filed PDF is missing.
+- **PDF identity** (`src/lib/pdf-identity.ts`): a filed PDF whose first page is
+  another paper is not used as that paper's full text.
+
+### Changed
+- Phase 2 prompt rewritten around source basis, one evidence ladder and the
+  hard rules stated once, with examples that pass the gates.
+- Slide OCR is redacted (emails, phone numbers by cue, US shape or +country
+  code) before the model reads it, not only before publish.
+- Vision OCR time limit: 2 minutes for the first image, 1 minute once warm.
+
+### Fixed
+- False rejects found by live samples and reviews (Fable r2, Codex r3-r4, Opus
+  r4, the 11-date sample): true results on real papers and slides withheld by
+  arm binding, unit, label and attribution rules. Each fix has a test that the
+  swapped or unsupported form is still refused.
+
 ## [0.65.0] - 2026-12-09
 
 ### Added
