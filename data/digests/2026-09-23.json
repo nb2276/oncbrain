@@ -1,34 +1,385 @@
 {
   "date": "2026-09-23",
   "conference": null,
-  "generated_at": 1790236902219,
+  "generated_at": 1797025925078,
   "digest": {
-    "top_line": "BIG 3-07/TROG 07.01: tumour bed boost after WBI in resected non-low-risk DCIS, 5-yr freedom from LR 97.1% vs 92.7%, HR 0.47 (0.31-0.72), p<0.001.",
-    "tldr": "Breast carried the day. BIG 3-07/TROG 07.01 is the first randomised boost trial in non-low-risk DCIS. A 16 Gy/8 fx boost after WBI (50 Gy/25 fx or 42.5 Gy/16 fx) cut LR at 6.6-yr median f/u (HR 0.47). The trade-off is more G2+ toxicity. No OS or breast cancer mortality was reported, and the source gives no conventional vs hypofractionated WBI effect size.",
+    "top_line": "BIG 3-07/TROG 07.01: tumour bed boost after WBI for non-low-risk DCIS, 5-yr freedom from local recurrence 97.1% with boost vs 92.7% without (HR 0.47).",
+    "tldr": "Two DCIS datasets favour a tumour bed boost after WBI. In randomised BIG 3-07, the boost raised G2+ induration to 14% vs 6% without boost. A retrospective 10-institution pooled analysis shows 15-yr IBTR-free survival 91.6% with boost vs 88.0% without.",
     "sites": [
       {
         "disease_site": "breast",
-        "intro": "The case for a DCIS boost was extrapolated from invasive disease (EORTC boost). BIG 3-07/TROG 07.01 now tests it in a randomised trial in DCIS after BCS with ≥1 mm margins.",
+        "intro": "Both studies test a tumour bed boost after whole-breast RT for DCIS: one randomised trial and one retrospective pooled cohort.",
         "studies": [
           {
-            "name": "BIG 3-07/TROG 07.01",
-            "tldr": "Tumour bed boost after WBI in resected non-low-risk DCIS: 5-yr freedom from LR 97.1% vs 92.7%, HR 0.47 (0.31-0.72), p<0.001.",
+            "name": "DCIS tumor bed boost 10-institution pooled analysis (Moran)",
+            "tldr": "IBTR HR 0.73 with RT boost vs no boost (95% CI 0.57-0.94). 15-yr IBTR-free survival 91.6% with RT boost vs 88.0% with no boost.",
             "details": [
-              "🔍 International phase 3, randomised, unmasked, factorial; 136 centres, 11 countries, N=1608",
-              "🔍 Women ≥18y, unilateral non-low-risk DCIS after BCS, ≥1 mm clear radial margins",
+              "📊 IBTR HR 0.73 (95% CI 0.57-0.94), P=.01, RT boost vs no boost, entire cohort",
+              "📐 Multivariable HR 0.68 (95% CI 0.50-0.91), P=.01, independent of age and tamoxifen use",
               {
-                "text": "🔍 RT arms (1:1:1:1 factorial, or 1:1 boost vs none on centre-prespecified WBI)",
-                "subdetails": [
-                  "Conventional WBI: 50 Gy/25 fx (n=831)",
-                  "Hypofractionated WBI: 42.5 Gy/16 fx (n=777)",
-                  "Boost, if allocated: 16 Gy/8 fx after WBI"
+                "text": "📊 IBTR-free survival by timepoint",
+                "table": {
+                  "columns": [
+                    "Timepoint",
+                    "RT boost",
+                    "No boost"
+                  ],
+                  "rows": [
+                    [
+                      "5 yr",
+                      "97.1%",
+                      "96.3%"
+                    ],
+                    [
+                      "10 yr",
+                      "94.1%",
+                      "92.5%"
+                    ],
+                    [
+                      "15 yr",
+                      "91.6%",
+                      "88.0%"
+                    ]
+                  ]
+                }
+              },
+              "🔍 Retrospective pooled patient-level data, 10 academic institutions (US, Canada, France), treated 1980-2010",
+              "🔍 N=4131: 2661 RT boost vs 1470 no boost; median f/u 9 yr",
+              "🔍 Median boost dose 14 Gy. WBRT dose and boost fractionation not reported in source",
+              "🔍 A priori power calc: 2982 cases needed to detect a difference of at least 3% (2:1 boost:no boost, 80% power)",
+              "⚠️ Boost more often given with positive margins, unknown ER status and comedo necrosis (confounding by indication)",
+              "⚠️ Inclusion required ≥5 yr f/u; pts lost early are not in the cohort",
+              "⚠️ Boost toxicity and cosmesis not reported in source"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1001/jamaoncol.2016.6948",
+            "tweet_ids": [
+              1000000299
+            ],
+            "slug": "dcis-boost-pooled-moran",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Retrospective pooled series. Boost was not randomly assigned, and higher-risk pts more often got it. Treatment era 1980-2010. No randomised DCIS comparison here.",
+              "audience": "Pure DCIS after breast-conserving surgery and WBRT"
+            },
+            "significance": "Boosted pts more often had positive margins, unknown ER status and comedo necrosis. Boost was still linked to fewer recurrences. The gap between arms widened from 5 to 15 years.",
+            "monday_clinic": "This supports discussing a tumor bed boost after WBRT for DCIS in shared decision-making. It does not report the toxicity or cosmesis the boost adds.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "N=4131, 10 institutions",
+              "arms": [
+                {
+                  "name": "RT boost",
+                  "regimen": {
+                    "text": "median 14 Gy to the tumor bed after WBRT"
+                  },
+                  "n": {
+                    "text": "2661"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "boost",
+                    "boost group"
+                  ]
+                },
+                {
+                  "name": "No boost",
+                  "regimen": {
+                    "text": "WBRT alone"
+                  },
+                  "n": {
+                    "text": "1470"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "no-boost group",
+                    "no boost"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "pooled",
+              "label_reason": {
+                "text": "Retrospective, boost not randomly assigned"
+              },
+              "topic_subject": "DCIS tumor bed boost after WBRT",
+              "question": "Does a tumor bed boost lower IBTR after WBRT for DCIS?",
+              "key_point": null,
+              "who": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Pure DCIS after breast-conserving surgery and WBRT"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Boost toxicity and cosmesis"
+                },
+                {
+                  "text": "Boost effect by margin status"
+                },
+                {
+                  "text": "Overall survival"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Hazard ratio for IBTR, RT boost vs no boost",
+                "caption": {
+                  "text": "Ratio under one favours boost. Nonrandomised data."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Entire cohort"
+                    },
+                    "sub": {
+                      "text": "Unadjusted"
+                    },
+                    "warn": null,
+                    "est": 0.73,
+                    "lo": 0.57,
+                    "hi": 0.94,
+                    "display": "HR 0.73 (95% CI 0.57-0.94)"
+                  },
+                  {
+                    "label": {
+                      "text": "Multivariable"
+                    },
+                    "sub": {
+                      "text": "Independent of age and tamoxifen use"
+                    },
+                    "warn": null,
+                    "est": 0.68,
+                    "lo": 0.5,
+                    "hi": 0.91,
+                    "display": "HR 0.68 (95% CI 0.50-0.91)"
+                  }
                 ]
               },
-              "📊 Boost vs no boost, median f/u 6.6 yr",
-              "📊 Conventional vs hypofractionated WBI LR comparison: no effect size reported in source abstract",
-              "🔗 First randomised boost data in DCIS; prior boost RCT evidence (EORTC boost trial) was in invasive disease",
-              "⚠️ Unmasked; toxicity endpoints (pain, induration) open to assessment bias",
-              "⚠️ No OS or breast cancer mortality reported in source; LR benefit bought with added G2+ toxicity"
+              "share_line": {
+                "text": "In this retrospective pooled series, RT boost was linked to lower IBTR (HR 0.73, 95% CI 0.57-0.94). 15-year IBTR-free survival: 91.6% with RT boost vs 88.0% with No boost."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "IBTR-free survival at 5 years: 97.1% with RT boost vs 96.3% with No boost."
+                  },
+                  {
+                    "text": "IBTR-free survival at 10 years: 94.1% with RT boost vs 92.5% with No boost."
+                  },
+                  {
+                    "text": "The authors conclude the boost lowered IBTR across all DCIS age groups."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Pts with positive margins, unknown ER status and comedo necrosis more often got a boost."
+                  },
+                  {
+                    "text": "Pts were treated from 1980 to 2010."
+                  },
+                  {
+                    "text": "Inclusion required at least 5 years of follow-up."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors say the boost benefit is similar to that seen in invasive breast cancer."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Patient-level data were pooled from 10 academic centres in the US, Canada and France."
+                  },
+                  {
+                    "text": "The authors estimated 2982 cases were needed to detect a difference of at least 3%."
+                  },
+                  {
+                    "text": "Median boost dose was 14 Gy."
+                  }
+                ]
+              },
+              "not_for_status": "unavailable"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "Retrospective pooled patient-level analysis from **10 academic institutions** in the US, Canada and France. Pts were treated from 1980 to 2010. Median follow-up was 9 years."
+              },
+              {
+                "label": "Population & inclusion",
+                "body": "**Newly diagnosed pure DCIS** (no microinvasion), treated with breast-conserving surgery and WBRT. Inclusion required **at least 5 years** of follow-up. Median age was 56.1 years (range 24-88)."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Median boost dose was **14 Gy** to the tumor bed. WBRT dose and boost fractionation were not reported."
+              },
+              {
+                "label": "Endpoints",
+                "body": "The main outcome was ipsilateral breast tumor recurrence (IBTR)."
+              },
+              {
+                "label": "Results",
+                "body": "Boost stayed linked to lower IBTR on multivariable analysis, **HR 0.68** (95% CI 0.50-0.91). The effect held independent of age and tamoxifen use."
+              },
+              {
+                "label": "vs leading data",
+                "body": "Boost for DCIS was mostly extrapolated from invasive cancer data, such as the EORTC boost trial. The authors say the DCIS benefit here is similar to that in invasive cancer."
+              },
+              {
+                "label": "Limitations",
+                "body": "The source reports no boost effect by margin status. Toxicity and cosmesis with boost were not reported."
+              }
+            ],
+            "interpretation": "Boost was linked to fewer in-breast recurrences in this pooled DCIS cohort. The unadjusted HR was 0.73 and the adjusted HR was 0.68. The absolute differences are small early and grow with time. At 5 years, IBTR-free survival was 97.1% with boost and 96.3% without. At 15 years, it was 91.6% with boost and 88.0% without. DCIS recurrences keep accruing late in both groups, so a short follow-up would have shown little. The 9-year median follow-up is what lets this cohort show a difference at all.\n\nBefore this report, the DCIS boost was borrowed from invasive cancer data, chiefly the EORTC boost trial. The authors say the relative benefit here looks similar to that in invasive disease. That is the main contribution: a DCIS-specific estimate that points the same way as the invasive data. It is still an observational estimate. Only a randomised DCIS comparison can confirm that the boost itself causes the difference.\n\nAllocation was not random, and the source says which pts got a boost more often. Boosted pts more often had positive margins, unknown ER status and comedo necrosis. The multivariable model adjusted for confounders, and the HR moved from 0.73 to 0.68. Adjustment handles only what was recorded. The reason each physician chose a boost is not reported in the source. Nor does the source say whether the model adjusted for institution or treatment era. Pts were treated from 1980 to 2010, and margin practice and endocrine use changed over that span. If boost use clustered in centres or years with lower baseline recurrence risk, part of the pooled effect could reflect where and when pts were treated. Inclusion also required at least 5 years of follow-up. That drops pts lost early, and the direction of any bias from that is unclear.\n\nFor a radiation oncologist, the practical question is whether a small absolute gain justifies added breast dose. The report gives the median boost dose, 14 Gy, but not the WBRT dose or fractionation. It gives no toxicity or cosmesis data. So the reader has to weigh the gain against boost toxicity from other sources. The source also gives no boost effect by margin status. That is the subgroup most clinicians would use to pick candidates, since positive margins drove boost use here. Without it, the result supports a shared discussion of boost for any pure DCIS pt after WBRT, which is what the authors conclude. It does not identify who gains enough to make the boost clearly worth it.\n\nThe result would be wrong if unrecorded selection, not the boost, explains the gap. A clean randomised DCIS trial with toxicity and cosmesis endpoints is the test this pooled series could not be. Until then, this cohort is the largest DCIS-specific estimate the reader has from these sources, and its direction matches the invasive data.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Boosted pts more often had positive margins, unknown ER status and comedo necrosis. Boost was still linked to fewer recurrences. The gap between arms widened from 5 to 15 years."
+            },
+            "open_questions": [
+              "Which DCIS subgroups gain most from a tumor bed boost",
+              "Boost toxicity and cosmesis in DCIS",
+              "Boost benefit with hypofractionated WBRT in DCIS"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": "curative",
+            "methodology": "retrospective",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT00907868",
+                "brief_title": "Breast-Conserving Surgery and Whole-Breast Radiation Therapy With or Without Additional Radiation Therapy to the Tumor in Treating Women With Ductal Carcinoma in Situ (BONBIS)",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 2004,
+                "primary_completion_date": "2011-05",
+                "brief_summary": "RATIONALE: Radiation therapy uses high-energy x-rays to kill tumor cells. Giving radiation therapy after surgery may kill any tumor cells that remain after surgery. It is not yet known whether whole-breast radiation therapy is more effective when given with or without additional radiation therapy to the tumor in treating patients with ductal carcinoma in situ.\n\nPURPOSE: This randomized phase III trial is studying breast-conserving surgery followed by whole-breast radiation therapy to see how…",
+                "conditions": [
+                  "Breast Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "partial breast irradiation",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "whole breast irradiation",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "DISEASE CHARACTERISTICS:\n\n* Histologically confirmed ductal carcinoma in situ of the breast\n\n  * No invasive component\n  * No clinically palpable lymph node or presence of tumor cells in the sentinel lymph node (if done)\n  * No local recurrence of a primary breast cancer\n  * No multicentric or…",
+                "answers_question": "Which DCIS subgroups gain most from a tumor bed boost",
+                "relevance_phrase": "candidate match"
+              },
+              {
+                "nct": "NCT01266642",
+                "brief_title": "Hypofractionated Radiation Therapy or Standard Radiation Therapy in Treating Patients With Ductal Breast Carcinoma In Situ or Early Invasive Breast Cancer",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 301,
+                "primary_completion_date": "2020-11",
+                "brief_summary": "This randomized phase II trial studies how well hypofractionated radiation therapy (RT) works compared to standard RT in treating patients with ductal breast carcinoma in situ (DCIS) or early invasive breast cancer. Radiation therapy (RT) uses high energy x-rays to kill tumor cells. Giving higher doses of RT over a shorter period of time may kill more tumor cells and have fewer side effects. It is not yet known if hypofractionated RT is more effective than standard RT in treating breast cancer.",
+                "conditions": [
+                  "Ductal Breast Carcinoma In Situ",
+                  "Invasive Breast Carcinoma",
+                  "Stage I Breast Cancer AJCC v6",
+                  "Stage IA Breast Cancer AJCC v7",
+                  "Stage IB Breast Cancer AJCC v7",
+                  "Stage II Breast Cancer AJCC v6 and v7",
+                  "Stage IIA Breast Cancer AJCC v6 and v7",
+                  "Stage IIB Breast Cancer AJCC v6 and v7"
+                ],
+                "interventions": [
+                  {
+                    "name": "External Beam Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "External Beam Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Hypofractionated Radiation Therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Laboratory Biomarker Analysis",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Quality-of-Life Assessment",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Questionnaire Administration",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Whole Breast Irradiation",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Whole Breast Irradiation",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically confirmed ductal carcinoma in situ of the breast or early invasive breast cancer defined as pathologic stage Tis, T1, or T2, N0, N1mic, or N1a (pathologic staging of the axilla is required for all patients with invasive disease but is not required for patients…",
+                "answers_question": "Boost benefit with hypofractionated WBRT in DCIS",
+                "relevance_phrase": "candidate match"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "ductal carcinoma in situ boost",
+                "DCIS hypofractionated radiotherapy"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 22,
+              "fetched_at": "2026-12-11T17:29:10.865Z",
+              "rerank_outcome": "fallback"
+            },
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 299
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "BIG 3-07/TROG 07.01",
+            "tldr": "Free from local recurrence at 5 yr: 97.1% on Boost vs 92.7% on No boost (HR 0.47). G2+ induration 14% on Boost vs 6% on No boost.",
+            "details": [
+              "🔍 Phase 3, open-label, factorial, N=1608 randomised",
+              "🔍 136 centres, 6 trial groups, 11 countries, accrual 2007-2014",
+              "🔍 Non-low-risk DCIS after BCS, clear radial margins ≥1 mm",
+              {
+                "text": "🔍 RT regimens",
+                "subdetails": [
+                  "Conventional WBI 50 Gy/25 fx (n=831)",
+                  "Hypofractionated WBI 42.5 Gy/16 fx (n=777)",
+                  "Boost 16 Gy/8 fx after WBI, if allocated"
+                ]
+              },
+              "📊 Boost vs no boost, primary endpoint and toxicity",
+              "📐 Median f/u 6.6 yr",
+              "⚠️ Open-label: pts and clinicians knew the arm, which matters most for pain and induration",
+              "⚠️ Conventional vs hypofractionated WBI result not reported in source abstract",
+              "⚠️ No split of DCIS vs invasive recurrence in source; OS not reported"
             ],
             "figures": [],
             "nct": "NCT00470236",
@@ -38,62 +389,129 @@
             ],
             "slug": "big-3-07-trog-07-01",
             "verdict": {
-              "soc_implication": "practice-changing",
-              "rationale": "Adequately powered phase 3 RCT, primary endpoint hit with 6.6-yr median f/u; first randomised boost data in DCIS. Qualified by unmasked design and added G2+ toxicity.",
-              "audience": "Non-low-risk DCIS after BCS, ≥1 mm clear radial margins"
+              "soc_implication": "confirmatory",
+              "rationale": "Large randomised phase 3, primary endpoint met at 6.6 yr median f/u. Supports existing boost use with the first randomised DCIS data. Open-label, survival not reported.",
+              "audience": "Non-low-risk DCIS after BCS, clear radial margins ≥1 mm"
             },
-            "significance": "The boost gain held on a 42.5 Gy/16 fx WBI backbone as well as 50 Gy/25 fx, so boost is not tied to conventional fractionation. The cost is G2+ induration 14% vs 6%, which is the number to weigh when deciding boost vs omission after ≥1 mm margins in non-low-risk DCIS.",
-            "monday_clinic": "In a woman with resected non-low-risk DCIS and ≥1 mm margins planned for WBI, this supports offering a 16 Gy/8 fx boost against a higher G2+ induration and pain rate; it does not address low-risk DCIS or pts with <1 mm margins.",
+            "significance": "The boost was 16 Gy in 8 fx, given after either 50 Gy/25 fx or 42.5 Gy/16 fx WBI. The abstract does not report whether boost benefit differed by WBI schedule. G2+ breast pain also rose, 14% with Boost vs 10% with No boost.",
+            "monday_clinic": "This supports adding a tumour bed boost after WBI to lower local recurrence. It does not show a survival gain or which pts can safely skip the boost.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "N=1608, 136 centres, 11 countries",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": null,
+              "topic_subject": "tumour bed boost in DCIS",
+              "question": "Does a tumour bed boost after WBI cut local recurrence in DCIS?",
+              "key_point": null,
+              "who": null,
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Non-low-risk DCIS after breast-conserving surgery"
+                },
+                {
+                  "text": "Conventional or hypofractionated WBI"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Conventional vs hypofractionated WBI result"
+                },
+                {
+                  "text": "Invasive vs DCIS recurrence split"
+                },
+                {
+                  "text": "Overall survival"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: a charted value could not be matched to its source."
+              },
+              "share_line": null,
+              "folds": {
+                "more": [
+                  {
+                    "text": "831 pts had conventional WBI and 777 had hypofractionated WBI."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Pts and clinicians knew the allocation, which matters most for the pain and induration scores."
+                  },
+                  {
+                    "text": "The abstract does not report local recurrence by WBI schedule."
+                  },
+                  {
+                    "text": "The abstract does not say how many recurrences were invasive."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors call this the first randomised trial evidence for boost after WBI in DCIS."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Some centres randomised the WBI schedule as well as the boost; others prespecified the schedule."
+                  },
+                  {
+                    "text": "Eligibility required clear radial margins of at least 1 mm."
+                  },
+                  {
+                    "text": "136 centres in 11 countries enrolled pts."
+                  }
+                ]
+              },
+              "not_for_status": "unavailable"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "International **randomised, unmasked, factorial phase 3**, 136 centres across six trial groups in 11 countries. **N=1608** accrued 2007-2014; **median f/u 6.6 yr**."
+                "body": "**Phase 3, open-label, factorial** RCT at 136 centres in 11 countries. **1608 pts** randomised, accrual 2007 to 2014. Median follow-up 6.6 yr."
               },
               {
                 "label": "Population & inclusion",
-                "body": "Women ≥18y with unilateral, histologically proven **non-low-risk DCIS** after breast-conserving surgery with **≥1 mm clear radial margins**."
+                "body": "Women 18 or older with unilateral **non-low-risk DCIS** after breast-conserving surgery. Clear radial margins of **at least 1 mm** were required."
               },
               {
                 "label": "Radiotherapy",
-                "body": "WBI either **50 Gy/25 fx** (n=831) or **42.5 Gy/16 fx** (n=777), randomised in a 4-arm factorial or chosen per centre. Boost **16 Gy/8 fx** to tumour bed after WBI."
+                "body": "WBI was **50 Gy/25 fx** (831 pts) or **42.5 Gy/16 fx** (777 pts). The boost was **16 Gy/8 fx** to the tumour bed, after WBI."
               },
               {
                 "label": "Endpoints",
-                "body": "**Primary:** time to local recurrence. Toxicity reported as G2+ breast pain and induration."
+                "body": "**Primary:** time to local recurrence. Toxicity reported in the abstract covers G2+ breast pain and induration."
               },
               {
                 "label": "Safety",
-                "body": "Boost raised **G2+ breast pain (14% vs 10%, p=0.003)** and **G2+ induration (14% vs 6%, p<0.001)**."
+                "body": "Boost raised **G2+ breast pain**, 14% with Boost vs 10% with No boost (p=0.003)."
               },
               {
                 "label": "vs leading data",
-                "body": "Older DCIS trials (NSABP B-17, EORTC 10853) established WBI after lumpectomy but did not test boost; the EORTC boost trial tested it only in invasive disease. This is the **first randomised boost evidence in DCIS**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents resected non-low-risk DCIS with ≥1 mm margins receiving conventional or moderately hypofractionated WBI. Does not represent low-risk DCIS, close/positive margins, or ultra-hypofractionated or partial-breast regimens."
+                "body": "Boost use in DCIS was previously based on invasive cancer trials. The authors describe this as the first randomised boost data in DCIS."
               },
               {
                 "label": "Limitations",
-                "body": "The fractionation-sensitivity result is not reported in the source abstract, so hypofractionation non-inferiority in DCIS cannot be read from it. Toxicity is assessor-unmasked, and no survival endpoint is reported."
-              },
-              {
-                "label": "Discussion",
-                "body": "A boost roughly halves local recurrence hazard in non-low-risk DCIS at a real cost in G2+ breast morbidity. It does not settle which non-low-risk subsets carry enough baseline risk to justify that trade."
+                "body": "Part of the WBI schedule allocation was by centre, not randomised. The abstract gives no DCIS vs invasive split of recurrences and no survival data."
               }
             ],
-            "interpretation": "Before this trial, the boost question in DCIS was answered by extrapolation. Randomised evidence for a tumour bed boost came from invasive disease, principally the EORTC boost trial, and the DCIS trials that established whole breast irradiation after lumpectomy (NSABP B-17, EORTC 10853 and their contemporaries) never randomised the boost. Practice varied accordingly: some centres boosted DCIS by analogy with invasive cancer, others omitted it on the grounds that DCIS behaves differently and that extrapolating a boost benefit was unjustified. BIG 3-07/TROG 07.01 replaces the analogy with a direct answer, and the direction matches the invasive-disease experience: HR 0.47 for local recurrence, with 5-year freedom from local recurrence of 97.1% vs 92.7%.\n\nThe population matters for how far this transfers. Eligibility required non-low-risk DCIS and at least 1 mm of clear radial margin, so these are pts in whom a clinician was already planning WBI and in whom margin status was not the driver of recurrence risk. That makes the result cleanest for the patient most radiation oncologists see: adequately excised, higher-grade or otherwise non-low-risk DCIS. It says nothing about low-risk DCIS, where the live question is omission of RT altogether rather than escalation, and it does not speak to close or involved margins, where boost is often used as a substitute for re-excision.\n\nThe factorial structure is the design feature that gives the result reach. Boost was tested on both a conventional 50 Gy/25 fx and a moderately hypofractionated 42.5 Gy/16 fx backbone, so the benefit is not an artefact of a fractionation schedule many centres have abandoned. The abstract does not report the fractionation-sensitivity comparison itself, which means the trial cannot be cited from this source as evidence that hypofractionation is equivalent in DCIS; that part of the question has to be read from the full paper or later reports.\n\nThe skeptic's reading centres on two points. First, the trial was unmasked, and the toxicity endpoints that carry the cost side of the trade (G2+ breast pain 14% vs 10%, induration 14% vs 6%) are assessor-dependent; they could plausibly be over- or under-called. Local recurrence is more objective but surveillance intensity was not masked either. Second, local recurrence in DCIS is roughly half invasive and half in situ in most series, and the abstract reports no survival or breast cancer mortality signal. A halving of recurrence hazard from a low baseline, bought with a doubling of G2+ induration, is a trade that different pts will value differently, and the absolute gain will shrink in pts whose baseline risk sits at the low end of non-low-risk.\n\nWhat would have to be true for this to be wrong? The effect would need to be driven by a subset, such as younger pts or particular grades, with no benefit elsewhere; the abstract gives no subgroup data to test that. Until those are available, the defensible read is that boost is now evidence-based for non-low-risk DCIS after WBI, and the decision becomes a shared-risk conversation about morbidity rather than a question of whether any benefit exists. The next open problem is how boost interacts with shorter WBI courses and with partial-breast approaches that this trial did not test.",
+            "interpretation": "Before this trial, a tumour bed boost after whole breast RT for DCIS was based on extrapolation from invasive cancer. The authors present it as the first randomised evidence for boost in DCIS. With 1608 pts across 136 centres, it is now the reference trial for this question.\n\nThe relative benefit is large, but the baseline risk is small. Without a boost, 92.7% of pts were free of local recurrence at 5 years. So most pts who get a boost would not have recurred without it. The boost adds toxicity that every treated pt carries. G2+ induration was 14% with Boost vs 6% with No boost. A clinician has to weigh fewer recurrences in a few pts against more breast firmness in many. The abstract does not give event counts, so the reader cannot check how many recurrences drive the HR.\n\nThe abstract does not split recurrences into DCIS and invasive events. That split decides how much the benefit is worth. A recurrence that is DCIS again means more surgery. An invasive recurrence carries a different prognosis. Survival is not reported. For now, the proven gain is fewer local recurrences, nothing more.\n\nOpen-label design matters less for the primary endpoint than for toxicity. Local recurrence is a harder event than pain or induration. Pts who knew they had a boost may have reported more breast pain, and assessors may have graded induration with the arm in mind. The toxicity gap is probably real, but its size is less certain than the recurrence result.\n\nThe factorial part of the design also asked whether DCIS is sensitive to fraction size. 831 pts had 50 Gy in 25 fx and 777 had 42.5 Gy in 16 fx. The abstract does not report that comparison or whether boost benefit differed by schedule. Some centres fixed the WBI schedule instead of randomising it. Any schedule comparison across all pts would therefore mix randomised and non-randomised groups. A reader using 42.5 Gy in 16 fx should wait for the per-schedule results before assuming the boost effect is the same.\n\nThe boost here was sequential, 16 Gy in 8 fx. The trial did not test a simultaneous integrated boost. It also did not test whole breast schedules shorter than 42.5 Gy in 16 fx. Extending the result to those approaches is a judgement call, not a finding of this trial.\n\nThe population was non-low-risk DCIS with clear radial margins of at least 1 mm. Low-risk DCIS was excluded. So the trial says nothing about omitting RT or boost in low-risk disease. Within the eligible group, the abstract does not show which subgroups gained most. Grade, size or margin width might pick out pts who could skip the boost. Until those analyses appear, the result supports boost across the enrolled non-low-risk group, with induration and pain as the tradeoff.",
             "relevant_specialties": [
               "radonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Boost 16 Gy/8 fx cut LR hazard (HR 0.47) on both 50 Gy/25 fx and 42.5 Gy/16 fx WBI backbones, so it transfers to hypofractionated practice. The trade is G2+ induration 14% vs 6%, which frames the boost-or-omit conversation in non-low-risk DCIS with ≥1 mm margins."
+              "radonc": "The boost was 16 Gy in 8 fx, sequential after 50 Gy/25 fx or 42.5 Gy/16 fx WBI. The abstract does not report whether boost benefit differed by WBI schedule. G2+ breast pain rose to 14% with Boost vs 10% with No boost."
             },
             "open_questions": [
-              "Which non-low-risk DCIS subsets derive most boost benefit",
-              "Local recurrence with hypofractionated vs conventional WBI in DCIS",
-              "Boost role with ultra-hypofractionated or partial-breast RT"
+              "Does boost benefit differ between conventional and hypofractionated WBI?",
+              "Does boost lower invasive recurrence or only DCIS recurrence?",
+              "Which non-low-risk DCIS subgroups can omit the boost?"
             ],
             "consort": {
               "enrolled": null,
@@ -104,13 +522,13 @@
                   "label": "Boost",
                   "allocated": 803,
                   "analyzed": null,
-                  "outcome": "5-yr FFLR 97.1%"
+                  "outcome": "5yr free from LR 97.1%"
                 },
                 {
                   "label": "No boost",
                   "allocated": 805,
                   "analyzed": null,
-                  "outcome": "5-yr FFLR 92.7%"
+                  "outcome": "5yr free from LR 92.7%"
                 }
               ]
             },
@@ -174,100 +592,46 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically confirmed ductal carcinoma in situ of the breast or early invasive breast cancer defined as pathologic stage Tis, T1, or T2, N0, N1mic, or N1a (pathologic staging of the axilla is required for all patients with invasive disease but is not required for patients…",
-                "answers_question": "Local recurrence with hypofractionated vs conventional WBI in DCIS",
-                "relevance_phrase": "randomised hypo vs standard WBI, DCIS eligible"
+                "answers_question": "Does boost benefit differ between conventional and hypofractionated WBI?",
+                "relevance_phrase": "candidate match"
               },
               {
-                "nct": "NCT05318274",
-                "brief_title": "Hypofractionated Radiation Therapy vs Standard Treatment in Breast Cancer.",
+                "nct": "NCT00907868",
+                "brief_title": "Breast-Conserving Surgery and Whole-Breast Radiation Therapy With or Without Additional Radiation Therapy to the Tumor in Treating Women With Ductal Carcinoma in Situ (BONBIS)",
                 "overall_status": "ACTIVE_NOT_RECRUITING",
                 "phase": [
                   "NA"
                 ],
-                "enrollment_count": 72,
-                "primary_completion_date": "2026-12",
-                "brief_summary": "An explanatory study comparing complementary treatment to breast conservative surgery with radiation therapy DCIS, T1-T2 N0 M0 (AJCC v8) 1 week schedule vs 3.1 weeks standard schedule, in order to determine the equivalence of local tumor control, survival, acute and chronic toxicity. Shorter curse of radiation therapy may lead to similar local control of tumor cells and lower rates of toxicity than 3.1 standard treatment.",
+                "enrollment_count": 2004,
+                "primary_completion_date": "2011-05",
+                "brief_summary": "RATIONALE: Radiation therapy uses high-energy x-rays to kill tumor cells. Giving radiation therapy after surgery may kill any tumor cells that remain after surgery. It is not yet known whether whole-breast radiation therapy is more effective when given with or without additional radiation therapy to the tumor in treating patients with ductal carcinoma in situ.\n\nPURPOSE: This randomized phase III trial is studying breast-conserving surgery followed by whole-breast radiation therapy to see how…",
                 "conditions": [
-                  "Ductal Breast Carcinoma in Situ",
-                  "Invasive Breast Cancer",
-                  "Early-stage Breast Cancer",
-                  "Stage 0 Breast Cancer",
-                  "Stage I Breast Cancer",
-                  "Stage IA Breast Cancer",
-                  "Stage IB Breast Cancer"
+                  "Breast Cancer"
                 ],
                 "interventions": [
                   {
-                    "name": "Hypofractionated radiotherapy",
+                    "name": "partial breast irradiation",
                     "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients diagnosed by histopathological report of ductal carcinoma in situ (DCIS) or invasive breast carcinoma.\n* Treated with breast-conserving surgery and stage pT1-2 pN0 M0.\n* Over 18 years.\n* Patients who sign informed consent for research study.\n\nExclusion Criteria:\n\n*…",
-                "answers_question": "Local recurrence with hypofractionated vs conventional WBI in DCIS",
-                "relevance_phrase": "1-wk vs 3.1-wk WBI, DCIS eligible, local control EP"
-              },
-              {
-                "nct": "NCT06902311",
-                "brief_title": "Ultra Hypo-fractionated Adjuvant Whole Breast Radiation Therapy With Simultaneous Integrated Boost for Early-Stage Breast Cancer (H-ASSIST)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 90,
-                "primary_completion_date": "2028-02",
-                "brief_summary": "This study evaluates the rates of radiation-specific toxicity, quality of life, and oncologic outcomes for early-stage breast cancer and ductal carcinoma in situ treated with 5-fraction whole breast irradiation (WBI) with a simultaneous integrated tumor bed boost (SIB). SIB refers to the technique tumor bed boost given at the same time as standard radiation therapy.\n\nThe FAST-Forward trial previously showed that a 1-week course of radiotherapy had similar effects to the traditional 3-week…",
-                "conditions": [
-                  "Breast Cancer",
-                  "Early-stage Breast Cancer",
-                  "Ductal Carcinoma in Situ",
-                  "DCIS"
-                ],
-                "interventions": [
+                  },
                   {
-                    "name": "Breast Radiotherapy",
+                    "name": "whole breast irradiation",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "In order to participate in this study a subject must meet all of the eligibility criteria outlined below.\n\nInclusion Criteria:\n\n* Willing and able to provide written informed consent obtained to participate in the study and HIPAA authorization for release of personal health information.\n* Women ≥…",
-                "answers_question": "Boost role with ultra-hypofractionated or partial-breast RT",
-                "relevance_phrase": "5-fx WBI + SIB tumour bed boost, DCIS included"
-              },
-              {
-                "nct": "NCT06961955",
-                "brief_title": "5 vs. 9-day Course of Whole Breast Radiotherapy With Boost for Early-stage Breast Cancer",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 144,
-                "primary_completion_date": "2030-05",
-                "brief_summary": "The goal of this study is to evaluate 5 days vs. 9 days of whole breast radiation.",
-                "conditions": [
-                  "Breast Cancer",
-                  "Invasive Carcinoma of Breast",
-                  "Ductal Breast Carcinoma in Situ"
-                ],
-                "interventions": [
-                  {
-                    "name": "Radiation Therapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Female participant aged ≥ 18 years.\n\n  --Participants must have at least one of the following risk factors:\n  * Grade 3 invasive histology\n  * Estrogen receptor positivity less than 5%\n  * Lymphovascular invasion\n  * Invasive margins \\<2mm on surgical pathology\n  * DCIS final…",
-                "answers_question": "Boost role with ultra-hypofractionated or partial-breast RT",
-                "relevance_phrase": "randomised 5 vs 9 day WBI with boost, DCIS eligible"
+                "eligibility_brief": "DISEASE CHARACTERISTICS:\n\n* Histologically confirmed ductal carcinoma in situ of the breast\n\n  * No invasive component\n  * No clinically palpable lymph node or presence of tumor cells in the sentinel lymph node (if done)\n  * No local recurrence of a primary breast cancer\n  * No multicentric or…",
+                "answers_question": "Which non-low-risk DCIS subgroups can omit the boost?",
+                "relevance_phrase": "candidate match"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "DCIS radiotherapy boost",
                 "DCIS hypofractionated radiotherapy",
-                "DCIS partial breast irradiation"
+                "DCIS boost radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 36,
-              "fetched_at": "2026-09-24T08:01:13.384Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 23,
+              "fetched_at": "2026-12-11T17:29:12.090Z",
+              "rerank_outcome": "fallback"
             },
             "source_ids": [
               {
@@ -282,14 +646,48 @@
       }
     ],
     "meta": {
-      "clusters_total": 1,
-      "studies_analyzed": 1,
+      "clusters_total": 2,
+      "studies_analyzed": 2,
       "dropped": [],
       "ocr_available": true
     }
   },
   "bookmarks": [],
   "papers": [
+    {
+      "id": 299,
+      "pmid": "28358936",
+      "doi": "10.1001/jamaoncol.2016.6948",
+      "pmc_id": "PMC5824216",
+      "title": "Association of Radiotherapy Boost for Ductal Carcinoma In Situ With Local Control After Whole-Breast Radiotherapy.",
+      "authors": [
+        "Moran",
+        "Zhao",
+        "Ma",
+        "Kirova",
+        "Fourquet",
+        "Chen",
+        "Hoffman",
+        "Hunt",
+        "Wong",
+        "Halasz",
+        "Freedman",
+        "Prosnitz",
+        "Yassa",
+        "Nguyen",
+        "Hijal",
+        "Haffty",
+        "Wai",
+        "Truong"
+      ],
+      "journal": "JAMA oncology",
+      "pub_date": "2017-08-01",
+      "abstract": "IMPORTANCE: The use of a radiotherapy (RT) boost to the tumor bed after whole-breast RT (WBRT) for ductal carcinoma in situ (DCIS) is largely extrapolated from invasive cancer data, but robust evidence specific to DCIS is lacking.\n\nOBJECTIVE: To compare ipsilateral breast tumor recurrence (IBTR) in women with DCIS treated with vs without the RT boost after breast-conserving surgery and WBRT.\n\nDESIGN, SETTING, AND PARTICIPANTS: This retrospective analysis pooled deidentified patient-level data from 10 academic institutions in the United States, Canada, and France from January 1, 1980, through December 31, 2010. All patients had newly diagnosed pure DCIS (no microinvasion), underwent breast-conserving surgery, and received WBRT with or without the boost with a minimum of 5 years of follow-up required for inclusion in the analysis. Given the limited events after WBRT, an a priori power analysis was conducted to estimate the DCIS sample size needed to detect the anticipated benefit of the boost. Data were uniformly recoded at the host institution and underwent primary and secondary reviews before analysis. Sample size calculations (ratio of patients who received the boost dose to those who did not, 2:1; &#x3b1;&#x2009;=&#x2009;.05; power&#x2009;=&#x2009;80%) estimated that 2982 cases were needed to detect a difference of at least 3%. The final analysis included 4131 patients (2661 in the boost group and 1470 in the no-boost group) with a median follow-up of 9 years and media boost dose of 14 Gy. Data were collected from July 2011 through February 2014 and analyzed from March 2014 through August 2015.\n\nINTERVENTIONS: Radiotherapy boost vs no boost.\n\nMAIN OUTCOMES AND MEASURES: Ipsilateral breast tumor recurrence.\n\nRESULTS: The analysis included 4131 patients (median [SD] age, 56.1 [10.9] years; range, 24-88 years). Patients with positive margins, unknown estrogen receptor status, and comedo necrosis were more likely to have received an RT boost. For the entire cohort, the boost was significantly associated with lower IBTR (hazard ratio [HR], 0.73; 95% CI, 0.57-0.94; P&#x2009;=&#x2009;.01) and with IBTR-free survival (boost vs no-boost groups) of 97.1% (95% CI, 0.96-0.98) vs 96.3% (95% CI, 0.95-0.97) at 5 years, 94.1% (95% CI, 0.93-0.95) vs 92.5% (95% CI, 0.91-0.94) at 10 years, and 91.6% (95% CI, 0.90-0.93) vs 88.0% (95% CI, 0.85-0.91) at 15 years. On multivariable analysis accounting for confounding factors, the boost remained significantly associated with reduced IBTR (HR compared with no boost, 0.68; 95% CI, 0.50-0.91; P&#x2009;=&#x2009;.01) independent of age and tamoxifen citrate use.\n\nCONCLUSIONS AND RELEVANCE: This patient-level analysis suggests that the RT boost confers a statistically significant benefit in decreasing IBTR across all DCIS age groups, similar to that seen in patients with invasive breast cancer. These findings suggest that a DCIS RT boost to the tumor bed could be considered to provide an added incremental benefit in decreasing IBTR after a shared discussion between the patient and her radiation oncologist.",
+      "pdf_path": null,
+      "source_url": null,
+      "note": "28358936",
+      "resolved_from_review": false
+    },
     {
       "id": 89,
       "pmid": "35934006",
