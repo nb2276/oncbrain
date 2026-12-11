@@ -1,7 +1,7 @@
 {
   "date": "2026-07-31",
   "conference": null,
-  "generated_at": 1790442346987,
+  "generated_at": 1797029866133,
   "slug_aliases": [
     "irock-rcc-contouring",
     "lung-sbrt-immune-sparing",
@@ -11,102 +11,51 @@
     "poseidon-ipd-metaanalysis"
   ],
   "digest": {
-    "top_line": "POSEIDON: adding HT to PORT missed OS across 6 RCTs (HR 0.87, p=0.06); OS benefit confined to pre-PORT PSA >0.5 ng/mL (HR 0.72 at 0.51-1.00, 0.69 >1.00).",
-    "tldr": "Prostate carried the day. POSEIDON limits HT with PORT to pre-PORT PSA >0.5. GÖTEBORG-1 shows 25-yr PCSS 94% on AS, but only 38% of men were still treatment-free at 22 yr. The RT dose and planning signals are hypothesis-generating: retrospective SIB escalation in MIBC TMT, and a preprint randomized phase II of immune-sparing lung SBRT.",
+    "top_line": "POSEIDON: adding hormone therapy to postoperative RT did not significantly improve OS (HR 0.87, 95% CI 0.76-1.01, p=0.06) in an IPD meta-analysis of 6 randomised phase 3 trials.",
+    "tldr": "In prostate, POSEIDON found that adding hormone therapy to PORT did not significantly improve OS (HR 0.87, p=0.06). Bladder, lung and kidney studies looked at RT dose, immune cell sparing and target contouring. The bladder data are retrospective, and the lung trial is a preprint.",
     "sites": [
       {
         "disease_site": "kidney",
-        "intro": "First international IROCK consensus on iGTV delineation for localized RCC SABR.",
+        "intro": null,
         "studies": [
           {
-            "name": "IROCK RCC SABR contouring guidelines",
-            "tldr": "First international consensus on target delineation for localized RCC SABR: 16 experts, median DSC 0.85 vs consensus, >0.70 in every case.",
+            "name": "IROCK contouring guidelines for RCC SABR (Dhar)",
+            "tldr": "Panel consensus: any tumor thrombus or ablation cavity should be in the target volume. OAR constraints take priority over coverage. Median DSC was 0.85.",
             "details": [
-              "🔍 16 IROCK radiation oncologists, each with ≥10 RCC SABR cases; US, Canada, Australia, Netherlands, India",
-              "🔍 4 CT-only cases contoured on EduCase; STAPLE 95% consensus contour, then 2 consensus meetings",
+              "🔍 IROCK consensus: 16 radiation oncologists contoured 4 cases, STAPLE consensus contours",
+              "📊 Median DSC 0.85 (range 0.40-0.95), greater than 0.70 in each case",
               {
-                "text": "🧭 Consensus target statements by scenario",
+                "text": "Consensus statements by case",
                 "table": {
                   "columns": [
                     "Case",
-                    "Scenario",
-                    "iGTV recommendation"
+                    "Consensus"
                   ],
                   "rows": [
                     [
-                      "1",
-                      "Tumor >10 cm with IVC tumor thrombus",
-                      "Primary tumor + entire tumor thrombus; exclude bland thrombus"
+                      "Case 1: tumor >10 cm with IVC thrombus",
+                      "Include primary and entire tumor thrombus. Exclude bland thrombus."
                     ],
                     [
-                      "2",
-                      "Central tumor abutting renal hilum",
-                      "All visible tumor, account for internal motion; may extend into hilum"
+                      "Case 2: central tumor abutting hilum",
+                      "Renal cortex = kidney minus iGTV, pelvis, vessels, proximal ureter. Hilum contour optional."
                     ],
                     [
-                      "3",
-                      "Local recurrence post-nephrectomy",
-                      "All visible gross tumor; surgical clips need not be included"
+                      "Case 3: recurrence after nephrectomy",
+                      "All visible gross tumor. Surgical clips need not be included."
                     ],
                     [
-                      "4",
-                      "Residual tumor post-RFA",
-                      "Visible gross recurrence + entire ablation cavity"
+                      "Case 4: residual tumor after RFA",
+                      "Gross tumor plus entire ablation cavity."
+                    ],
+                    [
+                      "All cases",
+                      "OAR constraints over target coverage. Hotspot inside iGTV. Consider MRI and contrast."
                     ]
                   ]
                 }
               },
-              {
-                "text": "📊 Participant vs consensus contour agreement, median (IQR)",
-                "table": {
-                  "columns": [
-                    "Case",
-                    "DSC",
-                    "MDA (mm)",
-                    "HD (mm)"
-                  ],
-                  "rows": [
-                    [
-                      "1",
-                      "0.85, 0.79-0.85",
-                      "6.69, 5.88-8.79",
-                      "64.60, 64.44-86.40"
-                    ],
-                    [
-                      "2",
-                      "0.90, 0.84-0.93",
-                      "1.55, 1.00-2.09",
-                      "7.92, 5.35-9.98"
-                    ],
-                    [
-                      "3",
-                      "0.91, 0.88-0.93",
-                      "1.42, 1.18-1.89",
-                      "6.18, 6.00-7.12"
-                    ],
-                    [
-                      "4",
-                      "0.75, 0.60-0.79",
-                      "2.50, 2.12-2.99",
-                      "9.00, 9.00-12.39"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "🧭 All-case planning statements",
-                "subdetails": [
-                  "OAR constraints prioritized over target coverage; heterogeneous coverage with steep gradient",
-                  "Dose hotspot placed within the iGTV",
-                  "No microscopic-spread margin; most common PTV margin 5 mm uniform on iGTV",
-                  "Contrast CT or MRI; nephrology referral if contrast nephrotoxicity risk"
-                ]
-              },
-              "🧭 Renal cortex = ipsilateral kidney minus iGTV, renal pelvis, vasculature, proximal ureter",
-              "🧭 Renal hilum optional, not a dose-limiting OAR; no evidence it reduces renal artery stenosis",
-              "📐 2-way ANOVA: DSC/MDA/HD differed by case (P < .05); MDA also differed by participant (P = .03)",
-              "⚠️ CT-only images; no recontouring after consensus meetings to confirm reduced variation",
-              "⚠️ Table 2 fraction-specific OAR constraints (FASTRACK-II / AQuOS-II derived) not attributable row-wise from source text"
+              "⚠️ CT-only contours. Not validated in prospective trials."
             ],
             "figures": [],
             "nct": null,
@@ -117,57 +66,131 @@
             "slug": "irock-rcc-sabr-contouring",
             "verdict": {
               "soc_implication": "consensus",
-              "rationale": "Expert contouring consensus; agreement metrics measure contour overlap, not outcome. Standardizes target definition for an emerging indication; not validated prospectively.",
-              "audience": "Localized RCC treated with SABR, incl. IVC thrombus, recurrence, post-RFA"
+              "rationale": "Expert contouring consensus. Agreement figures compare contours between experts, not patient outcomes.",
+              "audience": "Localized RCC treated with SABR"
             },
-            "significance": "The two contested target calls are settled: include the entire tumor thrombus and the entire RFA cavity, and these were also the cases with most variation (DSC 0.85 and 0.75; HD 64.60 mm in Case 1). The 5 mm PTV assumes 4DCT, vacuum cushion, IV contrast and daily CBCT, so a center without those shouldn't copy the margin.",
-            "monday_clinic": "In a medically inoperable localized RCC with IVC tumor thrombus or recurrence after RFA, this supports covering the full thrombus or full ablation cavity in the iGTV; it does not settle the dose or fraction number, which the panel left institution-specific.",
+            "significance": "Participants most often recommended a uniform 5 mm PTV margin on the iGTV. That margin assumed vacuum immobilization, motion-resolved CT, IV contrast and daily cone-beam CT. The panel advises against using the renal hilum as a dose-limiting OAR.",
+            "monday_clinic": "The guideline gives a contouring reference for these kidney SABR scenarios. It does not test local control or toxicity.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "16 experts, 4 cases",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "consensus",
+              "label_reason": {
+                "text": "Expert consensus, no outcomes"
+              },
+              "topic_subject": "kidney SABR target contouring",
+              "question": "How should target volumes be contoured for kidney SABR?",
+              "key_point": null,
+              "who": {
+                "text": "IROCK panel: 16 radiation oncologists, each had treated 10 or more patients with localized RCC with SABR"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Localized RCC treated with SABR"
+                },
+                {
+                  "text": "Tumor over 10 cm with IVC thrombus, hilar tumor, recurrence after nephrectomy or RFA"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Validation in prospective trials"
+                }
+              ],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: recommendations, not outcomes."
+              },
+              "share_line": {
+                "text": "Panel consensus: any tumor thrombus or ablation cavity should be in the target volume. OAR constraints take priority over coverage. Median DSC was 0.85."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Median MDA was 2.17 mm and median HD was 9.00 mm against consensus contours."
+                  },
+                  {
+                    "text": "Contours varied most in Case 1 (IVC thrombus) and Case 4 (post-RFA cavity)."
+                  },
+                  {
+                    "text": "MDA differed between participants (P = .03), while DSC and HD did not."
+                  },
+                  {
+                    "text": "In Case 2, 12 participants contoured the renal cortex and 13 the renal hilum."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Participants contoured on CT only, and the authors say MRI may have reduced variation."
+                  },
+                  {
+                    "text": "Participants did not re-contour after the consensus meetings."
+                  },
+                  {
+                    "text": "The authors state the guideline has not been validated in prospective trials."
+                  },
+                  {
+                    "text": "Agreement figures compare experts with experts, not with patient outcomes."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The suggested OAR constraints draw on the FASTRACK-II and AQuOS-II protocols."
+                  },
+                  {
+                    "text": "The authors say AQuOS-II is testing renal parenchyma and hilum contours prospectively."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "A STAPLE algorithm set the 95% consensus contour for each case."
+                  },
+                  {
+                    "text": "Statements were refined over 2 online meetings until agreement was 100%."
+                  },
+                  {
+                    "text": "Panelists needed at least ten prior RCC SABR cases."
+                  },
+                  {
+                    "text": "Participants' prescriptions used 1, 3 or 5 fractions."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Contouring consensus: **16** IROCK radiation oncologists contoured **4 CT-only cases**; a STAPLE algorithm produced the 95% consensus contour, refined over **2 online meetings** (May and June 2024) until **100% agreement** on statements."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Panel eligibility: **≥10 RCC SABR cases treated**; 14 of 16 had treated ≥10 pts in the prior 12 months. Cases: >10 cm tumor with IVC thrombus, central tumor at the hilum, post-nephrectomy recurrence, post-RFA residual."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "iGTV equals ITV since **no microscopic-spread margin** is added. Most common PTV: **uniform 5 mm** on iGTV with supine vacuum cushion, 4DCT, IV contrast and daily CBCT. Participants used **1, 3, or 5 fractions**; OAR constraints drawn from FASTRACK-II and AQuOS-II protocols."
+                "body": "An IROCK panel contoured 4 kidney SABR cases on CT."
               },
               {
                 "label": "Results",
-                "body": "Overall **median DSC 0.85** (range 0.40-0.95), MDA **2.17 mm**, HD **9.00 mm**; median DSC >0.70 in every case. Greatest variation in Case 1 (superior thrombus extent) and Case 4 (cavity inclusion)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "FASTRACK-II established prospective phase II support for RCC SABR; this document standardizes the target and OAR definitions that trial-era protocols left variable. AQuOS-II is prospectively testing whether ipsilateral parenchyma and hilum contours matter for toxicity."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents localized RCC treated with SABR in centers with 4DCT, contrast and CBCT. Does not represent MRI-guided or adaptive workflows, where the 5 mm margin may differ."
+                "body": "Median DSC was 0.85 against consensus contours. Contours varied most in Case 1 and Case 4."
               },
               {
                 "label": "Limitations",
-                "body": "**CT-only** images; MRI might have reduced variation. Participants did **not recontour** after consensus, so the post-consensus agreement is assumed rather than measured."
-              },
-              {
-                "label": "Discussion",
-                "body": "The guideline chooses **OAR priority over coverage** and accepts heterogeneous target dose, which trades some target coverage for bowel safety. Whether hilum or cortex sparing reduces renal toxicity remains **unanswered** and is deliberately left optional."
+                "body": "Contours used CT only. Participants did not re-contour after the meetings."
               }
             ],
-            "interpretation": "The value of this paper sits less in its agreement statistics than in the decisions it makes on the scenarios where RCC SABR practice has been most improvised. Tumor thrombus, ablation cavities, post-nephrectomy recurrences near bowel, and central tumors at the hilum are exactly the cases a center starting a kidney SABR program is likely to see, because they are the patients surgeons and interventional radiologists hand off. Before this, a radiation oncologist faced with an IVC thrombus or a failed RFA had protocol documents from trials like FASTRACK-II and AQuOS-II for dose and constraints, but no shared rule for where the target ends.\n\nThe agreement metrics should be read carefully. A DSC is overlap with a consensus that was itself built from the same participants' contours through STAPLE weighting, so high agreement is partly circular. The more informative numbers are the outliers: Case 1 carried an HD of 64.60 mm and Case 4 a DSC of 0.75, and these are precisely the two cases where the panel had to make a policy decision (how far up the thrombus, how much cavity). In other words, experienced contourers agree on tumor edges; they disagree on intent. The guideline resolves intent by choosing inclusion, the whole thrombus and the whole cavity, on the rationale that an in-cavity recurrence outside the field would be hard to retreat. That is a reasonable judgment, but it is a judgment, and it will enlarge targets in exactly the cases where OARs are hardest to spare.\n\nThe panel's answer to that tension is explicit: OAR constraints outrank target coverage, with heterogeneous dose and the hotspot inside the iGTV. This mirrors how SABR is delivered for pancreas and other upper abdominal targets and is probably the most transferable statement in the paper. It also means that reported coverage objectives are aspirational in the difficult cases, which matters for any future trial using these contours as a quality benchmark.\n\nThe renal substructure question is handled with appropriate restraint. The panel declined to make the hilum a dose-limiting structure, noting no evidence that sparing it reduces renal artery stenosis or ureteric stricture, and warned that pushing dose away from it may raise dose to functioning parenchyma. That is the right default until AQuOS-II reports.\n\nWhat would make this wrong? Prospective patterns-of-failure data showing marginal recurrences with the 5 mm PTV, or toxicity signals from the larger thrombus and cavity targets. The margin also rests on a specific workflow (vacuum immobilization, 4DCT, contrast, daily CBCT); centers without that chain should not import the number unchanged. The guideline defines geometry, not dose, and the fractionation question remains institution-specific.",
+            "interpretation": "This paper reports expert agreement, not patient outcomes. Its contours come from a STAPLE weighted vote and then two rounds of discussion. Its statements reached unanimous agreement because the panel revised them until no one objected. That shows what the panel could accept together. It does not show how closely individual practice already matched. The agreement metrics compare each participant's first contour with a consensus built from those same contours. The authors state that participants did not re-contour after the meetings. So the paper does not show whether the statements reduce variation. The panel was chosen for experience, and every member had treated at least ten cases. Agreement among less experienced centres was not tested. Each scenario is based on a single case, chosen because the ideal target was uncertain. Variation was largest where the statements matter most: the superior extent of IVC thrombus and the post-RFA cavity. Contours were drawn on CT alone, and the authors say MRI might have reduced variation. Several statements depend on stated assumptions. The PTV margin applies to one setup with motion-resolved CT, contrast and daily cone-beam CT. The advice on the renal hilum is based on the authors' note that they know of no evidence that hilum sparing lowers stenosis risk. The panel's view that stenosis and stricture are rare is anecdotal by their own account. The OAR constraint table borrows from trial protocols and leaves room for institution-specific values. The authors concede the guideline has not been validated prospectively and may change with trial results. They place it beside earlier IROCK guidance and upper-abdominal contouring consensus papers that used the same STAPLE and overlap methods.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The two contested target calls are settled: include the entire tumor thrombus and the entire RFA cavity, the cases with most variation (DSC 0.85 and 0.75). The 5 mm PTV assumes 4DCT, vacuum cushion, IV contrast and daily CBCT, so it does not transfer unchanged to other workflows."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does renal hilum or cortex sparing reduce renal toxicity?",
-              "Patterns of failure with the 5 mm PTV margin",
-              "Does MRI-based contouring reduce target variation?"
+              "Does sparing the renal hilum reduce renal artery stenosis or ureteric stricture?",
+              "Would MRI-based contouring reduce interobserver variation in kidney SABR?",
+              "Do these contours change local control or renal function in prospective trials?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -177,14 +200,14 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "stereotactic renal cell carcinoma",
-                "MR-guided radiotherapy kidney cancer"
+                "renal cell carcinoma stereotactic"
               ],
               "queries_failed": [],
-              "candidates_returned": 26,
-              "fetched_at": "2026-09-26T17:04:17.956Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-11T22:53:17.663Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -197,154 +220,258 @@
         "open_questions": null
       },
       {
-        "disease_site": "prostate",
-        "intro": "Two long-horizon datasets: which men get HT with salvage RT, gated by pre-PORT PSA, and 25-yr AS outcomes from the pre-MRI era.",
+        "disease_site": "bladder",
+        "intro": null,
         "studies": [
           {
-            "name": "GÖTEBORG-1 active surveillance, 25-year follow-up",
-            "tldr": "25-yr PC-specific survival 94% (CI 91-98%) on AS, but 22-yr failure-free survival 68% and treatment-free survival 38%.",
+            "name": "Dose-escalated RT for muscle invasive bladder cancer (Chan)",
+            "tldr": "2-year invasive recurrence was 5.5% with dose escalation vs 27.5% with standard dose (adjusted SHR 0.20, 0.05-0.89). This was a retrospective comparison.",
             "details": [
-              "🔍 AS cohort nested in the GÖTEBORG-1 screening trial; AS was not randomized, and choosing it was left to the physician and pt",
+              "🔍 Retrospective, 3 centres, MIBC after TURBT, March 2015 to May 2025",
+              "💊 Standard dose: 55 Gy/20 fx or 64 Gy/32 fx",
               {
-                "text": "🔍 N=488 screen-detected pts: 251 very-low, 129 low, 108 intermediate risk; high-risk excluded",
+                "text": "💊 Dose escalation: SIB up to 60 Gy/20 fx or 70 Gy/32 fx to primary",
                 "source_tier": "figure"
               },
-              {
-                "text": "🔍 Median f/u 18.0 yr (IQR 14.7-22.1) in survivors; median age 66, median PSA 4.1 ng/ml",
-                "source_tier": "figure"
-              },
-              {
-                "text": "⚠️ No predefined AS protocol: PSA every 6-12 mo, rebiopsy only on clinical progression",
-                "source_tier": "figure"
-              },
-              "⚠️ Pre-MRI era: sextant biopsies until 2009, only 21 pts had prediagnostic MRI",
-              {
-                "text": "📊 Kaplan-Meier outcomes, whole cohort (TFS/FFS truncated at 22 yr)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "15 yr",
-                    "20 yr",
-                    "22 yr",
-                    "25 yr"
-                  ],
-                  "rows": [
-                    [
-                      "PC-specific survival",
-                      "97% (CI 95-99%)",
-                      "95% (CI 93-98%)",
-                      "n/a",
-                      "94% (CI 91-98%)"
-                    ],
-                    [
-                      "Overall survival",
-                      "63% (CI 58-67%)",
-                      "46% (CI 41-51%)",
-                      "n/a",
-                      "32% (CI 26-38%)"
-                    ],
-                    [
-                      "Treatment-free survival",
-                      "48% (CI 43-54%)",
-                      "43% (CI 37-50%)",
-                      "38% (CI 31-46%)",
-                      "n/a"
-                    ],
-                    [
-                      "Failure-free survival",
-                      "81% (CI 77-85%)",
-                      "74% (CI 68-81%)",
-                      "68% (CI 60-78%)",
-                      "n/a"
-                    ]
+              "📊 2-yr invasive recurrence 5.5% with dose escalation vs 27.5% with standard dose",
+              "📐 SHR 0.20 (0.05-0.89), p=0.035, adjusted for T stage only",
+              "⚠️ Single tumour focus: 100% with dose escalation vs 65% with standard dose"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1016/j.adro.2026.102156",
+            "tweet_ids": [
+              1000000065
+            ],
+            "slug": "mibc-dose-escalated-rt",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Retrospective three-centre comparison. Groups differed in tumour foci and hydronephrosis. The adjusted model included only T stage, with few invasive events after dose escalation.",
+              "audience": "MIBC treated with curative TMT after TURBT, M0, node-positive allowed"
+            },
+            "significance": "With dose escalation, 1 of 2 invasive recurrences was inside the boost field. With standard dose, 14 invasive recurrences were at the original tumour site.",
+            "monday_clinic": "Dose escalation by boost was delivered without excess G2+ toxicity in this series. It does not show a metastasis-free or overall survival benefit.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "N=107, 3 centres",
+              "arms": [
+                {
+                  "name": "Dose escalation",
+                  "regimen": {
+                    "text": "SIB up to 60 Gy in 20 fx or 70 Gy in 32 fx to the primary lesion"
+                  },
+                  "n": {
+                    "text": "39"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "dose-escalation group",
+                    "dose escalation group",
+                    "escalated dose"
                   ]
                 },
-                "source_tier": "figure"
-              },
-              {
-                "text": "📊 Outcomes by risk group (TFS/FFS at 19 yr, PCSS/OS at 24 yr)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Very low (n=251)",
-                    "Low (n=129)",
-                    "Intermediate (n=108)"
-                  ],
-                  "rows": [
-                    [
-                      "TFS 19 yr",
-                      "55% (CI 48-63)",
-                      "35% (CI 26-47)",
-                      "30% (CI 18-48)"
-                    ],
-                    [
-                      "FFS 19 yr",
-                      "85%",
-                      "74%",
-                      "55%"
-                    ],
-                    [
-                      "PCSS 24 yr",
-                      "99% (CI 97-100)",
-                      "92% (CI 83-100)",
-                      "85% (CI 75-95)"
-                    ],
-                    [
-                      "OS 24 yr",
-                      "38% (CI 30-48)",
-                      "34% (CI 26-45)",
-                      "22% (CI 12-37)"
-                    ]
+                {
+                  "name": "Standard dose",
+                  "regimen": {
+                    "text": "55 Gy in 20 fx or 64 Gy in 32 fx"
+                  },
+                  "n": {
+                    "text": "68"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "standard-dose group",
+                    "standard dosing",
+                    "standard group"
                   ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Retrospective comparison, unbalanced groups"
+              },
+              "topic_subject": "dose-escalated RT for MIBC",
+              "question": "Does an RT boost to the bladder tumour lower invasive recurrence?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 23 months"
+              },
+              "safety": {
+                "text": "Grade 3 toxicity: 2 pts (2.9%), both with standard dose."
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "MIBC after TURBT then radiation"
                 },
-                "source_tier": "figure"
-              },
-              {
-                "text": "💊 Exits from AS: 232 men discontinued",
-                "subdetails": [
-                  "Radical prostatectomy: 141",
-                  "Radiotherapy: 44",
-                  "Hormonal treatment: 47"
+                {
+                  "text": "Node-positive MIBC without distant metastasis, treated with curative intent"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Metastatic disease"
+                },
+                {
+                  "text": "Palliative-intent treatment"
+                }
+              ],
+              "not_yet": [],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Dose escalation vs standard dose: subdistribution hazard ratios for recurrence",
+                "caption": {
+                  "text": "Fine-Gray analysis in a retrospective cohort."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Invasive recurrence, adjusted for T stage"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.2,
+                    "lo": 0.05,
+                    "hi": 0.89,
+                    "display": "SHR 0.20 [0.05, 0.89]"
+                  },
+                  {
+                    "label": {
+                      "text": "Non-invasive recurrence, univariable"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not significant (p=0.98)"
+                    },
+                    "est": 0.88,
+                    "lo": 0.23,
+                    "hi": 3.33,
+                    "display": "SHR 0.88 (0.23-3.33)"
+                  }
                 ],
-                "source_tier": "figure"
+                "margin": null
               },
-              {
-                "text": "📊 Failure in 81 men, counted by the most severe event",
-                "subdetails": [
-                  "PC death: 14",
-                  "Metastatic, alive: 5",
-                  "Started hormonal treatment: 44",
-                  "PSA relapse after RP/RT, no HT: 18"
+              "share_line": {
+                "text": "2-year invasive recurrence was 5.5% with dose escalation vs 27.5% with standard dose. Adjusted for T stage, SHR 0.20 [0.05, 0.89], p = 0.035. This was a retrospective comparison."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "2-year OS: 71.1% with dose escalation vs 64.4% with standard dose, not significant (p=0.5)."
+                  },
+                  {
+                    "text": "2-year metastasis incidence: 21.1% with dose escalation vs 32.3% with standard dose, not significant (p=0.79)."
+                  },
+                  {
+                    "text": "Salvage cystectomy for invasive recurrence: none with dose escalation vs two pts with standard dosing."
+                  }
                 ],
-                "source_tier": "figure"
-              },
-              {
-                "text": "📐 Multivariable Cox model for failure (baseline factors)",
-                "subdetails": [
-                  "Gleason score (6 vs 7): HR 3.12 (1.59-6.13), p<0.001",
-                  "PSA density per doubling: HR 1.78 (1.22-2.59), p=0.003",
-                  "T stage (T1c vs T2a-c): HR 1.89 (1.08-3.30), p=0.025",
-                  "PSA per doubling: HR 1.37 (0.84-2.25), p=0.2",
-                  "Age: HR 1.03 (0.97-1.09), p=0.4"
+                "sure": [
+                  {
+                    "text": "The analysis was retrospective."
+                  },
+                  {
+                    "text": "Three standard-dose recurrences were found on CT, not cystoscopy, and classed as presumed invasive."
+                  },
+                  {
+                    "text": "The adjusted model included only T stage. There were 2 invasive recurrences with dose escalation."
+                  }
                 ],
-                "source_tier": "figure"
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Dose escalation used a simultaneous integrated boost to the primary lesion."
+                  },
+                  {
+                    "text": "Pts were simulated with an empty bladder, and all but one had daily CBCT."
+                  },
+                  {
+                    "text": "Recurrence was analysed with Fine-Gray models, univariable and adjusted for T stage."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Radiotherapy",
+                "body": "Standard dose was 55 Gy in 20 fractions or 64 Gy in 32 fractions. Dose escalation added a simultaneous integrated boost of up to 60 Gy in 20 fractions or 70 Gy in 32 fractions to the primary lesion."
               },
               {
-                "text": "📊 Nearly half of all failures occurred >10 yr after diagnosis",
-                "source_tier": "figure"
+                "label": "Safety",
+                "body": "G2+ GU and GI toxicity did not differ significantly between groups. No pt stopped RT early for toxicity."
               },
               {
-                "text": "⚠️ The broad failure definition includes untreated low-PSA relapse after RT (nadir +2) or RP (≥0.2 ng/ml)",
-                "source_tier": "figure"
-              },
-              {
-                "text": "🔗 PC mortality in the same range as ProtecT (3.4%) and Toronto (5.7% at 15 yr); lower than PIVOT (11.4%)",
-                "source_tier": "figure"
-              },
-              {
-                "text": "🔗 15-yr TFS 48% is in line with Toronto (55%, 15 yr) and PASS (49%, 10 yr)",
-                "source_tier": "figure"
+                "label": "Limitations",
+                "body": "Groups were unbalanced for tumour foci and hydronephrosis. The adjusted model included only T stage."
               }
+            ],
+            "interpretation": "This is a retrospective comparison across three centres. The paper does not describe how pts were chosen for the boost. The groups differ at baseline. Every dose-escalated pt had a single tumour focus, against 65% of standard-dose pts. Hydronephrosis was present in 10% of the dose-escalation group and 28% of the standard-dose group. Concurrent chemo was given to 56% of the dose-escalation group and 44% of the standard-dose group. The adjusted model for invasive recurrence included only T stage. Tumour foci and hydronephrosis did not reach significance on univariable analysis. The dose-escalation estimate is based on very few events. The wide interval around the subdistribution HR reflects that. Recurrence was detected differently between the groups. In the standard-dose group, some pts were too unwell for cystoscopy. Their recurrences were found on CT and classed as presumed invasive by MDT consensus. Every recurrence after dose escalation was confirmed at cystoscopy. Bladder preservation also does not equal local control here. Most pts with invasive relapse were not fit for salvage cystectomy. Metastasis-free survival and OS did not differ significantly between the groups. Median follow-up was 23 months. On multivariable analysis, no chemotherapy and hydronephrosis were each linked to OS. Toxicity was low in both groups, and no pt stopped RT early. The authors call the evidence preliminary. They ask for prospective studies of dose escalation in TMT.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": null,
+            "open_questions": [
+              "Does dose escalation lower invasive recurrence in a prospective comparison?",
+              "Does a boost help pts with multifocal MIBC?",
+              "Does dose escalation raise late GU toxicity with longer follow-up?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": "curative",
+            "methodology": "retrospective",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "bladder cancer radiotherapy boost"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-11T22:53:44.195Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_basis": "full_text",
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 65
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "prostate",
+        "intro": "Both studies have long follow-up, 25 yr for AS in GÖTEBORG-1 and median 9.0 yr in POSEIDON.",
+        "studies": [
+          {
+            "name": "GÖTEBORG-1 active surveillance extended follow-up (Palmstedt)",
+            "tldr": "PC-specific survival at 25 yr was 94% for men with screen-detected PC on AS. Failure-free survival at 22 yr was 68%, and treatment-free survival 38%.",
+            "details": [
+              {
+                "text": "🔍 488 men with screen-detected PC on AS from the GÖTEBORG-1 screening trial",
+                "source_tier": "figure"
+              },
+              {
+                "text": "📊 PC-specific survival 94% at 25 yr (CI 91–98%)",
+                "source_tier": "figure"
+              },
+              {
+                "text": "📊 Failure-free survival 68% and treatment-free survival 38% at 22 yr",
+                "source_tier": "figure"
+              },
+              "📐 Failure linked to Gleason score, HR 3.12 (1.59–6.13), and PSA density, HR 1.78 (1.22–2.59)",
+              "⚠️ No predefined AS protocol",
+              "⚠️ Sextant biopsies up to 2009, prediagnostic MRI in 21 patients"
             ],
             "figures": [],
             "nct": null,
@@ -355,80 +482,213 @@
             "slug": "goteborg-1",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Nonrandomized AS cohort with no comparator arm and no predefined surveillance protocol. Pre-MRI sextant selection limits how far the result transfers to contemporary AS.",
-              "audience": "Screen-detected very-low/low/intermediate-risk localized PC on AS"
+              "rationale": "Single observational cohort with no comparison group. No predefined AS protocol, sextant biopsies and almost no MRI limit use in current practice.",
+              "audience": "Screen-detected very-low- to intermediate-risk PC on AS"
             },
-            "significance": "RT was the exit for 44 of 488 men, but the paper reports no outcomes by treatment, so the efficacy of delayed RT after AS can't be separated out. Failure kept accruing past 10 yr in every risk group. For a man choosing AS over upfront RT, the trade is decades of monitoring, not a 10-15 yr window.",
-            "monday_clinic": "In a screen-detected very-low or low-risk man, this supports AS as low risk for PC death out to 25 yr. In intermediate-risk disease (24-yr PCSS 85%, 19-yr FFS 55%), it supports discussing upfront definitive therapy as a real alternative. It does not extend to high-risk PC.",
+            "significance": "Nearly half of all failures occurred more than 10 yr after diagnosis. The authors saw no point at which monitoring could safely stop in any risk group. Gleason score at diagnosis was linked to failure (HR 3.12, 95% CI 1.59–6.13).",
+            "monday_clinic": "Helps counsel men starting AS about lifelong monitoring and the long-term chance of needing treatment. It does not show outcomes with MRI-guided AS.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "488 men",
+              "arms": [
+                {
+                  "name": "Active surveillance",
+                  "regimen": {
+                    "text": "PSA every 6–12 mo, repeat biopsy on progression"
+                  },
+                  "n": {
+                    "text": "488"
+                  },
+                  "n_label": "men",
+                  "aliases": [
+                    "AS"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "No predefined AS protocol"
+              },
+              "topic_subject": "Long-term prostate active surveillance",
+              "question": "What are very long-term outcomes of AS for screen-detected PC?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 18 yr"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Screen-detected low- or intermediate-risk PC on active surveillance"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "High-risk PC"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Formal test of PC mortality by risk group"
+                }
+              ],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one cohort with no comparison group."
+              },
+              "share_line": {
+                "text": "PC-specific survival at 25 yr was 94% (CI 91–98%). Failure-free survival at 22 yr was 68% (failure: noncurative PSA relapse, hormonal therapy, metastasis or PC death). Treatment-free survival at 22 yr was 38%."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Of 232 men who stopped AS, 141 had RP, 44 had RT and 47 started hormonal therapy."
+                  },
+                  {
+                    "text": "PC-specific survival at 24 yr: 99% for very-low-risk, 92% for low-risk, 85% for intermediate-risk."
+                  },
+                  {
+                    "text": "Failure-free survival at 19 yr: 85% for very-low-risk, 74% for low-risk, 55% for intermediate-risk."
+                  },
+                  {
+                    "text": "Overall survival at 25 yr was 32%."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Treatment choice was left to physician and patient, with no predefined AS criteria or follow-up protocol."
+                  },
+                  {
+                    "text": "Sextant biopsies were used up to 2009, and only 21 patients had prediagnostic MRI."
+                  },
+                  {
+                    "text": "Treatment-free and failure-free curves stop at 22 yr because too few men were at risk at 25 yr."
+                  },
+                  {
+                    "text": "Failure includes PSA relapse without hormonal therapy, which the authors concede some may not call failure."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors call their PC mortality similar to ProtecT (3.4%) and the Toronto AS cohort."
+                  },
+                  {
+                    "text": "The authors put PC mortality at nearly half of PIVOT's 11.4%, probably from screen detection."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Of 488 men, 251 were very low risk, 129 low risk and 108 intermediate risk."
+                  },
+                  {
+                    "text": "AS was defined as no treatment within 6 mo after diagnosis."
+                  },
+                  {
+                    "text": "Men with less than 2 mm cancer on diagnostic biopsy had an early rebiopsy."
+                  },
+                  {
+                    "text": "An independent committee assigned cause of death through 2016, then certificates plus record review."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Observational AS cohort inside the **GÖTEBORG-1 PSA screening trial** (1995 to 2014 diagnoses, follow-up to Dec 31, 2023). Data were collected prospectively, but **AS was not randomized** and followed **no predefined protocol**. Kaplan-Meier estimates plus a multivariable Cox model for failure."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Of 1052 screen-detected PCs, 494 (47%) were on AS and **488 were included**: 251 very-low, 129 low, 108 intermediate risk. High-risk excluded. Median age 66, PSA 4.1 ng/ml, PSA density 0.12."
-              },
-              {
-                "label": "Endpoints",
-                "body": "Treatment-free, **failure-free** (noncurative PSA relapse, starting HT, metastasis, or PC death), PC-specific, and overall survival, all measured from diagnosis."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "RT was the active treatment for **44 men** leaving AS, against 141 RP. Post-RT relapse was defined as **nadir +2 ng/ml**. No dose, technique, or RT-specific outcome is reported."
+                "body": "Men with screen-detected PC in the GÖTEBORG-1 screening trial who had AS were followed to the end of 2023. There was no predefined AS protocol."
               },
               {
                 "label": "Results",
-                "body": "**PCSS 94% at 25 yr** against **FFS 68% at 22 yr**; 14 PC deaths and 81 failures. **Gleason score** (HR 3.12) and **PSA density** (HR 1.78) predicted failure."
-              },
-              {
-                "label": "vs leading data",
-                "body": "PC mortality falls in the range of **ProtecT (3.4%)** and the Toronto cohort (5.7% at 15 yr). It is roughly half of **PIVOT (11.4%)** and well below SPCG-4, a gap the authors attribute to screen detection versus clinical diagnosis."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents screen-detected very-low, low, and intermediate-risk localized PC followed with PSA and sextant-era biopsies. Does not represent high-risk PC or MRI-selected, MRI-monitored contemporary AS cohorts."
+                "body": "PC-specific survival at 25 yr was 94% and overall survival 32%. Of 488 men, 232 stopped AS and 81 had failure."
               },
               {
                 "label": "Limitations",
-                "body": "Gleason reclassification after 2005 means some low-risk pts here would be intermediate risk today. Failure lumps PC death with untreated low-level PSA relapse. Risk-group differences in PCSS were **not formally tested**."
-              },
-              {
-                "label": "Discussion",
-                "body": "Failure hazard stayed **roughly constant over time**, and nearly half of failures came >10 yr after diagnosis, so there is no safe point to stop monitoring. Failures in Gleason 6 pts show that some Gleason 6 tumors do progress."
+                "body": "Sextant biopsies were used up to 2009, and only 21 patients had prediagnostic MRI. Risk-group differences were not formally tested."
               }
             ],
-            "interpretation": "The durable finding here is not the 94% PC-specific survival at 25 years. Earlier AS series at 10 to 15 years already predicted that. The new information is the pace of failure beyond 15 years. Failure-free survival fell from 81% at 15 years to 68% at 22 years, treatment-free survival kept falling, and nearly half of all failures came more than a decade after diagnosis. Cohorts that stopped at 10 or 15 years, including the PASS and PRIAS-type registries the authors cite, could not see this tail. Screen-detected tumors carry long lead times, so the events that matter show up late.\n\nSet against ProtecT, the result fits rather than contradicts. ProtecT found that men randomized to monitoring carried a higher metastasis risk than men treated upfront, with low PC mortality in every arm. GÖTEBORG-1 reports PC mortality in a similar range (ProtecT 3.4%, Toronto 5.7% at 15 years) and a large burden of failure short of death. Both point the same way: surveillance protects against overtreatment at the cost of some missed cure, and that cost only becomes visible with long follow-up. The contrast with PIVOT and SPCG-4 is best read as a population effect, screen-detected versus clinically diagnosed disease, not as evidence that this AS approach was superior.\n\nMethodology should lower a reader's confidence in how well these numbers transfer, and it cuts in two directions. The cohort was selected and followed with PSA and sextant biopsies, almost no MRI, and no fixed rebiopsy schedule. That likely undersampled disease at entry and caught progression late. Modern MRI-based selection and monitoring should reduce both problems, which would make contemporary outcomes look better. Grading drift pushes the other way: some tumors called low risk here would be graded intermediate risk today and treated upfront. Contemporary AS also increasingly includes favorable intermediate-risk disease, where this cohort already showed the worst figures: 19-year FFS 55% and 24-year PCSS 85%. Those intermediate-risk estimates rest on 108 men with wide intervals, and the paper did not formally test the risk-group differences. They inform counseling but should not be read as precise.\n\nThe failure definition also needs scrutiny. It combines PC death, metastasis, starting hormonal therapy, and PSA relapse after surgery or RT with no further treatment. The authors defend this as a failure to achieve the curative intent the men enrolled with. That is reasonable for counseling, but it inflates the event count compared with endpoints that change survival. The 18 men with untreated relapse are a different clinical problem from the 14 who died.\n\nFor radiation oncologists the paper is mostly context, not RT evidence. Forty-four men went to RT, but outcomes are not broken out by treatment, so this says nothing about whether delayed RT after long surveillance performs as well as upfront RT. What it does settle is the counseling frame for a man weighing surveillance against definitive therapy: the risk of death is low, but monitoring never ends, and exiting to treatment late is common. What would have to be true for this to overstate the risk is exactly what modern selection claims to fix. That claim still lacks 20-year data.",
+            "interpretation": "This is a single cohort of men from one screening trial, all managed with AS. There is no comparison group. The paper cannot show what immediate treatment would have achieved. PC-specific and overall survival are Kaplan-Meier estimates. Treatment-free and failure-free curves were cut at 22 yr because few men remained at risk. Several design features lower confidence that these results apply today. AS was chosen by physician and patient, with no predefined entry criteria. Follow-up had no fixed protocol, although a small group of urologists used similar routines. Biopsies were sextant until 2009, and only 21 patients had prediagnostic MRI. The authors concede this implies undersampling and undergrading. Later Gleason revisions would move some tumours from low to intermediate risk. The failure endpoint is broad. It counts PSA relapse after curative treatment even without hormonal therapy, alongside metastasis and PC death. The authors defend this choice because men entered screening and AS aiming for cure. A reader who counts only metastasis or PC death would see fewer events. Cause of death came from an independent committee through 2016. After that, certificates plus record review by the authors decided it. Risk-group differences were shown but not formally tested. In the Cox model, Gleason score, PSA density and T stage were linked to failure. Age and PSA were not significant. The authors place their PC mortality close to ProtecT and the Toronto AS cohort. They attribute higher mortality in PIVOT and SPCG-4 to clinically diagnosed rather than screen-detected cancers. They report that failure continued throughout follow-up in every risk group.",
             "relevant_specialties": [
               "radonc",
               "surgonc"
             ],
             "significance_by_specialty": {
-              "radonc": "RT was the exit for 44 of 488 men, with no outcomes reported by treatment, so the efficacy of delayed RT can't be judged from this paper. Failure keeps accruing past 10 yr, which matters when counseling a man choosing between AS and upfront RT.",
-              "surgonc": "RP was the main exit from AS (141 of 232 discontinuations). Gleason score (HR 3.12) and PSA density (HR 1.78) at diagnosis predicted later failure, which helps identify men who might do better with upfront surgery than with prolonged surveillance."
+              "radonc": "Failure counted PSA relapse after RT, defined as PSA nadir +2 ng/ml, even without hormonal therapy. 18 men had a PSA relapse after RP or RT without hormonal therapy.",
+              "surgonc": "PSA density at diagnosis was linked to failure (HR 1.78 per doubling, 95% CI 1.22–2.59). T stage at diagnosis was also linked to failure (HR 1.89, 95% CI 1.08–3.30)."
             },
             "open_questions": [
-              "Does MRI-based selection and monitoring lower long-term AS failure?",
-              "Is there any safe point to stop AS monitoring?",
-              "How does intermediate-risk AS perform under modern grading?"
+              "Do MRI and targeted biopsy reduce long-term failure on AS?",
+              "Can AS monitoring ever safely stop for low-risk PC?"
             ],
             "consort": null,
             "modality": null,
-            "intent": "curative",
+            "intent": null,
             "methodology": null,
             "significance_perspective": "Radiation oncology",
-            "related_trials": null,
+            "related_trials": [
+              {
+                "nct": "NCT03648359",
+                "brief_title": "Multiparametric MRI in Men With Prostate Cancer Enrolled in Active Surveillance",
+                "overall_status": "ENROLLING_BY_INVITATION",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 200,
+                "primary_completion_date": "2027-12",
+                "brief_summary": "To investigate whether multiparametric MRI (mp-MRI) in patients with low-risk prostate cancer can improve the selection of patients suitable for Active Surveillance and have a relevance in the ongoing monitoring",
+                "conditions": [
+                  "Prostatic Neoplasms"
+                ],
+                "interventions": [
+                  {
+                    "name": "multiparametric MRI Diagnostics",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Patients with low risk localized prostate cancer enrolled in active surveillance\n\nExclusion Criteria:\n\n* Metastatic prostate cancer\n* No mp-MRI data present\n* Prostate cancer treatment\n* Known allergic reaction to Gadolinium-based MRI contrast agent\n* Prostate biopsy during…",
+                "answers_question": "Do MRI and targeted biopsy reduce long-term failure on AS?",
+                "relevance_phrase": "mp-MRI for AS selection and monitoring, low-risk PC"
+              },
+              {
+                "nct": "NCT04692675",
+                "brief_title": "Multiparametric Magnetic Resonance Imaging of the Prostate to Assess Disease Progression and Genomics in Patients Undergoing Active Surveillance for Prostate Cancer",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 508,
+                "primary_completion_date": "2029-09",
+                "brief_summary": "Background:\n\nActive surveillance (AS) is a standard approach to treat low and intermediate risk prostate cancer. For AS, disease progression is monitored. AS uses biopsies, prostate specific antigen (PSA) blood tests, and other tools. Researchers want to see if multiparametric magnetic resonance imaging (mpMRI) can help improve AS.\n\nObjective:\n\nTo see if mpMRI can improve how people are monitored during AS.\n\nEligibility:\n\nMen age 18 and older who have been diagnosed with prostate cancer within…",
+                "conditions": [
+                  "Prostate Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "mpMRI",
+                    "type": "DIAGNOSTIC_TEST"
+                  }
+                ],
+                "eligibility_brief": "* INCLUSION CRITERIA:\n* Participants must have confirmed histopathological diagnosis of adenocarcinoma of the prostate within 2 years prior to study entry. Pathologic diagnosis must be confirmed by Laboratory of Pathology, NCI. If archival tissue is unavailable or insufficient for this purpose, a…",
+                "answers_question": "Do MRI and targeted biopsy reduce long-term failure on AS?",
+                "relevance_phrase": "tests whether mpMRI improves AS monitoring"
+              }
+            ],
             "related_trials_provenance": {
               "queries_fired": [
-                "active surveillance prostate MRI",
-                "active surveillance intermediate prostate"
+                "prostate active surveillance MRI"
               ],
               "queries_failed": [],
-              "candidates_returned": 29,
-              "fetched_at": "2026-09-26T17:04:46.800Z",
-              "rerank_outcome": "abstained"
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-11T22:54:26.295Z",
+              "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -438,15 +698,12 @@
             "meeting": null
           },
           {
-            "name": "POSEIDON",
-            "tldr": "IPD meta-analysis of 6 RCTs: adding HT to PORT did not improve OS (HR 0.87, 95% CI 0.76–1.01, p=0.06); benefit confined to pre-PORT PSA >0.5 ng/mL.",
+            "name": "POSEIDON hormone therapy with postoperative RT (Kishan)",
+            "tldr": "Adding hormone therapy to postoperative RT did not significantly improve OS (HR 0.87, 95% CI 0.76-1.01, p=0.06). 10-year OS 84.3% with Radiotherapy + hormone therapy vs 83.6% with Radiotherapy alone.",
             "details": [
-              "🔍 IPD meta-analysis (MARCAP), 6 randomised phase 3 trials, 6057 pts, median f/u 9.0y",
-              "🔍 Trials: GETUG-AFU 16, NRG/RTOG 0534, RADICALS-HD (two-way + three-way), RTOG 9601",
-              "💊 Short-term HT 4–6 mo (mostly GnRH agonist) vs long-term 24 mo; RTOG 9601 used high-dose bicalutamide",
-              "📊 1° EP OS: 10y 83.6% PORT alone vs 84.3% PORT+HT; ASCO Post quotes absolute benefit 0.7%",
+              "🔍 IPD meta-analysis, 6 randomised phase 3 trials, 6057 pts, median f/u 9.0 yr",
               {
-                "text": "📊 HT effect by randomised comparison (HR vs control)",
+                "text": "📐 OS and MFS hazard ratios by comparison",
                 "table": {
                   "columns": [
                     "Comparison",
@@ -456,77 +713,35 @@
                   ],
                   "rows": [
                     [
-                      "Any HT + PORT vs PORT",
+                      "Any hormone therapy + PORT vs PORT",
                       "5026",
-                      "0.87 (0.76–1.01), p=0.06",
-                      "0.79 (0.70–0.89), p<0.001"
+                      "0.87 (0.76-1.01)",
+                      "0.79 (0.70-0.89)"
                     ],
                     [
-                      "Short-term HT (4–6 mo)",
+                      "Short-term + PORT vs PORT",
                       "3938",
-                      "0.93 (0.77–1.11)",
-                      "0.82 (0.71–0.95)"
+                      "0.93 (0.77-1.11)",
+                      "0.82 (0.71-0.95)"
                     ],
                     [
-                      "Long-term HT (24 mo)",
+                      "Long-term + PORT vs PORT",
                       "1088",
-                      "0.79 (0.63–1.00), p=0.049",
-                      "0.74 (0.60–0.91), p=0.004"
+                      "0.79 (0.63-1.00)",
+                      "0.74 (0.60-0.91)"
                     ],
                     [
-                      "Short → long prolongation",
+                      "Long-term vs short-term, with PORT",
                       "1523",
-                      "0.89 (0.68–1.16), p=0.37",
-                      "0.76 (0.61–0.95), p=0.02"
+                      "0.89 (0.68-1.16)",
+                      "0.76 (0.61-0.95)"
                     ]
                   ]
                 }
               },
-              {
-                "text": "📊 OS effect of adding HT by pre-PORT PSA",
-                "table": {
-                  "columns": [
-                    "Pre-PORT PSA (ng/mL)",
-                    "OS HR (95% CI)",
-                    "10y OS PORT vs PORT+HT",
-                    "10y NNT (death)"
-                  ],
-                  "rows": [
-                    [
-                      "≤0.20",
-                      "1.14 (0.83–1.57)",
-                      "89.9% vs 87.4%",
-                      "negative"
-                    ],
-                    [
-                      "0.21–0.50",
-                      "0.94 (0.74–1.19)",
-                      "84.9% vs 84.5%",
-                      "negative"
-                    ],
-                    [
-                      "0.51–1.00",
-                      "0.72 (0.54–0.96)",
-                      "76.4% vs 80.9%",
-                      "22"
-                    ],
-                    [
-                      ">1.00",
-                      "0.69 (0.48–0.98)",
-                      "72.4% vs 80.5%",
-                      "12"
-                    ]
-                  ]
-                }
-              },
-              "📐 Interaction PSA >0.5 vs ≤0.5: p=0.02; four-strata interaction p=0.08",
-              "📐 HT duration × effect interaction p=0.17: no evidence long-term beats short-term for OS",
-              "📊 Splines: long-term HT OS CI upper bound below 1.0 only at PSA ≥1.6 ng/mL",
-              "📐 MFS gain misses ICECaP surrogate threshold (upper CI <0.81) at every pre-PORT PSA for any HT",
-              "⚠️ Long-term HT trials had higher pre-PORT PSA (median 0.5 vs 0.3) and more adverse pathology",
-              "⚠️ No multiplicity correction; PSA interaction p varies by model (continuous: one-stage 0.19, two-stage 0.04)",
-              "⚠️ ASCO Post quotes NNT 125 (PSA ≤0.2) and 25 (PSA >1.0); Lancet paper reports negative NNT and 12",
-              "⚠️ Pre-PSMA PET, pre-Decipher enrolment; discussant: applies only to PET-negative BCR"
+              "📐 OS interaction, pre-PORT PSA >0.5 vs ≤0.5 ng/mL: p=0.02",
+              "⚠️ No multiple-testing correction. Subgroup findings hypothesis-generating per authors",
+              "❓ NRG GU006 (NCT03371719) tests PAM50 to select short-term apalutamide with PORT"
             ],
             "figures": [],
             "nct": null,
@@ -538,339 +753,263 @@
             "slug": "poseidon",
             "verdict": {
               "soc_implication": "challenges-soc",
-              "rationale": "Pooled randomised IPD with prespecified OS primary not met, undercutting routine HT with low-PSA PORT. The PSA >0.5 benefit rests on subgroup interaction, not a primary comparison.",
-              "audience": "Post-RP prostate cancer receiving PORT, median pre-PORT PSA 0.3 ng/mL"
+              "rationale": "IPD meta-analysis of randomised phase 3 trials with OS as primary outcome. PSA subgroup findings had no multiplicity correction.",
+              "audience": "Recurrent prostate cancer after radical prostatectomy"
             },
-            "significance": "MFS improved (HR 0.79) but never cleared the ICECaP 0.81 surrogate threshold at any pre-PORT PSA, so the bPFS/MFS gains behind GETUG-AFU 16 and RTOG 0534 were not expected to translate to OS. Duration showed no interaction (p=0.17); long-term HT OS benefit on splines appears only at PSA ≥1.6 ng/mL, above most modern early salvage.",
-            "monday_clinic": "In PET-negative BCR after RP heading to early salvage PORT at PSA ≤0.5 ng/mL, this questions adding HT for survival; above 0.5 ng/mL it supports HT, with no OS evidence favoring 24 over 4–6 mo; it does not extend to PSMA PET-positive nodal disease.",
+            "significance": "The OS effect of hormone therapy differed by pre-PORT PSA split at 0.5 ng/mL (interaction p=0.02). NNT to prevent one death at 10 years was 22 for PSA 0.51-1.00 ng/mL and 12 above 1.00 ng/mL.",
+            "monday_clinic": "Helps decide whether to add hormone therapy to PORT based on pre-PORT PSA. It does not test genomic or PSMA PET selection.",
             "primary_endpoint": {
               "name": "Overall survival",
               "klass": "overall-survival",
               "stat_value": "HR 0.87",
-              "stat_detail": "95% CI 0.76–1.01, p=0.06; not met"
+              "stat_detail": "95% CI 0.76-1.01, p=0.06, not significant"
+            },
+            "design_brief": {
+              "size": "N=6057, 6 trials",
+              "arms": [
+                {
+                  "name": "Radiotherapy + hormone therapy",
+                  "regimen": {
+                    "text": "4-6 months or 24 months of hormone therapy"
+                  },
+                  "n": {
+                    "text": "2810"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "Radiotherapy+hormone therapy",
+                    "PORT plus hormone therapy"
+                  ]
+                },
+                {
+                  "name": "Radiotherapy alone",
+                  "regimen": null,
+                  "n": {
+                    "text": "2216"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "PORT alone",
+                    "Radiotherapy",
+                    "radiotherapy alone"
+                  ]
+                }
+              ],
+              "arms_head": {
+                "text": "5026 patients"
+              }
+            },
+            "card_brief": {
+              "card_kind": "pooled",
+              "label_reason": {
+                "text": "OS not significant overall"
+              },
+              "topic_subject": "hormone therapy with prostate PORT",
+              "question": "Does adding hormone therapy to postoperative RT improve overall survival?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: overall survival (HR 0.87, 95% CI 0.76-1.01, p=0.06)"
+              },
+              "follow_up": {
+                "text": "Median 9.10 years"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Recurrent prostate cancer treated with postoperative RT"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Effect by race and ethnicity"
+                },
+                {
+                  "text": "Hormone therapy adverse events"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Overall survival with vs without hormone therapy, by pre-PORT PSA",
+                "caption": {
+                  "text": "Four-stratum PSA interaction not significant (p=0.08)."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Overall survival, all pts"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not significant (p=0.06)"
+                    },
+                    "est": 0.87,
+                    "lo": 0.76,
+                    "hi": 1.01,
+                    "display": "HR 0.87 (0.76-1.01)"
+                  },
+                  {
+                    "label": {
+                      "text": "Overall survival, PSA up to 0.2 ng/mL"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Subgroup, not significant"
+                    },
+                    "est": 1.14,
+                    "lo": 0.83,
+                    "hi": 1.57,
+                    "display": "HR 1.14 (0.83-1.57)"
+                  },
+                  {
+                    "label": {
+                      "text": "Overall survival, PSA 0.21-0.50 ng/mL"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Subgroup, not significant"
+                    },
+                    "est": 0.94,
+                    "lo": 0.74,
+                    "hi": 1.19,
+                    "display": "HR 0.94 (0.74-1.19)"
+                  },
+                  {
+                    "label": {
+                      "text": "Overall survival, PSA 0.51-1.00 ng/mL"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Subgroup, nominal p<0.05"
+                    },
+                    "est": 0.72,
+                    "lo": 0.54,
+                    "hi": 0.96,
+                    "display": "HR 0.72 (0.54-0.96)"
+                  },
+                  {
+                    "label": {
+                      "text": "Overall survival, PSA >1.00 ng/mL"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Subgroup, nominal p<0.05"
+                    },
+                    "est": 0.69,
+                    "lo": 0.48,
+                    "hi": 0.98,
+                    "display": "HR 0.69 (0.48-0.98)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Adding hormone therapy to postoperative RT did not significantly improve overall survival (HR 0.87, 95% CI 0.76-1.01, p=0.06). 10-year OS was 84.3% with Radiotherapy + hormone therapy vs 83.6% with Radiotherapy alone."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Long-term hormone therapy was linked to improved OS (HR 0.79, 95% CI 0.63-1.00, p=0.049)."
+                  },
+                  {
+                    "text": "Short-term hormone therapy did not improve OS (HR 0.93, 95% CI 0.77-1.11) but improved MFS (HR 0.82, 95% CI 0.71-0.95)."
+                  },
+                  {
+                    "text": "The effect did not differ significantly by hormone therapy duration (interaction p=0.17)."
+                  },
+                  {
+                    "text": "In the long-term comparison, the upper 95% CI of the OS HR fell below 1.0 above PSA 1.6 ng/mL."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The authors applied no multiple-testing correction and call subgroup findings hypothesis-generating."
+                  },
+                  {
+                    "text": "The continuous PSA interaction for OS was significant in the two-stage model (p=0.04), not the one-stage (p=0.19)."
+                  },
+                  {
+                    "text": "Long-term trials enrolled pts with higher pre-PORT PSA and more adverse pathology than short-term trials."
+                  },
+                  {
+                    "text": "Per the ASCO Post, Kishan said enrolment predated Decipher and PSMA PET."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors say hormone therapy with definitive RT in localised prostate cancer improves OS."
+                  },
+                  {
+                    "text": "A meta-analysis the authors cite links an MFS HR upper CI below 0.81 to an OS benefit."
+                  },
+                  {
+                    "text": "For MFS, the upper CI crossed that 0.81 threshold at all pre-PORT PSAs."
+                  },
+                  {
+                    "text": "Per the ASCO Post, Kishan said only RTOG 9601 had shown an OS benefit, in late salvage."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "One-stage IPD meta-analysis with Cox models stratified by trial, by intention to treat."
+                  },
+                  {
+                    "text": "RADICALS-HD randomisations were analysed as separate trials, so no pt was counted twice."
+                  },
+                  {
+                    "text": "Short-term hormone therapy was 4-6 months and long-term was 24 months."
+                  },
+                  {
+                    "text": "PSA was tested as continuous, in four strata, and split at 0.5 ng/mL."
+                  }
+                ]
+              },
+              "not_for_status": "none"
             },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**IPD meta-analysis** of six randomised phase 3 trials via the MARCAP consortium (PROSPERO CRD42019134376), one-stage Cox stratified by trial. **6057 pts**, median follow-up **9.0y** (IQR 7.2–10.7)."
+                "body": "Cox models were stratified by trial."
               },
               {
                 "label": "Population & inclusion",
-                "body": "Men receiving PORT after radical prostatectomy for recurrent prostate cancer. Median pre-PORT PSA **0.3 ng/mL** in the any-HT and short-term sets, **0.5 ng/mL** in the long-term set. Race and ethnicity data not available."
-              },
-              {
-                "label": "Regimen",
-                "body": "**Short-term HT 4–6 mo** (GETUG-AFU 16, NRG/RTOG 0534, RADICALS-HD two-way and three-way), predominantly GnRH agonist. **Long-term HT 24 mo** (RADICALS three-way, RTOG 9601); RTOG 9601 used high-dose bicalutamide monotherapy."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary: overall survival.** Secondary: MFS, event-free survival, biochemical recurrence; prespecified interaction tests for pre-PORT PSA and HT duration."
-              },
-              {
-                "label": "Results",
-                "body": "**No OS benefit overall** (HR 0.87, p=0.06) despite MFS gain (HR 0.79, p<0.001). OS benefit limited to **pre-PORT PSA >0.5 ng/mL** (interaction p=0.02), with NNT 22 at 0.51–1.00 and 12 at >1.00 ng/mL."
-              },
-              {
-                "label": "vs leading data",
-                "body": "GETUG-AFU 16 and RTOG 0534 established HT with salvage RT on biochemical endpoints; per the ASCO Post write-up only RTOG 9601, a late-salvage trial, had shown an OS benefit. POSEIDON pools these trials and finds the OS signal tracks pre-PORT PSA rather than HT duration."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents PET-negative biochemical recurrence after RP treated with PORT, mostly early salvage. Does not represent PSMA PET-positive nodal or metastatic disease, or biomarker-selected (Decipher) decisions."
+                "body": "Men had PORT after radical prostatectomy for recurrent prostate cancer. Single-centre trials and trials without metastasis or survival data were excluded."
               },
               {
                 "label": "Limitations",
-                "body": "Duration comparison is confounded: long-term HT trials enrolled higher-PSA, higher-risk pathology. The PSA interaction is **model-dependent** (continuous PSA: one-stage p=0.19, two-stage p=0.04) and no multiplicity correction was applied. RT dose and field detail not reported in source excerpt."
-              },
-              {
-                "label": "Discussion",
-                "body": "The trial-level MFS gains held but did not clear the ICECaP surrogate threshold, so the historical case for routine HT with low-PSA salvage rests on endpoints that do not predict OS here. **Short-term HT may suffice** where HT is used; NRG GU006 (PAM50, apalutamide) tests biomarker selection."
+                "body": "No correction for multiple testing. Long-term trials enrolled pts with higher PSA and more adverse pathology than short-term trials."
               }
             ],
-            "interpretation": "The central claim here is less that hormone therapy fails with postoperative radiotherapy than that the benefit the field has inferred from biochemical and metastasis endpoints does not carry through to survival for most men now being treated. GETUG-AFU 16 and RTOG 0534 made short-course HT with salvage RT a common default on the strength of biochemical control. POSEIDON pools those trials with RADICALS-HD and RTOG 9601 at the patient level, and the pooled MFS benefit (HR 0.79) is real but falls short of the ICECaP surrogate threshold of 0.81 at every pre-PORT PSA. That is the methodological hinge: the paper is not just reporting a null OS primary, it is arguing, with a prespecified surrogacy framework, that the prior positive endpoints were never expected to become survival gains in this population.\n\nThe PSA story deserves more caution than the trade-press headline gives it. The binary split at 0.5 ng/mL produced an interaction p of 0.02, but the four-strata interaction was 0.08, and PSA as a continuous variable was non-significant in the one-stage model (0.19) and significant only in the two-stage model (0.04). No multiplicity correction was applied, and the authors themselves label secondary subgroup findings hypothesis-generating. The direction is biologically coherent, since higher pre-PORT PSA plausibly marks occult disease beyond the RT field where systemic therapy should matter, and it matches the prior suggestion that PSA is predictive for long-term HT benefit. But the threshold itself should be read as a gradient, not a validated cut point.\n\nThe duration question is weaker still as a comparison. Long-term HT looked better on OS (HR 0.79, p=0.049) than short-term (HR 0.93), yet the duration interaction was 0.17, and the long-term trials enrolled men with higher PSA and more adverse pathology. Directly randomised prolongation from short to long course in the RADICALS cohorts improved MFS but not OS (HR 0.89). The spline analysis puts any long-term OS benefit at PSA of 1.6 ng/mL or higher, a range rarely seen in contemporary early salvage. The practical read is that when HT is used, 4 to 6 months carries most of what the data support, with 24 months reserved for the high-PSA tail. The RTOG 9601 bicalutamide arm also means part of the long-term signal comes from a regimen few would use now.\n\nThe largest threat to transportability is era. These trials enrolled before PSMA PET and genomic classifiers; the discussant restricts the findings to PET-negative biochemical recurrence. A modern man at PSA 0.3 with a negative PSMA scan is probably well represented, and arguably lower risk than the pooled population. A man whose PSA is 0.3 but whose PSMA PET shows pelvic nodes is not represented at all, and the result should not be stretched to him. For the RT decision itself, POSEIDON does not inform field design, dose, or nodal coverage; the source excerpt reports no RT parameters.\n\nWhat would make it wrong: if pre-PORT PSA is mostly a proxy for disease biology that a classifier captures better, the PSA threshold could misallocate HT in both directions. NRG GU006, testing PAM50 with short-term apalutamide, is the trial positioned to show whether biology beats PSA as the selector.",
+            "interpretation": "POSEIDON pooled individual patient data from six randomised phase 3 trials. Cox models were stratified by trial, so each treated pt was compared with concurrent controls. RADICALS-HD randomisations were split into separate trials, so no pt counted twice. These choices limit bias from differing eras, endpoint definitions and follow-up. The pooled OS estimate had an upper 95% CI just above 1. The data do not exclude a small benefit across the whole cohort. The PSA finding depends on how PSA was coded. The binary split at 0.5 ng/mL gave a significant interaction. The four-stratum test did not. A continuous PSA term was significant only in the two-stage model. The authors made no correction for multiple testing and call subgroup findings hypothesis-generating. The NNT values for higher PSA strata come from these subgroup estimates. Short-term and long-term comparisons came from different trials. Pts in the long-term trials had higher pre-PORT PSA and more adverse pathology. A duration effect is hard to separate from that case mix. The randomised prolongation comparison, from the RADICALS trials, showed no OS difference but an MFS gain. The authors label it exploratory. MFS improved with hormone therapy. Its upper CI crossed the ICECaP surrogate threshold at every pre-PORT PSA value. So the MFS gain does not meet the threshold the authors use to predict an OS gain. Per the ASCO Post, Kishan said the trials predate Decipher and PSMA PET.",
             "relevant_specialties": [
-              "radonc",
-              "medonc"
+              "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "For early salvage PORT at pre-PORT PSA ≤0.5 ng/mL, HT added no OS benefit, so RT alone is a defensible default in PET-negative BCR. Above 0.5 ng/mL the OS HR falls to 0.72 to 0.69; long-term HT OS benefit on splines appears only at PSA ≥1.6 ng/mL.",
-              "medonc": "Duration showed no OS interaction (p=0.17) and prolonging short to long course did not improve OS (HR 0.89), so 4–6 mo carries the supported benefit. MFS gains did not clear the ICECaP threshold, weakening MFS as a basis for systemic intensification with PORT."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does PSMA PET staging change which pts benefit from HT with PORT?",
-              "Can a genomic classifier outperform pre-PORT PSA for selecting HT?",
-              "Does ARSI-based short-term HT change the OS read?"
+              "Can a genomic biomarker identify who benefits from hormone therapy with PORT?",
+              "Does the PSA threshold for benefit hold in PSMA PET-staged pts?"
             ],
             "consort": null,
             "modality": "combined",
             "intent": "curative",
             "methodology": "meta-analysis",
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT03371719",
-                "brief_title": "Radiation Therapy With or Without Apalutamide in Treating Patients With Recurrent Prostate Cancer, the BALANCE Trial",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 298,
-                "primary_completion_date": "2025-03",
-                "brief_summary": "This phase II trial studies how well radiation therapy with or without apalutamide works in treating patients with prostate cancer that has come back (recurrent). Radiation therapy uses high energy x-ray to kill tumor cells and shrink tumors. Androgen can cause the growth of prostate cancer cells. Drugs, such as apalutamide, may lessen the amount of androgen made by the body. Giving radiation therapy and apalutamide may work better at treating prostate cancer compared to radiation therapy alone.",
-                "conditions": [
-                  "Recurrent Prostate Carcinoma",
-                  "Stage III Prostate Adenocarcinoma AJCC v7",
-                  "Stage IV Prostate Adenocarcinoma AJCC v7"
-                ],
-                "interventions": [
-                  {
-                    "name": "Apalutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "External Beam Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Placebo Administration",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically) proven diagnosis of prostate adenocarcinoma; prostatectomy must have been performed within 10 years prior to Step 1 registration and any type of radical prostatectomy is permitted, including retropubic, perineal, laparoscopic or robotically…",
-                "answers_question": "Does ARSI-based short-term HT change the OS read?",
-                "relevance_phrase": "ph2 SRT ± apalutamide, placebo-controlled, post-RP"
-              },
-              {
-                "nct": "NCT04134260",
-                "brief_title": "Testing the Addition of the Drug Apalutamide to the Usual Hormone Therapy and Radiation Therapy After Surgery for Prostate Cancer, INNOVATE Trial",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 586,
-                "primary_completion_date": "2026-11",
-                "brief_summary": "This phase III trial studies whether adding apalutamide to the usual treatment improves outcome in patients with lymph node positive prostate cancer after surgery. Radiation therapy uses high energy x-ray to kill tumor cells and shrink tumors. Androgens, or male sex hormones, can cause the growth of prostate cancer cells. Drugs, such as apalutamide, may help stop or reduce the growth of prostate cancer cell growth by blocking the attachment of androgen to its receptors on cancer cells, a…",
-                "conditions": [
-                  "Prostate Adenocarcinoma",
-                  "Stage I Prostate Cancer AJCC v8",
-                  "Stage II Prostate Cancer AJCC v8",
-                  "Stage III Prostate Cancer AJCC v8",
-                  "Stage IVA Prostate Cancer AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "Apalutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Biospecimen Collection",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Bone Scan",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Hormone Therapy",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Positron Emission Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Quality-of-Life Assessment",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Questionnaire Administration",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Radiation Therapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically) proven diagnosis of prostate adenocarcinoma. Any type of radical prostatectomy is permitted, including retropubic, perineal, laparoscopic or robotically assisted\n* Any T-stage is eligible (American Joint Committee on Cancer \\[AJCC\\] 8th edition…",
-                "answers_question": "Does ARSI-based short-term HT change the OS read?",
-                "relevance_phrase": "ph3 apalutamide added to ADT + RT, pN+ post-RP"
-              },
-              {
-                "nct": "NCT04181203",
-                "brief_title": "Combined Apalutamide, Radiotherapy, and LHRH Agonist in Prostate Cancer Patients After Prostatectomy",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 490,
-                "primary_completion_date": "2028-09",
-                "brief_summary": "This is a multicenter, randomized, open label, phase III study comparing the efficacy and safety of apatulamide combined with concomitant prostate-bed salvage radiotherapy (SRT) and androgen deprivation therapy (ADT) versus concomitant prostate-bed SRT and ADT in high-risk postprostatectomy biochemically relapsed prostate cancer patients.",
-                "conditions": [
-                  "Prostate Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "Apalutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Salvage radiotherapy (SRT)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Luteinising Hormone Releasing Hormone agonist (LHRHa)",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients must have signed a written informed consent form prior to any trial specific procedures\n2. Age ≥18 years old and ≤80 years old\n3. Histologically confirmed diagnosis of prostate adenocarcinoma treated primarily with radical prostatectomy\n4. Tumor stage pT2, pT3 or…",
-                "answers_question": "Does ARSI-based short-term HT change the OS read?",
-                "relevance_phrase": "ph3 apalutamide + SRT + LHRHa vs SRT + LHRHa post-RP"
-              },
-              {
-                "nct": "NCT04557059",
-                "brief_title": "A Study of Adding Apalutamide to Radiotherapy and LHRH Agonist in High-Risk Patients With Hormone-Sensitive Prostate Cancer",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 691,
-                "primary_completion_date": "2029-08",
-                "brief_summary": "The main purpose of this study is to determine if the addition of apalutamide to radiotherapy (RT) plus luteinizing hormone-releasing hormone agonist (LHRHa) delays metastatic progression as assessed by prostate specific membrane antigen-positron emission tomography (PSMA-PET) or death compared with RT plus LHRHa alone.",
-                "conditions": [
-                  "Prostatic Neoplasms"
-                ],
-                "interventions": [
-                  {
-                    "name": "Radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "LHRHa",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Apalutamide",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Histologically confirmed adenocarcinoma of the prostate\n* Previously treated with radical prostatectomy with or without lymph node dissection and either: a) for biochemical recurrence after radical prostatectomy (RP): any post-operative prostate-specific antigen (PSA)…",
-                "answers_question": "Does ARSI-based short-term HT change the OS read?",
-                "relevance_phrase": "ph3 apalutamide + RT + LHRHa post-RP, PSMA-PET 1° EP"
-              },
-              {
-                "nct": "NCT04423211",
-                "brief_title": "Treating Prostate Cancer That Has Come Back After Surgery With Apalutamide and Targeted Radiation Based on PET Imaging",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 804,
-                "primary_completion_date": "2032-12",
-                "brief_summary": "This phase III trial tests two questions by two separate comparisons of therapies. The first question is whether enhanced therapy (apalutamide in combination with abiraterone + prednisone) added to standard of care (prostate radiation therapy and short term androgen deprivation) is more effective compared to standard of care alone in patients with prostate cancer who experience biochemical recurrence (a rise in the blood level of prostate specific antigen \\[PSA\\] after surgical removal of the…",
-                "conditions": [
-                  "Biochemically Recurrent Prostate Carcinoma",
-                  "Metastatic Prostate Carcinoma",
-                  "Prostate Adenocarcinoma",
-                  "Stage IVB Prostate Cancer AJCC v8"
-                ],
-                "interventions": [
-                  {
-                    "name": "3-Dimensional Conformal Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Apalutamide",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Computed Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Degarelix",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "External Beam Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Fluciclovine F18",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Goserelin Acetate",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Intensity-Modulated Proton Therapy",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Intensity-Modulated Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Leuprolide Acetate",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Positron Emission Tomography",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Quality-of-Life Assessment",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Questionnaire Administration",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Relugolix",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Stereotactic Body Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Triptorelin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Volume Modulated Arc Therapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* STEP 0: REGISTRATION ELIGIBILITY CRITERIA\n* Patient must be male and \\>= 18 years of age.\n* Patient must have had a radical prostatectomy (RP) as definitive therapy for histopathologically-proven prostatic adenocarcinoma\n* Patient must have biochemical recurrence (BCR) after…",
-                "answers_question": "Does ARSI-based short-term HT change the OS read?",
-                "relevance_phrase": "ph3 apalutamide+abiraterone added to SRT + short ADT"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "PSMA PET salvage radiotherapy prostate",
-                "genomic classifier salvage radiotherapy",
-                "apalutamide salvage radiotherapy prostate"
+                "prostate radiotherapy apalutamide",
+                "prostate salvage radiotherapy PSMA"
               ],
               "queries_failed": [],
-              "candidates_returned": 32,
-              "fetched_at": "2026-09-26T17:04:54.080Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 39,
+              "fetched_at": "2026-12-11T22:56:11.450Z",
+              "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -887,360 +1026,21 @@
         "open_questions": null
       },
       {
-        "disease_site": "bladder",
-        "intro": null,
-        "studies": [
-          {
-            "name": "Dose-escalated RT for MIBC (retrospective)",
-            "tldr": "2y invasive local recurrence 5.5% vs 27.5% with SIB dose escalation in MIBC TMT (adjusted SHR 0.20, p=0.035); no OS, MFS or G2+ toxicity difference.",
-            "details": [
-              "🔍 Multicentre retrospective, 3 centres, March 2015 to May 2025; N=107 consecutive curative-intent MIBC",
-              {
-                "text": "🔍 39 dose-escalated vs 68 standard dose; median f/u 23 mo (range 3-104)",
-                "source_tier": "figure"
-              },
-              {
-                "text": "🔍 RT technique",
-                "subdetails": [
-                  "Standard: 55Gy/20fx or 64Gy/32fx whole bladder",
-                  "Escalation: SIB up to 60Gy/20fx or 70Gy/32fx to primary lesion",
-                  "Hypofractionation 97% escalated vs 87% standard",
-                  "Empty-bladder CT sim; daily CBCT; MRI/PET fusion in select pts"
-                ],
-                "source_tier": "figure"
-              },
-              {
-                "text": "📊 Outcomes, dose escalation vs standard",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Escalated (n=39)",
-                    "Standard (n=68)",
-                    "Effect"
-                  ],
-                  "rows": [
-                    [
-                      "2y invasive local recurrence",
-                      "5.5%",
-                      "27.5%",
-                      "SHR 0.20 (0.05-0.89), p=0.035 (MVA, T stage)"
-                    ],
-                    [
-                      "2y non-invasive recurrence",
-                      "6.7%",
-                      "9.9%",
-                      "SHR 0.88 (0.23-3.33); MVA p=0.79"
-                    ],
-                    [
-                      "2y metastasis",
-                      "21.1%",
-                      "32.3%",
-                      "MVA p=0.75"
-                    ],
-                    [
-                      "2y OS",
-                      "71.1%",
-                      "64.4%",
-                      "p=0.5"
-                    ],
-                    [
-                      "G2+ GU toxicity",
-                      "17.9%",
-                      "22.1%",
-                      "p=0.8"
-                    ],
-                    [
-                      "G2+ GI toxicity",
-                      "5.1%",
-                      "7.4%",
-                      "p=0.9"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Pattern of recurrence by site (n events)",
-                "table": {
-                  "columns": [
-                    "Cohort / site",
-                    "Invasive",
-                    "Non-invasive"
-                  ],
-                  "rows": [
-                    [
-                      "Escalated, within boost field",
-                      "1",
-                      "0"
-                    ],
-                    [
-                      "Escalated, outside boost field",
-                      "1",
-                      "3"
-                    ],
-                    [
-                      "Standard, within original tumour site",
-                      "14",
-                      "2"
-                    ],
-                    [
-                      "Standard, outside original tumour site",
-                      "2",
-                      "5"
-                    ]
-                  ]
-                }
-              },
-              "📊 Salvage cystectomy for invasive recurrence: none escalated vs 2 (2.9%) standard",
-              "📊 G3 toxicity only in 2 standard-dose pts (2.9%); no early RT cessation",
-              {
-                "text": "📐 OS predictors on MVA (dose not among them)",
-                "subdetails": [
-                  "No chemo: HR 2.83 [1.42, 5.63], p<0.01",
-                  "No hydronephrosis: HR 0.34 [0.16, 0.71], p<0.01"
-                ]
-              },
-              "⚠️ Selection: escalated cohort 100% unifocal vs 65% standard",
-              {
-                "text": "⚠️ Hydronephrosis 10% escalated vs 28% standard",
-                "source_tier": "figure"
-              },
-              "⚠️ Only 2 invasive events in escalated arm; model adjusted for T stage alone",
-              "⚠️ 3 standard-arm recurrences imaging-only, presumed invasive; all escalated recurrences cystoscopy-confirmed",
-              "🔗 RAIDER tested tumour-focused adaptive escalation prospectively; that design is what this signal needs"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1016/j.adro.2026.102156",
-            "tweet_ids": [
-              1000000065
-            ],
-            "slug": "mibc-dose-escalated-rt",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Retrospective, non-randomised; escalated cohort selected (all unifocal, less hydronephrosis). Few invasive events (2 vs 16), adjusted for T stage only, so dose cannot be separated from selection.",
-              "audience": "MIBC T2-3, M0 (node+ allowed), post-TURBT curative RT ± concurrent chemo"
-            },
-            "significance": "Pattern of failure is the RT read: standard-dose invasive failures sat at the original tumour site (14 within vs 2 outside), and the escalated cohort had 1 invasive failure inside the boost. A 60Gy/20fx or 70Gy/32fx SIB to the primary on daily CBCT carried no G2+ GU/GI cost, which supports testing primary-tumour escalation in TMT.",
-            "monday_clinic": "In a unifocal MIBC TMT candidate without hydronephrosis, this supports a primary-tumour SIB as a trial-worthy option rather than routine practice; it does not extend to multifocal disease, which the escalated cohort never included.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "**Multicentre retrospective** cohort from 3 centres, March 2015 to May 2025. N=107: **39 dose-escalated vs 68 standard**. Median follow-up 23 mo (range 3-104)."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**Curative-intent MIBC** after TURBT, RT with or without concurrent chemo; **node-positive allowed if M0**. Metastatic or palliative-intent pts excluded. 51% received no chemo, mostly for poor PS or comorbidity."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Standard: **55Gy/20fx or 64Gy/32fx** whole bladder. Escalation: **SIB up to 60Gy/20fx or 70Gy/32fx** to the primary lesion. Empty-bladder CT sim, daily CBCT, MRI/FDG PET fusion in select pts."
-              },
-              {
-                "label": "Endpoints",
-                "body": "2-year local control for **invasive and non-invasive** disease, metastasis-free survival, OS, bladder preservation and toxicity. Invasive recurrence analysed by Fine-Gray competing-risk models."
-              },
-              {
-                "label": "Results",
-                "body": "Invasive recurrence was the only endpoint that separated (**adjusted SHR 0.20, p=0.035**); non-invasive recurrence, metastasis and OS did not differ. Full arm values in the table."
-              },
-              {
-                "label": "Safety",
-                "body": "G2+ GU 17.9% vs 22.1% and G2+ GI 5.1% vs 7.4% (escalated vs standard), **no difference** (p=0.8, p=0.9). G3 toxicity only in 2 standard-dose pts; no early cessation."
-              },
-              {
-                "label": "vs leading data",
-                "body": "BC2001 and BCON built modern TMT on radiosensitisation of whole-bladder RT, not on dose to the primary. RAIDER tested tumour-focused adaptive escalation prospectively; this series adds a routine-practice, CBCT-era hypofractionated experience in the same direction."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents unifocal, predominantly T2, M0 MIBC treated with curative hypofractionated TMT under daily CBCT. Does not represent multifocal disease, metastatic or palliative-intent pts."
-              },
-              {
-                "label": "Limitations",
-                "body": "**Asymmetric outcome ascertainment**: 3 standard-arm recurrences were imaging-only and presumed invasive, while every escalated recurrence was cystoscopy-confirmed. Chemo use (56% vs 44%) and hypofractionation (97% vs 87%) also favoured the escalated cohort, and f/u starts at 3 mo, short for late bladder toxicity."
-              },
-              {
-                "label": "Discussion",
-                "body": "The in-field failure pattern in the standard cohort gives escalation a mechanistic rationale; the magnitude is not trustworthy given selection. Bladder preservation was high in both groups partly because relapsed pts were unfit for cystectomy, so it conflates control with fitness."
-              }
-            ],
-            "interpretation": "The case for dose escalation in bladder preservation rests on a pattern-of-failure argument, and this series supplies that argument more convincingly than its headline hazard ratio. In the standard-dose cohort, invasive failures sat overwhelmingly at the original tumour site (14 within versus 2 outside), which is what you would expect if dose to the gross tumour, not field extent, is the limiting factor. Boosting the primary through a simultaneous integrated boost while holding the whole-bladder prescription at 55Gy/20fx or 64Gy/32fx is the logical response, and the escalated cohort recorded only 2 invasive recurrences, one of them inside the boost field. The direction is biologically coherent. The open question is how much of the magnitude survives the design.\n\nLess than the SHR of 0.20 implies. Every escalated patient had unifocal disease, against 65% of the standard cohort, and hydronephrosis, a marker of deeper or bulkier tumour and an independent adverse factor for OS in this same dataset, was present in 10% versus 28%. Unifocal tumours without hydronephrosis are exactly where a boost is technically easy to plan and where local control would be better regardless of dose. A Fine-Gray model adjusting only for T stage, with 2 invasive events on one side, cannot separate dose from that selection, and an interval running from 0.05 to 0.89 shows how fragile the point estimate is. Ascertainment tilts the same way: three standard-arm recurrences were imaging-detected in pts unfit for cystoscopy and classified as presumed invasive, while every escalated recurrence was cystoscopy-confirmed. Frailer pts, worse tumours and softer outcome definitions all sat in the comparator arm.\n\nAgainst the trials that define TMT practice, the relevance is specific rather than general. BC2001 and BCON built the modern approach on radiosensitisation of whole-bladder RT, and neither asked whether more dose to the primary helps. RAIDER approached that question prospectively with adaptive tumour-focused planning. This series belongs next to that work as routine-practice evidence that a primary boost is deliverable in hypofractionated schedules under daily CBCT, without an early toxicity price. That is a feasibility and hypothesis contribution, not an efficacy one.\n\nToxicity is the more reassuring part. G2+ GU and GI rates were not higher with escalation, and grade 3 events occurred only in the standard cohort. But a median follow-up of 23 months, with a range starting at 3, is short for contracture, haematuria and reduced capacity, which is where a boost would be expected to cost. Absence of an early signal is not absence of late harm.\n\nThe null metastasis and OS results should not be read as evidence against escalation. In a cohort where half did not receive chemotherapy because of poor PS, and where chemo omission and hydronephrosis dominated survival, a local-control gain in 107 pts would not be expected to reach OS. Bladder preservation was high in both groups partly because relapsed pts were too unfit for cystectomy, so that endpoint conflates control with fitness. What would make this result wrong is simple: if unifocal, non-hydronephrotic tumours do this well at standard dose. Only a randomised or carefully matched prospective comparison answers that, and this dataset is a reasonable justification for running one.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Standard-dose invasive failures clustered at the original tumour site (14 within vs 2 outside), the dose-limited failure pattern a primary boost targets. The SIB (up to 60Gy/20fx or 70Gy/32fx) on daily CBCT added no G2+ GU/GI toxicity at 23 mo median f/u, so the open question is late effects rather than deliverability."
-            },
-            "open_questions": [
-              "Does SIB primary-tumour escalation reduce invasive recurrence in a randomised TMT trial?",
-              "Is the benefit preserved in multifocal MIBC?",
-              "Late GU toxicity beyond 2 years with a 60Gy/20fx or 70Gy/32fx boost?"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": "curative",
-            "methodology": "retrospective",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT05453682",
-                "brief_title": "Hypofractionated IMRT With Concurrent Chemotherapy in Muscle-invasive Bladder Cancer (HIRACUM)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 53,
-                "primary_completion_date": "2026-12",
-                "brief_summary": "The purpose of this study is to investigate the side effects, quality of life, and treatment effects of concurrent chemo-hypofractionated intensity-modulated radiation therapy in bladder cancer.\n\nTwenty fractionation within 4 weeks are performed using hypofractionated intensity-modulated radiation therapy. As for the radiation dose, 2.8-3.2 Gy at a time, total dose 56-64 Gy, to the high-risk target volume, and 2-2.2 Gy at a time, and 40-44 Gy, respectively, to the low-risk target volume. It…",
-                "conditions": [
-                  "Bladder Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "hypo-IMRT",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients diagnosed with bladder cancer histologically\n2. Patients with muscle layer involvement in transurethral resection (pT2 or higher)\n3. Patients without pelvic lymph node metastasis by computed tomography (CT) or magnetic resonance images (MRI) of the pelvis.\n4.…",
-                "answers_question": "Late GU toxicity beyond 2 years with a 60Gy/20fx or 70Gy/32fx boost?",
-                "relevance_phrase": "MIBC chemo-hypo-IMRT 56-64Gy/20fx, toxicity + QoL"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "bladder cancer radiotherapy dose escalation",
-                "bladder preservation radiotherapy toxicity"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 34,
-              "fetched_at": "2026-09-26T17:05:06.519Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 65
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
         "disease_site": "thoracic",
         "intro": null,
         "studies": [
           {
-            "name": "Proactive immune cell sparing SBRT (NCT04273893)",
-            "tldr": "Immune-sparing lung SBRT planning cut ALC loss: overall improvement 13.4% (95% CI 2.8-24.0), G3 lymphopenia 0% vs 15.4%; survival trend unpowered.",
+            "name": "Proactive immune cell sparing in lung SBRT (Wijesooriya)",
+            "tldr": "In the optimized arm, ALC reduction improved by 13.4% (95% CI 2.8% to 24.0%, p = 0.014), compared with the standard arm. The trial was not powered for survival.",
             "details": [
-              "🔍 Randomized phase II, 1:1, stratified by tumor location (central vs peripheral), assignments not masked",
               {
-                "text": "🔍 55 enrolled and randomized, 4 withdrew/ineligible → 25 optimized vs 26 standard analyzed",
+                "text": "🔍 Randomised phase 2, 51 pts, early-stage lung cancer, SBRT in 5 fx (45-60 Gy)",
                 "source_tier": "figure"
               },
-              "🔍 Early-stage NSCLC, inoperable or declining surgery; recurrent NSCLC eligible; no systemic therapy within 1 yr before or 6 mo after SBRT",
-              {
-                "text": "💊 SBRT 45-60 Gy/5 fx via IMRT/VMAT, 6X-FFF; both arms met RTOG 0813/0915 dosimetric criteria",
-                "source_tier": "figure"
-              },
-              "🔍 Optimized arm added heart, great vessels, thoracic spine and lymph-node-stations as immune OARs",
-              {
-                "text": "📊 Model-estimated % ALC change from baseline (primary endpoint)",
-                "table": {
-                  "columns": [
-                    "Timepoint",
-                    "Optimized",
-                    "Standard",
-                    "Between-group diff"
-                  ],
-                  "rows": [
-                    [
-                      "End of SBRT",
-                      "-16%",
-                      "-31%",
-                      "15.1% (3.7-26.5), p=0.01"
-                    ],
-                    [
-                      "4 weeks",
-                      "-22%",
-                      "-34%",
-                      "12.3% (0.2-24.5), p=0.05"
-                    ],
-                    [
-                      "6 months",
-                      "-16%",
-                      "-26%",
-                      "10.4% (-4.7-25.5), p=0.17"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Central tumors (n=15): overall ALC improvement 29.5% (95% CI 10.1-48.9), p=0.004",
-                "source_tier": "figure"
-              },
-              "📊 Peripheral PTV >20cc: 13.5%, p=0.124; peripheral PTV <20cc showed no difference",
-              "📊 G3 lymphopenia 15.4% standard vs 0% optimized (risk difference -15.4%, p=0.04)",
-              {
-                "text": "📐 Mean V5 reduction, optimized vs standard plans",
-                "subdetails": [
-                  "Thoracic spine: 87%",
-                  "Vena cava: 58%",
-                  "Lymph-node-stations: 58%",
-                  "Aorta: 48%",
-                  "Heart: 43%",
-                  "Total lung minus PTV: 8%"
-                ],
-                "source_tier": "figure"
-              },
-              {
-                "text": "📊 2-yr survival, unplanned exploratory analysis",
-                "table": {
-                  "columns": [
-                    "Population · endpoint",
-                    "Optimized",
-                    "Standard",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "All pts · OS",
-                      "82.1%",
-                      "65.1%",
-                      "0.23"
-                    ],
-                    [
-                      "All pts · EFS",
-                      "62.3%",
-                      "56.7%",
-                      "0.27"
-                    ],
-                    [
-                      "Tx-naive · OS",
-                      "93.4%",
-                      "69.4%",
-                      "0.14"
-                    ],
-                    [
-                      "Tx-naive · EFS",
-                      "75.0%",
-                      "59.8%",
-                      "0.10"
-                    ]
-                  ]
-                }
-              },
-              "📊 LN-station V5 <35.4cc vs ≥35.4cc: 2-yr OS 91.8% vs 57.5%, p=0.02 (dosimetric stratification, not randomized)",
-              {
-                "text": "💊 G3 AEs 2 optimized vs 4 standard; G2 24% vs 35%; no G2+ pneumonitis in either arm",
-                "source_tier": "figure"
-              },
-              "⚠️ Arm imbalance: central 36.0% vs 23.1%, Tx-naive 64.0% vs 88.5%",
-              "⚠️ Tx-naive 2-yr OS given as 93.4% in Results, 94.1% in Discussion; internal inconsistency",
-              "⚠️ medRxiv preprint, not peer-reviewed"
+              "📊 ALC fell 13.4% less with the optimized arm vs the standard arm (95% CI 2.8% to 24.0%, p = 0.014)",
+              "📊 Grade 3 lymphopenia: 15.4% with the standard arm vs none with the optimized arm",
+              "⚠️ Not powered for OS or EFS",
+              "⚠️ Preprint, not peer reviewed. Treatment assignment not masked"
             ],
             "figures": [],
             "nct": "NCT04273893",
@@ -1251,70 +1051,185 @@
             "slug": "nct04273893",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Preprint, small randomized phase II with unmasked lymphocyte surrogate primary; survival analyses unplanned and unpowered. Arm imbalance in central and treatment-naive pts.",
-              "audience": "Early-stage NSCLC, inoperable or declining surgery, SBRT without systemic therapy"
+              "rationale": "Randomised phase 2 preprint with a lymphocyte-count primary endpoint. Not powered for survival, and the OS trend comes from an unplanned subgroup.",
+              "audience": "Early-stage lung cancer treated with SBRT, including recurrent NSCLC"
             },
-            "significance": "The dosimetric lever is low-dose spill, not the target: V5 to thoracic spine fell 87% and LN stations 58% with lung V5 down only 8%, all within RTOG 0813/0915 criteria. Benefit concentrated in central tumors (29.5% ALC gain) and was absent for peripheral PTV <20cc, so arc and beam-angle choices for central SBRT are where this plan change applies.",
-            "monday_clinic": "In a central early-stage NSCLC going to 5-fx SBRT without systemic therapy, this supports treating heart, great vessels, thoracic spine and LN stations as low-dose avoidance structures; it does not change planning for small peripheral PTVs under 20cc or establish a survival gain.",
+            "significance": "Optimized plans cut lymph node station V5 by 58% and thoracic spine V5 by 87% on average. In an unplanned analysis, two-year OS was 91.8% with lymph node V5 under 35.4 cc vs 57.5% at or above.",
+            "monday_clinic": "Shows that SBRT plans can spare lymphocytes without more adverse events. It does not show a survival or tumour-control gain.",
             "primary_endpoint": {
-              "name": "Overall all-timepoint ALC reduction improvement",
+              "name": "Lymphocyte depletion (ALC change from baseline)",
               "klass": "surrogate",
-              "stat_value": "13.4% (5.3%)",
-              "stat_detail": "95% CI 2.8 to 24.0; p = 0.01"
+              "stat_value": "13.4% (optimized arm vs standard arm)",
+              "stat_detail": "Overall difference in ALC reduction, 95% CI 2.8% to 24.0%, p = 0.014"
+            },
+            "design_brief": {
+              "size": "51 pts",
+              "arms": [
+                {
+                  "name": "Optimized arm",
+                  "regimen": {
+                    "text": "SBRT planned to lower dose to blood, bone marrow and lymph node stations"
+                  },
+                  "n": {
+                    "text": "25"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "optimized-arm",
+                    "optimized group",
+                    "RIIS-optimized-treatment",
+                    "Arm 1"
+                  ]
+                },
+                {
+                  "name": "Standard arm",
+                  "regimen": {
+                    "text": "Standard SBRT planning"
+                  },
+                  "n": {
+                    "text": "26"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "standard-arm",
+                    "standard group",
+                    "standard-treatment",
+                    "Arm 2"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Preprint, lymphocyte endpoint"
+              },
+              "topic_subject": "immune-sparing lung SBRT planning",
+              "question": "Does sparing immune-rich organs reduce lymphocyte loss after lung SBRT?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: lymphocyte depletion at end of treatment, 4 weeks and 6 months (overall difference 13.4%, 95% CI 2.8% to 24.0%, p = 0.014)"
+              },
+              "follow_up": null,
+              "safety": {
+                "text": "Grade 3 or higher adverse events: two in the optimized arm vs four grade 3 toxicities in the standard arm."
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Early-stage lung cancer treated with SBRT"
+                },
+                {
+                  "text": "Recurrent NSCLC after prior treatment, no further surgery planned"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Prior RT within the past two years"
+                },
+                {
+                  "text": "Systemic anticancer therapy in the prior year, or planned within six months after SBRT"
+                },
+                {
+                  "text": "Major surgery within 30 days before registration"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Survival effect: sample too small to show an OS or EFS benefit"
+                }
+              ],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: the result is a between-arm difference in lymphocyte change."
+              },
+              "share_line": {
+                "text": "In the optimized arm, ALC reduction improved by 13.4% (95% CI 2.8% to 24.0%, p = 0.014), compared with the standard arm. The trial was not powered for survival."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Grade 3 lymphopenia: 15.4% with the standard arm vs none with the optimized arm."
+                  },
+                  {
+                    "text": "Central tumours (subgroup): ALC reduction improved 29.5% (95% CI 10.1% to 48.9%) in the optimized arm."
+                  },
+                  {
+                    "text": "Between-arm differences were 15.1% immediately (p = 0.01) and 12.3% at 4 weeks (p = 0.05)."
+                  },
+                  {
+                    "text": "Grade 2 events: 24% with the optimized arm vs 35% with the standard arm."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The 6-month difference, 10.4%, was not significant (p = 0.17)."
+                  },
+                  {
+                    "text": "Arms were imbalanced: more central tumours with the optimized arm, more treatment-naive pts with the standard arm."
+                  },
+                  {
+                    "text": "The OS and EFS trends in treatment-naive pts come from an unplanned subgroup analysis and were not significant."
+                  },
+                  {
+                    "text": "The Discussion gives treatment-naive two-year OS of 94.1% versus 69.4%; the Results give 93.4% versus 69.4%."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite a prospective study where lower post-RT ALC was linked to poorer PFS and OS."
+                  },
+                  {
+                    "text": "The authors cite a lung SBRT study: 4-year EFS 53% with SBRT alone vs 77% with SBRT + immunotherapy."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "SBRT was 45-60 Gy in 5 fractions."
+                  },
+                  {
+                    "text": "Optimized plans met standard dose criteria while lowering dose to heart, great vessels, nodal stations and thoracic spine."
+                  },
+                  {
+                    "text": "Pts were randomly assigned 1:1, stratified by central or peripheral tumour location."
+                  },
+                  {
+                    "text": "ALC was measured at baseline, immediately after SBRT, at 4 weeks and at 6 months."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
             },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**Randomized phase II**, 1:1, stratified by tumor location, permuted blocks, **not masked**. Enrolled Feb 2020 to Apr 2023; 55 randomized, 51 analyzed (25 vs 26). Survival and subgroup analyses were **unplanned and exploratory**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Early-stage NSCLC (AJCC v8), ECOG 0-2, unable or unwilling to undergo surgery; recurrent NSCLC eligible. Excluded RT within 2 yr and **systemic therapy within 1 yr prior or 6 mo after**. Median age 74 both arms."
+                "body": "Randomised phase 2 trial of immune-sparing vs standard SBRT planning, stratified by tumour location. Treatment assignments were not masked."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**45-60 Gy in 5 fx** (majority 60 Gy/5), IMRT or VMAT, 4DCT ITV plus 5mm radial / 8mm sup-inf PTV margin. Optimized plans met standard RTOG 0813/0915 criteria while minimizing dose to heart, great vessels, thoracic spine and lymph-node-stations, contoured to a 40 cGy/fx low-dose envelope."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** in vivo lymphocyte depletion at end of treatment, 4 wk and 6 mo; safety/toxicity (co-primary). Algorithm performance reported separately. OS and EFS descriptive only."
+                "body": "SBRT was 45-60 Gy in 5 fractions under RTOG 0813 and 0915 criteria. Optimized plans also lowered dose to heart, great vessels, thoracic spine and lymph node stations."
               },
               {
                 "label": "Results",
-                "body": "Central tumors drove the effect (**29.5%** overall ALC improvement, p=0.004); peripheral PTV <20cc showed no difference. **G3 lymphopenia 0% vs 15.4%** (p=0.04)."
-              },
-              {
-                "label": "Safety",
-                "body": "G3 AEs 2 (lung infection) optimized vs 4 standard (dyspnea, hypoxia, lung infection); all recovered. **No G2+ pneumonitis** or G4+ events in either arm."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Both arms sat inside RTOG 0813/0915 planning criteria, so the comparison isolates immune-OAR avoidance on top of current SBRT constraints. Prior lymphopenia-outcome links in thoracic RT are largely associative; this is a randomized test that planning alone moves ALC."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents inoperable early-stage NSCLC treated with 5-fx SBRT alone, especially central tumors. Does not represent SBRT combined with immunotherapy or chemotherapy, conventionally fractionated chemoRT, or small peripheral PTVs under 20cc."
+                "body": "ALC fell 13.4% less with the optimized arm than with the standard arm (p = 0.014). Grade 3 lymphopenia occurred in 15.4% with the standard arm and none with the optimized arm."
               },
               {
                 "label": "Limitations",
-                "body": "**Arm imbalance** in central (36.0% vs 23.1%) and treatment-naive (64.0% vs 88.5%) pts biases the survival comparison. Tx-naive OS reported as 93.4% and 94.1% in different sections. LN V5 OS split is a non-randomized dosimetric stratification."
-              },
-              {
-                "label": "Discussion",
-                "body": "Establishes feasibility and an ALC effect, not a clinical one. Whether sparing lymphocytes during SBRT translates to EFS/OS, or to better IO response when combined, needs the multi-institutional powered trial the authors call for."
+                "body": "The trial was not powered for OS or EFS. Arms were imbalanced for central tumours and treatment-naive status."
               }
             ],
-            "interpretation": "The core claim here is narrow and, within the trial's own terms, reasonably well supported: when lung SBRT plans are built to push low dose away from the heart, great vessels, thoracic spine and mediastinal nodal stations, peripheral lymphocyte counts fall less. The primary endpoint was prespecified, randomization was stratified on the variable most likely to confound it (tumor location), and the direction held at every timepoint even as the 6-month difference lost significance. That is a cleaner answer than most of the lymphopenia literature in thoracic RT, which has largely been built on retrospective associations between dose to circulating blood and outcomes, where sicker pts with larger or more central tumors both receive more dose and do worse for reasons unrelated to lymphocytes.\n\nWhat the trial does not settle is whether any of this matters clinically. ALC is a surrogate, and the step from a smaller ALC nadir to better tumor control has not been shown in a randomized setting. The survival analyses were unplanned, the trial was explicitly not powered for them, and the numbers invite over-reading. The treatment-naive subgroup shows the largest OS gap, but that subgroup is itself unbalanced between arms (64.0% vs 88.5% treatment-naive), and the manuscript quotes two different values for the optimized-arm OS in that group. The most striking survival split, 2-year OS 91.8% vs 57.5% by lymph-node-station V5 above or below 35.4cc, is a dosimetric stratification across both arms rather than a randomized comparison, and nodal-station V5 will track tumor centrality and size, both of which carry independent prognostic weight. A skeptic would say the survival data are hypothesis-generating at best and confounded at worst.\n\nThe more transferable finding for a planner is where the benefit lives. The effect concentrated in central tumors, was modest and non-significant for peripheral PTVs over 20cc, and was absent for small peripheral targets. That pattern is biologically coherent: a small peripheral lesion simply does not bathe much of the mediastinum or spine in low dose, so there is little to spare. It also means the intervention costs almost nothing where it does not help, since lung low-dose volume barely changed and toxicity did not rise. For central SBRT, where the dose bath through the heart and great vessels is unavoidable to some degree, treating those structures as low-dose avoidance volumes is a planning choice that stays inside RTOG 0813/0915 criteria.\n\nThe open-label design matters less than usual because the primary endpoint is a lab value, but it would matter for any subjective secondary. The preprint status also matters: peer review may tighten the internal inconsistencies and clarify how the 40 cGy/fx nodal-station envelope was contoured, which is the step most likely to vary between centers.\n\nThe most interesting forward question is the combination one. The exclusion of systemic therapy makes this a clean SBRT-alone population, but the rationale for sparing lymphocytes is strongest when SBRT is paired with checkpoint inhibition, where effector T cells are the mechanism. This trial cannot speak to that setting. For now it supports immune-OAR-aware planning as a low-cost refinement for central early-stage NSCLC, and it frames, rather than answers, whether lymphocyte sparing changes outcomes.",
+            "interpretation": "This trial compared two SBRT planning methods, not two treatments. Both arms received SBRT in 5 fractions to 45-60 Gy under RTOG 0813 and 0915 criteria. The optimized plans added dose limits for the heart, great vessels, thoracic spine and lymph node stations. The measured outcome was a lymphocyte count, a lab value. The trial did not test whether that count changes tumour control. The primary comparison is reasonably supported within its limits. Randomisation was stratified by tumour location, and the ALC results are model estimates adjusted for it. The overall difference was significant, but the between-arm gap narrowed over time. By 6 months it was no longer significant. Treatment assignments were not masked. The authors note the arms differed despite randomisation. The optimized arm had more central tumours, the group with the largest between-arm difference. The standard arm had more treatment-naive pts.\n\nThe survival data carry little weight. The authors state the trial was not powered for survival. OS and EFS in all pts did not differ significantly. The treatment-naive comparison came from an unplanned subgroup analysis and was also not significant. The Discussion and the Results print different two-year OS values for that subgroup. The OS split by lymph node V5 is unplanned and compares dose groups, not randomised arms. The paper reports how much the optimized plans spared each organ, which is the part a planner can use. The authors say the organ dose correlations with ALC were small. They describe static organ doses as surrogates for dose to moving blood cells. They call for a larger multi-institutional randomised trial powered for OS and EFS.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The lever is low-dose spill, not target coverage: thoracic spine V5 fell 87% and LN-station V5 58% with lung V5 down only 8%, inside RTOG 0813/0915 criteria. Gains concentrated in central tumors (29.5% ALC improvement) and vanished for peripheral PTV <20cc, so beam and arc choices for central SBRT are where this applies."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does lymphocyte-sparing SBRT improve EFS or OS in a powered trial?",
-              "Does immune-sparing planning enhance SBRT plus immunotherapy outcomes?",
-              "Optimal dose limits for thoracic spine and lymph-node-stations"
+              "Does immune-sparing SBRT planning improve OS or EFS in a powered trial?",
+              "Does lymphocyte-sparing SBRT improve response to later immunotherapy?",
+              "Which organ dose limits best predict lymphocyte loss after lung SBRT?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -1325,14 +1240,15 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "lymphocyte sparing SBRT lung",
-                "SBRT immunotherapy early-stage NSCLC"
+                "lung cancer lymphopenia radiotherapy",
+                "lung cancer SBRT immunotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 4,
-              "fetched_at": "2026-09-26T17:05:26.044Z",
+              "candidates_returned": 29,
+              "fetched_at": "2026-12-11T22:56:39.318Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
