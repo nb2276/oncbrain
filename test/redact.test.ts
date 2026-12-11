@@ -71,4 +71,8 @@ describe('redactContacts', () => {
     expect(r('Number at risk\nSBRT 120 110 98 87\nDr Jean Dupont\n+33 1 44 32 10 00')).toMatch(/\[phone\]$/);
     for (const k of ['Number at risk\nT: 1120 1010 980 870\nC: 1118 1000 950 860', 'No. at risk\nM: 2410 2300 2110\nO: 2390 2200 1900']) expect(r(k)).toBe(k);
   });
+  it('Opus r9: a phone after a digit and a space; a +tick at-risk row and @-doses stay', () => {
+    expect(r('Boston, MA 02215 +1 617 632 3000')).toMatch(/\[phone\]$/);
+    for (const k of ['70Gy@2.33Gy.fx', 'Number at risk\n+118 100 80 60 45']) expect(r(k)).toBe(k);
+  });
 });
