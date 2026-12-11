@@ -20,6 +20,25 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+
+/**
+ * The long-lived claude-cli token for unattended runs (`claude setup-token`),
+ * kept in a git-ignored `auth.env` at the project root (or the working
+ * directory) so it never sits in .env or the shell. Read only when the
+ * environment does not already carry it, and passed only to the claude child.
+ */
+export function authEnvToken(dirs: string[] = [fileURLToPath(new URL('../..', import.meta.url)), process.cwd()]): string | null {
+  for (const d of dirs) {
+    const f = join(d, 'auth.env');
+    if (!existsSync(f)) continue;
+    const m = /^\s*(?:export\s+)?CLAUDE_CODE_OAUTH_TOKEN\s*=\s*["']?([^"'\s#]+)["']?/m.exec(readFileSync(f, 'utf8'));
+    if (m) return m[1]!;
+  }
+  return null;
+}
 
 // `cache: true` marks this block as a prompt-cache breakpoint (api backend
 // only). Content up to and including it is cached and billed at ~10% on
@@ -158,6 +177,10 @@ export class ClaudeCliLlmClient implements LlmClient {
     const childEnv: NodeJS.ProcessEnv = { ...process.env };
     delete childEnv.ANTHROPIC_API_KEY;
     delete childEnv.ANTHROPIC_AUTH_TOKEN;
+    if (!childEnv.CLAUDE_CODE_OAUTH_TOKEN) {
+      const token = authEnvToken();
+      if (token) childEnv.CLAUDE_CODE_OAUTH_TOKEN = token;
+    }
 
     return new Promise<string>((resolve, reject) => {
       let proc: ChildProcess;
