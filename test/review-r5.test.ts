@@ -237,3 +237,15 @@ describe('Opus r8', () => {
     expect(c('SABR improved OS with HR 0.62 (SABR-COMET, 2019).')).toMatch(/0\.62/);
   });
 });
+
+import { parseCardBrief } from '../src/lib/card-brief.ts';
+describe('checkpoint 2026-12-11: a Result line over 45 words keeps its leading sentences', () => {
+  const base = { card_kind: 'trial', topic_subject: 'x', question: 'Does it work?', chart: { kind: 'abstain', reason: 'none' }, folds: {}, fits: [], not_for: [], not_yet: [] };
+  it('cut at a sentence, never mid-sentence; a contrast opening the cut keeps nothing', () => {
+    const long = 'Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT (HR 0.82, 95% CI 0.59-1.16), p=0.26. 2-year intracranial progression was 21.7% with Upfront RT vs 50% with Delayed RT. Sub-HR 0.35 (95% CI 0.21-0.59), p<0.001. Per the slide, RT timing did not affect survival.';
+    const b = parseCardBrief({ ...base, share_line: { text: long, quotes: ['q'] } });
+    expect(b?.share_line?.text).toBe('Median intracranial PFS was 18.2 months with Upfront RT vs 14.8 months with Delayed RT (HR 0.82, 95% CI 0.59-1.16), p=0.26. 2-year intracranial progression was 21.7% with Upfront RT vs 50% with Delayed RT. Sub-HR 0.35 (95% CI 0.21-0.59), p<0.001.');
+    const contrast = 'OS was 61% with A vs 62% with B over twenty long years of careful follow up in a very large cohort of many patients treated at many centres across Europe. However, the confidence interval was very wide and the trial was clearly underpowered for this secondary endpoint.';
+    expect(parseCardBrief({ ...base, share_line: { text: contrast, quotes: ['q'] } })?.share_line).toBeNull();
+  });
+});
