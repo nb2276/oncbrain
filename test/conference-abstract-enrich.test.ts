@@ -9,6 +9,15 @@ vi.mock('../src/lib/ssrf-fetch.ts', async (importOriginal) => {
   const orig = await importOriginal<typeof import('../src/lib/ssrf-fetch.ts')>();
   return { ...orig, ssrfSafeFetchText: vi.fn() };
 });
+// No real network: a paired DOI would otherwise query Europe PMC / OpenAlex, which
+// timed this file out (12 s per lookup) on 2026-12-10.
+vi.mock('../src/lib/oa-enrichment.ts', () => ({
+  backfillOpenAccess: vi.fn(async (input: { abstract?: string | null; fulltext?: string | null }) => ({
+    abstract: input.abstract ?? null,
+    fulltext: input.fulltext ?? null,
+    filled: { abstract: null, fulltext: null },
+  })),
+}));
 
 import { runEnrichmentLoop } from '../src/lib/inbox-enrichment.ts';
 import { ssrfSafeFetchText, SsrfError } from '../src/lib/ssrf-fetch.ts';
@@ -41,6 +50,7 @@ describe('conference abstract enrichment', () => {
   beforeEach(() => {
     mockedFetchText.mockReset();
     delete process.env.TELEGRAM_BOT_TOKEN;
+    process.env.SOURCE_FACET = 'off'; // no claude CLI call from a unit test
   });
 
   it('a confirm reply ingests the abstract with its DOI, files it on the presented date and retires the watch', async () => {
