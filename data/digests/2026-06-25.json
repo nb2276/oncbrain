@@ -1,10 +1,10 @@
 {
   "date": "2026-06-25",
   "conference": null,
-  "generated_at": 1786409716266,
+  "generated_at": 1797026786479,
   "digest": {
-    "top_line": "ENZARAD: 8yr MFS 74% vs 72%, HR 0.88 (0.67-1.15), p=0.34 — enzalutamide adds nothing to 2yr ADT + definitive RT in high-risk localised prostate.",
-    "tldr": "Prostate carried the day, and it was a negative one for intensification: adding enza to protocol-grade RT (78Gy or 46Gy + brachy boost) plus 2yr ADT missed MFS, with PFS positive only on an unadjusted p=0.044. The signal that survives is subgroup and confounded: cN1 (MFS HR 0.43) and planned pelvic RT (0.47, OS 0.53), both enriched for worse disease.",
+    "top_line": "ENZARAD (ANZUP 1303): enzalutamide vs conventional NSAA, both with LHRH agonist + RT, did not meet primary MFS (HR 0.88, 95% CI 0.67-1.15, p=0.34).",
+    "tldr": "Prostate carried the day with one trial, ENZARAD: 802 pts, median f/u 8 years. OS was not significantly different with enzalutamide vs conventional NSAA (HR 0.87, 0.63-1.20, p=0.40). The pelvic RT (HR 0.47) and cN1 (HR 0.43) MFS benefits are subgroup findings.",
     "sites": [
       {
         "disease_site": "prostate",
@@ -12,138 +12,236 @@
         "studies": [
           {
             "name": "ENZARAD (ANZUP 1303)",
-            "tldr": "8yr MFS 74% vs 72%, HR 0.88 (0.67-1.15), p=0.34: enzalutamide added to 2yr ADT + RT missed its primary endpoint.",
+            "tldr": "Adding enzalutamide did not meet the primary endpoint, MFS, vs conventional NSAA (HR 0.88, 95% CI 0.67-1.15, p=0.34). OS was not significantly different.",
             "details": [
-              "📊 1° EP MFS negative: 8yr 74% vs 72%, HR 0.88 (0.67-1.15), p=0.34",
-              "📐 PFS positive: 8yr 67% vs 62%, HR 0.78 (0.61-0.99), p=0.044",
-              "📐 OS no difference: 8yr 83% vs 80%, HR 0.87 (0.63-1.20), p=0.40",
-              {
-                "text": "📊 Prespecified subgroups where enza signal concentrates (MFS and OS)",
-                "table": {
-                  "columns": [
-                    "Subgroup",
-                    "MFS HR (95% CI)",
-                    "OS HR (95% CI)"
-                  ],
-                  "rows": [
-                    [
-                      "cN1 (regional nodes)",
-                      "0.43 (0.20-0.92)",
-                      "0.46 (0.17-1.26)"
-                    ],
-                    [
-                      "Pelvic field RT planned",
-                      "0.47 (0.29-0.76)",
-                      "0.53 (0.30-0.95)"
-                    ],
-                    [
-                      "'Very high-risk'",
-                      "0.85 (0.64-1.13)",
-                      "0.81 (0.57-1.13)"
-                    ]
-                  ]
-                }
-              },
-              "🔍 Control arm was an active NSAA x6mo + LHRH x24mo, not ADT alone",
-              "🔍 RT was protocol-grade: 78Gy, or 46Gy + brachy boost; cN1 required 46Gy elective nodes + gross nodal boost",
-              "🔍 Pelvic RT optional for cN0 but had to be declared before randomization, so the subgroup is allocation-time, not post-hoc selection",
-              "🔍 N=802, 8 countries, accrual Mar 2014 to Jun 2018, median f/u 8 yrs; 90% Gleason 8-10, 12% cN1, 36% PSA >20",
-              "⚠️ Pelvic-RT subgroup is confounded by risk: 28% N1 and 62% Gleason 9/10 vs 0% N1 and 49% Gleason 9/10 without pelvic RT",
-              "⚠️ Five subgroups prespecified, all p-values nominal without multiplicity adjustment; positive PFS at p=0.044 sits on an unadjusted alpha",
-              "⚠️ 1° EP was switched from OS to MFS mid-trial due to fewer deaths than anticipated",
-              "🔗 vs STAMPEDE abiraterone: all-comer MFS HR 0.88 here vs 0.53 there, with a lighter-risk population (cN1 11% vs 39%, median PSA 14 vs 35, cT3-4 47% vs 92%)"
+              "🔍 Randomized phase III per the article, which also calls it phase II once",
+              "🔍 802 pts from 8 countries, median f/u 8 years",
+              "💊 Enzalutamide 24 months vs conventional NSAA 6 months, both with 24 months LHRH agonist + RT",
+              "📊 MFS (primary) not met: HR 0.88 (0.67-1.15), p=0.34",
+              "📊 OS HR 0.87 (0.63-1.20), p=0.40, not significant",
+              "⚠️ Pelvic RT (HR 0.47) and cN1 (HR 0.43) MFS benefits are subgroup findings"
             ],
             "figures": [],
             "nct": null,
+            "doi": null,
             "tweet_ids": [
               1000000030
             ],
             "slug": "enzarad",
             "verdict": {
-              "soc_implication": "confirmatory",
-              "rationale": "Adequately powered phase 3 missed its primary MFS endpoint against an active NSAA control; benefit rests on two prespecified subgroups with overlapping risk composition.",
-              "audience": "High-risk localized/locally-advanced prostate, EBRT candidates, 2yr ADT"
+              "soc_implication": "early-signal",
+              "rationale": "Known only from a news report of the meeting talk. The primary endpoint was not met. The pelvic RT and cN1 benefits are subgroup findings.",
+              "audience": "High-risk localized or locally advanced prostate cancer, on ADT + RT"
             },
-            "significance": "The signal tracks the pelvic field, not the drug: MFS HR 0.47 (0.29-0.76) with pelvic RT planned and 0.43 (0.20-0.92) in cN1, both declared before randomization. RT was 78Gy or 46Gy plus brachy boost with 46Gy elective nodes for cN1, so this transfers directly. It moves the intensification decision toward pts you were already covering nodally.",
-            "monday_clinic": "In cN1 or node-covered high-risk localized prostate going to 2yr ADT plus definitive EBRT, this supports adding enzalutamide; in cN0 prostate-only fields, including 'very high-risk' by Gleason and PSA, it does not.",
+            "significance": "In pts with pelvic RT planned, the MFS HR was 0.47 (95% CI 0.29-0.76) with enzalutamide. In cN1 pts it was 0.43 (95% CI 0.20-0.92). Both are prespecified subgroups and hypothesis-generating.",
+            "monday_clinic": null,
             "primary_endpoint": {
               "name": "Metastasis-free survival",
               "klass": "surrogate",
               "stat_value": "HR 0.88",
-              "stat_detail": "95% CI 0.67-1.15, p=0.34; 8yr 74% vs 72%, did not meet 1° EP"
+              "stat_detail": "95% CI 0.67-1.15, p=0.34, not met"
+            },
+            "design_brief": {
+              "size": "N=802, 8 countries",
+              "arms": [
+                {
+                  "name": "Enzalutamide",
+                  "regimen": {
+                    "text": "160 mg daily x 24 months, LHRH agonist 24 months, prostate EBRT"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Experimental arm"
+                  ]
+                },
+                {
+                  "name": "Conventional NSAA",
+                  "regimen": {
+                    "text": "NSAA 6 months, LHRH agonist 24 months, prostate EBRT"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Control arm",
+                    "active NSAA control"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Primary endpoint not met"
+              },
+              "topic_subject": "enzalutamide added to ADT plus RT",
+              "question": "Does enzalutamide improve MFS over an NSAA, with ADT and RT?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: metastasis-free survival, not met (HR 0.88, 95% CI 0.67-1.15, p=0.34)"
+              },
+              "follow_up": {
+                "text": "Median 8 years"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "High-risk, clinically localized or locally advanced prostate cancer"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Enzalutamide vs conventional NSAA: hazard ratios",
+                "caption": {
+                  "text": "MFS was the primary endpoint."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "MFS"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not significant (p=0.34)"
+                    },
+                    "est": 0.88,
+                    "lo": 0.67,
+                    "hi": 1.15,
+                    "display": "HR 0.88 (0.67-1.15)"
+                  },
+                  {
+                    "label": {
+                      "text": "PFS"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 0.78,
+                    "lo": 0.61,
+                    "hi": 0.99,
+                    "display": "HR 0.78 (0.61-0.99)"
+                  },
+                  {
+                    "label": {
+                      "text": "OS"
+                    },
+                    "sub": null,
+                    "warn": {
+                      "text": "Not significant (p=0.40)"
+                    },
+                    "est": 0.87,
+                    "lo": 0.63,
+                    "hi": 1.2,
+                    "display": "HR 0.87 (0.63-1.20)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "The trial did not meet its primary endpoint, MFS. The HR was 0.88 (95% CI 0.67-1.15, p=0.34) for enzalutamide vs conventional NSAA."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "With pelvic RT planned, the OS HR was 0.53 (95% CI 0.30-0.95)."
+                  },
+                  {
+                    "text": "In cN1 pts, the OS HR was 0.46 (95% CI 0.17-1.26)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "MFS replaced OS as the primary endpoint because fewer deaths occurred than expected."
+                  },
+                  {
+                    "text": "The pelvic RT group had 28% N1 and 62% Gleason 9/10, vs 0% and 49% without pelvic RT."
+                  },
+                  {
+                    "text": "P-values were nominal, with no adjustment for multiple comparisons."
+                  },
+                  {
+                    "text": "The article calls the trial phase II once and phase III elsewhere."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Per the presenter, the cN1 MFS benefit mirrors that seen with abiraterone in STAMPEDE."
+                  },
+                  {
+                    "text": "The all-pt MFS HR was 0.88 in ENZARAD vs 0.53 in STAMPEDE, per the presenter."
+                  },
+                  {
+                    "text": "cN1 disease was 39% in STAMPEDE vs 11% in ENZARAD, per the presenter."
+                  },
+                  {
+                    "text": "Median PSA was 35 ng/ml in STAMPEDE vs 14 ng/ml in ENZARAD."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Prostate dose was 78 Gy, or 46 Gy plus a brachytherapy boost."
+                  },
+                  {
+                    "text": "Pelvic nodal RT was required for cN1 (46 Gy elective nodes plus nodal boost) and optional for cN0."
+                  },
+                  {
+                    "text": "RT started 16 weeks after hormonal therapy began."
+                  },
+                  {
+                    "text": "40% of pts were planned for pelvic RT and 8% for a brachytherapy boost."
+                  }
+                ]
+              },
+              "not_for_status": "none"
             },
             "analysis_sections": [
               {
-                "label": "Design",
-                "body": "International investigator-initiated **phase 3**, N=**802** from 8 countries, accrued March 2014 to June 2018, median follow-up **8 years**. Powered at 80% for an **HR 0.67**. **Primary was changed from OS to MFS** during the trial because deaths ran below projection."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "High-risk clinically localized or locally-advanced disease suitable for EBRT: **90% Gleason 8-10**, **36% PSA >20 ng/ml**, **12% cN1** by conventional imaging. **40% planned for pelvic RT** and 8% for a brachytherapy boost."
-              },
-              {
-                "label": "Regimen",
-                "body": "Experimental: **enzalutamide 160 mg daily x 24 months** plus LHRH agonist x24 months. Control: **conventional NSAA x6 months** plus LHRH agonist x24 months. The control is an active antiandrogen, not ADT alone."
-              },
-              {
                 "label": "Radiotherapy",
-                "body": "Prostate to **78Gy**, or **46Gy plus brachytherapy boost**, starting 16 weeks after hormonal therapy. Pelvic nodal RT **required for cN1** (46Gy elective nodes plus boost to gross nodes) and **optional for cN0 but declared before randomization**. QA was unusually tight: credentialing, benchmarking, real-time review of the first 5 plans per site, then 20% random sampling."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary: MFS.** Secondary: OS, CSS, PSA PFS, clinical PFS, castration resistance, HRQoL, adverse events, cost-effectiveness. Main effects by unstratified log-rank at alpha=0.05, Cox HRs, **all p-values nominal without multiplicity adjustment**, five prespecified subgroups tested by interaction."
-              },
-              {
-                "label": "Results",
-                "body": "Primary MFS **not met**. PFS favored enzalutamide at a nominal p=0.044 and OS was flat; the subgroup detail sits in the table above."
-              },
-              {
-                "label": "vs leading data",
-                "body": "STAMPEDE's abiraterone-based intensification in non-metastatic high-risk disease produced an MFS **HR 0.53** against ENZARAD's **0.88**, and the ENZARAD cN1 subgroup HR mirrors the STAMPEDE result. The gap plausibly reflects population, not drug: **cN1 11% vs 39%**, median **PSA 14 vs 35 ng/ml**, **cT3-4 47% vs 92%**."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents high-risk clinically localized or locally-advanced prostate cancer treated with high-dose EBRT and 2 years of LHRH agonist, mostly Gleason 8-10 and node-negative. Does not represent metastatic disease, pts managed with radical prostatectomy, or ADT-alone comparisons without an active antiandrogen control."
+                "body": "Prostate dose was 78 Gy, or 46 Gy plus a brachytherapy boost. Pelvic nodal RT was required for cN1 and optional for cN0."
               },
               {
                 "label": "Limitations",
-                "body": "The pelvic-RT subgroup is not a clean randomized comparison of pelvic coverage: it carried **28% N1 and 62% Gleason 9/10** against **0% N1 and 49% Gleason 9/10** in the no-pelvic-RT group, so risk enrichment and biological interaction are entangled. The presenter named both explanations and could separate neither."
-              },
-              {
-                "label": "Discussion",
-                "body": "Two prespecified subgroups moving together on MFS and OS, with OS HRs tracking MFS HRs as ICECaP surrogacy predicts, is more internally consistent than a lone subgroup blip. It still does not establish that enzalutamide works only when the pelvis is treated."
+                "body": "The source is a news report of the meeting talk. P-values were nominal, with no adjustment for multiple comparisons."
               }
             ],
-            "interpretation": "A negative primary endpoint here is less surprising than it first reads, because the control arm was not ADT alone. Both arms received two years of LHRH agonist and the comparator carried six months of a conventional non-steroidal antiandrogen, so the question ENZARAD asked was whether swapping a modern ARSI for an older antiandrogen buys anything on top of an already-intensified backbone with high-quality radiation. Against that comparator, an all-comer MFS HR of 0.88 with a confidence interval crossing 1 is a fair answer: for most men with high-risk localized disease treated to 78Gy with two years of ADT, enzalutamide is not adding a detectable amount.\n\nThe more interesting question is why the STAMPEDE platform's non-metastatic high-risk result sits so far from this one, at an MFS HR of 0.53. Population is the obvious candidate and the numbers support it. ENZARAD enrolled 11% cN1 against 39%, a median PSA of 14 against 35 ng/ml, and cT3-4 in 47% against 92%. A trial that enrolls closer to the boundary of high risk has fewer events to prevent and a smaller absolute reservoir of occult micrometastatic disease for systemic intensification to act on. Eight-year MFS of 72% in the control arm is the tell: this population does well on radiation and two years of ADT, which compresses the room any additional agent has to work in.\n\nThe two subgroups that moved deserve more weight than a typical subgroup finding, without being mistaken for a randomized result. Both cN1 and planned pelvic RT were prespecified among five, and the pelvic-RT declaration was made before randomization rather than reconstructed afterward, which removes the worst version of the selection problem. The MFS and OS hazard ratios move together in both, which is what ICECaP surrogacy would predict if the effect were real rather than noise. Against that, five subgroups tested with nominal unadjusted p-values will occasionally produce a pair like this by chance, and the pelvic-RT and cN1 groups overlap substantially, so they are not two independent confirmations.\n\nThe confounding is the part that should temper confidence most. Pts selected for pelvic RT were 28% node-positive with 62% Gleason 9/10, against 0% node-positive and 49% Gleason 9/10 in those treated to the prostate alone. That is a materially higher-risk group, and higher-risk pts are precisely where an ARSI would be expected to show benefit regardless of what field was treated. The alternative reading, that sterilizing pelvic nodes with radiation is a precondition for enzalutamide to prevent distant metastases, is biologically coherent but no more supported by these data than the simpler risk-enrichment explanation. Both may hold. Neither is testable within this trial.\n\nWhat this changes: for a node-negative man with Gleason 9 disease and a normal-appearing pelvis being treated prostate-only, ENZARAD is reassurance that skipping the ARSI is defensible, and the null result in the 'very high-risk' subgroup (HR 0.85) blunts the argument that Gleason and PSA alone should trigger intensification. For cN1 disease going to elective nodal coverage, it points the other way. The honest position is that ENZARAD relocates the intensification question from 'which high-risk pts' to 'which nodal-risk pts', and a pooled analysis across the ARSI trials in this setting is what would settle it.",
+            "interpretation": null,
             "relevant_specialties": [
               "radonc",
               "medonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The benefit tracks the field, not the risk label: MFS HR 0.47 (0.29-0.76) where pelvic RT was planned, versus 0.85 (0.64-1.13) in 'very high-risk' disease. RT was 78Gy or 46Gy plus brachy boost, with 46Gy elective nodes plus gross nodal boost for cN1, so it maps onto standard practice. It ties the intensification call to your nodal coverage decision.",
-              "medonc": "Enzalutamide x24mo was tested against an active NSAA x6mo, not ADT alone, so the flat all-comer MFS HR 0.88 argues against routine ARSI substitution rather than against intensification in general. The cN1 MFS HR 0.43 (0.20-0.92) is where the drug earns its place. Sequencing and biomarker selection remain open."
+              "radonc": "The MFS difference appeared in pts with pelvic RT planned (HR 0.47). The pelvic RT group had more N1 and Gleason 9/10 disease. The presenter says selection or nodal sterilisation could explain it.",
+              "medonc": "The control arm got a 6-month NSAA, so enzalutamide was tested against an active antiandrogen. Both arms had 24 months of LHRH agonist. The presenter calls for biomarkers to select pts for intensification."
             },
             "open_questions": [
-              "Which pelvic-RT subgroups drive the enzalutamide benefit",
-              "Biomarkers identifying who needs ARSI intensification",
-              "Whether pooled ARPI trial data confirms the nodal signal"
+              "Does enzalutamide benefit cN1 pts given pelvic RT in a confirmatory trial?",
+              "Is the pelvic RT benefit due to pt selection or nodal sterilisation?",
+              "Which biomarkers identify pts who need ARPI intensification with RT?"
             ],
             "consort": null,
-            "modality": "combined",
+            "modality": "systemic",
             "intent": "curative",
             "methodology": "phase-3-rct",
             "significance_perspective": "Radiation oncology",
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "pelvic nodal radiotherapy enzalutamide prostate",
-                "genomic classifier prostate radiotherapy intensification"
+                "prostate enzalutamide radiotherapy",
+                "prostate pelvic nodal radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 3,
-              "fetched_at": "2026-08-11T00:54:58.547Z",
+              "candidates_returned": 39,
+              "fetched_at": "2026-12-11T22:05:51.665Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "news",
+            "methodology_per_post": true,
+            "methodology_per_article": true,
             "source_ids": [
               {
                 "type": "paper",
