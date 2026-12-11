@@ -316,7 +316,7 @@ function slidesToDigestInput(slides: SlideUpload[]): DigestInputSlide[] {
       id: s.id,
       file_path: s.file_path,
       source_label: s.source_label,
-      ocr_text: s.ocr_text,
+      ocr_text: s.ocr_text ? redactContacts(s.ocr_text) : s.ocr_text, // curator slide photos too (Opus r5)
       note: s.curator_note,
       width: s.width,
       height: s.height,
@@ -571,7 +571,7 @@ function buildArtifact(
           width: s.width,
           height: s.height,
           source_label: s.source_label,
-          ocr_text: s.ocr_text,
+          ocr_text: s.ocr_text ? redactContacts(s.ocr_text) : s.ocr_text, // curator slide photos too (Opus r5)
           note: s.curator_note,
           source_batch_key: s.source_batch_key,
         }))
