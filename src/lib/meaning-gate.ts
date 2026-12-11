@@ -210,7 +210,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   // A row label may name an arm ("Crossover to SBRT 0 19"); a line that names
   // two arms, or an arm after its first value, is prose and binds by nearestArm.
   const prose = lineHits.length >= 2 || (row0.length > 0 && lineHits.some((h) => lineStart + h.s > row0[0]!.at));
-  if (lineStart > 0 && !prose) {
+  // A line that OPENS with an arm ("Observation arm: ...", "With SBRT, ...") is that arm's line, not a row (Opus r8).
+  const owner = lineHits.length === 1 && /^\s*(?:(?:with|in|for|after|the)\s+)?$/i.test(t.slice(lineStart, lineStart + lineHits[0]!.s)) && /^\s*(?:arm|group|cohort)?\s*[:,]/i.test(t.slice(lineStart + lineHits[0]!.e, lineEnd));
+  if (lineStart > 0 && !prose && !owner) {
     const row = row0;
     const lines = t.slice(0, lineStart - 1).split('\n');
     for (let i = lines.length - 1; i >= Math.max(0, lines.length - 3); i--) {

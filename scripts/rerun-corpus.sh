@@ -109,6 +109,16 @@ if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEA
   push_main || exit 2
 fi
 
+# The nightly cron gets the claude-cli session from RERUN_PAUSE_FROM to 02:30
+# (default 00:40). A retry after a usage limit waits too: on 2026-12-11 the
+# checkpoint retried at 01:02 and the 1am build found no capacity left.
+wait_for_cron() {
+  while :; do
+    hm=$(date +%H%M)
+    if [ "$hm" -ge "${RERUN_PAUSE_FROM:-0040}" ] && [ "$hm" -lt 0230 ]; then sleep 300; else break; fi
+  done
+}
+
 since_push=0
 processed=0
 for d in $DATES; do
@@ -118,10 +128,7 @@ for d in $DATES; do
     break
   fi
   processed=$((processed + 1))
-  while :; do
-    hm=$(date +%H%M)
-    if [ "$hm" -ge 0040 ] && [ "$hm" -lt 0230 ]; then sleep 300; else break; fi
-  done
+  wait_for_cron
   before=$(cards_in "data/digests/$d.json")
   attempt=0
   rc=1
@@ -138,6 +145,7 @@ for d in $DATES; do
     if grep -qiE "hit your ([0-9]+-hour |weekly |usage )?limit|usage limit|session limit|rate.?limit|\b429\b|limit reached|resets? (at |in )?[0-9]" "$log"; then
       say "$d: session limit; waiting 30 minutes"
       sleep 1800
+      wait_for_cron
       attempt=$((attempt - 1))
       continue
     fi
