@@ -237,12 +237,15 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
     const valueLine = t.slice(lineStart, lineEnd);
     const VALUE_LINE = /^[\s\d.,()%<>≤≥=+\-–—/]*$/;
     // Value-like numbers on a line, outside brackets (a CI is not a value).
-    const lineValues = (line: string) => line.replace(/\([^)]*\)?/g, ' ').match(/\d+(?:\.\d+)?/g) ?? [];
+    // An "NR" / "NE" / dash cell holds a column's place (opus r10: "NR\n14.8" is 2 values).
+    const SLOT_LINE = /^\s*(?:nr|ne|n\/?a|not\s+(?:reached|estimable)|[—–-])\s*(?:\([^)]*\)?)?\s*$/i;
+    const lineValues = (line: string) => (SLOT_LINE.test(line) ? ['\u0000'] : line.replace(/\([^)]*\)?/g, ' ').match(/\d+(?:\.\d+)?/g) ?? []);
+    const blockLine = (line: string) => !!line.trim() && (VALUE_LINE.test(line) || SLOT_LINE.test(line));
     if (lineStart > 0 && VALUE_LINE.test(valueLine)) {
       const above = t.slice(0, lineStart - 1).split('\n');
       // The value block this line sits in: value lines directly above it.
       let top = above.length;
-      while (top > 0 && VALUE_LINE.test(above[top - 1]!) && above[top - 1]!.trim()) top--;
+      while (top > 0 && blockLine(above[top - 1]!)) top--;
       // A header list (ESAONA infographic: "ASANDEUTERTINIB / n=111 / VS /
       // OSIMERTINIB / n=113 / INTRACRANIAL RESPONSE / 95.5% / (89.8-98.5) /
       // 79.6%"): two or more arm labels with no value line between them, then
@@ -250,18 +253,28 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
       // k-th arm's; any other count binds nothing (2026-12-11 checkpoint: the
       // nearest-label-above rule gave 95.5% to the wrong arm).
       const header: string[] = [];
+      // opus r10: the order is read only when a "vs" line separates the arm
+      // labels (an infographic). A KM legend or a bar legend lists the arms in
+      // legend order while the OCR reads the values by position, so without a
+      // separator two or more labels above the block bind nothing.
+      let sep = false;
+      let pending = false;
       for (let i = top - 1; i >= Math.max(0, top - 10); i--) {
         const line = above[i]!;
-        if (VALUE_LINE.test(line) && lineValues(line).length > 0) break;
+        if (blockLine(line) && lineValues(line).length > 0) break;
         const hits = namedArms(line, arms);
-        if (hits.length === 1) header.unshift(hits[0]!.canon);
-        else if (hits.length > 1) break;
+        if (hits.length === 1) {
+          if (pending) sep = true;
+          header.unshift(hits[0]!.canon);
+        } else if (hits.length > 1) break;
+        else if (header.length > 0 && /^\s*(?:vs\.?|versus)\s*$/i.test(line)) pending = true;
       }
-      if (new Set(header).size >= 2 && new Set(header).size === header.length) {
+      if (new Set(header).size >= 2) {
+        if (!(sep && header.length === 2 && new Set(header).size === 2)) return 'unbound';
         const after = t.slice(lineStart).split('\n');
         const block: string[] = [...above.slice(top)];
         for (const line of after) {
-          if (!VALUE_LINE.test(line) || !line.trim()) break;
+          if (!blockLine(line)) break;
           block.push(line);
         }
         const vals = block.flatMap(lineValues);
@@ -370,7 +383,9 @@ function bothArmWords(left: string, right: string, armNamesLower: string[]): boo
   return lw.length > 0 && rw.length > 0 && inArm(lw[lw.length - 1]) && inArm(rw[rw.length - 1]);
 }
 
-export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true, ctx?: GroundCtx): string | null {
+// strict (opus r10): only a quote that BINDS the value to the arm agrees; the
+// no-number-between proximity fallback does not.
+export function armFailure(text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>, affirmative = true, ctx?: GroundCtx, strict = false): string | null {
   const an = armNames(arms);
   if (an.length < 2 || quotes.length === 0) return null;
   // "PORT ± HT", "RT with or without ADT" names both arms at once: no value
@@ -426,7 +441,7 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
         // No arm in the value's clause: "For low-intermediate risk, 95%
         // control ..." names it one comma earlier. For AGREEMENT only, take
         // the nearest arm in the quote with no other number between.
-        if (nearestArmNoNumberBetween(qm, q, k.index!, k.index! + k[0].length, an) === armT) agrees = true;
+        if (!strict && nearestArmNoNumberBetween(qm, q, k.index!, k.index! + k[0].length, an) === armT) agrees = true;
       }
     }
     if (!agrees && other) return `${m[0]} sits beside ${armT} on the card but its quote gives it to ${other}`;
@@ -556,7 +571,9 @@ const ENDPOINTS: Array<[RegExp, RegExp]> = [
   // Intracranial response: "iORR", "icORR", "intracranial ORR", "INTRACRANIAL
   // RESPONSE" (2026-12-11 checkpoint, ESAONA).
   [/\bic?ORR\b|\bintracranial\s+ORR\b/i, /\bintracranial\s+(?:objective\s+)?response(?:\s+rate)?\b/i],
-  [/\bORR\b/, /\bobjective\s+response\b|\bresponse\s+rate\b/i],
+  // opus r10: a bare "response rate" let a PSA, complete or pathologic
+  // complete response rate stand as ORR.
+  [/\bORR\b/, /\b(?:objective|overall)\s+response\b/i],
   [/\bQoL\b/i, /\bquality\s+of\s+life\b/i],
 ];
 
@@ -568,8 +585,23 @@ const ENDPOINT_EVENT: Record<string, RegExp> = {
   [/\bDFS\b/.source]: /\bdisease\s+(?:recurrence|relapse)\s+or\s+death\b/i,
   // An unqualified "survival rate" is OS ("Estimated survival rates at 15
   // years", DBCG-IMN2); "disease-free survival rate" is not.
-  [/\bOS\b/.source]: /\bdeath\s+from\s+any\s+cause\b|\ball-cause\s+mortality\b|(?<!(?:free|specific|cause|related|relapse|recurrence|progression|event|metastasis|disease)[\s-])\bsurvival\s+rates?\b/i,
+  [/\bOS\b/.source]: /\bdeath\s+from\s+any\s+cause\b|\ball-cause\s+mortality\b/i,
 };
+// An unqualified "survival rate" is OS ("Estimated survival rates at 15
+// years", DBCG-IMN2), read only in the QUOTE that prints the label's value,
+// and only when that quote names no other survival endpoint (opus r10: a
+// "survival rates did not differ" elsewhere in the sentence or in another
+// quote made a DFS value OS; relative, net and cancer survival are not OS).
+const SURV_RATE = /(?<!\b(?:free|specific|cause|related|relapse|recurrence|progression|event|metastasis|disease|relative|net|cancer|conditional|expected|observed)[\s-]+)\bsurvival\s+rates?\b(?!\s+(?:free|without)\b)/i;
+const OTHER_SURVIVAL = /\b[a-z]{0,4}(?:DFS|PFS|RFS|EFS|MFS|CSS|FFS)\b|\b(?:free|specific|relative|net)[\s-]+survival\b/i;
+function osRateQuote(label: string, quotes: string[]): boolean {
+  const vals = [...normText(label).matchAll(/(?<![\d.])(\d+(?:\.\d+)?)(?!\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b)/gi)].map((m) => Number(m[1]));
+  return quotes.some((q) => {
+    const t = normText(q);
+    if (!SURV_RATE.test(t) || OTHER_SURVIVAL.test(t)) return false;
+    return vals.length === 0 || vals.some((v) => numbersIn(t).includes(v));
+  });
+}
 
 function leadIn(q: string, ctx: GroundCtx): string {
   const src = ctx.sourceLines.replace(/\s+/g, ' ');
@@ -591,7 +623,7 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
     // The paper's own wording of the event ("hazard ratio for recurrence or
     // death" for RFS) counts in the quote (Fable r2 C1.8, SENOMAC).
     const syn = ENDPOINT_EVENT[abbr.source];
-    if (syn && syn.test(h)) {
+    if ((syn && syn.test(h)) || (abbr.source === /\bOS\b/.source && osRateQuote(label, quotes))) {
       l = l.replace(new RegExp(abbr.source, 'g' + abbr.flags.replace('g', '')), ' ').replace(new RegExp(full.source, 'g' + full.flags.replace('g', '')), ' ');
       continue;
     }
@@ -622,7 +654,12 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
     // its unit sits in the column header ("median icPFS / month (95% CI)").
     // It passes when its number and the unit word are both in its quotes
     // (2026-12-11 checkpoint, Wait or Treat).
-    if (m[1]!.includes('.') && new RegExp(`(?<![\\d.])${n}(?![\\d])`).test(hay) && new RegExp(`\\b${unit}`, 'i').test(hay)) continue;
+    // opus r10: only a VALUE ("18.2 months"), never a timepoint ("2.5-year",
+    // "at 1.5 years"), and only a bare table cell ("18.2" alone on its line or
+    // before its CI), not "2.5 ng/mL" or a CI bound "0.33-1.5)".
+    const asValue = !/-/.test(m[0]) && !/\b(?:at|by|after|within|over|beyond|to)\s*$/i.test(l.slice(0, m.index));
+    const bareCell = quotes.some((q) => q.split('\n').some((line) => new RegExp(`^\\s*${n}\\s*(?:\\([^)]*\\)?)?\\s*$`).test(line)));
+    if (m[1]!.includes('.') && asValue && bareCell && new RegExp(`\\b${unit}`, 'i').test(hay)) continue;
     if (!re.test(all) && !(reWord && reWord.test(all))) return `label "${label}" says ${m[0]}, which its value's quote does not`;
   }
   return null;

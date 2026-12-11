@@ -66,7 +66,19 @@ const nonRising = (line: string) => {
   return c.length >= 3 && c.every((v, i) => i === 0 || v <= c[i - 1]!);
 };
 // An OCR censor tick ("120 +110 98") is a "+" right after a count, under an at-risk label.
-const riskTick = (s: string, i: number) => /\d[ \t]$/.test(s.slice(Math.max(0, i - 2), i)) && s.slice(0, i).split('\n').slice(-8).some((l) => AT_RISK_LABEL.test(l));
+// opus r10: and the count before it and the counts after it never go up
+// ("120 +110 98 80"), so a contact line under a KM table ("MA 02215 +1 617
+// 632 3000", "Room 4 +44 20 7352 8171") is still a phone.
+const riskTick = (s: string, i: number) => {
+  if (!/\d[ \t]$/.test(s.slice(Math.max(0, i - 2), i))) return false;
+  if (!s.slice(0, i).split('\n').slice(-8).some((l) => AT_RISK_LABEL.test(l))) return false;
+  const ls = s.lastIndexOf('\n', i - 1) + 1;
+  const le = s.indexOf('\n', i) < 0 ? s.length : s.indexOf('\n', i);
+  const prev = /(\d+)[ \t]+$/.exec(s.slice(ls, i))?.[1];
+  const tail = s.slice(i, le).replace(/\([^)]*\)?/g, ' ').match(/\d+/g) ?? [];
+  const seq = [prev, ...tail].map(Number);
+  return seq.length >= 3 && seq.every((v, k) => k === 0 || v <= seq[k - 1]!);
+};
 const isRiskLabel = (line: string) => line.trim().length > 0 && line.trim().length <= 30 && !/\d{2}/.test(line) && !PHONE_WORD.test(line);
 function atRisk(s: string, i: number): boolean {
   // A phone word just before the number wins over the at-risk label on its line

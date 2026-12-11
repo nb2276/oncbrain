@@ -897,7 +897,9 @@ async function repairCardHead(
   // repaired head and both are checked again (2026-12-11 checkpoint: DBCG-IMN2
   // and ESAONA lost a passing Result line to the repair).
   const lostResult = (notes: string[]) => notes.some((n) => /share_line withheld|no Result line/.test(n));
-  if (lostResult(after) && !lostResult(before) && candidate.card_brief && study.card_brief?.share_line) {
+  // opus r10: a repaired line the parse trim drops leaves no note; a missing
+  // line is a lost line too.
+  if ((lostResult(after) || !candidate.card_brief?.share_line) && !lostResult(before) && candidate.card_brief && study.card_brief?.share_line) {
     const merged: DigestStudy = { ...candidate, card_brief: { ...candidate.card_brief, share_line: study.card_brief.share_line } };
     const mergedNotes: string[] = [];
     validateCardBrief(validateDesignBrief(structuredClone(merged), tweets, undefined, mergedNotes), tweets, undefined, mergedNotes);
