@@ -66,4 +66,9 @@ describe('redactContacts', () => {
     for (const k of ['M: 0 6 12 18 24 30 36', 'Direct: 45 46 47 48 49 50 51', 'Direct 120 110 98 87', 'P: 0.001', 'cohort A @ 12.mo', 'dose 70 Gy @ 2Gy.Total', '#ASCO24 @ASCO .org', 'Number at risk (censored)\nProstate RT 380(0) +363(10) 348(10) 331(11) 308(13)', 'No. at risk\nM: 241 230 211 190 170\nO: 239 220 190 160 130'])
       expect(r(k)).toBe(k);
   });
+  it('Opus r8: digit-first email domains; a +country line under an at-risk table; one-letter arm labels with counts', () => {
+    for (const e of ['wangwei@163.com', 'Contact: li@126.com', 'x.y@21cn.com']) expect(r(e)).toMatch(/\[email\]/);
+    expect(r('Number at risk\nSBRT 120 110 98 87\nDr Jean Dupont\n+33 1 44 32 10 00')).toMatch(/\[phone\]$/);
+    for (const k of ['Number at risk\nT: 1120 1010 980 870\nC: 1118 1000 950 860', 'No. at risk\nM: 2410 2300 2110\nO: 2390 2200 1900']) expect(r(k)).toBe(k);
+  });
 });

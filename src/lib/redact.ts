@@ -14,7 +14,7 @@
 // and before a dot ("jsmith@mskcc .org").
 // Spaces at the "@" or before a dot, not both; a hashtag is no address
 // ("#ASCO24 @ASCO .org"; Opus r7).
-const EMAIL = /(?<![#\w.%+-])[A-Za-z0-9._%+-]+(?:[ \t]{0,3}@[ \t]{0,3}[A-Za-z-][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|@[A-Za-z-][A-Za-z0-9-]*(?:[ \t]?\.[A-Za-z0-9-]+)*[ \t]?\.[A-Za-z]{2,})\b/g;
+const EMAIL = /(?<![#\w.%+-])[A-Za-z0-9._%+-]+(?:[ \t]{0,3}@[ \t]{0,3}[A-Za-z-][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|@[A-Za-z0-9-]+(?:[ \t]?\.[A-Za-z0-9-]+)*[ \t]?\.[A-Za-z]{2,})\b/g;
 // OCR can split an address across a line ("wangweis\n@sysucc.org.cn").
 const EMAIL_TAIL = /(^|\s)@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/gm;
 // Strong cue words need a ":" or "." after them; then the whole phone-shaped
@@ -30,7 +30,7 @@ const PHONE_WEAK = /(?<=\b(?:ph|cell|mob|p|m|t)[ \t]*:[ \t]*)\+?(?:\(\d{2,4}\)[ 
 // 678") takes only a plain run: a table row labelled "Telephone 45 (32.1)" is data.
 const PHONE_CUED_BARE = new RegExp(`(?<=\\b(?:${STRONG})(?:[ \\t]+|[ \\t]*\\n[ \\t]*))\\+?\\d[\\d \\t\\-–]{5,}\\d(?![\\d(]|\\.\\d)`, 'gi');
 const PHONE_NANP = /(?<![\d.])(?:\(\d{3}\)[ \t]?|\d{3}[.\-–])\d{3}[.\-– ]\d{4}(?!\d)/g;
-const PHONE_INTL = /(?<![\w.+])\+\d{1,3}(?:[ \t.\-–]?\(?\d{1,4}\)?){1,6}/g;
+const PHONE_INTL = /(?<![\w.+])(?<!\d[ \t])\+\d{1,3}(?:[ \t.\-–]?\(?\d{1,4}\)?){1,6}/g;
 
 const digits = (m: string) => m.replace(/\D/g, '').length;
 // A phone shape for the short and bare cues ("P:", "M:", "Direct", "Contact
@@ -65,13 +65,16 @@ const isRiskLabel = (line: string) => line.trim().length > 0 && line.trim().leng
 function atRisk(s: string, i: number): boolean {
   // A phone word just before the number wins over the at-risk label on its line
   // ("Number at risk  Tel. +1 415 555 0123"; Opus r7).
-  if (/\b(?:tel|t[ée]l|phone|fax|mobile|mob|cell|contact|office|direct(?:\s+line)?|ph|t|p|m)\b[\s.:]*$/i.test(s.slice(Math.max(0, i - 16), i))) return false;
+  if (/\b(?:tel|t[ée]l|phone|fax|mobile|mob|cell|contact|office|direct(?:\s+line)?|ph)\b[\s.:]*$/i.test(s.slice(Math.max(0, i - 16), i))) return false;
+  // A one-letter label (T:, P:, M:) is also an arm label: it wins only over a dialled form (Opus r8).
+  if (/\b[tpm]\b[\s.:]*$/i.test(s.slice(Math.max(0, i - 16), i)) && /^\s*(?:\+|\(|0\d)/.test(s.slice(i))) return false;
   const lines = s.slice(0, i).split('\n');
   const end = s.indexOf('\n', i);
   lines[lines.length - 1] += s.slice(i, end < 0 ? s.length : end);
   let k = lines.length - 1;
   if (AT_RISK_LABEL.test(lines[k]!)) return true;
-  if (!isRiskRow(lines[k]!)) return false;
+  // A line that opens with an international prefix is a phone, not a row (Opus r8).
+  if (!isRiskRow(lines[k]!) || /^\s*\+\d{1,3}[ \t]/.test(lines[k]!)) return false;
   for (k -= 1; k >= 0; k--) {
     if (AT_RISK_LABEL.test(lines[k]!)) return true;
     if (!isRiskRow(lines[k]!) && !isRiskLabel(lines[k]!)) return false;
