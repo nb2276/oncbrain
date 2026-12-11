@@ -415,7 +415,17 @@ export function parseCardBrief(raw: unknown): CardBrief | null {
   if (brief.not_for_status !== 'unavailable' && (o.not_for_status === 'none' || o.not_for_status === 'unavailable' || o.not_for_status === 'listed')) {
     brief.not_for_status = o.not_for_status;
   }
-  if (brief.share_line && words(brief.share_line.text) > 45) brief.share_line = null;
+  // A Result line over 45 words keeps its leading sentences that fit, unless
+  // the first sentence it would drop opens with a contrast; the gate checks
+  // what is left (2026-12-11 checkpoint: Wait or Treat's 50-word line was
+  // dropped with no note).
+  if (brief.share_line && words(brief.share_line.text) > 45) {
+    const sents = brief.share_line.text.split(/(?<!(?:vs|approx|ca|al|fig|ref|no|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/i);
+    let k = sents.length - 1;
+    while (k >= 1 && words(sents.slice(0, k).join(' ')) > 45) k--;
+    const fits = k >= 1 && words(sents.slice(0, k).join(' ')) <= 45 && !/^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k] ?? '');
+    brief.share_line = fits ? { ...brief.share_line, text: sents.slice(0, k).join(' ') } : null;
+  }
   return brief;
 }
 
@@ -1555,10 +1565,15 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       bindingFailure(originalChart, g.text, o.designBrief?.arms ?? []) ??
       // A withheld chart cannot vouch for the values the share line binds to
       // it; compared as numbers, so "85.0%" matches the chart's "85%".
+      // A value the line's OWN quotes hold is vouched for by them (and the arm
+      // check above has bound it through them); only a value the chart alone
+      // held is refused (2026-12-11 checkpoint: EORTC 22922 lost a quoted OS
+      // result because the chart failed on a "respectively" sentence).
       (chartWhy &&
       chartCells(originalChart).some((c) => {
         const v = numbersIn(dataText(c.value))[0];
-        return v !== undefined && numbersIn(dataText(g.text)).includes(v);
+        const own = (g.quotes ?? []).flatMap((q) => numbersIn(dataText(q)));
+        return v !== undefined && numbersIn(dataText(g.text)).includes(v) && !own.includes(v);
       })
         ? 'it repeats a value from the withheld chart'
         : null);

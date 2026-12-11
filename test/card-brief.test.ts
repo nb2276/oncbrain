@@ -305,8 +305,13 @@ describe('negative cases are refused for their stated reason', () => {
     c.chart.groups[1].rows[0].value = 88;
     const { card } = groundFixture(LOOP.liver!, c);
     expect(card.brief!.chart.kind).toBe('abstain');
-    // The share line repeats a value from the withheld chart, so it goes too.
-    expect(card.brief!.share_line).toBeNull();
+    // 2026-12-11: the share line repeats a value of the withheld chart, but
+    // its own quotes hold that value and bind it to its arm (quote rule and
+    // affirmative arm check), so it stays. Before, a chart that failed on an
+    // unrelated cell took a true, quoted Result line with it (EORTC 22922).
+    const share = card.brief!.share_line as { text: string; quotes: string[] } | null;
+    expect(share).not.toBeNull();
+    expect(share!.text).not.toMatch(/\b88\b/);
   });
 
   it('a chart arm must be an arm of the study (trial)', () => {

@@ -892,6 +892,23 @@ async function repairCardHead(
   const after: string[] = [];
   validateCardBrief(validateDesignBrief(structuredClone(candidate), tweets, undefined, after), tweets, undefined, after);
   const afterFailing = after.filter((n) => WITHHELD_NOTE.test(n)).length;
+  // A repair never loses a Result line the first answer had: when the repaired
+  // line fails and the original passed, the original line goes into the
+  // repaired head and both are checked again (2026-12-11 checkpoint: DBCG-IMN2
+  // and ESAONA lost a passing Result line to the repair).
+  const lostResult = (notes: string[]) => notes.some((n) => /share_line withheld|no Result line/.test(n));
+  if (lostResult(after) && !lostResult(before) && candidate.card_brief && study.card_brief?.share_line) {
+    const merged: DigestStudy = { ...candidate, card_brief: { ...candidate.card_brief, share_line: study.card_brief.share_line } };
+    const mergedNotes: string[] = [];
+    validateCardBrief(validateDesignBrief(structuredClone(merged), tweets, undefined, mergedNotes), tweets, undefined, mergedNotes);
+    const mergedFailing = mergedNotes.filter((n) => WITHHELD_NOTE.test(n)).length;
+    if (!lostResult(mergedNotes) && mergedFailing < failing.length) {
+      console.log(`  [repair:${slug}] withheld items ${failing.length} -> ${mergedFailing} (the first answer's Result line kept)`);
+      return merged;
+    }
+    console.log(`  [repair:${slug}] the repair lost the Result line; original kept`);
+    return study;
+  }
   if (afterFailing < failing.length) {
     console.log(`  [repair:${slug}] withheld items ${failing.length} -> ${afterFailing}`);
     return candidate;
