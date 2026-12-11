@@ -123,3 +123,42 @@ describe('Fable r3 B1, B4', () => {
     expect(r.rejectedSpeaker).toBe('John Q. Public, MD');
   });
 });
+
+import { redactContacts } from '../src/lib/redact.ts';
+
+describe('Opus r6', () => {
+  it('a slide title naming both arms is not a table header', () => {
+    const arms = [{ name: 'SBRT' }, { name: 'Observation' }];
+    const q = ['SBRT versus observation for oligometastatic prostate cancer\nMedian PFS was 5.8 months with observation vs 19.0 months with SBRT'];
+    expect(run('Median PFS was 19.0 months with SBRT vs 5.8 months with observation.', q, arms)).toBeNull();
+    expect(run('Median PFS was 5.8 months with SBRT vs 19.0 months with observation.', q, arms)).not.toBeNull();
+  });
+  it('"Compared with ARM," names the other arm; "radiation dermatitis" is no arm', () => {
+    expect(run('Compared with SBRT, the control arm reached 70%.', ['2-year local control was 90% with SBRT and 70% with observation'], [{ name: 'SBRT' }, { name: 'Observation' }])).toBeNull();
+    const arms = [{ name: 'RT alone' }, { name: 'RT plus cetuximab' }];
+    expect(run('Grade 3-5 radiation dermatitis was 34% with added cetuximab.', ['Grade 3-5 radiation dermatitis: RT plus cetuximab 34%, RT alone 18%'], arms)).toBeNull();
+  });
+  it('phones near an at-risk table are redacted; at-risk rows and lab values stay', () => {
+    expect(redactContacts('Overall survival\nNumber at risk\nSBRT 120 110 98 87\nObs 118 100 85 70\nContact: Tel. 020-87343088')).toMatch(/Tel\. \[phone\]$/);
+    expect(redactContacts('Overall survival\nNumber at risk\nSBRT 120 110 98 87\n415-555-0123')).toMatch(/\[phone\]$/);
+    expect(redactContacts('RT halves that risk\nTel: +34 932 275 400')).toMatch(/\[phone\]$/);
+    for (const [i, o] of [['Office: 020 8734 3088', 'Office: [phone]'], ['P: (415) 555 0123', 'P: [phone]'], ['M: 07700 900123', 'M: [phone]'], ['Direct line 0412 345 678', 'Direct line [phone]'], ['j.smith  @  mskcc.org', '[email]'], ['jsmith@mskcc .org', '[email]']]) expect(redactContacts(i!)).toBe(o);
+    for (const k of ['pH: 7.32 (7.28-7.36)', 'CD8+ T cell: 245 (180-310)', 'Cell: 350 (200-500)', 'Telephone: 81 (57.9) 86 (61.4)', 'Number at risk\nSBRT 120 110 98 87\nObs +118 100 85 70']) expect(redactContacts(k)).toBe(k);
+  });
+  const src = 'We treated 120 patients with SABR. Five-year OS was 38% and the HR was 0.62. The SABR-COMET trial reported a 5-year OS of 42% vs 18% (HR 0.47).';
+  const c = attributionCheck(src, ['OUR-STUDY']);
+  it('a lead-in followed by a relative clause is still the trial; a bracket with its own comparison is not a citation', () => {
+    expect(c('Like SABR-COMET, which reported an HR of 0.62, this cohort reached 38%.')).toMatch(/0\.62/);
+    expect(c('Similar to SABR-COMET, with an HR of 0.62, SABR helped.')).toMatch(/0\.62/);
+    for (const s of ['Five-year OS was 38% (vs 42% in SABR-COMET).', 'Five-year OS reached 38% (SABR-COMET: 42%).', 'SABR gave a 5-year OS of 38% (compared with 42% in the SABR-COMET trial).']) expect(c(s)).toBeNull();
+  });
+  it('question fillers and absence caveats', () => {
+    const q = questionCheck((t: string) => (/\b(?:18|5|10)\b/.test(t) ? 'x' : null));
+    for (const s of ['Should ADT continue for at least 18 months?', 'Does control hold beyond about 5 years?', 'Is benefit durable for up to 10 years?']) expect(q(s)).toBeNull();
+    for (const [r, item] of [['Interim analysis. No mature OS data are available.', 'OS HR 0.91 (95% CI 0.70-1.18) at interim.'], ['Open-label. The abstract gives no data on toxicity.', '2-year OS 90% vs 70%.'], ['Open-label. The slides give no numbers for the PD-L1-negative subgroup.', '2-year OS 90% vs 70%.']]) {
+      const st = { name: 'X', tldr: 'X.', verdict: { rationale: r }, card_brief: { folds: { more: [{ text: item }] } } };
+      dropContradictedAbsence(st as unknown as ProseStudy & { card_brief: Record<string, unknown> });
+      expect(st.verdict.rationale).toBe(r);
+    }
+  });
+});
