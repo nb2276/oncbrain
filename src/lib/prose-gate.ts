@@ -203,7 +203,7 @@ function trialClause(sentence: string, tok: string, at: number, own: Set<string>
   const open = sentence.lastIndexOf('(', at);
   const close = sentence.indexOf(')', at);
   const inside = open >= 0 ? sentence.slice(open + 1, close < 0 ? sentence.length : close).replace(tok, ' ') : '';
-  const inParen = open >= 0 && !sentence.slice(open, at).includes(')') && !/\d+(?:\.\d+)?\s*%|(?<![\w.])\d*\.\d+|\b(?:vs\.?|versus|compared|than|unlike|whereas)\b|:\s*[<>≤≥]?\s*\d/i.test(inside.replace(/\b(?:19|20)\d\d\b/g, ' '));
+  const inParen = open >= 0 && !sentence.slice(open, at).includes(')') && !/\d|\b(?:vs\.?|versus|compared|than|unlike|whereas)\b/i.test(inside.replace(/\b(?:19|20)\d\d\b|\bn\s*=\s*\d+|\b(?:ref(?:erence)?s?\.?|phase)\s*\d+/gi, ' '));
   const cuts = inParen
     ? [...sentence.slice(0, open).matchAll(/;|,(?!\d)|:\s|\bwhile\b|\bwhereas\b/g)].map((m) => m.index! + m[0].length)
     : before.filter((c) => c <= at);
@@ -271,7 +271,8 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
       // inside a name ("Z11", "B-51", "GU005").
       const at = sentence.indexOf(tok);
       const clause = trialClause(sentence, tok, at, own);
-      const nums = [...clause.matchAll(/(?<![\w.]|[A-Za-z]-)\d+(?:\.\d+)?(?![\w])/g)].map((m) => m[0]).filter((n) => !/^(?:19|20)\d\d$/.test(n));
+      // An allocation ratio ("1:1", "2:1") is no trial result (Opus r8 C2).
+      const nums = [...clause.matchAll(/(?<![\w.:]|[A-Za-z]-)\d+(?:\.\d+)?(?![\w]|:\d)/g)].map((m) => m[0]).filter((n) => !/^(?:19|20)\d\d$/.test(n));
       if (nums.length === 0) continue;
       const withTok = sentences.filter((s) => s.includes(t));
       for (const n of nums) {
@@ -291,7 +292,7 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
 // The topic may come after the noun ("no data on toxicity"). A sentence with
 // no topic, or a scope word (mature, long-term, subgroup, final, per arm), is a
 // caveat and stays (Opus r6).
-const ABSENCE_SCOPE = /\b(?:mature|immature|long-term|longer-term|subgroups?|final|per[- ]arm|by arm|updated|later|beyond|after|status|groups?|cohorts?|patients with|by\s+[\w-]+)\b|\bat\s+\d/i;
+const ABSENCE_SCOPE = /\b(?:mature|immature|long-term|longer-term|subgroups?|final|per[- ]arm|by arm|updated|later|beyond|status|cohorts?|patients with|by\s+(?:arm|subgroups?|stage|status|histology|pd-?l1|age|sex|site|dose|risk))\b|\b(?:at|after)\s+\d/i;
 const ABSENCE_AFTER = /\bno\s+(?:\w+\s+){0,2}?(?:numbers?|data|results?|figures?|values?|estimates?)\s+(?:on|for|about|of)\s+((?:[\w-]+\s*){1,4})/i;
 const ABSENCE = /\b(?:gives?|reports?|shows?|prints?|provides?|includes?|has|have|offers?)\s+no\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?|values?|estimates?)\b|\bno\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?)\s+(?:are|were|is|was)\s+(?:shown|given|reported|printed|available)\b/i;
 const topicKeys = (words: string): Set<string> => {

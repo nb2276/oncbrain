@@ -1404,7 +1404,8 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const stat = body.slice(name.length);
       // Timepoints ("12-month", "at 5 years") are not the statistic (Opus r6).
       const statOnly = stat.replace(/\b\d+(?:\.\d+)?\s*-\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b|\b(?:at|by|after|within)\s+\d+(?:\.\d+)?\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b/gi, ' ');
-      const sm = name && /\d/.test(statOnly) ? primaryStatMismatch({ name, stat_value: statOnly }, o.sourceText) : null;
+      // Every value, not only the first (Opus r8: "12 months 88% vs 86%" checked only 12).
+      const sm = name ? (statOnly.match(/\d+(?:\.\d+)?/g) ?? []).reduce<string | null>((acc, v) => acc ?? primaryStatMismatch({ name, stat_value: v }, o.sourceText), null) : null;
       if (sm) {
         const g2 = { ...(g as G), text: `${prefix}${name}` };
         if (!/\d/.test(name) && groundedFailure(g2, o) === null) {
@@ -1568,11 +1569,23 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       // mortality was lower"): the longest run of leading sentences that passes
       // every check is kept (2026-12-10 checkpoint: EORTC 22922, adjuvant
       // bladder RT). Each candidate is the model's own words, gated in full.
-      const sents = out.share_line.text.split(/(?<=[.;!?])\s+(?=[A-Z0-9])/);
+      // No split after an abbreviation ("vs. 54%", "approx. 61%"; Opus r8).
+      const sents = out.share_line.text.split(/(?<!\b(?:vs|approx|ca|al|fig|ref|no|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/i);
       let kept: G | null = null;
       for (let k = sents.length - 1; k >= 1 && !kept; k--) {
         const cand: G = { ...out.share_line, text: sents.slice(0, k).join(' ') };
-        if (/\d/.test(cand.text) && shareWhy(cand) === null) kept = cand;
+        const dropped = sents.slice(k).join(' ');
+        // Never drop a qualifier of the kept result (Opus r8): a dropped part
+        // that opens with a contrast ("However", "But", "This"), or one that
+        // carries significance, a p value, an HR, a margin or "respectively"
+        // when the kept part has no statistic of its own. A kept line with its
+        // own HR / p / CI may lose a sentence about other endpoints (EORTC
+        // 22922, adjuvant bladder RT). The kept line must name an endpoint.
+        const contrast = /^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k]!);
+        const qualifier = /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b|\bp\s*[=<>≤≥]|\bHR\b|hazard|respectively|non-?inferior\w*|margin|favou?r\w*/i.test(dropped);
+        const ownStats = /\bp\s*[=<>≤≥]|\bCI\b|\bHR\b|significan|non-?inferior/i.test(cand.text);
+        if (contrast || (qualifier && !ownStats)) break;
+        if (/\d/.test(cand.text) && epKeys(cand.text).size > 0 && shareWhy(cand) === null) kept = cand;
       }
       if (kept) {
         notes.push(`share_line trimmed to its first ${kept.text === sents[0] ? 'sentence' : 'sentences'}: ${why}`);

@@ -218,3 +218,22 @@ describe('checkpoint 2026-12-10: a Result line keeps its passing leading sentenc
     expect(r.share).toBeNull();
   });
 });
+
+describe('Opus r8', () => {
+  it('a line that opens with an arm owns its values under a title naming both arms', () => {
+    const arms = [{ name: 'SBRT' }, { name: 'Observation' }];
+    const q = ['SBRT vs observation\nObservation arm: median PFS 7.4 months (95% CI 5.1-9.8)\nSBRT arm: median PFS 11.9 months (95% CI 9.0-15.2)'];
+    expect(run('Median PFS was 7.4 months with SBRT.', q, arms)).not.toBeNull();
+    expect(run('Median PFS was 7.4 months with observation vs 11.9 months with SBRT.', q, arms)).toBeNull();
+  });
+  it('emails with a digit-first domain are redacted; one-letter arm labels with counts stay', () => {
+    for (const e of ['wangwei@163.com', 'Contact: li@126.com', 'x.y@21cn.com']) expect(redactContacts(e)).toMatch(/\[email\]/);
+    for (const k of ['Number at risk\nT: 1120 1010 980 870\nC: 1118 1000 950 860', 'No. at risk\nM: 2410 2300 2110\nO: 2390 2200 1900']) expect(redactContacts(k)).toBe(k);
+    expect(redactContacts('Number at risk\nSBRT 120 110 98 87\nDr Jean Dupont\n+33 1 44 32 10 00')).toMatch(/\[phone\]$/);
+  });
+  it('an allocation ratio in a bracket is not a trial result', () => {
+    const c = attributionCheck('Our trial: HR 0.62. The SABR-COMET trial reported HR 0.47.', ['OUR-STUDY']);
+    expect(c('The HR for OS was 0.62 (SABR-COMET design, 1:1 randomisation).')).toBeNull();
+    expect(c('SABR improved OS with HR 0.62 (SABR-COMET, 2019).')).toMatch(/0\.62/);
+  });
+});
