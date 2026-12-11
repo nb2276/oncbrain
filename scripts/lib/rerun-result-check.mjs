@@ -27,8 +27,9 @@ for (const s of studies(newPath)) {
   if (!withheld && !noResult) continue;
   // Matched by slug, else by name (a rebuilt card can get a new slug).
   const prev = bySlug.get(s.slug) ?? byName.get(String(s.name ?? '').toLowerCase());
-  if (hadResult(prev)) {
-    console.log(`${s.slug}: ${withheld ? 'TL;DR says the result was withheld' : 'no Result line'}; live TL;DR: ${String(prev.tldr).slice(0, 80)}`);
+  // A withheld TL;DR is held even with no match: the slug and name may both change (Opus r7).
+  if (hadResult(prev) || (withheld && !prev)) {
+    console.log(`${s.slug}: ${withheld ? 'TL;DR says the result was withheld' : 'no Result line'}; live TL;DR: ${String(prev?.tldr ?? '(no matching live card)').slice(0, 80)}`);
     lost++;
   }
 }
