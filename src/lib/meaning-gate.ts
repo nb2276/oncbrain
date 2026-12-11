@@ -212,13 +212,19 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   const prose = lineHits.length >= 2 || (row0.length > 0 && lineHits.some((h) => lineStart + h.s > row0[0]!.at));
   // A line that OPENS with an arm ("Observation arm: ...", "With SBRT, ...") is that arm's line, not a row (Opus r8).
   const owner = lineHits.length === 1 && /^\s*(?:(?:with|in|for|after|the)\s+)?$/i.test(t.slice(lineStart, lineStart + lineHits[0]!.s)) && /^\s*(?:arm|group|cohort)?\s*[:,]/i.test(t.slice(lineStart + lineHits[0]!.e, lineEnd));
-  if (lineStart > 0 && !prose && !owner) {
+  // A line that names ONE arm is a row only when its values form a numbers-only
+  // tail ("Crossover to SBRT (%) 0 19"); "In the observation arm, median PFS
+  // 7.4 months (95% CI ...)" is that arm's line (Opus r9).
+  const numericTail = row0.length > 0 && /^[\d\s.,%()±=<>≤≥+\-–/]*$/.test(t.slice(row0[0]!.at, lineEnd));
+  if (lineStart > 0 && !prose && (lineHits.length === 0 || numericTail)) {
     const row = row0;
     const lines = t.slice(0, lineStart - 1).split('\n');
     for (let i = lines.length - 1; i >= Math.max(0, lines.length - 3); i--) {
       const hdr = namedArms(lines[i]!, arms);
       if (hdr.length >= 2 && !/\d/.test(maskArms(lines[i]!, arms))) {
         const idx = row.findIndex((k) => k.at === at);
+        // An owner line ("Observation: 7.4") is a row only when it fills every column.
+        if (owner && row.length !== hdr.length) break;
         return row.length === hdr.length && idx >= 0 ? hdr[idx]!.canon : 'unbound';
       }
     }
@@ -229,8 +235,44 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   // the nearest arm label ABOVE it, never to the label after it (Fable r3 B2).
   {
     const valueLine = t.slice(lineStart, lineEnd);
-    if (lineStart > 0 && /^[\s\d.,()%<>≤≥=+\-–/]*$/.test(valueLine)) {
+    const VALUE_LINE = /^[\s\d.,()%<>≤≥=+\-–—/]*$/;
+    // Value-like numbers on a line, outside brackets (a CI is not a value).
+    const lineValues = (line: string) => line.replace(/\([^)]*\)?/g, ' ').match(/\d+(?:\.\d+)?/g) ?? [];
+    if (lineStart > 0 && VALUE_LINE.test(valueLine)) {
       const above = t.slice(0, lineStart - 1).split('\n');
+      // The value block this line sits in: value lines directly above it.
+      let top = above.length;
+      while (top > 0 && VALUE_LINE.test(above[top - 1]!) && above[top - 1]!.trim()) top--;
+      // A header list (ESAONA infographic: "ASANDEUTERTINIB / n=111 / VS /
+      // OSIMERTINIB / n=113 / INTRACRANIAL RESPONSE / 95.5% / (89.8-98.5) /
+      // 79.6%"): two or more arm labels with no value line between them, then
+      // the values in the same order. The k-th value of the block is the
+      // k-th arm's; any other count binds nothing (2026-12-11 checkpoint: the
+      // nearest-label-above rule gave 95.5% to the wrong arm).
+      const header: string[] = [];
+      for (let i = top - 1; i >= Math.max(0, top - 10); i--) {
+        const line = above[i]!;
+        if (VALUE_LINE.test(line) && lineValues(line).length > 0) break;
+        const hits = namedArms(line, arms);
+        if (hits.length === 1) header.unshift(hits[0]!.canon);
+        else if (hits.length > 1) break;
+      }
+      if (new Set(header).size >= 2 && new Set(header).size === header.length) {
+        const after = t.slice(lineStart).split('\n');
+        const block: string[] = [...above.slice(top)];
+        for (const line of after) {
+          if (!VALUE_LINE.test(line) || !line.trim()) break;
+          block.push(line);
+        }
+        const vals = block.flatMap(lineValues);
+        const target = t.slice(at, end);
+        const idx = vals.indexOf(target);
+        if (vals.length === header.length && idx >= 0 && vals.lastIndexOf(target) === idx) return header[idx]!;
+        return 'unbound';
+      }
+      // A column list: each arm label on its own line, its values below it
+      // ("Upfront RT (n-102)\n65(63.7%)\n06 (5.8%)\nDelayed RT (n-40)").
+      // A value belongs to the nearest arm label ABOVE it (Fable r3 B2).
       for (let i = above.length - 1; i >= Math.max(0, above.length - 12); i--) {
         const hits = namedArms(above[i]!, arms);
         if (hits.length === 1) return hits[0]!.canon;
@@ -511,7 +553,10 @@ const ENDPOINTS: Array<[RegExp, RegExp]> = [
   [/\bLF\b/, /\blocal\s+failure\b/i],
   [/\bBCR\b/, /\bbiochemical\s+(?:recurrence|failure|relapse)\b/i],
   [/\bpCR\b/, /\bpatholog\w*\s+complete\s+response\b/i],
-  [/\bORR\b/, /\bobjective\s+response\b/i],
+  // Intracranial response: "iORR", "icORR", "intracranial ORR", "INTRACRANIAL
+  // RESPONSE" (2026-12-11 checkpoint, ESAONA).
+  [/\bic?ORR\b|\bintracranial\s+ORR\b/i, /\bintracranial\s+(?:objective\s+)?response(?:\s+rate)?\b/i],
+  [/\bORR\b/, /\bobjective\s+response\b|\bresponse\s+rate\b/i],
   [/\bQoL\b/i, /\bquality\s+of\s+life\b/i],
 ];
 
@@ -521,7 +566,9 @@ const ENDPOINT_EVENT: Record<string, RegExp> = {
   [/\bRFS\b/.source]: /\b(?:recurrence|relapse)\s+or\s+death\b/i,
   [/\bPFS\b/.source]: /\bprogression\s+or\s+death\b/i,
   [/\bDFS\b/.source]: /\bdisease\s+(?:recurrence|relapse)\s+or\s+death\b/i,
-  [/\bOS\b/.source]: /\bdeath\s+from\s+any\s+cause\b|\ball-cause\s+mortality\b/i,
+  // An unqualified "survival rate" is OS ("Estimated survival rates at 15
+  // years", DBCG-IMN2); "disease-free survival rate" is not.
+  [/\bOS\b/.source]: /\bdeath\s+from\s+any\s+cause\b|\ball-cause\s+mortality\b|(?<!(?:free|specific|cause|related|relapse|recurrence|progression|event|metastasis|disease)[\s-])\bsurvival\s+rates?\b/i,
 };
 
 function leadIn(q: string, ctx: GroundCtx): string {
@@ -571,6 +618,11 @@ export function labelFailure(label: string, quotes: string[], ctx: GroundCtx): s
     const word = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 10: 'ten' }[Number(m[1]) as 1] as string | undefined;
     const reWord = word ? new RegExp(`\\b${word}[\\s-]+${unit}`, 'i') : null;
     const all = `${hay} | ${lead}`;
+    // A decimal ("18.2 months") is a value, not a timepoint: on a slide table
+    // its unit sits in the column header ("median icPFS / month (95% CI)").
+    // It passes when its number and the unit word are both in its quotes
+    // (2026-12-11 checkpoint, Wait or Treat).
+    if (m[1]!.includes('.') && new RegExp(`(?<![\\d.])${n}(?![\\d])`).test(hay) && new RegExp(`\\b${unit}`, 'i').test(hay)) continue;
     if (!re.test(all) && !(reWord && reWord.test(all))) return `label "${label}" says ${m[0]}, which its value's quote does not`;
   }
   return null;

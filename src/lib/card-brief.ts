@@ -172,6 +172,10 @@ function obj(raw: unknown): Record<string, unknown> | null {
   return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : null;
 }
 const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
+// Result-line sentences: a split needs an upper-case letter or a digit after
+// it (case-sensitive: "12 mo. with SRS" is one sentence), never after an
+// abbreviation ("vs.", "approx."; Opus r8, r9).
+const splitShareSentences = (text: string): string[] => text.split(/(?<!\b(?:[Vv]s|[Aa]pprox|[Cc]a|al|[Ff]ig|[Rr]ef|[Nn]o|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/);
 
 function parseAnchor(raw: unknown): Anchor | undefined {
   const o = obj(raw);
@@ -420,7 +424,7 @@ export function parseCardBrief(raw: unknown): CardBrief | null {
   // what is left (2026-12-11 checkpoint: Wait or Treat's 50-word line was
   // dropped with no note).
   if (brief.share_line && words(brief.share_line.text) > 45) {
-    const sents = brief.share_line.text.split(/(?<!(?:vs|approx|ca|al|fig|ref|no|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/i);
+    const sents = splitShareSentences(brief.share_line.text);
     let k = sents.length - 1;
     while (k >= 1 && words(sents.slice(0, k).join(' ')) > 45) k--;
     const fits = k >= 1 && words(sents.slice(0, k).join(' ')) <= 45 && !/^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k] ?? '');
@@ -1413,7 +1417,11 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const name = body.split(/[,(;:]|\.\s/)[0]!.trim();
       const stat = body.slice(name.length);
       // Timepoints ("12-month", "at 5 years") are not the statistic (Opus r6).
-      const statOnly = stat.replace(/\b\d+(?:\.\d+)?\s*-\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b|\b(?:at|by|after|within)\s+\d+(?:\.\d+)?\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b/gi, ' ');
+      const statOnly = stat.replace(/\b\d+(?:\.\d+)?\s*-\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b|\b(?:at|by|after|within)\s+\d+(?:\.\d+)?\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?|y|m)\b/gi, ' ')
+        // "(2 years)", "12 months 88%": a timepoint label; p, CI and n are not
+        // the endpoint's value and may sit in a "respectively" list (Opus r9).
+        .replace(/\(\s*\d+(?:\.\d+)?\s*(?:months?|mos?|years?|yrs?|weeks?|wks?|days?)\s*\)|\b\d+(?:\.\d+)?\s*(?:months?|mos?|years?|yrs?)\b(?=\s*[:,]?\s*\d)/gi, ' ')
+        .replace(/\bp\s*[=<>≤≥]\s*0?\.\d+|\b9[059]\s*%\s*CI\b[^)\];,]*|\bCI\b[^)\];,]*|\bn\s*=\s*\d+|\b\d+\s*(?:patients|pts|participants|men|women)\b/gi, ' ');
       // Every value, not only the first (Opus r8: "12 months 88% vs 86%" checked only 12).
       const sm = name ? (statOnly.match(/\d+(?:\.\d+)?/g) ?? []).reduce<string | null>((acc, v) => acc ?? primaryStatMismatch({ name, stat_value: v }, o.sourceText), null) : null;
       if (sm) {
@@ -1585,7 +1593,8 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       // every check is kept (2026-12-10 checkpoint: EORTC 22922, adjuvant
       // bladder RT). Each candidate is the model's own words, gated in full.
       // No split after an abbreviation ("vs. 54%", "approx. 61%"; Opus r8).
-      const sents = out.share_line.text.split(/(?<!\b(?:vs|approx|ca|al|fig|ref|no|e\.g|i\.e)\.)(?<=[.!?])\s+(?=[A-Z0-9])/i);
+      // Case-sensitive: a lower-case word after a period ("12 mo. with SRS") is no new sentence (Opus r9).
+      const sents = splitShareSentences(out.share_line.text);
       let kept: G | null = null;
       for (let k = sents.length - 1; k >= 1 && !kept; k--) {
         const cand: G = { ...out.share_line, text: sents.slice(0, k).join(' ') };
@@ -1599,7 +1608,15 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
         const contrast = /^(?:however|but|although|though|yet|only|this|that|these|those|it)\b/i.test(sents[k]!);
         const qualifier = /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b|\bp\s*[=<>≤≥]|\bHR\b|hazard|respectively|non-?inferior\w*|margin|favou?r\w*/i.test(dropped);
         const ownStats = /\bp\s*[=<>≤≥]|\bCI\b|\bHR\b|significan|non-?inferior/i.test(cand.text);
-        if (contrast || (qualifier && !ownStats)) break;
+        // An HR alone does not say whether it was significant: a dropped
+        // "not significant" about the kept endpoint (or naming none) stays
+        // unless the kept line has its own p / CI / significance (Opus r9).
+        const keptKeys = epKeys(cand.text);
+        const nonSigOfKept = sents.slice(k).some((s) => /not\s+(?:statistically\s+)?significant|non-?significant|\bNS\b/i.test(s) && (epKeys(s).size === 0 || [...epKeys(s)].some((x) => keptKeys.has(x))));
+        const sigOwn = /\bp\s*[=<>≤≥]|\bCI\b|significan/i.test(cand.text);
+        // A dropped scope ("confined to", "only in", "per-protocol") narrows the kept result.
+        const scope = /\bonly\s+(?:in|among|for|when|if|after)\b|\b(?:confined|limited|restricted)\s+to\b|\bsubgroups?\b|per-?protocol|as-treated/i.test(dropped);
+        if (contrast || scope || (qualifier && !ownStats) || (nonSigOfKept && !sigOwn)) break;
         if (/\d/.test(cand.text) && epKeys(cand.text).size > 0 && shareWhy(cand) === null) kept = cand;
       }
       if (kept) {
