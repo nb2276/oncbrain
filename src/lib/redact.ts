@@ -14,9 +14,9 @@
 // and before a dot ("jsmith@mskcc .org").
 // Spaces at the "@" or before a dot, not both; a hashtag is no address
 // ("#ASCO24 @ASCO .org"; Opus r7).
-const EMAIL = /(?<![#\w.%+-])[A-Za-z0-9._%+-]+(?:[ \t]{0,3}@[ \t]{0,3}[A-Za-z-][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|@[A-Za-z0-9-]+(?:[ \t]?\.[A-Za-z0-9-]+)*[ \t]?\.[A-Za-z]{2,})\b/g;
+const EMAIL = /(?<![#\w.%+-])[A-Za-z0-9._%+-]+(?:[ \t]{0,3}@[ \t]{0,3}[A-Za-z-][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}|@(?![\d.]*\d\.\d)[A-Za-z0-9-]+(?:[ \t]?\.[A-Za-z0-9-]+)*[ \t]?\.[A-Za-z]{2,})\b/g;
 // OCR can split an address across a line ("wangweis\n@sysucc.org.cn").
-const EMAIL_TAIL = /(^|\s)@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/gm;
+const EMAIL_TAIL = /(^|\s)@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z][A-Za-z0-9-]+/gm;
 // Strong cue words need a ":" or "." after them; then the whole phone-shaped
 // run is taken ("Tel: 13812345678", "Tel: 020-87343088"), unless it holds a
 // decimal in brackets, which is a table value ("Telephone: 81 (57.9)").
@@ -30,7 +30,7 @@ const PHONE_WEAK = /(?<=\b(?:ph|cell|mob|p|m|t)[ \t]*:[ \t]*)\+?(?:\(\d{2,4}\)[ 
 // 678") takes only a plain run: a table row labelled "Telephone 45 (32.1)" is data.
 const PHONE_CUED_BARE = new RegExp(`(?<=\\b(?:${STRONG})(?:[ \\t]+|[ \\t]*\\n[ \\t]*))\\+?\\d[\\d \\t\\-–]{5,}\\d(?![\\d(]|\\.\\d)`, 'gi');
 const PHONE_NANP = /(?<![\d.])(?:\(\d{3}\)[ \t]?|\d{3}[.\-–])\d{3}[.\-– ]\d{4}(?!\d)/g;
-const PHONE_INTL = /(?<![\w.+])(?<!\d[ \t])\+\d{1,3}(?:[ \t.\-–]?\(?\d{1,4}\)?){1,6}/g;
+const PHONE_INTL = /(?<![\w.+])\+\d{1,3}(?:[ \t.\-–]?\(?\d{1,4}\)?){1,6}/g;
 
 const digits = (m: string) => m.replace(/\D/g, '').length;
 // A phone shape for the short and bare cues ("P:", "M:", "Direct", "Contact
@@ -61,6 +61,12 @@ const isRiskRow = (line: string) => {
   return counts.length - k >= 3 && k <= 2;
 };
 // A short label-only line (an arm name the OCR split from its counts).
+const nonRising = (line: string) => {
+  const c = line.replace(/\([^)]*\)?/g, ' ').match(/\d+(?:[.,]\d+)?/g)?.map((x) => Number(x.replace(',', ''))) ?? [];
+  return c.length >= 3 && c.every((v, i) => i === 0 || v <= c[i - 1]!);
+};
+// An OCR censor tick ("120 +110 98") is a "+" right after a count, under an at-risk label.
+const riskTick = (s: string, i: number) => /\d[ \t]$/.test(s.slice(Math.max(0, i - 2), i)) && s.slice(0, i).split('\n').slice(-8).some((l) => AT_RISK_LABEL.test(l));
 const isRiskLabel = (line: string) => line.trim().length > 0 && line.trim().length <= 30 && !/\d{2}/.test(line) && !PHONE_WORD.test(line);
 function atRisk(s: string, i: number): boolean {
   // A phone word just before the number wins over the at-risk label on its line
@@ -74,7 +80,9 @@ function atRisk(s: string, i: number): boolean {
   let k = lines.length - 1;
   if (AT_RISK_LABEL.test(lines[k]!)) return true;
   // A line that opens with an international prefix is a phone, not a row (Opus r8).
-  if (!isRiskRow(lines[k]!) || /^\s*\+\d{1,3}[ \t]/.test(lines[k]!)) return false;
+  // A "+"-led line has no label, so no leading number may belong to one: its
+  // counts never go up ("+118 100 80 60 45" is a row; "+33 1 44 32 10 00" is not; Opus r9).
+  if (!isRiskRow(lines[k]!) || (/^\s*\+\d/.test(lines[k]!) && !nonRising(lines[k]!))) return false;
   for (k -= 1; k >= 0; k--) {
     if (AT_RISK_LABEL.test(lines[k]!)) return true;
     if (!isRiskRow(lines[k]!) && !isRiskLabel(lines[k]!)) return false;
@@ -91,6 +99,6 @@ export function redactContacts(text: string): string {
   t = t.replace(PHONE_WEAK, (m, i: number, s: string) => (digits(m) >= 7 && digits(m) <= 15 && phoneShape(m) && !atRisk(s, i) ? '[phone]' : m));
   t = t.replace(PHONE_CUED_BARE, (m, i: number, s: string) => (digits(m) >= 7 && digits(m) <= 15 && phoneShape(m) && !atRisk(s, i) ? '[phone]' : m));
   t = t.replace(PHONE_NANP, (m, i: number, s: string) => (atRisk(s, i) ? m : '[phone]'));
-  t = t.replace(PHONE_INTL, (m, i: number, s: string) => (digits(m) >= 10 && digits(m) <= 15 && !atRisk(s, i) ? '[phone]' : m));
+  t = t.replace(PHONE_INTL, (m, i: number, s: string) => (digits(m) >= 10 && digits(m) <= 15 && !riskTick(s, i) && !atRisk(s, i) ? '[phone]' : m));
   return t;
 }

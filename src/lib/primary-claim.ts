@@ -105,6 +105,9 @@ export function primaryStatMismatch(ep: { name?: string | null; stat_value?: str
       // A generic "progression-free survival" label over a qualified PFS card
       // (a KM axis printing "Progression-free Survival" for rPFS) agrees.
       if (!last || mine.has(last.key) || (last.key === 'pfs' && ['rpfs', 'mpfs', 'icpfs'].some((k) => mine.has(k)))) return null;
+      // "46% (PFS)": a bracketed endpoint right after the value labels it (Opus r9).
+      const lab = /^\s*%?\s*\(([^()]{1,30})\)/.exec(frag.slice(m.index! + m[0].length, m.index! + m[0].length + 40));
+      if (lab && [...epKeys(lab[1]!)].some((k) => mine.has(k))) return null;
     }
   }
   return seen ? `its statistic ${v} is printed under another endpoint, not "${ep.name}"` : null;

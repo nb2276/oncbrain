@@ -249,3 +249,33 @@ describe('checkpoint 2026-12-11: a Result line over 45 words keeps its leading s
     expect(parseCardBrief({ ...base, share_line: { text: contrast, quotes: ['q'] } })?.share_line).toBeNull();
   });
 });
+
+import { labelFailure } from '../src/lib/meaning-gate.ts';
+describe('Opus r9 and checkpoint 2026-12-11', () => {
+  it('a header list binds values in order (ESAONA); a swap is refused', () => {
+    const src = 'Phase II ESAONA Trial\nASANDEUTERTINIB\nn=111\nVS\n@ DrRishabhOnco\nOSIMERTINIB\nn=113\nINTRACRANIAL RESPONSE (BICR-ASSESSED iORR)\n95.5%\n(89.8%—98.5%)\n79.6%\n(71.0%-86.6%)\np = 0.0004\nINTRACRANIAL PFS (BICR\nNR';
+    const arms = [{ name: 'Asandeutertinib' }, { name: 'Osimertinib' }];
+    const q = ['INTRACRANIAL RESPONSE (BICR-ASSESSED iORR)', '95.5%', '79.6%', 'p = 0.0004'];
+    expect(armFailure('Intracranial ORR by BICR was 95.5% with asandeutertinib vs 79.6% with osimertinib (p=0.0004).', q, arms, true, makeGroundCtx(src))).toBeNull();
+    expect(armFailure('Intracranial ORR by BICR was 79.6% with asandeutertinib vs 95.5% with osimertinib (p=0.0004).', q, arms, true, makeGroundCtx(src))).not.toBeNull();
+  });
+  it('endpoint words: iORR is intracranial ORR, an unqualified survival rate is OS, a decimal median takes its unit from a header', () => {
+    const q1 = ['INTRACRANIAL RESPONSE (BICR-ASSESSED iORR)', '95.5%'];
+    expect(labelFailure('Intracranial ORR was 95.5%', q1, makeGroundCtx(q1.join('\n')))).toBeNull();
+    const q2 = ['Estimated survival rates at 15 years were 65.0% in patients with IMNI and 60.8% without IMNI'];
+    expect(labelFailure('15-year OS was 65.0%', q2, makeGroundCtx(q2.join('\n')))).toBeNull();
+    const q3 = ['Estimated disease-free survival rates at 15 years were 65.0%'];
+    expect(labelFailure('15-year OS was 65.0%', q3, makeGroundCtx(q3.join('\n')))).not.toBeNull();
+    const q4 = ['median icPFS\nmonth (95% CI)', 'Upfront RT\n(n-105)\n61\n18.2\n(15.8,25.2)'];
+    expect(labelFailure('Median intracranial PFS was 18.2 months', q4, makeGroundCtx(q4.join('\n')))).toBeNull();
+    const q5 = ['2-year local control was 24%'];
+    expect(labelFailure('24-month local control was 24%', q5, makeGroundCtx(q5.join('\n')))).not.toBeNull();
+  });
+  it('a phone after a digit and a space is redacted; "In the observation arm," owns its value', () => {
+    expect(redactContacts('Boston, MA 02215 +1 617 632 3000')).toMatch(/\[phone\]$/);
+    const arms = [{ name: 'SBRT' }, { name: 'Observation' }];
+    const q = ['SBRT vs observation\nIn the observation arm, median PFS 7.4 months (95% CI 5.1-9.8 months)'];
+    expect(run('Median PFS was 7.4 months with SBRT.', q, arms)).not.toBeNull();
+    expect(run('Median PFS was 7.4 months with observation.', q, arms)).toBeNull();
+  });
+});
