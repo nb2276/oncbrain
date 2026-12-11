@@ -191,3 +191,30 @@ describe('Opus r7', () => {
     }
   });
 });
+
+describe('checkpoint 2026-12-10: a Result line keeps its passing leading sentences', () => {
+  const prompt = readFileSync(resolve(process.cwd(), 'prompts/digest-v5-study-agent.txt'), 'utf8');
+  const B = /EXAMPLE B:[\s\S]*?```json\n([\s\S]*?)\n```\s*\n```json\n([\s\S]*?)\n```/.exec(prompt)!;
+  const post = JSON.parse(B[1]!) as { author: string; text: string; note: string | null; images: Array<{ url: string; ocr_text: string }> };
+  const tweets = [{ id: 1, author: post.author, text: post.text, note: post.note, image_urls: post.images.map((i) => i.url), image_ocr_texts: post.images.map((i) => i.ocr_text) }] as DigestInputTweet[];
+  const SHARE = 'Intracranial PFS at 12 months was 61% with SRS + osimertinib vs 54% with osimertinib alone. The difference was not significant (p=0.26).';
+  const gate = (text: string) => {
+    const raw = B[2]!.replace(`"share_line": {"text": "${SHARE}"`, `"share_line": {"text": "${text}"`);
+    expect(raw).not.toBe(B[2]);
+    const cluster = { slug: 'example', name: 'EXAMPLE', disease_site: 'other', tweet_ids: [1], content_type: 'study_report' as const };
+    let study = parseStudyAgentResponse(raw, cluster as Parameters<typeof parseStudyAgentResponse>[1]);
+    study.source_basis = 'post_slides';
+    const notes: string[] = [];
+    study = validateCardBrief(validateDesignBrief(study, tweets, undefined, notes), tweets, undefined, notes);
+    return { share: (study.card_brief?.share_line as { text: string } | null)?.text ?? null, notes: notes.join('\n') };
+  };
+  it('an unquoted third sentence is dropped, the true first two are kept', () => {
+    const r = gate(`${SHARE} Radionecrosis was 9% with SRS + osimertinib.`);
+    expect(r.share).toBe(SHARE);
+    expect(r.notes).toMatch(/share_line trimmed/);
+  });
+  it('a swapped first sentence is still withheld', () => {
+    const r = gate('Intracranial PFS at 12 months was 54% with SRS + osimertinib vs 61% with osimertinib alone. The difference was not significant (p=0.26).');
+    expect(r.share).toBeNull();
+  });
+});

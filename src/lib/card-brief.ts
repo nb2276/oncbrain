@@ -1544,26 +1544,43 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
   };
   if (out.share_line) {
-    const why =
-      groundedFailure(out.share_line, o) ??
+    const shareWhy = (g: G): string | null =>
+      groundedFailure(g, o) ??
       // Fable r2 C2.2: the Result line leads with the endpoint the sources
       // call primary (Wait or Treat led with a secondary result).
-      leadsWithSecondary(out.share_line.text) ??
+      leadsWithSecondary(g.text) ??
       // Bound against the ORIGINAL chart, so a value from a dropped group still
       // has to sit beside its own arm (gate review round 4).
-      bindingFailure(originalChart, out.share_line.text, o.designBrief?.arms ?? []) ??
+      bindingFailure(originalChart, g.text, o.designBrief?.arms ?? []) ??
       // A withheld chart cannot vouch for the values the share line binds to
       // it; compared as numbers, so "85.0%" matches the chart's "85%".
       (chartWhy &&
       chartCells(originalChart).some((c) => {
         const v = numbersIn(dataText(c.value))[0];
-        return v !== undefined && numbersIn(dataText(out.share_line!.text)).includes(v);
+        return v !== undefined && numbersIn(dataText(g.text)).includes(v);
       })
         ? 'it repeats a value from the withheld chart'
         : null);
+    const why = shareWhy(out.share_line);
     if (why) {
-      notes.push(`share_line withheld: ${why}`);
-      out.share_line = null;
+      // A true first sentence is not lost to an unquoted second one
+      // ("...BCSS and OS were not significantly different", "Breast cancer
+      // mortality was lower"): the longest run of leading sentences that passes
+      // every check is kept (2026-12-10 checkpoint: EORTC 22922, adjuvant
+      // bladder RT). Each candidate is the model's own words, gated in full.
+      const sents = out.share_line.text.split(/(?<=[.;!?])\s+(?=[A-Z0-9])/);
+      let kept: G | null = null;
+      for (let k = sents.length - 1; k >= 1 && !kept; k--) {
+        const cand: G = { ...out.share_line, text: sents.slice(0, k).join(' ') };
+        if (/\d/.test(cand.text) && shareWhy(cand) === null) kept = cand;
+      }
+      if (kept) {
+        notes.push(`share_line trimmed to its first ${kept.text === sents[0] ? 'sentence' : 'sentences'}: ${why}`);
+        out.share_line = kept;
+      } else {
+        notes.push(`share_line withheld: ${why}`);
+        out.share_line = null;
+      }
     }
   }
 
