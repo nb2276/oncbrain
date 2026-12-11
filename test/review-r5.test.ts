@@ -1,0 +1,125 @@
+// Opus review r5 and Fable sample review r3 (2026-12-10): each probe that
+// failed, as a test. The swapped or unsupported form is refused; the true form
+// is kept.
+import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { armFailure } from '../src/lib/meaning-gate.ts';
+import { attributionCheck, questionCheck, dropContradictedAbsence, type ProseStudy } from '../src/lib/prose-gate.ts';
+import { groundPresentation } from '../src/lib/content-type.ts';
+import { makeGroundCtx } from '../src/lib/grounded-text.ts';
+import { parseStudyAgentResponse, validateCardBrief, validateDesignBrief, type DigestInputTweet } from '../src/lib/llm-pipeline.ts';
+
+const run = (text: string, quotes: string[], arms: Array<{ name: string; aliases?: string[] }>) => armFailure(text, quotes, arms, true, makeGroundCtx(quotes.join('\n')));
+
+describe('Opus r5: arm binding', () => {
+  it('the short name of "RT alone" never binds inside the other arm\'s regimen', () => {
+    const arms = [{ name: 'RT alone' }, { name: 'Chemoradiotherapy' }];
+    const q = ['62% with chemoradiotherapy and 50% with RT alone'];
+    expect(run('Chemoradiotherapy did not help: 5-year OS was 50% with RT plus weekly cisplatin.', q, arms)).not.toBeNull();
+    expect(run('5-year OS was 62% with RT plus weekly cisplatin and 50% with RT alone.', q, arms)).toBeNull();
+    const cross = [{ name: 'Surgery alone' }, { name: 'Neoadjuvant chemoradiotherapy plus surgery' }];
+    expect(run('5-year OS was 47% with neoadjuvant chemoradiotherapy followed by surgery vs 34% with surgery alone.', ['47% with neoadjuvant chemoradiotherapy plus surgery and 34% with surgery alone'], cross)).toBeNull();
+  });
+  it('"A + B" in the quote is "A plus B" and "B plus A" on the card', () => {
+    const arms = [{ name: 'RT alone' }, { name: 'RT plus cetuximab' }];
+    const q = ['Median OS was 49.0 months with RT + cetuximab and 29.3 months with RT alone'];
+    expect(run('Median OS was 49.0 months with RT plus cetuximab vs 29.3 months with RT alone.', q, arms)).toBeNull();
+    expect(run('Median OS was 29.3 months with RT plus cetuximab vs 49.0 months with RT alone.', q, arms)).not.toBeNull();
+    const adt = [{ name: 'ADT alone' }, { name: 'RT plus ADT' }];
+    expect(run('10-year OS was 66% with ADT plus RT vs 74% with ADT alone.', ['10-year OS was 74% with RT + ADT and 66% with ADT alone'], adt)).not.toBeNull();
+  });
+  it('"radiotherapy" in the quote is the arm the alias spells "radiation"', () => {
+    const arms = [{ name: 'RT+pembro', aliases: ['radiation plus pembrolizumab'] }, { name: 'RT alone', aliases: ['radiation alone'] }];
+    const q = ['70% with radiotherapy plus pembrolizumab versus 73% with radiotherapy alone (P=0.68)'];
+    expect(run('RFS at 3 years was 70% with RT+pembro vs 73% with RT alone (p=0.68).', q, arms)).toBeNull();
+    expect(run('RFS at 3 years was 73% with RT+pembro vs 70% with RT alone (p=0.68).', q, arms)).not.toBeNull();
+  });
+  it('a rate before "CI" and a response rate "RR 30.1%" are arm values; "Grade 2" is not', () => {
+    const arms = [{ name: 'SBRT' }, { name: 'conventional RT' }];
+    expect(run('2-yr LC 80.2% CI 75.0-85.0 with SBRT vs 91.5% CI 88.0-94.0 with conventional RT.', ['2-year LC was 91.5% with SBRT and 80.2% with conventional RT'], arms)).not.toBeNull();
+    expect(run('With SBRT, RR 30.1%; with conventional RT, RR 45.2%.', ['Response rate was 45.2% with SBRT and 30.1% with conventional RT'], arms)).not.toBeNull();
+    const g = ['Grade 2 toxicity was 6.2% with conventional RT and 12.5% with SBRT'];
+    expect(run('Grade 2 toxicity was 12.5% with SBRT and 6.2% with conventional RT.', g, arms)).toBeNull();
+    expect(run('Grade 2 toxicity was low in each arm: with SBRT, 6.2%, or with conventional RT, 12.5%.', g, arms)).not.toBeNull();
+  });
+  it('Fable r3 B2: a slide column list binds each value to the arm label above it', () => {
+    const arms = [{ name: 'Upfront RT' }, { name: 'Delayed RT' }];
+    const nec = ['Radiation Necrosis\nGr 0\nGr 1\nGr 2\nGr 3\nUpfront RT (n-102)\n65(63.7%)\n16(15.7%)\n18(17.6%)\n06 (5.8%)\nDelayed RT (n-40)\nMedian FU (14 m)\n30 (75%)\n07(17.5%)\n03 (7.5%)\n00'];
+    expect(run('Grade 3 radiation necrosis: 5.8% with Upfront RT (n=102) vs none with Delayed RT (n=40).', nec, arms)).toBeNull();
+    expect(run('Grade 3 radiation necrosis: 5.8% with Delayed RT vs none with Upfront RT.', nec, arms)).not.toBeNull();
+    const pfs = ['Upfront RT\n(n-105)\n61\n18.2\n(15.8,25.2)\n38.3%\n(28.9,50.6)\nDelayed RT\n(n-103)\n66\n14.8\n(12.9,19.6)\n30.8%'];
+    expect(run('2-year intracranial PFS was 38.3% with Upfront RT vs 30.8% with Delayed RT.', pfs, arms)).toBeNull();
+    expect(run('2-year intracranial PFS was 30.8% with Upfront RT vs 38.3% with Delayed RT.', pfs, arms)).not.toBeNull();
+  });
+});
+
+describe('Opus r5: attribution and questions', () => {
+  const src = 'We treated 120 patients with SABR. Five-year OS was 38% and the HR was 0.62. The SABR-COMET trial reported a 5-year OS of 42.3% vs 17.7% (HR 0.47).';
+  const c = attributionCheck(src, ['OUR-STUDY']);
+  it('a citation in brackets owns the claim before it', () => {
+    expect(c('SABR improved OS with HR 0.62 (SABR-COMET).')).toMatch(/SABR-COMET/);
+    expect(c('A 5-year OS of 38% was reported (SABR-COMET trial).')).toMatch(/SABR-COMET/);
+    expect(c('SABR-COMET reported HR 0.47.')).toBeNull();
+  });
+  it('a comparison lead-in ends at its comma; "In X," does not', () => {
+    for (const s of ['Consistent with SABR-COMET data, 5-year OS was 38% in 120 patients.', 'Like the SABR-COMET trial, this phase 2 cohort reached a 5-year OS of 38%.', 'As in the SABR-COMET trial, SABR was safe, and 5-year OS reached 38%.', 'Building on SABR-COMET results, the authors treated 120 patients.'])
+      expect(c(s)).toBeNull();
+    expect(c('In SABR-COMET, 5-year OS was 38%.')).toMatch(/SABR-COMET/);
+  });
+  it('a rounded number is not the source decimal', () => {
+    expect(c('SABR-COMET reported 5-year OS of 42%.')).toMatch(/42/);
+    expect(c('SABR-COMET reported 5-year OS of 42.3%.')).toBeNull();
+  });
+  it('a question may ask about a time or a treatment length, not claim a result', () => {
+    const base = (t: string) => (/\b(?:14|50|3|18|6)\b/.test(t) ? 'not in sources' : null);
+    const q = questionCheck(base);
+    for (const s of ['Are 14 months of added survival worth the toxicity?', 'Do 3 months of PFS benefit justify the cost?', 'Will the OS gain persist beyond the observed 50 months?', 'Is SBRT durable for the reported 50 months?'])
+      expect(q(s)).not.toBeNull();
+    for (const s of ['Does local control hold beyond 50 months?', 'Should ADT continue for 18 months?', 'Is 6 months of ADT enough?', 'Does it hold beyond the first 50 months?'])
+      expect(q(s)).toBeNull();
+  });
+});
+
+describe('Fable r3 B1, B4', () => {
+  it('a rationale that says the slides give no survival numbers goes when the card prints them', () => {
+    const study = {
+      name: 'X',
+      tldr: 'X.',
+      verdict: { rationale: 'Known only from X posts. Open-label trial. The slides shown give no survival numbers.' },
+      card_brief: { share_line: null, folds: { more: [{ text: '2-year OS: 47.5% with A vs 59.6% with B (HR 1.45).' }] } },
+    };
+    const notes = dropContradictedAbsence(study as unknown as ProseStudy & { card_brief: Record<string, unknown> });
+    expect(study.verdict.rationale).toBe('Known only from X posts. Open-label trial.');
+    expect(notes).toHaveLength(1);
+    const keep = { name: 'X', tldr: 'X.', verdict: { rationale: 'The slides shown give no toxicity data.' }, card_brief: { folds: { more: [{ text: '2-year OS: 47.5% vs 59.6%.' }] } } };
+    dropContradictedAbsence(keep as unknown as ProseStudy & { card_brief: Record<string, unknown> });
+    expect(keep.verdict.rationale).toBe('The slides shown give no toxicity data.');
+  });
+  it('a Primary row keeps its endpoint and drops a statistic printed under another endpoint', () => {
+    const prompt = readFileSync(resolve(process.cwd(), 'prompts/digest-v5-study-agent.txt'), 'utf8');
+    const B = /EXAMPLE B:[\s\S]*?```json\n([\s\S]*?)\n```\s*\n```json\n([\s\S]*?)\n```/.exec(prompt)!;
+    const post = JSON.parse(B[1]!) as { author: string; text: string; note: string | null; images: Array<{ url: string; ocr_text: string }> };
+    const tweets = [{ id: 1, author: post.author, text: post.text, note: post.note, image_urls: post.images.map((i) => i.url), image_ocr_texts: post.images.map((i) => i.ocr_text) }] as DigestInputTweet[];
+    const raw = B[2]!.replace(
+      '"primary": {"text": "Primary: intracranial PFS, not met (p=0.26)", "quotes": ["Primary endpoint: intracranial PFS", "p=0.26 (not significant)"]}',
+      '"primary": {"text": "Primary: intracranial PFS. Overall survival 88% vs 86%", "quotes": ["Primary endpoint: intracranial PFS", "12-month overall survival: 88% with SRS + osimertinib vs 86% with osimertinib alone"]}',
+    );
+    expect(raw).not.toBe(B[2]);
+    const cluster = { slug: 'example', name: 'EXAMPLE', disease_site: 'other', tweet_ids: tweets.map((t) => t.id), content_type: 'study_report' as const };
+    let study = parseStudyAgentResponse(raw, cluster as Parameters<typeof parseStudyAgentResponse>[1]);
+    study.source_basis = 'post_slides';
+    const notes: string[] = [];
+    study = validateCardBrief(validateDesignBrief(study, tweets, undefined, notes), tweets, undefined, notes);
+    expect(notes.join('\n')).toMatch(/primary: statistic removed/);
+    expect((study.card_brief?.primary as { text: string } | null)?.text).toBe('Primary: intracranial PFS');
+  });
+  it('a talk with two printed speakers keeps both; an unprinted one is removed', () => {
+    const src = 'Locoregional management\nMeena S. Moran, MD\nYale\nJessica S. Young, MD\nRoswell Park';
+    const p = { speaker: 'Meena S. Moran, MD; Jessica S. Young, MD', summary: 'They argue for X.', critique: [] };
+    expect(groundPresentation(p, src, () => null).presentation?.speaker).toBe('Meena S. Moran, MD; Jessica S. Young, MD');
+    const r = groundPresentation({ ...p, speaker: 'Meena S. Moran, MD; John Q. Public, MD' }, src, () => null);
+    expect(r.presentation?.speaker).toBe('Meena S. Moran, MD');
+    expect(r.rejectedSpeaker).toBe('John Q. Public, MD');
+  });
+});

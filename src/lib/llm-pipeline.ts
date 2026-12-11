@@ -79,7 +79,7 @@ import { buildAssociationGraph, renderGroupsForPrompt } from './source-associati
 import { isPreprintSource, clampPreprintVerdict } from './preprint.ts';
 import { basisLabel, basisScope, postBasis, studyBasis, absenceClaimsAllowed, type SourceBasis } from './source-basis.ts';
 import { checkMethodology, capVerdict, isNewsText } from './evidence-caps.ts';
-import { gateStudyProse, gateText, attributionCheck, questionCheck, type ProseStudy } from './prose-gate.ts';
+import { gateStudyProse, dropContradictedAbsence, gateText, attributionCheck, questionCheck, type ProseStudy } from './prose-gate.ts';
 import { normalizeItemDecimals, normalizeDecimalSeparators } from './decimal-separator.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -1366,6 +1366,7 @@ export async function buildDigest(
     );
     const attr = attributionCheck(studySourceText(studyTweets), [entry.study.name, entry.cluster.name, entry.cluster.slug.toUpperCase(), ...armNamesOwn]);
     const notes = gateStudyProse(entry.study as unknown as ProseStudy, (s) => numCheck(s) ?? attr(s));
+    notes.push(...dropContradictedAbsence(entry.study as unknown as Parameters<typeof dropContradictedAbsence>[0]));
     for (const n of notes) console.warn(`  [phase2:${entry.cluster.slug}] prose ${n}`);
     const src = studyTweets.map((t) => [t.text, ...(t.image_ocr_texts ?? [])].join('\n')).join('\n');
     const w = withholdUngroundedComparators(entry.study as Parameters<typeof withholdUngroundedComparators>[0], src);

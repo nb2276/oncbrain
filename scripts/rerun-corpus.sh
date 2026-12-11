@@ -89,6 +89,10 @@ if [ "$missing" -gt 0 ]; then
   exit 2
 fi
 say "preflight: $total papers, every filed PDF found"
+# The identity check itself must run: it abstains with no pdftotext on PATH,
+# with PDF_IDENTITY_CHECK=off, or on unreadable files (Opus r5).
+canary="$(DB_PATH="$DB" npx tsx build/pdf-identity-canary.ts 2>&1)" || { say "preflight: PDF identity check is not running ($canary); stopping"; exit 2; }
+say "preflight: $canary"
 
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin
@@ -147,6 +151,15 @@ for d in $DATES; do
   if [ "$after" -lt "$before" ]; then
     say "$d: card count fell $before -> $after; kept for review, not committed"
     echo "$d count $before->$after" >> "$FAILED"
+    cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
+    git checkout -q -- "data/digests/$d.json" data/obsidian
+    continue
+  fi
+  # A card that lost its result is held like a fallen card count (Fable r3 B3).
+  git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
+  if ! lostres="$(node scripts/lib/rerun-result-check.mjs "$LOG_DIR/$d.live.json" "data/digests/$d.json")"; then
+    say "$d: a card lost its result; kept for review, not committed: $lostres"
+    echo "$d lost-result" >> "$FAILED"
     cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
     git checkout -q -- "data/digests/$d.json" data/obsidian
     continue

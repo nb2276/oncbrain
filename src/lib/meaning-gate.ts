@@ -21,11 +21,22 @@ const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
 const CLAUSE = /;|,(?!\d)|\.(?!\d)|\bvs\.?(?=\s)|\bversus\b|\band\b|\bor\b|\bwhile\b|\bwhereas\b|\bcompared\s+with\b/gi;
 const NUM = /(?<![\d.])-?\d*\.?\d+(?![\d.])/g;
 
-type ArmName = { canon: string; names: string[] };
+// loose: a short name derived from "X alone" ("RT"). It names the arm only
+// where it stands alone, not joined to another treatment word: "RT plus
+// weekly cisplatin" is the other arm (Opus r5).
+type ArmName = { canon: string; names: string[]; loose?: string[] };
 
 // An arm name in text: words may be joined by spaces or hyphens ("sentinel-node
 // biopsy only" vs the PDF's "sentinel-node biopsy– only").
-const nameRe = (n: string) => new RegExp(`(?<![\\w-])${escapeRe(n).replace(/[-\s]+/g, '[\\s-]+')}(?![\\w-])`, 'g');
+// Words may be joined by spaces or hyphens, and "+" may have spaces round it.
+const namePattern = (n: string) => n.split(/\s*\+\s*/).map((part) => escapeRe(part).replace(/[-\s]+/g, '[\\s-]+')).join('\\s*\\+\\s*');
+const nameRe = (n: string, loose = false) =>
+  new RegExp(
+    loose
+      ? `(?<!\\b(?:plus|and|then|by)\\s+)(?<!\\+\\s*)(?<![\\w-])${namePattern(n)}(?![\\w-])(?!\\s*(?:\\+|plus|with|and|followed\\s+by|then)\\s*[a-z])`
+      : `(?<![\\w-])${namePattern(n)}(?![\\w-])`,
+    'g',
+  );
 type ArmHit = { s: number; e: number; canon: string };
 /**
  * Every arm name in a text, longest first, never overlapping: "chemo-
@@ -34,7 +45,7 @@ type ArmHit = { s: number; e: number; canon: string };
  */
 function armHits(t: string, arms: ArmName[]): ArmHit[] {
   const all: ArmHit[] = [];
-  for (const a of arms) for (const n of a.names) for (const h of t.matchAll(nameRe(n))) all.push({ s: h.index!, e: h.index! + h[0].length, canon: a.canon });
+  for (const a of arms) for (const n of a.names) for (const h of t.matchAll(nameRe(n, a.loose?.includes(n)))) all.push({ s: h.index!, e: h.index! + h[0].length, canon: a.canon });
   all.sort((x, y) => y.e - y.s - (x.e - x.s) || x.s - y.s);
   const out: ArmHit[] = [];
   for (const h of all) if (!out.some((o) => h.s < o.e && h.e > o.s)) out.push(h);
@@ -51,14 +62,48 @@ const STANDARD_ALIASES: Record<string, string[]> = {
   observation: ['obs'],
 };
 
+// Spellings of one treatment word. A name is also matched with each other
+// spelling ("radiation plus pembrolizumab" = "radiotherapy plus pembrolizumab",
+// "RT+pembro" = "RT plus pembro"): eval6 NRG-GY020 lost its Result line over
+// one word (Fable r3 B3).
+const SPELLINGS: string[][] = [
+  ['radiotherapy', 'radiation therapy', 'radiation', 'rt'],
+  ['chemotherapy', 'chemo'],
+  ['chemoradiotherapy', 'chemoradiation', 'crt'],
+];
+function spellings(name: string): string[] {
+  let out = [name];
+  for (const g of SPELLINGS) {
+    const next = new Set(out);
+    for (const n of out) for (const w of g) {
+      const re = new RegExp(`(?<![\\w-])${escapeRe(w)}(?![\\w-])`);
+      if (re.test(n)) for (const o of g) if (o !== w) next.add(n.replace(re, o));
+    }
+    out = [...next];
+  }
+  const plus = new Set(out);
+  for (const n of out) {
+    if (/\s*\+\s*/.test(n)) plus.add(n.replace(/\s*\+\s*/g, ' plus '));
+    if (/\splus\s/.test(n)) plus.add(n.replace(/\s+plus\s+/g, '+'));
+  }
+  // "RT plus ADT" is also written "ADT plus RT" / "ADT + RT" (Opus r5 A8).
+  for (const n of [...plus]) {
+    const m = /^(.+?)\s*(\+|\splus\s)\s*(.+)$/.exec(n);
+    if (m && !/\+|\splus\s/.test(m[3]!)) plus.add(`${m[3]}${m[2] === '+' ? '+' : ' plus '}${m[1]}`);
+  }
+  return [...plus];
+}
+
 export function armNames(arms: Array<{ name: string; aliases?: string[] }>): ArmName[] {
   return arms
     .map((a) => {
       const canon = normText(a.name).toLowerCase();
+      const full = [a.name, ...(a.aliases ?? []), ...(STANDARD_ALIASES[canon] ?? [])].map((x) => normText(x).toLowerCase());
       // "RT alone" is "RT" in most sources (eval6: NRG-GY020 "73% for RT").
       const bare = canon.replace(/\s+(?:alone|only)$/, '').trim();
-      const extra = [...(STANDARD_ALIASES[canon] ?? []), ...(bare !== canon ? [bare, ...(STANDARD_ALIASES[bare] ?? [])] : [])];
-      return { canon, names: [a.name, ...(a.aliases ?? []), ...extra].map((x) => normText(x).toLowerCase()).filter((x) => x.length >= 2) };
+      const loose = bare !== canon ? spellings(bare).concat(STANDARD_ALIASES[bare] ?? []).filter((x) => !full.includes(x)) : [];
+      const names = [...new Set([...full.flatMap(spellings), ...loose])].filter((x) => x.length >= 2);
+      return { canon, names, loose: loose.filter((x) => x.length >= 2) };
     })
     .filter((a) => a.names.length > 0);
 }
@@ -94,6 +139,16 @@ function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: n
     if (d >= 0 && (!best || d < best.d)) best = { d, canon };
   }
   return best?.canon ?? null;
+}
+
+function leadingArm(t: string, at: number, arms: ArmName[]): string | null {
+  const start = Math.max(0, ...[...t.slice(0, at).matchAll(/;|\.(?!\d)\s/g)].map((m) => m.index! + m[0].length));
+  const hits = armHits(t.slice(start, at), arms);
+  const last = hits[hits.length - 1];
+  if (!last) return null;
+  const before = t.slice(start, start + last.s);
+  const between = t.slice(start + last.e, at);
+  return /\b(?:with|in|for|after)\s+(?:the\s+)?$/i.test(before) && /^\s*,[^\d,;]{0,30}$/.test(between) ? last.canon : null;
 }
 
 /** Mask arm names (their digits are names, not values: "V12 10 cc"). */
@@ -152,6 +207,21 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
       if (hdr.length >= 2 && !/\d/.test(maskArms(lines[i]!, arms))) {
         const idx = row.findIndex((k) => k.at === at);
         return row.length === hdr.length && idx >= 0 ? hdr[idx]!.canon : 'unbound';
+      }
+    }
+  }
+  // A column list from slide OCR: each arm label on its own line, its values
+  // on the lines below it ("Upfront RT (n-102)\n65(63.7%)\n06 (5.8%)\n
+  // Delayed RT (n-40)\n30 (75%)"). A value on a numbers-only line belongs to
+  // the nearest arm label ABOVE it, never to the label after it (Fable r3 B2).
+  {
+    const valueLine = t.slice(lineStart, lineEnd);
+    if (lineStart > 0 && /^[\s\d.,()%<>≤≥=+\-–/]*$/.test(valueLine)) {
+      const above = t.slice(0, lineStart - 1).split('\n');
+      for (let i = above.length - 1; i >= Math.max(0, above.length - 12); i--) {
+        const hits = namedArms(above[i]!, arms);
+        if (hits.length === 1) return hits[0]!.canon;
+        if (hits.length > 1 || !above[i]!.trim()) break;
       }
     }
   }
@@ -236,7 +306,7 @@ function sentenceAround(q: string, ctx: GroundCtx): { s: string; off: number } |
   return { s: src.slice(a, b), off: i - a };
 }
 
-const STAT_SPAN = /\b(?:a?hr|shr|or|rr|irr)\s*[=:]?\s*\d*\.\d+|\bp\s*[=<>≤≥]\s*\d*\.?\d+|(?:\d+(?:\.\d+)?\s*%\s*)?\bci\b[\s:,=\]]*-?\d*\.?\d+\s*(?:-|to|,)\s*-?\d*\.?\d+/gi;
+const STAT_SPAN = /\b(?:a?hr|shr|or|rr|irr)\s*[=:]?\s*\d*\.\d+(?![\d.]*\s*%)|\bp\s*[=<>≤≥]\s*\d*\.?\d+|(?:(?:90|95|99)\s*%\s*)?\bci\b[\s:,=\]]*-?\d*\.?\d+\s*(?:-|to|,)\s*-?\d*\.?\d+/gi;
 
 function bothArmWords(left: string, right: string, armNamesLower: string[]): boolean {
   const words = (x: string) => x.toLowerCase().replace(/\d+[\s-]*(?:months?|mos?|years?|yrs?|weeks?|wks?)\b(?:\s+of)?/g, ' ').split(/\s+/).filter((w) => w.length > 1);
@@ -261,7 +331,8 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
   // favoursFailure's check. A ratio needs its decimal, so "6 or 12 months"
   // is still read.
   const statSpans = [...masked.matchAll(STAT_SPAN)].map((m) => [m.index!, m.index! + m[0].length] as const);
-  const qs = quotes.map((q) => normText(q).toLowerCase());
+  // Line breaks stay: a slide table read as a column list binds by line (Fable r3 B2).
+  const qs = quotes.map((q) => q.split('\n').map((l) => normText(l)).filter(Boolean).join('\n').toLowerCase());
   // Each quote's source sentence, for a quote that names no arm (a PDF line
   // break split "for primary liver tumors ... were" from "93%, 89%, 86%").
   const sentenceFor = (q: string): { s: string; off: number } | null => (ctx ? sentenceAround(q, ctx) : null);
@@ -271,10 +342,14 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // median in months is a result and is checked (Fable r2 C2.1).
     if (isTimepoint(masked, m.index!, m.index! + m[0].length)) continue;
     if (statSpans.some(([s, e]) => m.index! >= s && m.index! + m[0].length <= e)) continue;
+    // "Grade 2", "grade ≥3", "G3": a toxicity grade, not an arm's value (Opus r5 S7).
+    if (/\b(?:grade|gr\.?|g)\s*[≥>≤<]?\s*$/i.test(masked.slice(Math.max(0, m.index! - 8), m.index!))) continue;
     // "3/4" is read by its numerator; "1:1" is an allocation ratio.
     if (/\/\s*$/.test(masked.slice(Math.max(0, m.index! - 2), m.index!))) continue;
     if (/^\s*:\s*\d/.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 4)) || /\d\s*:\s*$/.test(masked.slice(Math.max(0, m.index! - 4), m.index!))) continue;
-    const armT = nearestArm(t, m.index!, m.index! + m[0].length, an);
+    // "With SBRT, RR 30.1%": the arm of a leading "with ARM," owns the values
+    // up to the next arm or ";" (Opus r5 S3-S5).
+    const armT = nearestArm(t, m.index!, m.index! + m[0].length, an) ?? leadingArm(t, m.index!, an);
     if (!armT) continue;
     let agrees = false;
     let other: string | null = null;

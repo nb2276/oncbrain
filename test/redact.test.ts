@@ -17,6 +17,14 @@ describe('redactContacts', () => {
       ['T: 415-555-0123', 'T: [phone]'],
       ['Office (415) 555-0123', 'Office [phone]'],
       ['Contact: 415.555.0123', 'Contact: [phone]'],
+      // Opus r5: long runs, an 8-digit block, short cue words with a colon, spaced emails
+      ['Contact: Dr Wang  Tel: 13812345678', 'Contact: Dr Wang  Tel: [phone]'],
+      ['Phone: 4155550123', 'Phone: [phone]'],
+      ['Tel: 020-87343088', 'Tel: [phone]'],
+      ['Ph: 03 9496 5000', 'Ph: [phone]'],
+      ['Cell: 0412 345 678', 'Cell: [phone]'],
+      ['Mob: 07700 900123', 'Mob: [phone]'],
+      ['Correspondence: j.smith @ mskcc.org', 'Correspondence: [email]'],
       ['Tel : 01 42 34 56 78', 'Tel : [phone]'],
       ['Tél: 01 42 34 56 78', 'Tél: [phone]'],
       ['Tel: 415–555–0123', 'Tel: [phone]'],
@@ -38,6 +46,12 @@ describe('redactContacts', () => {
       'Median f/u 36.5 (24.1-48.2) months',
       'Tel-Aviv cohort 1,234 pts',
       'HR 0.750, 95%CI 0.607-0.928; P=0.008',
+      // Opus r5: a table row labelled Telephone; at-risk rows 2 and 3 below the label
+      'Follow-up mode, n (%)  SBRT  CRT\nClinic visit 81 (57.9) 86 (61.4)\nTelephone 45 (32.1) 40 (28.6)',
+      'Number at risk\nSBRT 120 110 98 87 70\nObs +118 100 85 70 60',
+      'No. at risk\nArm A 150 140 120 100 90\nArm B 148 130 110 95 80\nArm C +152 141 122 99 87',
+      'pH 7.35 - 7.45 7.40',
+      'CD4 cell 350 (200-500) 410 (250-600)',
     ]) expect(r(keep)).toBe(keep);
   });
 });

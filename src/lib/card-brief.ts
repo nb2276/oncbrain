@@ -48,7 +48,7 @@ import {
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
 import { armFailure, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
-import { sourceStatesPrimary, primaryEndpointMismatch, statedPrimaryPhrases, epKeys } from './primary-claim.ts';
+import { sourceStatesPrimary, primaryEndpointMismatch, primaryStatMismatch, statedPrimaryPhrases, epKeys } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -1394,6 +1394,23 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     // A "primary" claim must name an endpoint the sources call primary.
     if (!why && key === 'primary' && !sourceStatesPrimary(o.sourceText)) why = 'the sources never say which endpoint was primary';
     if (!why && key === 'primary') why = primaryEndpointMismatch(gText(g).replace(/^primary\s*:?\s*/i, '').split(/[,(;]/)[0], o.sourceText);
+    // The row's statistic must be printed under the primary endpoint, not
+    // another one (Fable r3 B1, Wait or Treat: "intracranial PFS. Intracranial
+    // progression sub-HR 0.35"). The endpoint stays; the statistic goes.
+    if (!why && key === 'primary') {
+      const prefix = /^primary\s*:?\s*/i.exec(gText(g))?.[0] ?? '';
+      const body = gText(g).slice(prefix.length);
+      const name = body.split(/[,(;:]|\.\s/)[0]!.trim();
+      const stat = body.slice(name.length);
+      const sm = name && /\d/.test(stat) ? primaryStatMismatch({ name, stat_value: stat }, o.sourceText) : null;
+      if (sm) {
+        const g2 = { ...(g as G), text: `${prefix}${name}` };
+        if (!/\d/.test(name) && groundedFailure(g2, o) === null) {
+          notes.push(`primary: statistic removed: ${sm}`);
+          out.primary = g2;
+        } else why = sm;
+      }
+    }
     // "Met" / "not met" is the source's adjudication, never inferred from a p
     // value (Codex method review 7).
     if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(g))) {
@@ -1489,6 +1506,28 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
   if (chartWhy) {
     notes.push(`chart withheld (${brief.chart.kind}): ${chartWhy}`);
     out.chart = { kind: 'abstain', reason: 'No chart: a charted value could not be matched to its source.' };
+  }
+
+  // A chart of another endpoint says so in its caption when the sources state
+  // the primary endpoint (Fable r3 B1). No number is added.
+  if (out.chart.kind !== 'abstain' && sourceStatesPrimary(o.sourceText)) {
+    const stated = new Set(statedPrimaryPhrases(o.sourceText).flatMap((p) => [...epKeys(p)]));
+    const labels: string[] = [];
+    const walk = (v: unknown, k = ''): void => {
+      if (typeof v === 'string') {
+        if (/^(?:title|label|endpoint)$/.test(k)) labels.push(v);
+      } else if (Array.isArray(v)) v.forEach((x) => walk(x, k));
+      else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) if (kk !== 'caption') walk(vv, kk);
+    };
+    walk(out.chart);
+    const shown = epKeys(labels.join(' '));
+    const prev = (out.chart as { caption?: G | null }).caption ?? null;
+    if (stated.size > 0 && shown.size > 0 && ![...shown].some((k) => stated.has(k)) && !(prev && /not the primary endpoint/i.test(gText(prev)))) {
+      const lead = 'Not the primary endpoint.';
+      const caption: G = prev ? { ...(prev as G), text: `${lead} ${gText(prev)}` } : ({ text: lead, quotes: [] } as unknown as G);
+      out.chart = { ...out.chart, caption } as typeof out.chart;
+      notes.push(`chart: caption marked "Not the primary endpoint" (shows ${[...shown].join('/')}, primary ${[...stated].join('/')})`);
+    }
   }
 
   const leadsWithSecondary = (text: string): string | null => {

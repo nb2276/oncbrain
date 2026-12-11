@@ -360,9 +360,17 @@ export function groundPresentation(
   let speaker = p.speaker;
   let rejectedSpeaker: string | null = null;
   if (speaker && !speakerGrounded(speaker, sourceText)) {
-    withheld.push(`speaker "${speaker}" not in sources`);
-    rejectedSpeaker = speaker;
-    speaker = null;
+    // Several speakers ("Meena S. Moran, MD; Jessica S. Young, MD"): each name
+    // is checked on its own, and only the names the sources do not print are
+    // removed (Fable r3 B4: the joined string is never in the source).
+    const names = speaker.split(/\s*(?:;|\/|&|\band\b)\s*/i).map((x) => x.trim()).filter(Boolean);
+    const kept = names.length > 1 ? names.filter((n) => speakerGrounded(n, sourceText)) : [];
+    const dropped = names.length > 1 ? names.filter((n) => !kept.includes(n)) : [speaker];
+    if (dropped.length > 0) {
+      withheld.push(`speaker "${dropped.join('; ')}" not in sources`);
+      rejectedSpeaker = dropped.join('; ');
+    }
+    speaker = kept.length > 0 ? kept.join('; ') : null;
   }
   const notIn = (v: string | null): string | null => (v ? `"${v}" not in sources` : null);
   const firstProblem = (prose: string): string | null =>
