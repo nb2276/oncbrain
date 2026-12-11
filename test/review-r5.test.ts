@@ -279,3 +279,19 @@ describe('Opus r9 and checkpoint 2026-12-11', () => {
     expect(run('Median PFS was 7.4 months with observation.', q, arms)).toBeNull();
   });
 });
+
+import { normText, gFailure } from '../src/lib/grounded-text.ts';
+describe('full run 2026-12-11: respectively in a bracket; HTML entities in sources', () => {
+  it('values in a bracket with its own "respectively" bind in that order (ARTO)', () => {
+    const arms = [{ name: 'AAP with concomitant SBRT', aliases: ['experimental arm', 'experimental'] }, { name: 'AAP alone', aliases: ['control arm', 'control'] }];
+    const q = ['BR was detected in 79.6% of patients (92% v 68.3% in the experimental v control arm, respectively), with an odds ratio (OR) of 5.34 (95% CI, 2.05 to 13.88; P = .001)'];
+    expect(run('It was 92% with AAP with concomitant SBRT vs 68.3% with AAP alone.', q, arms)).toBeNull();
+    expect(run('It was 68.3% with AAP with concomitant SBRT vs 92% with AAP alone.', q, arms)).not.toBeNull();
+  });
+  it('a source with &#xb7; matches a quote with a middle dot (RADIOSA)', () => {
+    expect(normText('15&#xb7;1 months &lt;0.001 &amp; 5&#183;2')).toBe('15.1 months <0.001 & 5.2');
+    const src = 'the median clinical progression-free survival was 15&#xb7;1 months (95% CI 12&#xb7;4-22&#xb7;8) for the SBRT group';
+    const q = ['the median clinical progression-free survival was 15·1 months (95% CI 12·4-22·8) for the SBRT group'];
+    expect(gFailure({ text: 'Median cPFS was 15.1 months with SBRT.', quotes: q } as never, makeGroundCtx(src))).toBeNull();
+  });
+});
