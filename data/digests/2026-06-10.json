@@ -1,167 +1,290 @@
 {
   "date": "2026-06-10",
   "conference": null,
-  "generated_at": 1786427861762,
+  "generated_at": 1797009345512,
   "slug_aliases": [
     "nrg-rtog-0848"
   ],
   "digest": {
-    "top_line": "RTOG 0848: adjuvant CXRT missed OS overall (HR 0.96) but node-negative pts saw 5yr OS 48.1% vs 28.6%, P-interaction=.022.",
-    "tldr": "Upper GI carried the day, and the RT read is the subgroup, not the primary endpoint: adjuvant chemoRT after gemcitabine-based chemo did nothing overall in resected pancreatic cancer but showed a nodal-status interaction, with node-negative pts gaining ~20 absolute points of 5yr OS. Hypothesis-generating on a dated pre-FOLFIRINOX backbone.",
+    "top_line": "NRG Oncology/RTOG 0848: adding CXRT after gemcitabine-based adjuvant chemo did not significantly improve OS vs chemotherapy alone (HR 0.96, 90% CI 0.79-1.18), phase III.",
+    "tldr": "One phase III trial in hepatobiliary carried the day. 5-yr OS was 27.9% with Chemo+CXRT vs 23.1% with chemotherapy alone, and the difference was not significant. Grade 3 AEs were 38% with Chemo+CXRT vs 19% with chemotherapy alone.",
     "sites": [
       {
-        "disease_site": "upper-gi",
-        "intro": "Adjuvant pancreas RT stays unsettled: the trial is negative overall, and the node-negative signal needs prospective confirmation on a modern systemic backbone.",
+        "disease_site": "hepatobiliary",
+        "intro": null,
         "studies": [
           {
-            "name": "RTOG 0848",
-            "tldr": "Adjuvant CXRT after 6 cycles gemcitabine-based chemo missed OS (HR 0.96), but node-negative pts gained: 5yr OS 48.1% vs 28.6%.",
+            "name": "NRG Oncology/RTOG 0848",
+            "tldr": "Overall survival was not significantly better with Chemo+CXRT than with chemotherapy alone (HR 0.96, 90% CI 0.79-1.18). 5-year OS: 27.9% with Chemo+CXRT vs 23.1% with chemotherapy alone.",
             "details": [
+              "🔍 Phase III randomised trial, second-step RT question after gemcitabine-based adjuvant chemo",
               {
-                "text": "📊 1° EP OS negative: HR 0.96 (90% CI 0.79-1.18), 1-sided P=.38, 2-sided P=.77",
+                "text": "📊 OS HR 0.96 (90% CI 0.79-1.18), 1-sided p=0.38, not significant",
                 "source_tier": "figure"
               },
               {
-                "text": "📊 DFS trend only: HR 0.82 (95% CI 0.65-1.03), P=.089",
+                "text": "📊 DFS HR 0.82 (95% CI 0.65-1.03), 2-sided p=.089",
                 "source_tier": "figure"
               },
-              "📐 Significant treatment × nodal status interaction for OS, P-interaction=.022 (Fig 3)",
               {
-                "text": "📊 Node-negative subgroup (n=91), the RT-relevant signal",
+                "text": "⚠️ Grade 3 AEs 38% with Chemo+CXRT vs 19% with chemotherapy alone",
+                "source_tier": "figure"
+              },
+              {
+                "text": "📊 5-yr OS estimate (%) by pathologic N stage",
                 "table": {
                   "columns": [
-                    "Endpoint",
-                    "Chemo (n=42)",
-                    "Chemo+CXRT (n=49)"
+                    "Group (events/total)",
+                    "Chemotherapy alone",
+                    "Chemo+CXRT"
                   ],
                   "rows": [
                     [
-                      "5yr OS (95% CI)",
-                      "28.6 (14.9-42.2)",
-                      "48.1 (33.3-62.9)"
+                      "All pts (270/354)",
+                      "23.1",
+                      "27.9"
                     ],
                     [
-                      "Median OS, yr (95% CI)",
-                      "3.0 (2.2-4.0)",
-                      "3.9 (2.5-NR)"
+                      "N0 (55/91)",
+                      "28.6",
+                      "48.1"
                     ],
                     [
-                      "Median DFS, yr (95% CI)",
-                      "1.5 (0.8-2.7)",
-                      "2.3 (1.4-NR)"
+                      "N1 (215/263)",
+                      "21.2",
+                      "20.9"
                     ]
                   ]
                 },
                 "source_tier": "figure"
               },
-              {
-                "text": "📊 Node-positive (n=263): 5yr OS 21.2% vs 20.9%, no treatment effect",
-                "source_tier": "figure"
-              },
-              "🔍 RT was 50.4 Gy/28 fx to tumor bed, pancreatojejunostomy and regional nodes, 81% IMRT",
-              "🔍 Real-time central RT QA before start; overall per protocol/acceptable in 92% of treated pts",
-              {
-                "text": "⚠️ 14% randomized to CXRT never received it (18 refusals); as-treated HR 0.98 (90% CI 0.80-1.20)",
-                "source_tier": "figure"
-              },
-              {
-                "text": "⚠️ G3 AEs 38% v 19% (P<.001), driven by GI and lymphopenia; G4-5 unchanged 6% v 5% (P=.68)",
-                "source_tier": "figure"
-              },
-              "⚠️ Step 1 chemo was gemcitabine ± erlotinib; zero pts got FOLFIRINOX, so the systemic backbone is dated",
-              "🔗 ESPAC-1 found adjuvant CXRT detrimental, but used split-course lower-dose 2D RT accrued 1994-2000 with no QA"
+              "⚠️ No pts received FOLFIRINOX or mFOLFIRINOX"
             ],
             "figures": [],
             "nct": "NCT01013649",
+            "doi": "10.1200/JCO-25-02520",
             "tweet_ids": [
               1000000023
             ],
             "slug": "rtog-0848",
             "verdict": {
-              "soc_implication": "challenges-soc",
-              "rationale": "Prespecified stratified phase III, primary OS endpoint negative overall. Node-negative benefit rests on a subgroup interaction (P=.022) in 91 pts, hypothesis-generating not definitive.",
-              "audience": "Resected pancreatic head adenocarcinoma, post 6 cycles adjuvant gemcitabine-based chemo"
+              "soc_implication": "confirmatory",
+              "rationale": "Randomised phase III whose OS primary endpoint was not met, consistent with chemotherapy alone. Gemcitabine backbone, power reduced to 72%, node-negative benefit is a subgroup.",
+              "audience": "Resected pancreatic head adenocarcinoma, no recurrence after adjuvant chemo"
             },
-            "significance": "The whole RT read sits in 91 node-negative pts: 5yr OS 48.1% vs 28.6%, median OS 3.9 vs 3.0 yr, with interaction P=.022. Delivery was standard and QA'd (50.4 Gy/28 fx, tumor bed plus pancreatojejunostomy plus regional nodes, 81% IMRT), so the technique transfers directly. G4-5 toxicity was unchanged (6% v 5%).",
-            "monday_clinic": "In a resected pancreatic head adenocarcinoma pt who is node-negative and progression-free after adjuvant chemotherapy, this supports discussing CXRT; it does not extend to node-positive disease, where no treatment effect was seen, or to margin-positive pts (only 10 node-negative/margin-positive across both arms).",
+            "significance": "In node-negative pts, 5-year OS was 48.1% with Chemo+CXRT vs 28.6% with chemotherapy alone. Node-positive pts showed no treatment effect. The authors present this subgroup result as a hypothesis.",
+            "monday_clinic": null,
             "primary_endpoint": {
               "name": "Overall survival",
               "klass": "overall-survival",
               "stat_value": "HR 0.96",
-              "stat_detail": "90% CI 0.79-1.18, 1-sided P=.38; did not meet OS"
+              "stat_detail": "90% CI 0.79-1.18, 1-sided p=0.38, not met"
+            },
+            "design_brief": {
+              "size": "N=354",
+              "arms": [
+                {
+                  "name": "Chemo+CXRT",
+                  "regimen": {
+                    "text": "sixth chemo cycle, then CXRT 50.4 Gy/28"
+                  },
+                  "n": {
+                    "text": "180"
+                  },
+                  "n_label": "randomised",
+                  "aliases": [
+                    "chemotherapy 1 CXRT",
+                    "Chemo 1 CXRT",
+                    "chemotherapy + CXRT"
+                  ]
+                },
+                {
+                  "name": "Chemotherapy alone",
+                  "regimen": {
+                    "text": "completed therapy with cycle 6 of chemotherapy"
+                  },
+                  "n": {
+                    "text": "174"
+                  },
+                  "n_label": "randomised",
+                  "aliases": [
+                    "Chemo",
+                    "chemotherapy-alone"
+                  ]
+                }
+              ],
+              "arms_head": {
+                "text": "354 randomised"
+              }
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Primary endpoint not met"
+              },
+              "topic_subject": "adjuvant CXRT, resected pancreatic head",
+              "question": "Does adding CXRT after adjuvant chemotherapy improve OS after pancreatic head resection?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: overall survival, not met (HR 0.96, 90% CI 0.79-1.18, 1-sided p=0.38)"
+              },
+              "follow_up": {
+                "text": "Median 2.2 years in all pts, 7.4 years in surviving pts"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Curative-intent resection of pancreatic head adenocarcinoma"
+                },
+                {
+                  "text": "No recurrence on restaging after adjuvant chemotherapy"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Pancreatic body or tail lesions"
+                }
+              ],
+              "not_yet": [],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Chemo+CXRT vs chemotherapy alone: hazard ratios, all pts",
+                "caption": {
+                  "text": "Overall survival was the primary endpoint."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Overall survival"
+                    },
+                    "sub": {
+                      "text": "90% CI"
+                    },
+                    "warn": {
+                      "text": "Not significant (1-sided p=0.38)"
+                    },
+                    "est": 0.96,
+                    "lo": 0.79,
+                    "hi": 1.18,
+                    "display": "HR 0.96 (0.79-1.18)"
+                  },
+                  {
+                    "label": {
+                      "text": "Disease-free survival"
+                    },
+                    "sub": {
+                      "text": "95% CI"
+                    },
+                    "warn": {
+                      "text": "Not significant (2-sided p=.089)"
+                    },
+                    "est": 0.82,
+                    "lo": 0.65,
+                    "hi": 1.03,
+                    "display": "HR 0.82 (0.65 to 1.03)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Overall survival was not significantly better with Chemo+CXRT than with chemotherapy alone (HR 0.96, 90% CI 0.79-1.18). 5-year OS was 27.9% with Chemo+CXRT vs 23.1% with chemotherapy alone."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Multivariable analyses showed a significant treatment by nodal status interaction for OS and DFS."
+                  },
+                  {
+                    "text": "Of 295 failures in both arms, first failure was distant only in 38% and local only in 23%."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Power fell to 72% with 270 OS events, against a hypothesised HR of 0.76."
+                  },
+                  {
+                    "text": "The node-negative benefit is a subgroup finding that the authors call a hypothesis."
+                  },
+                  {
+                    "text": "Chemotherapy was gemcitabine-based, and no pts received FOLFIRINOX or mFOLFIRINOX."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors say CXRT was detrimental in ESPAC-1, which used lower dose, split-course 2D RT."
+                  },
+                  {
+                    "text": "In NRG/RTOG 9704, a post hoc analysis linked poor RT planning adherence with lower survival."
+                  },
+                  {
+                    "text": "The authors say the chemotherapy-alone results are consistent with prior gemcitabine adjuvant trials."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Pts without recurrence after five chemo cycles were randomly assigned 1:1 to cycle 6 alone or cycle 6 then CXRT."
+                  },
+                  {
+                    "text": "CXRT was 50.4 Gy/28 fractions with capecitabine or infusional fluorouracil."
+                  },
+                  {
+                    "text": "Fields covered the tumour bed, pancreatojejunostomy and regional nodes, with real-time central plan review."
+                  },
+                  {
+                    "text": "Treatment assignment was not masked."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
             },
             "analysis_sections": [
               {
-                "label": "Design",
-                "body": "Prospective randomized phase IIR/III, two-step, multicenter (RTOG then NRG). Step 2 opened November 2009, closed October 2018, analyzed December 2023. Randomization 1:1, unmasked, stratified by nodal status, CA19-9, margins and adjuvant systemic treatment."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Curative-intent gross total resection of **pancreatic head** adenocarcinoma with documented microscopic margin status; body/tail excluded. Only pts **without recurrence after five cycles** of chemotherapy entered step 2: 546 entered step 1, **354 randomized** (174 chemo, 180 chemo+CXRT). 74% node-positive, 17% margin-positive, 81% T3."
-              },
-              {
-                "label": "Regimen",
-                "body": "Step 1 was gemcitabine (67%), gemcitabine plus erlotinib (28%) or non-oxaliplatin gemcitabine combinations (5%); **no pt received FOLFIRINOX**. Both arms then took a sixth cycle; the experimental arm followed with CXRT within 21 days, sensitized by capecitabine (83%) or infusional 5-FU (15%)."
-              },
-              {
                 "label": "Radiotherapy",
-                "body": "**50.4 Gy in 28 fractions** to the postoperative tumor bed, pancreatojejunostomy and regional nodes; median delivered dose 50.4 Gy over 28 fractions and 38 days. 81% IMRT, 19% 3D conformal, 79% with no interruptions, 88% received ≥50 Gy. Centers were IROC-credentialed and every plan underwent **real-time central review** before start."
+                "body": "CXRT was 50.4 Gy/28 fractions to the tumour bed, pancreatojejunostomy and regional nodes. Plans had real-time central review, and 81% of treated pts had IMRT."
               },
               {
-                "label": "Endpoints",
-                "body": "**Primary: overall survival** from second-step randomization. Secondary: DFS and adverse events (CTCAE v4.0). Final analysis triggered at the earlier of 316 OS events or 5 years of potential follow-up for all pts; it fired on the latter with 270 events, cutting power to 72%."
-              },
-              {
-                "label": "Safety",
-                "body": "Grade 4 or 5 AEs were **not increased** (6% v 5%, P=.68), with one grade 5 in each arm (hepatic failure, sepsis). Grade 3 rose to **38% v 19%** (P<.001), driven by GI events and decreased lymphocyte count; grade 3 nonhematologic 22% v 11% (P=.004)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "ESPAC-1 reported adjuvant CXRT as detrimental, but accrued 1994-2000 with split-course lower-dose 2D planning, no postoperative imaging to exclude incomplete resection or early metastases, and no QA. RTOG 9704's post hoc analysis linked RT protocol deviations to worse survival, the specific failure mode 0848 designed its real-time review to prevent."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents resected pancreatic head adenocarcinoma, progression-free after five cycles of gemcitabine-based adjuvant chemotherapy. Does not represent body/tail primaries, pts treated with FOLFIRINOX or neoadjuvant therapy, or margin-positive node-negative pts (10 total, five per arm)."
+                "label": "Results",
+                "body": "OS was not significantly better with Chemo+CXRT than with chemotherapy alone. Node-negative pts had better OS and DFS with CXRT, node-positive pts did not."
               },
               {
                 "label": "Limitations",
-                "body": "Accrual took almost 9 years and the OS event rate ran below projection, so the trial read out on a follow-up trigger at 270 of 316 planned events (power 72% for the hypothesized HR 0.76). The node-negative arms hold 42 and 49 pts, and the subgroup rests on an interaction P=.022 across nine tested subgroups."
-              },
-              {
-                "label": "Discussion",
-                "body": "The negative primary settles that unselected adjuvant CXRT adds nothing after gemcitabine-based chemotherapy, while the safety profile removes the ESPAC-1-era objection that RT here is harmful. What stays open is whether the node-negative signal reflects a real locoregional benefit in pts with lower competing distant risk, and whether it survives a modern FOLFIRINOX backbone."
+                "body": "Power fell to 72% after slow accrual and early analysis. The chemotherapy was gemcitabine-based, and no pts received FOLFIRINOX."
               }
             ],
-            "interpretation": "The cleanest way to read 0848 is as two results that point in opposite directions and are not equally reliable. The primary is unambiguous: after six cycles of gemcitabine-based chemotherapy in pts who had a gross total resection and no radiographic recurrence, adding 50.4 Gy of fluoropyrimidine-sensitized chemoradiation returned an OS HR of 0.96 with a 90% CI running from 0.79 to 1.18. That interval excludes the hypothesized HR of 0.76 the trial was designed to detect, so the underpowering (270 of a planned 316 events, 72% power) does not rescue the result; the trial did not miss a benefit of the size it went looking for. The as-treated sensitivity analysis, run because 14% of the CXRT arm declined radiotherapy, gave HR 0.98, which closes off the usual objection that noncompliance diluted a real effect.\n\nAgainst that, the node-negative subgroup is the most interesting thing in the paper and the least secure. Five-year OS of 48.1% versus 28.6%, median OS 3.9 versus 3.0 years, and a treatment-by-nodal-status interaction at P=.022 in a multivariable model is a coherent biological story: pts with uninvolved nodes carry a lower competing risk of distant failure, and in a disease with a codominant pattern of failure that is precisely the population where locoregional therapy has room to change survival rather than merely change the site of recurrence. The problem is arithmetic. The subgroup is 91 pts, 42 and 49 per arm, and the interaction was one of nine tested in Figure 3. An interaction p-value near .02 in that setting is a hypothesis, and the authors say so.\n\nWhat 0848 does settle, and this matters more than it first appears, is the safety question that ESPAC-1 left behind. Grade 4 or 5 events were 6% versus 5%. The grade 3 excess (38% versus 19%) is real but is diarrhea and lymphopenia, not the kind of toxicity that would make an adjuvant modality untenable. Since 2004 the argument against adjuvant chemoradiation in this disease has carried an implicit claim of harm; 0848 delivered radiation with credentialed centers, real-time plan review, and 92% per-protocol or acceptable-variation scoring among treated pts, and the harm did not appear. Whether ESPAC-1's detrimental signal was technique or chance, it is no longer a reason to avoid the question.\n\nThe part that limits how far any of this travels is the systemic backbone. Not a single pt received FOLFIRINOX; two-thirds got single-agent gemcitabine. If a more effective systemic regimen suppresses distant failure, the fraction of pts whose outcome is governed by locoregional control rises, which should make the node-negative signal larger rather than smaller. That is an argument for testing it, not for assuming it. The reverse case is at least as plausible: better systemic therapy may simply move the survival curves of both arms up and leave the RT contribution unmeasurable in a subgroup this size.\n\nFor a radiation oncologist, the practical read is narrow and honest. This does not restore adjuvant chemoradiation as a default after resection. It does make it defensible to discuss with a node-negative pt who has come through adjuvant chemotherapy without progression, and it gives a delivered, QA'd technique to discuss it with. The open question the field should be asking is not whether RT is safe here, which is now answered, but whether the node-negative hypothesis can be prospectively confirmed on a modern backbone before the neoadjuvant shift makes postoperative nodal status too unreliable to select on.",
+            "interpretation": "The trial compared one package: a sixth gemcitabine-based cycle followed by fluoropyrimidine CXRT, against the sixth cycle alone. Only pts free of recurrence after five cycles were randomised. The authors chose this step to enrich for pts most likely to benefit from local therapy. Even in this selected group, the ITT comparison of OS was null. An as-treated analysis, which moved the pts who refused CXRT to the control arm, gave the same answer. RT quality was high and documented. Plans had real-time central review before treatment, most treated pts had IMRT, and most received the full prescribed dose. A null result is therefore hard to blame on poor RT delivery, the problem the authors raise with ESPAC-1. Power is the main statistical weakness. Accrual took almost nine years, the design was amended twice, and the final analysis came before the planned event count. The authors argue that the observed HR was far from the hypothesised one, so they doubt a planned-size OS benefit was missed. The node-negative result needs care. It rests on a multivariable interaction and a subgroup of 91 pts, and the authors call it a hypothesis. Their explanation, a lower competing risk of distant failure, is not tested directly by these data. Node-negative, margin-positive pts were too few to analyse. The chemotherapy backbone limits how far the result applies. Most pts received gemcitabine alone or with erlotinib, and none received FOLFIRINOX. The authors concede that the value of CXRT after more effective systemic therapy is not known.",
             "relevant_specialties": [
               "radonc",
               "medonc"
             ],
             "significance_by_specialty": {
-              "radonc": "The RT signal is confined to 91 node-negative pts: 5yr OS 48.1% vs 28.6%, median OS 3.9 vs 3.0 yr, interaction P=.022. Technique transfers unchanged (50.4 Gy/28 fx, tumor bed plus pancreatojejunostomy plus regional nodes, 81% IMRT, real-time central review), and G4-5 toxicity was flat at 6% v 5%.",
-              "medonc": "The systemic backbone dates the result: 67% got single-agent gemcitabine, 28% gemcitabine plus erlotinib, and no pt received FOLFIRINOX. Unselected CXRT after six cycles adds nothing (OS HR 0.96), so referral for adjuvant RT stays off the default path, though the grade 3 excess (38% v 19%) is GI and lymphopenic, not prohibitive."
+              "radonc": "Node-negative pts had better OS and DFS with CXRT, and node-positive pts did not. CXRT was 50.4 Gy/28 fractions to tumour bed and regional nodes with central plan review. Grade 4 or 5 toxicity did not rise significantly.",
+              "medonc": "The backbone was gemcitabine-based and no pts received FOLFIRINOX. Whether CXRT adds benefit after modern multiagent chemotherapy is not known. The authors suggest testing it in node-negative pts."
             },
             "open_questions": [
-              "Does the node-negative CXRT benefit hold on a FOLFIRINOX backbone?",
-              "Can SBRT substitute for conventional CXRT in this setting?",
-              "How to select for RT benefit when nodal status follows neoadjuvant therapy?"
+              "Does adjuvant CXRT improve OS in node-negative pts after FOLFIRINOX?",
+              "Does neoadjuvant CXRT add to neoadjuvant multiagent chemotherapy?",
+              "Can SBRT replace conventional CXRT after pancreatic head resection?"
             ],
             "consort": {
-              "enrolled": null,
-              "excluded": null,
+              "enrolled": 546,
+              "excluded": 192,
               "randomized": 354,
               "arms": [
-                {
-                  "label": "Chemo",
-                  "allocated": 174,
-                  "analyzed": 174,
-                  "outcome": "5yr OS 23.1%"
-                },
                 {
                   "label": "Chemo+CXRT",
                   "allocated": 180,
                   "analyzed": 180,
-                  "outcome": "5yr OS 27.9%"
+                  "outcome": "5-yr OS 27.9%"
+                },
+                {
+                  "label": "Chemotherapy alone",
+                  "allocated": 174,
+                  "analyzed": 174,
+                  "outcome": "5-yr OS 23.1%"
                 }
               ]
             },
@@ -171,98 +294,50 @@
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT04986930",
-                "brief_title": "mFOLFIRINOX With or Without Stereotactic Body Radiotherapy in Locally Advanced Pancreatic Adenocarcinoma",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "nct": "NCT05083247",
+                "brief_title": "Preoperative mFOLFIRINOX (or Gem-Nab-P) +/- Isotoxic High-dose SBRT for Borderline Resectable Pancreatic Adenocarcinoma",
+                "overall_status": "RECRUITING",
                 "phase": [
                   "PHASE2"
                 ],
-                "enrollment_count": 92,
-                "primary_completion_date": "2025-01",
-                "brief_summary": "Modified FOLFIRINOX (mFOLFIRINOX) is the standard of care for patients with locally advanced pancreatic adenocarcinoma. While radiotherapy has been investigated for the management of resectable or locally advanced pancreatic adenocarcinoma, its role in the era of modern chemotherapy is not clear. Stereotactic body radiotherapy (SBRT) is the novel technique of radiotherapy to enhance the dose of radiotherapy to the target tumor lesion. This trial aims to compare the efficacy and safety of…",
+                "enrollment_count": 256,
+                "primary_completion_date": "2027-12",
+                "brief_summary": "Surgical resection is the only potentially curative treatment for patients with pancreatic cancer with the aim of curative R0 resection and related improvement of survival. As a standard, surgery is usually followed by adjuvant therapy that improves survival but neoadjuvant therapy (NAT) is a rapidly emerging concept that needs to be explored and validated in terms of therapeutic options in borderline resectable pancreatic tumors. In this setting, preoperative FFX seems to be feasible and can…",
                 "conditions": [
+                  "Pancreatic Neoplasm",
                   "Pancreatic Adenocarcinoma",
-                  "Pancreatic Cancer Non-resectable"
+                  "Borderline Resectable Pancreatic Adenocarcinoma"
                 ],
                 "interventions": [
                   {
-                    "name": "SBRT+mFOLFIRINOX",
+                    "name": "mFOLFIRINOX or Gemcitabine nab-paclitaxel",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Isotoxic High-Dose (iHD)-SBRT",
                     "type": "RADIATION"
                   },
                   {
-                    "name": "mFOLFIRINOX",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Informed consent\n* Age 19 years or greater\n* Cytologically or histologically confirmed pancreatic adenocarcinoma\n* Locally advanced unresectable disease per National Comprehensive Cancer Network resectability criteria\n* No active infection except chronic hepatitis on…",
-                "answers_question": "Can SBRT substitute for conventional CXRT in this setting?",
-                "relevance_phrase": "candidate match"
-              },
-              {
-                "nct": "NCT03174275",
-                "brief_title": "Carboplatin, Nab-Paclitaxel, Durvalumab Before Surgery and Adjuvant Therapy in Head and Neck Squamous Cell Carcinoma",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 39,
-                "primary_completion_date": "2022-02",
-                "brief_summary": "Participants in this study have a type of cancer called squamous cell carcinoma of the head and neck (SCCHN). Their SCCHN has spread around the area where the cancer first started. This is called locally-advanced SCCHN. These participants are eligible for surgery.\n\nPrevious research with a similar therapy regimen resulted in high rates of cancer shrinkage, high rates of avoiding radiation and its side effects, high cure rate and good quality of life. Radiation can be very toxic. The purpose on…",
-                "conditions": [
-                  "Carcinoma, Squamous Cell",
-                  "Oral Cancer",
-                  "Oropharynx Cancer",
-                  "Larynx Cancer",
-                  "Lip Cancer",
-                  "Esophageal Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "Durvalumab",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Carboplatin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Nab-paclitaxel",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Cisplatin",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Surgical resection",
+                    "name": "Surgery",
                     "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "IMRT",
-                    "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Previously untreated, histologically proven, surgically resectable primary squamous cell carinoma of the head and neck, stage III or IV (HPV positive or negative non-metastatic disease). SCCHN of unknown primary is excluded. SCCHN of the oral cavity is allowed\\*.…",
-                "answers_question": "How to select for RT benefit when nodal status follows neoadjuvant therapy?",
-                "relevance_phrase": "candidate match"
+                "eligibility_brief": "Inclusion criteria:\n\n* Cytologic or histologic proof of adenocarcinoma of the pancreatic head or uncinated process or body or tail. Diagnosis should be verified by local pathologist\n* cTNM stage: T1-4N0-2M0\n* Confirmation of clinical and radiographic stage as borderline resectable (CT scan and/or…",
+                "answers_question": "Does neoadjuvant CXRT add to neoadjuvant multiagent chemotherapy?",
+                "relevance_phrase": "mFOLFIRINOX ± preop SBRT in borderline resectable PDAC"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "adjuvant chemoradiation resected pancreatic FOLFIRINOX",
-                "stereotactic body radiotherapy resectable pancreatic adenocarcinoma",
-                "neoadjuvant chemoradiation pancreatic head resection"
+                "pancreatic cancer chemoradiation",
+                "pancreatic cancer SBRT"
               ],
-              "queries_failed": [
-                {
-                  "term": "adjuvant chemoradiation resected pancreatic FOLFIRINOX",
-                  "reason": "empty"
-                }
-              ],
-              "candidates_returned": 14,
-              "fetched_at": "2026-08-11T01:09:49.238Z",
-              "rerank_outcome": "fallback"
+              "queries_failed": [],
+              "candidates_returned": 39,
+              "fetched_at": "2026-12-11T17:14:51.480Z",
+              "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
