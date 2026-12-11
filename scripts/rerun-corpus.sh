@@ -76,9 +76,13 @@ DB="${DB_PATH:-oncbrain.db}"
 [ -f "$DB" ] || { say "preflight: no database at $DB; stopping"; exit 2; }
 DBREAL="$(realpath "$DB")" || { say "preflight: cannot resolve $DB; stopping"; exit 2; }
 DBROOT="$(dirname "$DBREAL")"
-total="$(sqlite3 -readonly "$DB" "select count(*) from papers")" || { say "preflight: cannot read papers from $DB; stopping"; exit 2; }
+# immutable=1: a read-only open in the Dropbox folder failed with "unable to
+# open database file" while the file was fine (2026-12-11); the preflight only
+# counts rows and lists paths, so a snapshot read is enough.
+DBURI="file:$DBREAL?mode=ro&immutable=1"
+total="$(sqlite3 "$DBURI" "select count(*) from papers")" || { say "preflight: cannot read papers from $DB; stopping"; exit 2; }
 [ "${total:-0}" -gt 0 ] || { say "preflight: papers table is empty in $DB; stopping"; exit 2; }
-pdfs="$(sqlite3 -readonly "$DB" "select pdf_path from papers where pdf_path is not null and pdf_path <> ''")" || { say "preflight: cannot list filed PDFs; stopping"; exit 2; }
+pdfs="$(sqlite3 "$DBURI" "select pdf_path from papers where pdf_path is not null and pdf_path <> ''")" || { say "preflight: cannot list filed PDFs; stopping"; exit 2; }
 missing=0
 while IFS= read -r p; do
   [ -n "$p" ] || continue
