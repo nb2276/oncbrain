@@ -162,3 +162,59 @@ describe('Opus r6', () => {
     }
   });
 });
+
+describe('Opus r7', () => {
+  it('"radiation" still names an "RT alone" arm; a row label naming an arm does not own the row', () => {
+    const arms = [{ name: 'RT alone' }, { name: 'RT plus pembrolizumab' }];
+    const q = ['2-year PFS was 73% with radiation and 80% with radiation plus pembrolizumab'];
+    expect(run('2-year PFS was 73% with RT plus pembrolizumab vs 80% with RT alone.', q, arms)).not.toBeNull();
+    expect(run('2-year PFS was 80% with RT plus pembrolizumab vs 73% with RT alone.', q, arms)).toBeNull();
+    expect(run('Crossover to SBRT was 19% with SBRT.', ['Outcome SBRT Observation\nCrossover to SBRT (%) 0 19'], [{ name: 'SBRT' }, { name: 'Observation' }])).not.toBeNull();
+  });
+  it('a bracketed citation with a year or n= still owns the claim; "Like X, with SABR to every site," is the study', () => {
+    const src = 'We treated 120 patients with SABR. Five-year OS was 38% and the HR was 0.62. The SABR-COMET trial reported a 5-year OS of 42% vs 18% (HR 0.47).';
+    const c = attributionCheck(src, ['OUR-STUDY']);
+    expect(c('SABR improved OS with HR 0.62 (SABR-COMET, 2019).')).toMatch(/0\.62/);
+    expect(c('SABR improved OS with HR 0.62 (SABR-COMET; n=99).')).toMatch(/0\.62/);
+    expect(c('Like SABR-COMET, with SABR to every site, OS was 38%.')).toBeNull();
+  });
+  it('redaction: phone words beat an at-risk label; count rows, time axes and doses stay', () => {
+    for (const [i, o] of [['Number at risk  Tel. +1 415 555 0123', 'Number at risk  Tel. [phone]'], ['Patients at risk: contact Tel: 020 8734 3088', 'Patients at risk: contact Tel: [phone]'], ['Number at risk\nSBRT 120 110 98 87\n+39 055 794 7264', 'Number at risk\nSBRT 120 110 98 87\n[phone]'], ['T: 020 8734 3088', 'T: [phone]']]) expect(redactContacts(i!)).toBe(o);
+    for (const k of ['M: 0 6 12 18 24 30 36', 'Direct: 45 46 47 48 49 50 51', 'Direct 120 110 98 87', 'P: 0.001', 'cohort A @ 12.mo', 'dose 70 Gy @ 2Gy.Total', '#ASCO24 @ASCO .org', 'Number at risk (censored)\nProstate RT 380(0) +363(10) 348(10) 331(11) 308(13)', 'No. at risk\nM: 241 230 211 190 170\nO: 239 220 190 160 130'])
+      expect(redactContacts(k)).toBe(k);
+  });
+  it('absence caveats with a scope stay', () => {
+    for (const r of ['Open-label. The slides give no OS data beyond 2 years.', 'Open-label. The abstract reports no OS data by PD-L1 status.', 'Open-label. The slides show no OS data at 5 years.']) {
+      const st = { name: 'X', tldr: 'X.', verdict: { rationale: r }, card_brief: { folds: { more: [{ text: '2-year OS 90% vs 70%.' }] } } };
+      dropContradictedAbsence(st as unknown as ProseStudy & { card_brief: Record<string, unknown> });
+      expect(st.verdict.rationale).toBe(r);
+    }
+  });
+});
+
+describe('checkpoint 2026-12-10: a Result line keeps its passing leading sentences', () => {
+  const prompt = readFileSync(resolve(process.cwd(), 'prompts/digest-v5-study-agent.txt'), 'utf8');
+  const B = /EXAMPLE B:[\s\S]*?```json\n([\s\S]*?)\n```\s*\n```json\n([\s\S]*?)\n```/.exec(prompt)!;
+  const post = JSON.parse(B[1]!) as { author: string; text: string; note: string | null; images: Array<{ url: string; ocr_text: string }> };
+  const tweets = [{ id: 1, author: post.author, text: post.text, note: post.note, image_urls: post.images.map((i) => i.url), image_ocr_texts: post.images.map((i) => i.ocr_text) }] as DigestInputTweet[];
+  const SHARE = 'Intracranial PFS at 12 months was 61% with SRS + osimertinib vs 54% with osimertinib alone. The difference was not significant (p=0.26).';
+  const gate = (text: string) => {
+    const raw = B[2]!.replace(`"share_line": {"text": "${SHARE}"`, `"share_line": {"text": "${text}"`);
+    expect(raw).not.toBe(B[2]);
+    const cluster = { slug: 'example', name: 'EXAMPLE', disease_site: 'other', tweet_ids: [1], content_type: 'study_report' as const };
+    let study = parseStudyAgentResponse(raw, cluster as Parameters<typeof parseStudyAgentResponse>[1]);
+    study.source_basis = 'post_slides';
+    const notes: string[] = [];
+    study = validateCardBrief(validateDesignBrief(study, tweets, undefined, notes), tweets, undefined, notes);
+    return { share: (study.card_brief?.share_line as { text: string } | null)?.text ?? null, notes: notes.join('\n') };
+  };
+  it('an unquoted third sentence is dropped, the true first two are kept', () => {
+    const r = gate(`${SHARE} Radionecrosis was 9% with SRS + osimertinib.`);
+    expect(r.share).toBe(SHARE);
+    expect(r.notes).toMatch(/share_line trimmed/);
+  });
+  it('a swapped first sentence is still withheld', () => {
+    const r = gate('Intracranial PFS at 12 months was 54% with SRS + osimertinib vs 61% with osimertinib alone. The difference was not significant (p=0.26).');
+    expect(r.share).toBeNull();
+  });
+});

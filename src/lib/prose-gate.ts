@@ -203,7 +203,7 @@ function trialClause(sentence: string, tok: string, at: number, own: Set<string>
   const open = sentence.lastIndexOf('(', at);
   const close = sentence.indexOf(')', at);
   const inside = open >= 0 ? sentence.slice(open + 1, close < 0 ? sentence.length : close).replace(tok, ' ') : '';
-  const inParen = open >= 0 && !sentence.slice(open, at).includes(')') && !/\d|\b(?:vs\.?|versus|compared|than|unlike|whereas)\b|:/i.test(inside);
+  const inParen = open >= 0 && !sentence.slice(open, at).includes(')') && !/\d+(?:\.\d+)?\s*%|(?<![\w.])\d*\.\d+|\b(?:vs\.?|versus|compared|than|unlike|whereas)\b|:\s*[<>≤≥]?\s*\d/i.test(inside.replace(/\b(?:19|20)\d\d\b/g, ' '));
   const cuts = inParen
     ? [...sentence.slice(0, open).matchAll(/;|,(?!\d)|:\s|\bwhile\b|\bwhereas\b/g)].map((m) => m.index! + m[0].length)
     : before.filter((c) => c <= at);
@@ -222,7 +222,7 @@ function trialClause(sentence: string, tok: string, at: number, own: Set<string>
   const LEAD_IN = /^\s*(?:consistent with|in line with|in keeping with|like|as in|as with|as seen in|similar(?:ly)? to|building on|echoing|mirroring|following)\s+(?:the\s+)?(?:[\w-]+\s+)?$/i;
   const afterComma = sentence.slice(at + tok.length + lead + 1);
   // "Like SABR-COMET, which reported an HR of 0.62, ..." still describes the trial (Opus r6).
-  const relative = /^\s*(?:which|where|whose|who|that|with|reporting|showing|at|in\s+which|having|whereby)\b/i.test(afterComma);
+  const relative = /^\s*(?:which|where|whose|who|that|reporting|showing|in\s+which|having|whereby)\b|^\s*(?:with|at)\b[^,]*\d[^,]*,/i.test(afterComma);
   if (lead >= 0 && lead <= 25 && !relative && LEAD_IN.test(sentence.slice(0, at)) && !/\d/.test(sentence.slice(at + tok.length, at + tok.length + lead))) {
     ce = Math.min(ce, at + tok.length + lead);
   }
@@ -291,7 +291,7 @@ export function attributionCheck(sourceText: string, ownNames: string[]): ProseC
 // The topic may come after the noun ("no data on toxicity"). A sentence with
 // no topic, or a scope word (mature, long-term, subgroup, final, per arm), is a
 // caveat and stays (Opus r6).
-const ABSENCE_SCOPE = /\b(?:mature|immature|long-term|longer-term|subgroups?|final|per[- ]arm|by arm|updated|later)\b/i;
+const ABSENCE_SCOPE = /\b(?:mature|immature|long-term|longer-term|subgroups?|final|per[- ]arm|by arm|updated|later|beyond|after|status|groups?|cohorts?|patients with|by\s+[\w-]+)\b|\bat\s+\d/i;
 const ABSENCE_AFTER = /\bno\s+(?:\w+\s+){0,2}?(?:numbers?|data|results?|figures?|values?|estimates?)\s+(?:on|for|about|of)\s+((?:[\w-]+\s*){1,4})/i;
 const ABSENCE = /\b(?:gives?|reports?|shows?|prints?|provides?|includes?|has|have|offers?)\s+no\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?|values?|estimates?)\b|\bno\s+((?:[\w-]+\s+){0,3}?)(?:numbers?|data|results?|figures?)\s+(?:are|were|is|was)\s+(?:shown|given|reported|printed|available)\b/i;
 const topicKeys = (words: string): Set<string> => {

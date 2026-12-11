@@ -103,7 +103,7 @@ export function armNames(arms: Array<{ name: string; aliases?: string[] }>): Arm
       const bare = canon.replace(/\s+(?:alone|only)$/, '').trim();
       // Only the bare name and its standard abbreviations, not the other
       // spellings: "radiation" in "radiation dermatitis" is no arm (Opus r6).
-      const loose = bare !== canon ? [bare, ...(STANDARD_ALIASES[bare] ?? [])].filter((x) => !full.includes(x)) : [];
+      const loose = bare !== canon ? spellings(bare).concat(STANDARD_ALIASES[bare] ?? []).filter((x) => !full.includes(x)) : [];
       const names = [...new Set([...full.flatMap(spellings), ...loose])].filter((x) => x.length >= 2);
       return { canon, names, loose: loose.filter((x) => x.length >= 2) };
     })
@@ -205,8 +205,13 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   const lineEnd = t.indexOf('\n', end) < 0 ? t.length : t.indexOf('\n', end);
   // Only when the value's own line names no arm: a slide title naming both
   // arms over "19.0 months with SBRT" is not a header (Opus r6).
-  if (lineStart > 0 && namedArms(t.slice(lineStart, lineEnd), arms).length === 0) {
-    const row = valuesWithUnit(lineStart, lineEnd);
+  const row0 = valuesWithUnit(lineStart, lineEnd);
+  const lineHits = armHits(t.slice(lineStart, lineEnd), arms);
+  // A row label may name an arm ("Crossover to SBRT 0 19"); a line that names
+  // two arms, or an arm after its first value, is prose and binds by nearestArm.
+  const prose = lineHits.length >= 2 || (row0.length > 0 && lineHits.some((h) => lineStart + h.s > row0[0]!.at));
+  if (lineStart > 0 && !prose) {
+    const row = row0;
     const lines = t.slice(0, lineStart - 1).split('\n');
     for (let i = lines.length - 1; i >= Math.max(0, lines.length - 3); i--) {
       const hdr = namedArms(lines[i]!, arms);
