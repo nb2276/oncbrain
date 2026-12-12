@@ -1,37 +1,25 @@
 {
   "date": "2026-11-05",
   "conference": null,
-  "generated_at": 1793955905100,
+  "generated_at": 1797099569017,
   "digest": {
-    "top_line": "kV RT over nasal cartilage, 671 BCC/SCC lesions: 5-yr cure 88.09%, 10-yr 86.51%, cosmesis good or acceptable in 96.84%. Retrospective single-institution series.",
-    "tldr": "Skin RT carried the day. Retrospective nasal/facial BCC/SCC series report 5-yr local control or cure of 85% (orthovoltage), 88.09% (kV) and 89% (HDR mold), all single-institution with physician-rated cosmesis. Brantsch: desmoplasia (LR HR 16.11) and thickness >6.0 mm drive failure after margin-controlled excision without adjuvant RT. Prostate: GnRH antagonist ~37% numerically lower MACE, crude claims comparison.",
+    "top_line": "ADT class claims analysis (Hahn): MACE numerically about 37% lower with GnRH antagonist vs GnRH agonist in about 17,000 pts, per the interview.",
+    "tldr": "Skin carried the day with four retrospective RT and brachytherapy series for nonmelanoma skin cancer, none randomised. Three report on nasal lesions. Maroñas found 5-yr LC of 83% on the nose vs 100% on flat surfaces. In prostate, a claims analysis compared MACE with GnRH antagonist vs agonist.",
     "sites": [
       {
         "disease_site": "prostate",
-        "intro": "Real-world claims data on ADT class and MACE; no CI or adjusted HR in source for the antagonist signal.",
+        "intro": null,
         "studies": [
           {
-            "name": "ADT Class and Cardiovascular Risk (Hahn, ASCO GU 2026)",
-            "tldr": "MACE ~four per 100 person-yrs overall; ~37% numerically lower with GnRH antagonist vs agonist; 11 per 100 person-yrs with preexisting CVD.",
+            "name": "ADT class and cardiovascular risk, claims analysis (Hahn, ASCO GU 2026)",
+            "tldr": "MACE was numerically about 37% lower with GnRH antagonist than with GnRH agonist. Overall, MACE occurred at about four events per 100 person-years.",
             "details": [
-              "🔍 Retrospective real-world claims analysis, commercial + Medicare databases, ~17,000 pts starting ADT",
-              "🔍 Index date = first ADT prescription (GnRH agonist or antagonist); data through May 2024",
-              "🔍 Primary endpoints: two- and three-point MACE; secondary: MACE pre vs post-2021",
-              {
-                "text": "💊 ADT class mix",
-                "subdetails": [
-                  "GnRH agonist (e.g. leuprolide): ~90%",
-                  "GnRH antagonist: ~10%",
-                  "Antagonist split: degarelix ~two-thirds, relugolix ~a third"
-                ]
-              },
-              "📊 Overall MACE ~four events per 100 person-yrs",
-              "📊 Antagonist vs agonist: MACE ~37% numerically lower; no CI or adjusted HR reported in source",
-              "📊 Preexisting CVD: ~11 MACE per 100 person-yrs, ~threefold the overall rate",
-              "📊 Post-2021 vs pre-2021: modest MACE reduction; no effect size reported in source",
-              "⚠️ Agonist pts older, more often Medicare, longer median f/u: crude comparison confounded",
-              "⚠️ Antagonist arm mostly degarelix; relugolix uptake after May 2024 not captured",
-              "🔗 vs HERO: same direction as relugolix's lower MACE signal, but claims data cannot test it"
+              "🔍 Real-world claims analysis, commercial and Medicare databases, per the interview",
+              "🔍 About 17,000 pts. About 90% GnRH agonist, about 10% GnRH antagonist",
+              "📊 MACE numerically about 37% lower with GnRH antagonist vs GnRH agonist",
+              "📊 Overall MACE about four per 100 person-years. About 11 with prior cardiovascular disease",
+              "⚠️ Agonist pts older, more often on Medicare, longer follow-up",
+              "⚠️ Data through May 2024, before wider relugolix uptake"
             ],
             "figures": [],
             "nct": null,
@@ -41,104 +29,158 @@
             ],
             "slug": "adt-class-cardiovascular-risk-asco-gu-2026",
             "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Retrospective claims comparison, 'numerically lower' with no CI or adjustment reported; agonist group older, more Medicare, longer f/u. Antagonist group mostly degarelix.",
-              "audience": "Prostate cancer pts starting GnRH agonist or antagonist ADT"
+              "soc_implication": "early-signal",
+              "rationale": "Known only from a news interview about a retrospective claims analysis. The difference was described as numerical.",
+              "audience": "Prostate cancer starting ADT (GnRH agonist or antagonist)"
             },
-            "significance": null,
-            "monday_clinic": "In men with preexisting cardiovascular disease starting ADT, this supports flagging them for cardiology or primary care input given ~11 MACE per 100 person-yrs; it does not establish antagonist superiority over agonist, which rests on an unadjusted, degarelix-dominated comparison.",
-            "primary_endpoint": null,
+            "significance": "Pts with prior cardiovascular disease had about 11 MACE per 100 person-years. That is about threefold the overall rate. The interviewee suggests cardiology or primary care referral for high-risk pts.",
+            "monday_clinic": null,
+            "primary_endpoint": {
+              "name": "Two- and three-point MACE",
+              "klass": "safety",
+              "stat_value": "About 37% lower (GnRH antagonist vs GnRH agonist)",
+              "stat_detail": "Numerically lower, per the interview"
+            },
+            "design_brief": {
+              "size": null,
+              "arms": [
+                {
+                  "name": "GnRH antagonist",
+                  "regimen": {
+                    "text": "degarelix or relugolix"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "antagonist",
+                    "antagonists"
+                  ]
+                },
+                {
+                  "name": "GnRH agonist",
+                  "regimen": {
+                    "text": "such as leuprolide"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "agonist",
+                    "agonists"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Numerical difference, claims data"
+              },
+              "topic_subject": "ADT class and MACE risk",
+              "question": "Is MACE lower with GnRH antagonists than agonists in claims data?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: two- and three-point MACE (about 37% numerically lower with GnRH antagonist)"
+              },
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Prostate cancer pts starting a GnRH agonist or antagonist"
+                },
+                {
+                  "text": "Pts in commercial or Medicare claims databases"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: only a relative difference, no per-arm rates."
+              },
+              "share_line": {
+                "text": "MACE was numerically about 37% lower with GnRH antagonist than with GnRH agonist. Overall, MACE occurred at about four events per 100 person-years."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "MACE fell modestly after 2021 compared with before 2021."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Results come from an interview, not a paper or abstract."
+                  },
+                  {
+                    "text": "Agonist pts were older, more often on Medicare and followed longer."
+                  },
+                  {
+                    "text": "Only about 10% of pts received a GnRH antagonist."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Per the interview, HERO linked relugolix to a significantly lower MACE risk."
+                  },
+                  {
+                    "text": "Per the interview, PRONOUNCE suggested that cardiologist involvement lowered MACE risk."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "About 17,000 pts met the criteria."
+                  },
+                  {
+                    "text": "The index date was the date ADT was prescribed, in commercial and Medicare claims."
+                  },
+                  {
+                    "text": "A secondary analysis compared MACE before and after 2021, when HERO and PRONOUNCE were reported."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Retrospective real-world analysis of **commercial and Medicare claims databases**, indexed at the date ADT was prescribed. Data cutoff **May 2024**. Presented at ASCO GU 2026 and discussed in a UroToday interview, not a full paper."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**~17,000 pts** with prostate cancer receiving ADT. **~90% GnRH agonist**, **~10% GnRH antagonist** (degarelix ~two-thirds, relugolix ~a third). Agonist pts were older, more likely on Medicare, and had longer median f/u."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** two- and three-point MACE. Secondary: MACE before vs after 2021, the year HERO and PRONOUNCE reported."
-              },
-              {
-                "label": "Results",
-                "body": "Overall MACE **~four per 100 person-yrs**. Antagonist pts had **~37% numerically lower** MACE than agonist pts. Preexisting CVD carried **~11 per 100 person-yrs**, about threefold. Post-2021 showed a **modest reduction** vs pre-2021."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Direction matches HERO, which the presenter cited for lower MACE with relugolix vs agonist. PRONOUNCE was cited for the value of cardiologist involvement, which frames the preexisting-CVD finding as a referral question, not only a drug-choice question."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents insured US pts starting GnRH agonist or degarelix-dominant antagonist ADT through May 2024. Does not represent current relugolix-heavy practice or a relugolix-specific estimate."
+                "body": "Retrospective claims analysis per the interview, indexed on the date ADT was prescribed. The primary endpoints were two- and three-point MACE."
               },
               {
                 "label": "Limitations",
-                "body": "Baseline age, payer and f/u imbalances bias the crude class comparison. MACE misses earlier cardiometabolic harm (diabetes, metabolic syndrome, renal dysfunction), as the interviewer pointed out. The pre/post-2021 shift is a secular trend with no causal link to the trials."
-              },
-              {
-                "label": "Discussion",
-                "body": "The more robust signal is the preexisting-CVD rate, which identifies who needs cardiovascular co-management whatever the ADT class. A PCF consensus statement on risk-tiered cardiology referral is described as forthcoming."
+                "body": "Agonist pts were older, more often on Medicare and followed longer. The interview gives the class difference as numerical."
               }
             ],
-            "interpretation": "The headline everyone will take from this analysis is the antagonist-versus-agonist gap, and it is the least defensible number in it. The comparison is crude as described: the presenter calls the reduction \"numerically lower\" and gives no confidence interval, adjusted hazard ratio or propensity approach, while noting that agonist recipients were older, more often on Medicare and followed for longer. Each of those imbalances pushes the agonist group toward more observed events independent of drug class. Older age raises baseline cardiovascular risk directly. Medicare enrollment tracks age and comorbidity. Longer follow-up, when the outcome is expressed per person-time, should in principle be absorbed by the denominator, but it also places more agonist exposure in earlier calendar years, before the awareness shift the authors themselves describe after 2021. A 37% crude difference produced under those conditions could shrink a great deal once adjusted, and the source gives no way to know.\n\nThe antagonist group also is not the drug that generated the original hypothesis. HERO, which the presenter cites as the backdrop, concerned relugolix. Here roughly two-thirds of antagonist exposure was degarelix and only about a third relugolix, and the data stop in May 2024, before the relugolix uptake the presenter acknowledges. The analysis therefore cannot speak to relugolix specifically, and pooling two antagonists with different routes and pharmacology into one class label assumes a class effect that the interviewer explicitly declined to adjudicate. Read honestly, this is consistent with HERO's direction without adding independent evidence for it.\n\nThe finding with more practical weight is the preexisting-cardiovascular-disease stratum: about 11 MACE per 100 person-years against roughly four overall. That contrast is less exposed to the confounding that undermines the class comparison, because it describes absolute risk in an identifiable group rather than attributing an effect to a treatment choice. It moves a decision a clinician can act on regardless of which GnRH agent is used: who should have cardiology or primary care involvement when ADT starts. This is where PRONOUNCE enters the argument as the presenter frames it, as evidence that cardiologist involvement matters, and where the forthcoming PCF consensus statement on risk-tiered referral is aimed.\n\nTwo further cautions belong with the result. First, MACE is an end-stage composite. The interviewer's point that it misses diabetes, metabolic syndrome, atherosclerosis and renal dysfunction means event rates here understate the cardiometabolic cost of ADT, especially across the multi-year exposure now typical as survival lengthens. Second, the modest post-2021 decline is a calendar-time trend in a claims dataset. Changes in coding, case mix, statin use or general cardiovascular care could produce it as easily as awareness generated by HERO and PRONOUNCE.\n\nFor this to change ADT class selection, it would need an adjusted, relugolix-specific estimate with a modern data window and an interval excluding no effect. Until then it supports a narrower claim: men with established cardiovascular disease starting ADT carry roughly threefold MACE risk, and that risk warrants co-management whatever the agent.",
+            "interpretation": null,
             "relevant_specialties": [
               "medonc"
             ],
-            "significance_by_specialty": {
-              "medonc": "The preexisting-CVD rate of ~11 MACE per 100 person-yrs, about threefold the overall rate, is the actionable signal: it identifies who needs cardiology or primary care co-management at ADT start. The ~37% antagonist advantage is unadjusted and mostly degarelix, so it does not settle relugolix vs agonist choice."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does the antagonist MACE difference persist after adjustment for age and payer?",
-              "Relugolix vs degarelix cardiovascular risk",
-              "Does risk-tiered cardiology referral lower MACE on ADT?"
+              "Does the MACE difference persist after adjustment for age and insurance?",
+              "Does relugolix differ from degarelix in MACE risk?",
+              "Has wider relugolix uptake after May 2024 changed MACE rates?"
             ],
             "consort": null,
             "modality": "systemic",
             "intent": null,
             "methodology": "real-world-evidence",
-            "related_trials": [
-              {
-                "nct": "NCT07223385",
-                "brief_title": "High Cardiovascular Risk Intervention With Cardio-Oncology Consultation for Prostate Cancer Following Androgen Receptor Pathway Inhibitor (ARPI) Therapy (Heart-Safe)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 80,
-                "primary_completion_date": "2030-08",
-                "brief_summary": "In patients with prostate cancer (PC), cardiovascular disease (CVD) causes significant morbidity and is the second leading cause of death. Both pre-existing CVD and the use of androgen deprivation therapy (ADT)-a key cornerstone of treatment for men with locally advanced or metastatic PC1,2 contribute to increased CV risk. ADT has been associated with adverse metabolic effects, including increased central adiposity, elevated low-density lipoprotein (LDL) levels, impaired glycemic control, and…",
-                "conditions": [
-                  "Prostate Cancer (Diagnosis)",
-                  "Prostate Cancer Stage IV",
-                  "CV Risk"
-                ],
-                "interventions": [
-                  {
-                    "name": "Cardio-Oncology Referral",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Notification to PCP/General Cardiologist",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Prostate cancer with localized, very-high risk, lymph-node positive, and/or metastatic (Stage IV) disease.\n* Being treated with ARPI therapy with intended duration ≥ 18 months.\n* Age \\> 65 years old and at least one CV risk factor, or age 45-65 years with at least two CV risk…",
-                "answers_question": "Does risk-tiered cardiology referral lower MACE on ADT?",
-                "relevance_phrase": "cardio-oncology referral vs PCP notice, high CV risk"
-              }
-            ],
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "relugolix degarelix cardiovascular",
-                "cardio-oncology androgen deprivation"
+                "relugolix degarelix cardiovascular"
               ],
               "queries_failed": [],
-              "candidates_returned": 4,
-              "fetched_at": "2026-11-06T09:03:36.023Z",
-              "rerank_outcome": "picked_N"
+              "candidates_returned": 2,
+              "fetched_at": "2026-12-12T18:16:14.138Z",
+              "rerank_outcome": "abstained"
             },
+            "source_basis": "news",
+            "methodology_per_post": true,
+            "methodology_per_article": true,
             "source_ids": [
               {
                 "type": "paper",
@@ -152,124 +194,154 @@
       },
       {
         "disease_site": "skin",
-        "intro": "Five retrospective single-centre series: four RT series (orthovoltage, kV, two HDR contact techniques) and one surgical cohort that defines high-risk cSCC features.",
+        "intro": "Four retrospective RT and brachytherapy series report local control for nonmelanoma skin cancer. A prospective cohort links tumour thickness and desmoplasia to local recurrence.",
         "studies": [
           {
-            "name": "RT for nasal skin SCC, Princess Margaret experience",
-            "tldr": "Local relapse-free rate 90% at 2y and 85% at 5y, CSS 96%, no RTOG G4 late toxicity in 94 pts treated with mostly orthovoltage RT.",
+            "name": "Kilovoltage RT for skin carcinomas over nasal cartilage, 671 lesions (Caccialanza)",
+            "tldr": "The 5-year cure rate was 88.09% and the 10-year cure rate 86.51% after kilovoltage RT. Rates are per lesion across 671 lesions.",
             "details": [
-              "🔍 Retrospective single-institution chart review, 100 pts treated 1982-1993; 6 lost to follow-up, 94 analyzed",
-              "🔍 T1 60, T2 11, T4 7, TX 16; only 1 pt node-positive at presentation",
-              "🔍 RT alone in 63 pts (67%); surgery then RT in 31 (33%) for gross or microscopic residual",
-              {
-                "text": "💊 Size-based dose/fractionation (typical)",
-                "subdetails": [
-                  "<2 cm: 35 Gy in 5 fractions",
-                  "2-5 cm: 45 Gy in 10 fractions",
-                  ">5 cm or bone/cartilage invasion: 50 Gy in 20 fractions",
-                  "Field edge typically 1 cm beyond the gross lesion"
-                ]
-              },
-              "🔍 Modality: orthovoltage 76 pts (81%), electrons 13 (14%), cobalt 4 (4%)",
-              {
-                "text": "📊 Actuarial outcomes from start of RT",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "2 years",
-                    "5 years"
-                  ],
-                  "rows": [
-                    [
-                      "Local failure-free",
-                      "90% (SE 3%)",
-                      "85% (SE 5%)"
-                    ],
-                    [
-                      "Overall survival",
-                      "75% (SE 4%)",
-                      "51% (SE 6%)"
-                    ],
-                    [
-                      "Cause-specific survival",
-                      "96% (SE 2%)",
-                      "96% (SE 2%)"
-                    ]
-                  ]
-                }
-              },
-              "📊 Elective nodes not irradiated; regional failure in only 2 of 93 cN0 pts",
-              "📊 10 local failures: 6 on the nasal bridge, 2 columella (2 of 5 columella lesions failed)",
-              "📊 Salvage in 8 pts (4 excision, 4 re-RT); 5 reached disease-free status",
-              "⚠️ Late toxicity not formally scored; G4-free claim rests on retrospective chart review",
-              "⚠️ Median follow-up only 2.9y in survivors; OS 51% at 5y shrinks the at-risk denominator",
-              "⚠️ Univariate analysis found no prognostic factor, likely underpowered with 10 local events",
-              "🔗 vs Mazeron series cited in source (1676 nose/vestibule cases): 11% SCC local failure, similar to 10% here at 2y"
+              "🔍 Retrospective series, 671 BCC/SCC lesions over nasal cartilage, kilovoltage RT 1972-2007",
+              "🔍 CRT total dose 30-75 Gy, median 55 Gy",
+              "📊 5-yr cure rate 88.09%, 10-yr 86.51% (actuarial, per lesion)",
+              "📊 Cosmesis good or acceptable in 96.84% of lesions in CR",
+              "⚠️ No comparison group",
+              "⚠️ Superiority over other modalities claimed from literature only"
             ],
             "figures": [],
             "nct": null,
-            "doi": null,
+            "doi": "10.1111/j.1468-3083.2009.03247.x",
             "tweet_ids": [
-              1000000207
+              1000000206
             ],
-            "slug": "nasal-skin-scc-rt-princess-margaret",
+            "slug": "nasal-cartilage-skin-ca-kv-rt-671",
             "verdict": {
-              "soc_implication": "early-signal",
-              "rationale": "Retrospective single-institution series without a surgical comparator; toxicity and cosmesis not formally scored; short survivor follow-up in an elderly cohort.",
-              "audience": "Nasal skin SCC (excl. vestibule), mostly T1N0, elderly, primary or postop RT"
+              "soc_implication": "methodologically-limited",
+              "rationale": "Retrospective series with no comparison group. The authors' superiority claim is based on the literature, not on data from this study.",
+              "audience": "BCC or SCC of the skin over the nasal cartilage"
             },
-            "significance": "Failure pattern is the RT read: 6 of 10 local failures sat on the nasal bridge, and 3 of 4 bridge recurrences after CR had a marginal component, while 2 of 5 columella lesions failed. Curved surfaces and fusion planes argue for generous margins beyond the usual 1 cm.",
-            "monday_clinic": "In an elderly pt with cN0 nasal skin SCC selected for RT over excision, this supports definitive hypofractionated RT to the primary alone with nodal surveillance; it does not extend to nasal vestibule SCC.",
+            "significance": "Relapse risk was not significantly related to dose or to lesion size. Of 38 recurrences, 25 were marginal and 13 central. Fields used a 0.5-1 cm skin margin.",
+            "monday_clinic": "The series gives cure and cosmesis rates for kilovoltage RT over the nasal cartilage. It does not compare RT with surgery.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "671 lesions",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "audit",
+              "label_reason": {
+                "text": "Retrospective series, no comparator"
+              },
+              "topic_subject": "kilovoltage RT, nasal skin carcinoma",
+              "question": "How well does kilovoltage RT control skin carcinomas over nasal cartilage?",
+              "key_point": null,
+              "who": {
+                "text": "Basal and squamous cell carcinomas over nasal cartilage: 671 lesions"
+              },
+              "primary": null,
+              "follow_up": {
+                "text": "Mean 38.016 months (range 1-351 months)"
+              },
+              "safety": {
+                "text": "No complications or sequelae of RT were observed, per the authors."
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "BCC or SCC of the skin over the nasal cartilage"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one cohort, no comparison group."
+              },
+              "share_line": {
+                "text": "The 5-year cure rate was 88.09% and the 10-year cure rate 86.51%. Rates are per lesion across 671 lesions."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "663 lesions (98.80%) were in complete remission at the first visit."
+                  },
+                  {
+                    "text": "Recurrences appeared 3-96 months after RT, mean 37.96 months."
+                  },
+                  {
+                    "text": "Cosmesis was good or acceptable in 96.84% of lesions in complete remission."
+                  },
+                  {
+                    "text": "After salvage, 16 of the 38 relapsed lesions reached complete remission."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This was a retrospective series with no comparison group."
+                  },
+                  {
+                    "text": "Results are per lesion, not per patient."
+                  },
+                  {
+                    "text": "Follow-up ranged from 1 to 351 months."
+                  },
+                  {
+                    "text": "The authors' claim that RT beats other treatments is based on the literature, not on this series."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite a randomised study: RT and surgery gave similar nasal cosmesis at 4 years."
+                  },
+                  {
+                    "text": "A second randomised study they cite found better results with surgery for facial BCC."
+                  },
+                  {
+                    "text": "That study covered only tumours less than 4 cm, with mixed RT techniques, per the authors."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Total CRT dose was 30-75 Gy, median 55 Gy."
+                  },
+                  {
+                    "text": "Lead rubber shields in the nostril protected the septal cartilage for alar lesions."
+                  },
+                  {
+                    "text": "Cure rate was actuarial, by the life table method."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Retrospective chart review of **100 pts** treated at Princess Margaret 1982-1993; **94 analyzed** after 6 lost to follow-up. Median follow-up **2.9y** (range 0.2-10.4) in the 45 survivors."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Histologically confirmed SCC of the **nasal skin**; nasal vestibule SCC excluded. T1 60, T2 11, T4 7, TX 16; only 1 pt N1 at presentation."
+                "body": "Retrospective series of 671 basal and squamous cell carcinomas over the nasal cartilage. Kilovoltage RT was given from 1972 to 2007."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**35 Gy/5** for lesions <2 cm, **45 Gy/10** for 2-5 cm, **50 Gy/20** for >5 cm or bone/cartilage invasion. Orthovoltage in 81%, energy chosen by lesion thickness (75-100 keV <2 mm, 125 keV 2-4 mm, 250 keV >4 mm); 1-cm field-edge margin; **no elective nodal coverage**."
+                "body": "Total CRT dose was 30-75 Gy, median 55 Gy. Fields had a 0.5-1 cm skin margin, 1.5 cm for morpheaform BCC."
               },
               {
-                "label": "Endpoints",
-                "body": "**Primary:** local failure-free rate. Secondary: nodal failure-free rate, OS, cause-specific survival, late toxicity."
-              },
-              {
-                "label": "Safety",
-                "body": "**No RTOG G4 late toxicity** and no cartilage or bone necrosis. Skin pallor, atrophy and telangiectasia common 1-5y post-RT, progressive but usually asymptomatic."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The Mazeron nose and vestibule series cited by the authors reported **11%** local failure for SCC, in line with the **10%** 2y local failure here. A cited vestibule series reported 5y local relapse-free **80%**, consistent with the authors' point that vestibule disease does worse and was rightly excluded."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents elderly pts with mostly T1N0 nasal skin SCC treated with definitive or postoperative RT. Does not represent nasal vestibule SCC or clinically node-positive disease."
+                "label": "Results",
+                "body": "The 5-year cure rate was 88.09% and the 10-year rate 86.51%. 38 lesions recurred, 25 marginal and 13 central."
               },
               {
                 "label": "Limitations",
-                "body": "Treatment-era orthovoltage technique and no formal cosmetic assessment, so the **optimal schedule cannot be derived**. Dose was chosen by size and frailty, confounding any dose-response read."
-              },
-              {
-                "label": "Discussion",
-                "body": "Authors now prefer **50 Gy/20** or **60 Gy/30** for large infiltrative lesions, since schedules under 4 weeks usually leave a visible cosmetic defect after 1-2y. Many elderly pts still accept 1-2 week courses and the cosmetic trade-off."
+                "body": "There is no comparison group. Mean follow-up was 38.016 months, with some lesions followed for 1 month."
               }
             ],
-            "interpretation": "The value of this series is less the headline control rate than the failure map. A local failure-free rate of 90% at 2 years sits comfortably beside the 11% SCC local failure figure from the Mazeron experience the authors cite, so the result does not move the established view that RT is an effective definitive option for nasal skin SCC. What it adds is where control is lost. Six of ten local failures were on the bridge, and three of four bridge recurrences after a complete response had a marginal component, while two of five columella lesions failed. The authors read this as underestimation of tumor extent on curved surfaces and along embryonic fusion planes, a plausible mechanism that argues for generous margins and careful attention to dose fall-off where source-to-surface distance changes over the nasal contour.\n\nThe nodal finding is the second actionable point. Apart from one patient, nobody received intentional nodal coverage, and only 2 of 93 clinically node-negative patients failed regionally, with no adverse primary feature predicting it. That supports surveillance rather than elective nodal RT for cN0 disease, with the caveat that small numbers and short follow-up limit how much reassurance an absence of events can provide.\n\nConfidence should be tempered in three directions. First, this is a retrospective chart review in which dose was chosen by lesion size, depth and patient frailty, so any attempt to infer dose-response is confounded by indication; the null univariate analysis with ten local events says more about power than biology. Second, the toxicity claim is weaker than the abstract suggests: late effects were not formally scored, so the absence of G4 events means none were documented, not that they were systematically sought, and cosmesis by schedule could not be assessed. Third, median follow-up in survivors was 2.9 years, and with 5-year OS of 51% in an elderly cohort, competing mortality thins the population in whom late local failure or late cartilage toxicity could surface. The 96% cause-specific survival largely reflects that patients die of other causes.\n\nThe treatment era also matters for transfer. Most patients were treated with orthovoltage selected by lesion thickness, a technique still in use but now often replaced by electrons with bolus or brachytherapy molds, which carry different surface and depth dosimetry on the nose. The authors' own shift toward 50 Gy in 20 fractions, or 60 Gy in 30 for large infiltrative lesions, is driven by cosmesis rather than control, and their observation that elderly patients often accept a 1-2 week course with a cosmetic penalty frames the real decision: schedule length against appearance, not against local control.\n\nThe series would be wrong to lean on if bridge and columella failures reflected selection of larger or neglected tumors rather than geometry, or if longer follow-up revealed late chondritis that chart review missed. It leaves untouched the comparison with Mohs excision, which this cohort, already selected for RT in a multidisciplinary setting, cannot address.",
+            "interpretation": "This is a retrospective series of 671 lesions treated with kilovoltage RT from 1972 to 2007. There is no comparison group. Every outcome is a rate within this cohort. Results are reported per lesion, not per patient. Mean follow-up was 38.016 months, with a range of 1 to 351 months. The 5-year and 10-year cure rates are actuarial, from the life table method. The 10-year estimate is based on the smaller group followed that long. Recurrences appeared as late as 96 months after RT. Some lesions had only 1 month of follow-up. Cosmesis was graded as good, acceptable or not acceptable by visible radiation change. The authors could not test cosmesis against dose or lesion size because the sample was uneven. They report no complications or sequelae so far. They flag seven pts with a non-acceptable cosmetic result for continued monitoring. The excerpt gives no graded late toxicity scale for cartilage. The authors conclude that RT is superior to any other modality for these lesions. That claim comes from the literature, and this series has no data to test it. They cite a randomised study where nasal cosmesis was similar with RT and surgery at 4 years. In a second randomised study, surgery gave better results for facial BCC. The authors note that the second study included only tumours less than 4 cm and used mixed RT techniques. The series supports cure and cosmesis rates for kilovoltage RT at this site. It does not show how RT compares with surgery.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Bridge and columella lesions drove local failure: 6 of 10 failures were on the bridge, 3 of 4 post-CR bridge recurrences had a marginal component, and 2 of 5 columella lesions failed. Margin and contour dosimetry, not dose, look like the lever, with no elective nodal coverage needed in cN0."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Optimal dose-fractionation balancing cosmesis and local control",
-              "Electrons or brachytherapy vs orthovoltage on curved nasal surfaces",
-              "RT vs Mohs excision for nasal skin SCC"
+              "Does kilovoltage RT match surgical cure rates for nasal skin carcinoma in a randomised comparison?",
+              "Does a wider field margin lower marginal recurrence over nasal cartilage?",
+              "What is the rate of late cartilage toxicity beyond 10 years?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -279,14 +351,193 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "cutaneous squamous hypofractionated radiotherapy",
-                "skin cancer brachytherapy"
+                "basal cell carcinoma radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 23,
-              "fetched_at": "2026-11-06T09:03:37.084Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-12T18:16:37.347Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 206
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "RT for nasal skin SCC, Princess Margaret (Tsao)",
+            "tldr": "Local relapse-free rate after RT was 90% at 2 years and 85% at 5 years in 94 assessable patients with nasal skin SCC.",
+            "details": [
+              "🔍 Retrospective chart review, Princess Margaret, 1982-1993, 94 of 100 pts assessable",
+              "🔍 67% RT alone, 33% surgery then RT; 81% orthovoltage X-rays",
+              "📊 Local relapse-free rate 90% at 2 yr, 85% at 5 yr",
+              "📊 CSS 96% at 2 and 5 yr",
+              "⚠️ Late toxicity and cosmesis not formally scored; no RTOG grade 4 events",
+              "⚠️ No comparison group; univariate analysis found no prognostic factor"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              1000000207
+            ],
+            "slug": "nasal-skin-scc-rt-princess-margaret",
+            "verdict": {
+              "soc_implication": "methodologically-limited",
+              "rationale": "Retrospective single-institution chart review with no comparison group. Late toxicity and cosmesis were not formally assessed.",
+              "audience": "SCC of nasal skin, mostly T1N0, nasal vestibule excluded"
+            },
+            "significance": "Most local failures were on the nasal bridge or columella, often marginal. The authors now prefer 50 Gy in 20 fractions, or 60 Gy in 30 for large infiltrative lesions. Most pts on schedules under 4 weeks get a visible cosmetic defect, per the authors.",
+            "monday_clinic": "Helps counsel pts on expected local control with RT for nasal skin SCC. It does not show the best schedule or the late cosmetic outcome.",
+            "primary_endpoint": {
+              "name": "Local failure-free rate",
+              "klass": "local-control",
+              "stat_value": "90% at 2 yr, 85% at 5 yr",
+              "stat_detail": "SE 3% at 2 yr, SE 5% at 5 yr"
+            },
+            "design_brief": {
+              "size": "94 patients",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "audit",
+              "label_reason": {
+                "text": "Retrospective, no comparison group"
+              },
+              "topic_subject": "RT for nasal skin SCC",
+              "question": "What local control does RT give for SCC of the nasal skin?",
+              "key_point": null,
+              "who": {
+                "text": "SCC of nasal skin treated with RT, 1982 to 1993: 94 of 100 patients assessable"
+              },
+              "primary": {
+                "text": "Primary: local failure-free rate (90% at 2 years, 85% at 5 years)"
+              },
+              "follow_up": {
+                "text": "Median 2.9 years in the 45 survivors"
+              },
+              "safety": {
+                "text": "No Radiation Therapy Oncology Group grade 4 toxicity occurred. Late toxicity was not formally scored."
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Biopsy-confirmed SCC of nasal skin treated with RT"
+                },
+                {
+                  "text": "Nearly all node-negative at presentation"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "SCC of the nasal vestibule"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Optimal dose-fractionation schedule"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one cohort with no comparison group."
+              },
+              "share_line": {
+                "text": "Local relapse-free rate after RT was 90% and 85% at 2 and 5 years, respectively, in 94 assessable patients. This was a retrospective series with no comparison group."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Cause-specific survival was 96% at both 2 and 5 years."
+                  },
+                  {
+                    "text": "Actuarial overall survival was 75% and 51% at 2 and 5 years, respectively."
+                  },
+                  {
+                    "text": "With no elective nodal RT, 2 of 93 pts without nodal disease at presentation had regional failure."
+                  },
+                  {
+                    "text": "Of the 10 local failures, 6 were on the bridge of the nose."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Univariate analysis found no significant prognostic factor, which the authors attribute to the low event rate."
+                  },
+                  {
+                    "text": "Most pts were elderly and died of other causes, per the authors."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Mazeron et al. reported an 11% local failure rate for squamous lesions of the nose and vestibule."
+                  },
+                  {
+                    "text": "Mazeron et al. found vestibule and columella tumours failed more often (24%) than other external nose sites (5%)."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "67% of pts had RT alone and 33% had surgery followed by RT."
+                  },
+                  {
+                    "text": "76 pts (81%) had orthovoltage X-rays and 13 (14%) had electrons."
+                  },
+                  {
+                    "text": "Lesions under 2 cm usually got 35 Gy in 5 fractions, and 2-5 cm tumours 45 Gy in 10."
+                  },
+                  {
+                    "text": "Lesions over 5 cm or invading bone or cartilage usually got 50 Gy in 20 fractions."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Radiotherapy",
+                "body": "76 pts (81%) had orthovoltage X-rays, usually with a 1 cm margin to the field edge. Usual doses ran from 35 Gy in 5 fractions for small lesions to 50 Gy in 20 for large or T4 lesions."
+              },
+              {
+                "label": "Results",
+                "body": "Local relapse-free rate was 90% at 2 years and 85% at 5 years. Cause-specific survival was 96% at both timepoints."
+              },
+              {
+                "label": "Limitations",
+                "body": "This is a retrospective chart review with no comparison group. Late toxicity and cosmesis were not formally scored."
+              }
+            ],
+            "interpretation": "This is one centre's chart review of nasal skin SCC treated with RT from 1982 to 1993. There is no comparison group. The local control figures describe RT in pts a multidisciplinary team judged suitable for it. The cohort mixes primary RT with postoperative RT for gross or microscopic residual disease after excision. The cohort is mostly T1 and node-negative. T4 disease is thin and no T3 tumours were included, so the data say little about advanced primaries. Schedules ranged from a single fraction to 30-fraction courses. Tumour size, depth and pt factors decided the schedule, so dose comparisons within the series are not randomised. The authors state that the optimal schedule cannot be derived from this series. Univariate analysis found no prognostic factor, and the authors attribute this to the low event rate. Only 10 pts failed locally. Toxicity is the weakest part of the report. Late effects were not formally scored, and cosmesis was not formally assessed. The absence of grade 4 events and of cartilage or bone necrosis comes from chart review. Follow-up in survivors was a median of 2.9 years, short beside a 5-year local control estimate. Overall survival fell to 51% at 5 years while cause-specific survival stayed at 96%. The authors explain this gap by an elderly cohort dying of other causes. The authors place their local failure rate beside the larger Mazeron series and call it similar. They cite worse outcomes for nasal vestibule tumours, which is why vestibule cases were excluded. Recurrences clustered on the bridge and columella, often at the margin. The authors suggest tumour extent on curved surfaces may have been underestimated. They present this as a possibility, not a tested finding.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": null,
+            "open_questions": [
+              "Do schedules under 4 weeks worsen late cosmesis compared with 50 Gy in 20?",
+              "Do bridge and columella lesions need wider margins to reduce marginal failure?",
+              "Which nasal skin SCC pts, if any, benefit from elective nodal RT?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": "curative",
+            "methodology": "retrospective",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "skin squamous carcinoma hypofractionation"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 3,
+              "fetched_at": "2026-12-12T18:17:24.520Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -296,100 +547,45 @@
             "meeting": null
           },
           {
-            "name": "Risk factors determining prognosis of cutaneous SCC (Brantsch)",
-            "tldr": "No metastases in tumours ≤2.0 mm thick; >6.0 mm metastasized in 14/90 (16%); desmoplasia drove local recurrence (HR 16.11) after margin-controlled resection.",
+            "name": "Cutaneous SCC prognostic risk factors, prospective study (Brantsch)",
+            "tldr": "Increasing tumour thickness was linked to metastasis (HR 4.79) and local recurrence (HR 6.03). Desmoplasia was linked to local recurrence (HR 16.11).",
             "details": [
-              "🔍 Prospective single-centre cohort (Tübingen), resections 1990-2001; 653 enrolled, 615 assessable",
-              "🔍 Median f/u 43 mo (range 1-165); median age 73; 38 lost to follow-up",
-              "🔍 All resected with 3D-histology to tumour-free margins; no pt received adjuvant RT",
+              "🔍 Prospective cohort, one centre: 615 assessable of 653 enrolled pts, median f/u 43 mo",
+              "📊 Tumour thickness linked to metastasis, HR 4.79 (2.22-10.36)",
+              "📊 Tumour thickness linked to local recurrence, HR 6.03 (2.71-13.43)",
+              "📊 Desmoplasia linked to local recurrence, HR 16.11 (6.57-39.49)",
               {
                 "text": "📊 Events by tumour thickness",
                 "table": {
                   "columns": [
-                    "Thickness",
+                    "Tumour thickness",
+                    "Pts",
                     "Metastasis",
                     "Local recurrence"
                   ],
                   "rows": [
                     [
-                      "≤2.0 mm (n=207)",
+                      "≤2.0 mm",
+                      "207",
                       "0",
                       "1"
                     ],
                     [
-                      "2.1-6.0 mm (n=318)",
-                      "12 (4%)",
-                      "8 (3%)"
+                      "2.1–6.0 mm",
+                      "318",
+                      "12",
+                      "8"
                     ],
                     [
-                      ">6.0 mm (n=90)",
-                      "14 (16%)",
-                      "11 (12%)"
+                      ">6.0 mm",
+                      "90",
+                      "14",
+                      "11"
                     ]
                   ]
                 }
               },
-              {
-                "text": "📐 Best multivariate Cox model, independent factors",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Factor",
-                    "HR (95% CI)",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "Metastasis",
-                      "Tumour thickness",
-                      "4.79 (2.22-10.36)",
-                      "<0.0001"
-                    ],
-                    [
-                      "Metastasis",
-                      "Immunosuppression",
-                      "4.32 (1.62-11.52)",
-                      "0.0035"
-                    ],
-                    [
-                      "Metastasis",
-                      "Ear location",
-                      "3.61 (1.51-8.67)",
-                      "0.0040"
-                    ],
-                    [
-                      "Metastasis",
-                      "Horizontal size",
-                      "2.22 (1.18-4.15)",
-                      "0.0128"
-                    ],
-                    [
-                      "Local recurrence",
-                      "Tumour thickness",
-                      "6.03 (2.71-13.43)",
-                      "<0.0001"
-                    ],
-                    [
-                      "Local recurrence",
-                      "Desmoplasia",
-                      "16.11 (6.57-39.49)",
-                      "<0.0001"
-                    ]
-                  ]
-                }
-              },
-              "📊 Local recurrence 12/51 (24%) desmoplastic vs 8/564 (1%) non-desmoplastic",
-              "🔍 Perineural or perivascular invasion was always coded as desmoplasia, so the desmoplasia HR includes PNI",
-              {
-                "text": "📐 Predictive accuracy (C-index), best model vs current TNM",
-                "subdetails": [
-                  "Metastasis: 0.837 vs 0.743",
-                  "Local recurrence: 0.907 vs 0.750"
-                ]
-              },
-              "📊 First metastasis always in a regional LN; none after year 4, no LR after year 6",
-              "⚠️ Events per predictor 26:7 (metastasis) and 20:7 (LR), below the limit of 5 the authors cite",
-              "⚠️ Lip location and poor differentiation (both TNM-era criteria) were not independent prognostic factors"
+              "⚠️ 26 metastases and 20 local recurrences for seven predictors, below the authors' acceptable limit"
             ],
             "figures": [],
             "nct": null,
@@ -400,92 +596,232 @@
             "slug": "cscc-prognostic-risk-factors-brantsch",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Single-centre prognostic cohort, model selected by forward selection with events per predictor below 5. Validated only internally; no external cohort.",
-              "audience": "Primary cutaneous SCC, resected to clear 3D-histology margins, no adjuvant RT"
+              "rationale": "Single-centre prospective cohort. The authors say events per candidate predictor were below the acceptable limit, and validation was internal only.",
+              "audience": "Excised primary cutaneous SCC, white pts, clear margins, no adjuvant RT"
             },
-            "significance": "Desmoplasia, which here included every case of perineural or perivascular invasion, carried local recurrence of 12/51 (24%) vs 8/564 (1%) despite tumour-free 3D-histology margins and no adjuvant RT. That is an RT-naive surgical baseline. It places the adjuvant RT question in desmoplastic/PNI or >6.0 mm tumours (LR 11/90, 12%), not in clear-margin thin SCC.",
-            "monday_clinic": "In resected cSCC with clear margins that is ≤2.0 mm thick and non-desmoplastic, this supports a very low expectation of metastasis or recurrence. It does not address whether adjuvant RT changes risk in desmoplastic or >6.0 mm tumours, because no pt received RT.",
-            "primary_endpoint": null,
+            "significance": "All pts had tumour-free margins and none had adjuvant RT. These are recurrence rates after margin-controlled surgery alone. Thickness greater than 6.0 mm and desmoplasia mark the pts with most local recurrences.",
+            "monday_clinic": "Helps identify cutaneous SCC at higher risk of nodal spread and local recurrence after clear-margin excision. It does not test adjuvant RT or sentinel-node biopsy.",
+            "primary_endpoint": {
+              "name": "Time to metastasis",
+              "klass": "surrogate",
+              "stat_value": "HR 4.79 (increasing tumour thickness)",
+              "stat_detail": "95% CI 2.22-10.36, p<0.0001"
+            },
+            "design_brief": {
+              "size": "615 patients",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Few events per predictor"
+              },
+              "topic_subject": "cutaneous SCC prognostic factors",
+              "question": "Which factors predict metastasis and local recurrence after cutaneous SCC excision?",
+              "key_point": null,
+              "who": {
+                "text": "White pts after surgery for cutaneous SCC: 615 assessable of 653 enrolled"
+              },
+              "primary": {
+                "text": "Primary: time to metastasis and time to local recurrence (tumour thickness HR 4.79 and HR 6.03)"
+              },
+              "follow_up": {
+                "text": "Median 43 months"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "White pts after surgery for cutaneous SCC, all body sites"
+                },
+                {
+                  "text": "Tumour-free margins achieved, no adjuvant RT"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "SCC in situ, such as Bowen's disease"
+                }
+              ],
+              "not_yet": [],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "ratio_forest",
+                "title": "Multivariate hazard ratios for metastasis and local recurrence",
+                "caption": {
+                  "text": "Best Cox model, all assessable pts."
+                },
+                "rows": [
+                  {
+                    "label": {
+                      "text": "Metastasis: tumour thickness"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 4.79,
+                    "lo": 2.22,
+                    "hi": 10.36,
+                    "display": "HR 4.79 (2.22-10.36)"
+                  },
+                  {
+                    "label": {
+                      "text": "Metastasis: immunosuppression"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 4.32,
+                    "lo": 1.62,
+                    "hi": 11.52,
+                    "display": "HR 4.32 (1.62-11.52)"
+                  },
+                  {
+                    "label": {
+                      "text": "Metastasis: ear site"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 3.61,
+                    "lo": 1.51,
+                    "hi": 8.67,
+                    "display": "HR 3.61 (1.51-8.67)"
+                  },
+                  {
+                    "label": {
+                      "text": "Local recurrence: tumour thickness"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 6.03,
+                    "lo": 2.71,
+                    "hi": 13.43,
+                    "display": "HR 6.03 (2.71-13.43)"
+                  },
+                  {
+                    "label": {
+                      "text": "Local recurrence: desmoplasia"
+                    },
+                    "sub": null,
+                    "warn": null,
+                    "est": 16.11,
+                    "lo": 6.57,
+                    "hi": 39.49,
+                    "display": "HR 16.11 (6.57-39.49)"
+                  }
+                ],
+                "margin": null
+              },
+              "share_line": {
+                "text": "Increasing tumour thickness was linked to metastasis (HR 4.79, 95% CI 2.22-10.36) and local recurrence (HR 6.03, 2.71-13.43). Desmoplasia was linked to local recurrence (HR 16.11, 6.57-39.49). Only 26 metastases and 20 local recurrences occurred."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "No metastasis occurred in 207 pts with tumours 2.0 mm or less thick."
+                  },
+                  {
+                    "text": "Metastasis: 12 of 318 pts (4%) between 2.1 and 6.0 mm, 14 of 90 pts (16%) greater than 6.0 mm."
+                  },
+                  {
+                    "text": "Local recurrence: 12 of 51 pts (24%) with desmoplastic SCC vs 8 of 564 pts (1%) with non-desmoplastic SCC."
+                  },
+                  {
+                    "text": "No pt had metastasis after the fourth year or local recurrence after the sixth year."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Events per candidate predictor were lower than 5, which the authors call the lowest acceptable limit."
+                  },
+                  {
+                    "text": "In an internal validation sample of 415 pts, thickness greater than 6.0 mm stayed linked to metastasis (HR 5.88)."
+                  },
+                  {
+                    "text": "Poor differentiation was not significant for metastasis in the validation sample (HR 0.72, p=0.5296)."
+                  },
+                  {
+                    "text": "The authors say university referral may have raised the share of poorly differentiated tumours."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite Clayman and colleagues: local recurrence in 15 of 130 pts (12%) with primary SCC."
+                  },
+                  {
+                    "text": "The authors say an Australian study of 266 pts with nodal disease also stressed tumour thickness."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Every tumour had margin histology by 3D-histology, with re-excision until margins were clear."
+                  },
+                  {
+                    "text": "Resection used a safety margin between 2 mm and 10 mm, by tumour size and location."
+                  },
+                  {
+                    "text": "Cox models tested seven candidate predictors chosen in advance."
+                  },
+                  {
+                    "text": "Follow-up was recommended every 6 months for the first 2 years, then every 24 months."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Prospective single-centre observational cohort following **STROBE**. Pts were resected between 1990 and 2001, follow-up closed Dec 2005, **median f/u 43 mo**. Cox models used forward selection, with a 200/415 learning-validation split for **internal validation only**."
+                "body": "Prospective single-centre cohort with Cox models for metastasis and local recurrence. Seven predictors were chosen in advance."
               },
               {
                 "label": "Population & inclusion",
-                "body": "**615 assessable white pts** with primary cutaneous SCC at any body site, median age 73, 5% immunosuppressed. Excluded: SCC in situ, keratoacanthoma, collision tumours, and recurrent SCC treated elsewhere."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**No pt received adjuvant RT.** Every resection reached tumour-free margins by 3D-histology, with re-excision as needed, so outcomes reflect surgery alone."
-              },
-              {
-                "label": "Endpoints",
-                "body": "The source states the **primary endpoints** as time to metastasis and time to local recurrence, each measured from diagnosis of the primary. Seven candidate predictors were chosen a priori."
-              },
-              {
-                "label": "Results",
-                "body": "26 (4%) metastases and 20 (3%) local recurrences. **No tumour ≤2.0 mm metastasized**. The thinnest tumour that metastasized was 2.8 mm thick."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Clayman and colleagues reported LR in **12% (15 of 130)** of primary SCC. Margin-controlled resection here gave **3% (20 of 615)**. The authors cite an Australian series of 266 pts with nodal disease that also supports tumour thickness over horizontal size."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents white pts with primary cutaneous SCC resected to tumour-free 3D-histology margins without adjuvant RT. Does not represent SCC in situ, keratoacanthoma, recurrent SCC treated elsewhere, or pts managed with adjuvant RT."
+                "body": "White pts operated on for cutaneous SCC at one centre, all body sites. SCC in situ, keratoacanthoma and recurrent SCC treated elsewhere were excluded."
               },
               {
                 "label": "Limitations",
-                "body": "Follow-up after the early period relied partly on mailed questionnaires to treating physicians. **New field-cancerization SCC can mimic local recurrence**. University referral may have enriched for poorly differentiated tumours."
+                "body": "Only 26 metastases and 20 local recurrences occurred. Validation was internal only."
               },
               {
                 "label": "Discussion",
-                "body": "Thickness, immunosuppression and desmoplasia outperformed **Broders' grade and horizontal size** as prognostic factors. The authors propose thickness-based T1-T3 cutoffs (≤2.0, 2.1-6.0, >6.0 mm) with \"d\" and \"i\" modifiers. The study does not test whether any treatment changes the high-risk course."
+                "body": "The authors propose T1 for thickness 2.0 mm or less, T2 for 2.1 to 6.0 mm and T3 above 6.0 mm. They suggest adding 'd' for desmoplasia and 'i' for immunosuppression."
               }
             ],
-            "interpretation": "This cohort is one of the main sources behind the idea that depth, rather than diameter or grade, organises risk in cutaneous SCC. Its strongest result is the simplest one. In 207 tumours ≤2.0 mm thick there were no metastases, and only one local recurrence. A negative stratum that clean, in an unselected referral population followed for a median of 43 months, is harder to explain away than any of the hazard ratios. It is also the result least affected by the model-building problems below, because it is a raw count rather than a fitted estimate. Since metastases clustered in the first year and none appeared after year 4, the follow-up was long enough for this stratum.\n\nThe multivariate models deserve less confidence than their p-values suggest. With 26 metastases and 20 local recurrences against seven candidate predictors, the events-per-variable ratio is below the threshold the authors themselves cite. Forward selection in that setting tends to overfit and to inflate the size of the effects it keeps. The desmoplasia HR of 16.11 for local recurrence, with an interval running from 6.57 to 39.49, should be read as showing a large direction of effect rather than a precise magnitude. The learning-validation split helps a little, but the two samples come from the same centre, the same pathologists and the same surgical technique. In the learning sample, the second factor selected for metastasis was poor differentiation, which then failed in the validation sample. That instability is the warning.\n\nFor a radiation oncologist, this is a natural-history cohort, not an RT study. Every pt was resected to tumour-free margins under 3D-histology, and nobody received adjuvant RT. So the 24% local recurrence in desmoplastic tumours is a recurrence rate after clear margins with no adjuvant treatment. That matters because desmoplasia here was defined to include every case of perineural or perivascular invasion, the same histology that commonly prompts discussion of post-op RT. The cohort identifies where adjuvant RT is worth considering. It cannot say whether RT closes that gap, and nothing in it informs dose, volume or elective nodal coverage. The finding that the first metastasis was always a regional node supports the authors' focus on nodal staging and ultrasound surveillance. That pattern is also the clinical basis for thinking about the regional basin in high-risk pts.\n\nThe main limit on generalising is the surgery. Margin-controlled excision with re-excision to clearance likely explains why overall local recurrence was 3%, against the 12% Clayman and colleagues reported. A practice using conventional excision with standard margin assessment should expect higher baseline recurrence, so these strata may understate the absolute risk elsewhere. The cohort was also entirely white and mostly immunocompetent. With only 31 immunosuppressed pts, the immunosuppression HR rests on a handful of events and says little about transplant recipients.\n\nThe result would be wrong in its details if an external cohort with adequate events found the 6.0 mm cutoff drifting or the desmoplasia effect shrinking a long way. The ≤2.0 mm no-risk stratum is the part most likely to hold.",
+            "interpretation": "The cohort is large for cutaneous SCC and was collected prospectively at one centre. Follow-up data exist for 615 of 653 enrolled pts. Every pt reached tumour-free margins and none had adjuvant RT. The recurrence rates therefore describe margin-controlled surgery alone. That makes them a clean baseline, but they may not apply to excision without full margin assessment. The authors took only pts whose primary was resected at their department, because new field cancers are hard to tell from local recurrence. The main weakness is the event count. There were 26 metastases and 20 local recurrences against seven candidate predictors. The authors state this ratio is below the accepted minimum. They say a sample three times larger would be needed. They planned a learning and validation split but had to analyse the full sample. The split was kept only as an internal check. In that check, thickness held for metastasis, and thickness and desmoplasia held for local recurrence. Poor differentiation did not hold. Intervals this wide, such as desmoplasia's, give direction more than precise size. Model selection was stepwise. The exact logistic regression kept only thickness and ear site for metastasis, a smaller set than the Cox model. Immunosuppressed pts were few (31), so that estimate is based on a small group. All pts were white and referred to a university department. The authors note referral may have raised the share of poorly differentiated tumours. The authors cite two retrospective series and an Australian nodal-disease study that also stressed thickness. They suggest TNM add thickness, immunosuppression and desmoplasia in place of Broders' grading. They say data are still needed on their suggested follow-up schedule and on sentinel-node biopsy.",
             "relevant_specialties": [
               "radonc",
               "surgonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Desmoplasia, which included all PNI, carried LR of 12/51 (24%) vs 8/564 (1%) after clear margins with no adjuvant RT. This RT-naive baseline sets where adjuvant RT is worth weighing: desmoplastic/PNI or >6.0 mm tumours. The cohort cannot show that RT lowers that risk.",
-              "surgonc": "Clear 3D-histology margins with 2-10 mm safety margins held overall LR to 20 of 615 (3%), yet desmoplastic tumours still recurred locally in 24%. The first metastatic site was always a regional LN, which is why the authors raise SLNB and nodal ultrasound for high-risk pts."
+              "radonc": "No pt had adjuvant RT, and every pt had clear margins. Non-desmoplastic tumours 6.0 mm or less thick rarely recurred locally. Desmoplastic or thicker tumours carried most local recurrences, which helps select pts to discuss adjuvant RT.",
+              "surgonc": "Tumours were excised with 3D-histology until margins were clear. The authors suggest follow-up every 3 or 4 months with nodal ultrasound for high-risk pts. They say sentinel-node biopsy needs a prospective study."
             },
             "open_questions": [
-              "Does adjuvant RT reduce LR in desmoplastic/PNI or >6.0 mm cSCC?",
-              "Role of SLNB in high-risk cSCC",
-              "External validation of thickness cutoffs in larger cohorts"
+              "Does adjuvant RT lower local recurrence in desmoplastic or thick cutaneous SCC?",
+              "Does sentinel-node biopsy help pts with SCC thicker than 6 mm?",
+              "Do thickness and desmoplasia hold up in an independent, larger cohort?"
             ],
             "consort": null,
-            "modality": null,
+            "modality": "surgery",
             "intent": "curative",
             "methodology": null,
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT06692556",
-                "brief_title": "Study of a Strategy Integrating Adjuvant Radiation Therapy Versus Strategy Based on Monitoring in the Treatment of Carcinomas Spinocellular With High Risk of Recurrence",
+                "nct": "NCT05741073",
+                "brief_title": "Outcome Research of a European Registry Platform on Real-world Treatment Data of Patients with Advanced NMSC",
                 "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 266,
-                "primary_completion_date": "2031-06",
-                "brief_summary": "The goal of this clinical trial is to evaluate a strategy integrating adjuvant radiation therapy versus strategy based on monitoring in the treatment of carcinomas spinocellular with high risk of recurrence (SCC).\n\nThe investigators will compare the disease-free survival (DFS) of patients treated with adjuvant radiation therapy versus surveillance in high risk of recurrence SCC.\n\nThe main question it aims to answer is:\n\nIs DFS different between the \"adjuvant radiotherapy\" group and the…",
+                "phase": null,
+                "enrollment_count": 1300,
+                "primary_completion_date": "2027-06",
+                "brief_summary": "This current registry study will analyze real-world data to address questions about disease characteristics and treatment patterns in NMSC patients based on the European NMSC-Registry. The overall objective is to describe characteristics, management and treatment outcomes for patients presenting with advanced NMSC (cSCC/BCC) or HR-cSCC in routine clinical practice, independent of treatments used across different European regions.",
                 "conditions": [
-                  "Cutaneous Squamous Cell Carcinoma (CSCC)"
+                  "Basal Cell Carcinoma",
+                  "Cutaneous Squamous Cell Carcinoma"
                 ],
-                "interventions": [
-                  {
-                    "name": "Adjuvant radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\nI1. Patients aged ≥ 18 years at the time of signing the informed consent form; I2. Patients with histologically confirmed localized cutaneous squamous cell carcinoma;\n\nNote: Patients with carcinoma of the external auditory canal may be included in the study;\n\nI3. Patients…",
-                "answers_question": "Does adjuvant RT reduce LR in desmoplastic/PNI or >6.0 mm cSCC?",
-                "relevance_phrase": "phase 3 adjuvant RT vs surveillance, high-risk cSCC, DFS"
+                "interventions": [],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients aged ≥18 years at index date\n2. Patients documented in the European NMSC-registry fulfilling EMR quality standard\n3. Patients with resected HR-cSCC (Cohort 1) receiving only postoperative radiotherapy or watchful waiting OR Patients with advanced cSCC who are not…",
+                "answers_question": "Does adjuvant RT lower local recurrence in desmoplastic or thick cutaneous SCC?",
+                "relevance_phrase": "registry: resected HR-cSCC, PORT vs watchful waiting"
               },
               {
                 "nct": "NCT05108090",
@@ -509,20 +845,44 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Patients ≥ 18 years old at the time of informed consent\n* Ability to provide written informed consent and HIPAA authorization\n* Primary or recurrent invasive cutaneous squamous cell carcinoma of the head or neck, clinically staged T2-T4 based on AJCC staging\n* Clinically and…",
-                "answers_question": "Role of SLNB in high-risk cSCC",
-                "relevance_phrase": "SLNB occult nodal rate, cN0 T2-T4 H&N cSCC"
+                "answers_question": "Does sentinel-node biopsy help pts with SCC thicker than 6 mm?",
+                "relevance_phrase": "SLNB occult nodal rate in cN0 T2-T4 H&N cSCC"
+              },
+              {
+                "nct": "NCT07746258",
+                "brief_title": "Testing Whether Skin Cancer Has Spread to Nearby Lymph Nodes",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 142,
+                "primary_completion_date": "2028-01",
+                "brief_summary": "This study is about a type of skin cancer called high-risk cutaneous squamous cell carcinoma (HRcSCC). Although most people with this type of skin cancer are successfully treated, some patients have a higher chance that the cancer will spread to nearby lymph nodes. When this happens, treatment becomes more difficult and the chances of recovery are lower.\n\nThe aim of this study is to find out whether looking for cancer spread at a very early stage can improve patients' health and survival.\n\nThe…",
+                "conditions": [
+                  "Cutaneous Squamous Cell Carcinoma (CSCC)"
+                ],
+                "interventions": [
+                  {
+                    "name": "Lymphadenectomy",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\nPatients with HRcSCC according to the criteria established in the following table.\n\nDiagnosis of HRcSCC will be made if it complies:\n\n* 3 major criteria\n* 2 major criteria and 2 minor criteria\n* 1 major criteria and 4 minor criteria.\n\nMajor clinical criteria: Major histological…",
+                "answers_question": "Does sentinel-node biopsy help pts with SCC thicker than 6 mm?",
+                "relevance_phrase": "early nodal staging in HRcSCC, survival aim"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "adjuvant radiotherapy cutaneous squamous",
-                "sentinel lymph node cutaneous squamous"
+                "cutaneous squamous radiotherapy",
+                "cutaneous squamous sentinel node"
               ],
               "queries_failed": [],
-              "candidates_returned": 10,
-              "fetched_at": "2026-11-06T09:03:54.105Z",
+              "candidates_returned": 22,
+              "fetched_at": "2026-12-12T18:17:34.787Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -532,239 +892,15 @@
             "meeting": null
           },
           {
-            "name": "Kilovoltage RT for carcinomas overlying nasal cartilage (671 lesions)",
-            "tldr": "5-yr cure rate 88.09% and 10-yr 86.51% in 671 BCC and SCC over nasal cartilage; cosmesis good or acceptable in 96.84%.",
+            "name": "HDR contact brachytherapy with customized molds for facial cutaneous carcinoma (Maroñas)",
+            "tldr": "Actuarial 5-year local control was 89% overall, 100% for flat-surface lesions and 83% for nasal lesions. Four of 15 nasal-tip lesions recurred.",
             "details": [
-              "🔍 Retrospective single-institution series, 671 basal and squamous cell carcinomas, treated 1972-2007",
-              "🔍 Mean f/u 38.016 mo (range 1-351 mo); actuarial cure rate by life-table method",
-              {
-                "text": "💊 CRT technique (668 of 671 lesions)",
-                "subdetails": [
-                  "55-60 kV, 4-6 mA, no filter, HVD 2-12 mm",
-                  "5 Gy/fx, 2 times per week",
-                  "Total 30-75 Gy (mean 55.70 Gy, median 55 Gy)",
-                  "Field margin 0.5-1 cm; 1.5 cm for 20 morpheaform BCC",
-                  "Nostril lead rubber shield (1 mm Pb) for alae nasi lesions",
-                  "HDRT + CRT in 3 lesions only (50 + 15 Gy or 60 + 20/25 Gy)"
-                ]
-              },
-              {
-                "text": "📊 Tumor outcomes",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Lesions",
-                    "%"
-                  ],
-                  "rows": [
-                    [
-                      "CR at 1 mo",
-                      "663",
-                      "98.80%"
-                    ],
-                    [
-                      "PR (all BCC)",
-                      "3",
-                      "0.44%"
-                    ],
-                    [
-                      "Recurrence (13 central, 25 marginal)",
-                      "38",
-                      "5.66%"
-                    ],
-                    [
-                      "5-yr cure rate",
-                      "n/a",
-                      "88.09%"
-                    ],
-                    [
-                      "10-yr cure rate",
-                      "n/a",
-                      "86.51%"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Cosmesis, lesions in CR/PR",
-                "table": {
-                  "columns": [
-                    "Rating",
-                    "Lesions",
-                    "%"
-                  ],
-                  "rows": [
-                    [
-                      "Good",
-                      "496",
-                      "74.47%"
-                    ],
-                    [
-                      "Acceptable",
-                      "149",
-                      "22.37%"
-                    ],
-                    [
-                      "Not acceptable",
-                      "16",
-                      "2.40%"
-                    ]
-                  ]
-                }
-              },
-              "📊 Recurrence onset 3-96 mo (mean 37.96 mo); 37 of 38 relapses BCC",
-              "📊 No relapse association with dose or lesion size",
-              "📊 Authors report 0 complications or sequelae",
-              "⚠️ Crude 5.66% recurrence understates failure; actuarial 5-yr cure 88.09% is the real figure",
-              "⚠️ Toxicity is clinician-rated cosmesis; no cartilage-necrosis grading scale stated",
-              "⚠️ Superiority over other modalities rests on cross-literature comparison only, with no surgical arm",
-              "🔗 Authors cite randomised facial BCC data favouring surgery overall, with cosmesis similar on nasal skin"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1111/j.1468-3083.2009.03247.x",
-            "tweet_ids": [
-              1000000206
-            ],
-            "slug": "nasal-cartilage-skin-ca-kv-rt-671",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Single-institution retrospective series, 1972-2007, no surgical comparator; the authors' claim of superiority over other modalities rests on cross-literature comparison this design cannot support.",
-              "audience": "BCC and SCC of skin overlying nasal cartilage"
-            },
-            "significance": "Failure was mostly marginal (25 of 38 recurrences) with 0.5-1 cm field margins, which argues for generous margins over nasal skin; morpheaform lesions got 1.5 cm. With 5 Gy twice weekly (median 55 Gy), the authors report no cartilage sequelae. That supports kV RT as the nonsurgical option where excision would need complex reconstruction.",
-            "monday_clinic": "In a pt with BCC or SCC of skin over the nasal cartilage whose excision would need complex reconstruction, this supports superficial kV RT as a durable nonsurgical option; with no surgical arm, it does not settle RT vs excision for a surgically straightforward lesion.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Retrospective single-institution series of **671 lesions** treated 1972-2007. Mean follow-up **38.016 mo** (range 1-351). Actuarial cure rate by life-table method; chi-squared for dose and size associations."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**Basal and squamous cell carcinomas** of the skin overlying the nasal cartilages. Histology split of the full cohort not given in the source excerpt. Relapses included 10 lesions already recurrent after prior non-radiological treatment."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "CRT in 668 lesions: **55-60 kV**, HVD 2-12 mm, **5 Gy/fx twice weekly**, total 30-75 Gy (median **55 Gy**). Margin **0.5-1 cm**, 1.5 cm for morpheaform BCC. Septal cartilage shielded with 1 mm Pb nostril inserts at the alae."
-              },
-              {
-                "label": "Results",
-                "body": "CR **98.80%** at 1 mo; **5-yr cure 88.09%**, **10-yr 86.51%**. Recurrence 38 lesions (13 central, **25 marginal**), onset 3-96 mo. No relationship between relapse and dose or size."
-              },
-              {
-                "label": "Safety",
-                "body": "Cosmesis good or acceptable in **96.84%**; 16 lesions not acceptable. Authors report **no complications or sequelae**, and flag the 7 newly not-acceptable cases for continued follow-up."
-              },
-              {
-                "label": "vs leading data",
-                "body": "No contemporaneous comparator. The authors cite randomised facial BCC data comparing RT with surgery: cosmesis was similar on nasal skin but control favoured surgery, in tumors under 4 cm treated with mixed RT techniques. Mohs surgery, the usual comparator for nasal BCC today, is not addressed."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents BCC and SCC of the skin over the nasal cartilages treated mainly with superficial kV RT (668 of 671 lesions). Does not represent pts treated with higher-energy or interstitial techniques, used in only 3 lesions here."
-              },
-              {
-                "label": "Limitations",
-                "body": "Toxicity is clinician-rated cosmesis without a named scale, and a mean follow-up near 3 years is short for late cartilage effects. The null dose-relapse finding is likely confounded by dose being chosen by lesion size."
-              },
-              {
-                "label": "Discussion",
-                "body": "The data support kV RT as an effective, cartilage-sparing option for nasal skin carcinoma, where tight adherence of skin to cartilage complicates excision. They do not establish superiority over surgery, and the marginal-failure pattern raises the question of whether margins were adequate."
-              }
-            ],
-            "interpretation": "The headline that matters is the actuarial one. A crude recurrence rate of 5.66% sits beside a 5-year cure rate of 88.09%, and the gap is the follow-up: a mean of about 38 months, with some lesions seen for as little as one month, while recurrences surfaced anywhere from 3 to 96 months after treatment. Read the crude figure and kV RT looks near-perfect. Read the life-table figure, plus a 10-year rate of 86.51%, and it looks like good, durable control with most failures arriving in the first several years. The actuarial number is the one to quote to a colleague or a tumor board.\n\nThe pattern of failure is more useful to a radiation oncologist than the cure rate. Twenty-five of 38 recurrences were marginal, not central. That is a geometry problem rather than a dose problem, which matches the authors' finding of no association between relapse and dose. Margins of 0.5-1 cm over the nose are tight by many current superficial-RT conventions, and the authors already widened to 1.5 cm for morpheaform BCC because its edge is hard to define clinically. A reasonable reading is that the infiltrative-edge problem was not limited to the lesions labelled morpheaform. The null dose-response should not be over-read. Dose was almost certainly chosen by lesion size and depth, so the analysis cannot separate the two, and with 38 events the comparison has little power.\n\nThe toxicity claim needs the most caution. The paper reports no complications or sequelae over a span that includes 5 Gy fractions delivered over nasal cartilage, which is exactly the setting where large fractions raise concern for chondritis and necrosis. That is reassuring, but the ascertainment is a clinician's cosmetic grade without a named scale, follow-up is short relative to late cartilage effects, and the authors themselves flag 7 not-acceptable cosmetic results that need ongoing review. Absence of reported necrosis in a retrospective chart series is weaker evidence than absence in a prospectively graded cohort.\n\nThe authors' conclusion, that dermatologic RT is superior to any other modality for these lesions, does not follow from a single-arm series compared against literature values with different selection, staging and follow-up. Their own cited randomised data on facial BCC favoured surgery for control while showing similar cosmesis on nasal skin, and that trial predates the routine use of Mohs surgery, which is what most nasal BCC now receives. The series also spans 35 years and mixes BCC with SCC without reporting histology-specific control in the excerpt, so the SCC result is effectively unknown.\n\nWhere this lands: it is a large, long-horizon dataset supporting superficial kV RT as a legitimate curative option over the nasal cartilages, particularly for elderly pts or lesions whose excision would need complex reconstruction. It does not move the default for a surgically straightforward lesion in a fit pt, and its main practical lesson for the RT reader is to treat the margin generously.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Failure was mostly marginal (25 of 38 recurrences) with 0.5-1 cm margins, which argues for wider fields over nasal skin. With 5 Gy twice weekly (median 55 Gy), the authors report no cartilage sequelae, supporting kV RT where excision would need complex reconstruction."
-            },
-            "open_questions": [
-              "Local control vs Mohs surgery for nasal skin carcinoma",
-              "Adequate field margin given mostly marginal recurrences",
-              "Late cartilage toxicity of 5 Gy fractions beyond 10 years"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": "curative",
-            "methodology": "retrospective",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": null,
-            "related_trials_provenance": {
-              "queries_fired": [
-                "basal cell carcinoma radiotherapy Mohs",
-                "skin cancer superficial radiotherapy"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 21,
-              "fetched_at": "2026-11-06T09:03:56.935Z",
-              "rerank_outcome": "abstained"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 206
-              }
-            ],
-            "meeting": null
-          },
-          {
-            "name": "Facial cutaneous carcinoma HDR contact brachytherapy with customized molds",
-            "tldr": "5-yr actuarial LC 89% (100% flat surfaces, 83% nose) with Ir-192 HDR contact mold BT, 48 Gy/12 fx, for facial BCC/SCC ≤3 mm thick.",
-            "details": [
-              "🔍 Retrospective single-institution series (FIVO Valencia), 51 lesions in 48 pts, treated 1999-2005",
-              "🔍 BCC 42 (82.4%), SCC 9 (17.6%); mean diameter 1.5 cm (range 0.5-4 cm); all ≤3 mm thick",
-              "🔍 Median age 78; radical intent 95%, adjuvant 5% (lateral margin involved after incomplete surgery)",
-              {
-                "text": "💊 HDR schedules used (Ir-192, every other day, 3 fx/wk)",
-                "table": {
-                  "columns": [
-                    "Schedule",
-                    "Share of cases",
-                    "EQD α/β10",
-                    "EQD α/β2.5"
-                  ],
-                  "rows": [
-                    [
-                      "44-48 Gy, 4 Gy x 11-12 fx",
-                      "57%",
-                      "57.75-63 Gy",
-                      "61.5-67 Gy"
-                    ],
-                    [
-                      "51-57 Gy, 3 Gy x 17-18 fx",
-                      "37%",
-                      "62-69.3 Gy",
-                      "61.2-64.8 Gy"
-                    ],
-                    [
-                      "35 Gy, 7 Gy x 5 fx (very old pts)",
-                      "6%",
-                      "55.5 Gy",
-                      "72 Gy"
-                    ]
-                  ]
-                }
-              },
-              "🔍 Prescription at 3 mm depth; 1 cm margin on lesion; skin surface dose ~150%, never higher",
-              "🔍 Nose: custom 5 mm wax mold on plaster cast, CT-planned; flat sites: 5 mm bolus with tubes 1 cm apart",
-              "📊 Local control by site (median f/u 45 mo, range 4-102)",
-              "📊 All 5 relapses treated with only three tubes; 2 at field border, 3 in-field",
-              "📊 All relapses salvaged with surgery; no nodal or distant spread; no cancer deaths",
-              {
-                "text": "📊 Toxicity",
-                "subdetails": [
-                  "Acute G1-2 dermatitis: 30 pts (78%), resolved in days",
-                  "Acute G4 dermatitis: 11 pts (21%), healed in 3 wk as outpatient",
-                  "No late complications reported, including nasal chondritis",
-                  "Some G1 hypopigmentation, G2 telangiectasia, mainly large tumors",
-                  "Cosmesis good or very good in all cases"
-                ]
-              },
-              "⚠️ G4 dermatitis rate inconsistent within paper: 21% in Results, 12% in Discussion",
-              "⚠️ Cosmesis graded on a physician scale (poor to very good), no validated pt-reported instrument",
-              "🔗 vs Guix et al. (contact HDR-BT, 60-65 Gy at 1.8 Gy/fx, 136 lesions): 5-yr LC 98% per source"
+              "🔍 Retrospective, 51 facial carcinomas in 48 pts, treated 1999-2005",
+              "💊 Ir-192 HDR contact BT, standard 48 Gy in 12 fx of 4 Gy, prescribed at 3 mm depth",
+              "📊 5-yr actuarial LC 89% overall, 100% flat surfaces, 83% nose",
+              "📊 Nasal tip 4 of 15 recurred, nasal pyramid or wing 1 of 20",
+              "⚠️ Grade 4 dermatitis 21% in results, 12% in discussion",
+              "⚠️ No comparison group"
             ],
             "figures": [],
             "nct": null,
@@ -775,61 +911,152 @@
             "slug": "hdr-contact-brachy-customized-molds-facial",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Retrospective single-arm series, 51 lesions, one institution; no comparator vs Mohs, electrons or orthovoltage. Nasal-tip failures tied to an early three-tube applicator.",
-              "audience": "Facial BCC/SCC ≤3 mm thick, ≤4 cm, mostly elderly, non-surgical"
+              "rationale": "Retrospective series from one department with no comparison group. Small number of lesions, mostly BCC.",
+              "audience": "Facial BCC or SCC, maximum thickness 3 mm, median age 78"
             },
-            "significance": "Failure tracked the applicator, not the dose: all five relapses had only three catheters, and four sat on the nasal tip (LC 73%) versus 95% on pyramid/wing and 100% on flat skin. The 3 mm prescription depth only fits lesions ≤3 mm, so nasal-tip lesions or thicker tumors argue for electrons, interstitial BT or surgery.",
-            "monday_clinic": "In an elderly pt with a thin (≤3 mm) facial BCC/SCC on the temple, forehead, cheek or nasal dorsum/ala, this supports HDR contact mold BT as a surgical alternative; it does not extend to nasal-tip lesions or tumors thicker than 3 mm.",
+            "significance": "All relapses were on the nose, and each had been treated with only three catheters. Two relapses were at the field border. The authors now add more catheters to nasal molds.",
+            "monday_clinic": "This series can help discuss contact HDR brachytherapy for thin facial BCC or SCC off the nasal tip. It does not compare the technique with surgery or electrons.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "51 lesions in 48 patients",
+              "arms": [
+                {
+                  "name": "HDR contact brachytherapy",
+                  "regimen": {
+                    "text": "Standard 48 Gy in 12 fractions of 4 Gy"
+                  },
+                  "n": {
+                    "text": "51"
+                  },
+                  "n_label": "lesions",
+                  "aliases": [
+                    "contact HDR-BT",
+                    "HDR-BT"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "audit",
+              "label_reason": {
+                "text": "No comparison group"
+              },
+              "topic_subject": "contact HDR brachytherapy, facial skin carcinoma",
+              "question": "What local control does mold-based contact HDR brachytherapy give facial carcinomas?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 45 months"
+              },
+              "safety": {
+                "text": "Grade 4 dermatitis in 11 pts (21%), healed within 3 weeks with local care."
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Facial epitheliomas up to 3 mm thick"
+                },
+                {
+                  "text": "Facial cutaneous carcinomas: 51 lesions in 48 patients"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Quality of life"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one treated series with no comparison arm."
+              },
+              "share_line": {
+                "text": "Actuarial 5-year local control was 89% overall, 100% for flat-surface lesions and 83% for nasal lesions. Four of 15 nasal-tip lesions recurred."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Actuarial local control was 91% at 2 years."
+                  },
+                  {
+                    "text": "One of 20 cases on the nasal pyramid or nasal wing recurred."
+                  },
+                  {
+                    "text": "All relapses were salvaged with surgery, and no pt died of skin cancer."
+                  },
+                  {
+                    "text": "Cosmetic results were good or very good in all cases."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Retrospective series from one department, with no comparison group."
+                  },
+                  {
+                    "text": "The abstract gives severe acute toxicity in 21.6%; the discussion gives grade 4 dermatitis in 12%."
+                  },
+                  {
+                    "text": "The authors judge nasal-tip tumours poor candidates for this mold technique."
+                  },
+                  {
+                    "text": "The authors cannot exclude that the prescription point should have been deeper."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Guix et al. treated 136 carcinomas with contact HDR-BT, with 98% actuarial local control at 5 years."
+                  },
+                  {
+                    "text": "Kohler-Brock et al. treated 520 skin lesions with Leipzig applicators, with complete response in 91%."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Custom wax molds were used on the nose, and bolus applicators on flat skin."
+                  },
+                  {
+                    "text": "Dose was prescribed at 3 mm below the skin surface."
+                  },
+                  {
+                    "text": "The target was the lesion plus a 1 cm security margin."
+                  },
+                  {
+                    "text": "Toxicity was graded on the RTOG/EORTC scale."
+                  }
+                ]
+              },
+              "not_for_status": "unavailable"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**Retrospective** single-institution series, 51 lesions in 48 pts referred 1999-2005. **Median follow-up 45 mo** (range 4-102); LC by Kaplan-Meier."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Facial BCC (82.4%) and SCC (17.6%), mean diameter 1.5 cm (0.5-4 cm), **thickness ≤3 mm** in all; thicker lesions went to electrons. Median age 78; 95% radical, 5% adjuvant after lateral-margin-positive excision."
+                "body": "Retrospective review of 51 facial carcinomas in 48 pts, treated from 1999 to 2005 in one department."
               },
               {
                 "label": "Radiotherapy",
-                "body": "Ir-192 HDR contact BT via custom wax nasal molds (CT-planned) or bolus applicators on flat skin, 1 cm margin, **prescribed at 3 mm depth**. Standard **48 Gy in 12 fx of 4 Gy**, 3 fx/wk, over 4 wk; 3 Gy x 17-18 and 7 Gy x 5 schedules also used."
+                "body": "Ir-192 HDR contact BT used wax molds on the nose and bolus applicators on flat skin. The standard schedule was 48 Gy in 12 fractions of 4 Gy, prescribed at 3 mm depth."
               },
               {
                 "label": "Results",
-                "body": "5 relapses (**9.8%**) at 6-32 mo, all on the nose and all with three-tube applicators. **Nasal tip LC 73%** vs 95% on pyramid/wing; all salvaged surgically."
-              },
-              {
-                "label": "Safety",
-                "body": "Acute G4 dermatitis in **11 pts (21%)**, healed within 3 wk; no late complications including chondritis. Cosmesis good or very good in all cases."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Source cites Guix et al. contact HDR-BT with 5-yr LC 98% at 60-65 Gy/1.8 Gy fx, and Rio et al. LDR interstitial BT with 92.5% radical LC. This series sits below those on the nose, driven by the tip."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents thin (≤3 mm), ≤4 cm facial BCC/SCC on flat skin or nasal dorsum/ala, largely in elderly pts. Does not represent nasal-tip lesions, tumors thicker than 3 mm, or high-risk SCC."
+                "body": "Actuarial local control was 91% at 2 years and 89% at 5 years. Four of 15 nasal-tip lesions recurred."
               },
               {
                 "label": "Limitations",
-                "body": "Only 9 SCC, so no histology-specific read. Cosmesis was physician-graded and the G4 dermatitis rate differs between Results (21%) and Discussion (12%)."
-              },
-              {
-                "label": "Discussion",
-                "body": "Authors attribute nasal-tip failure to undersized three-tube molds and poor catheter bending at the tip's lower surface, and now add catheters. A **deeper prescription point** was not excluded as a cause."
+                "body": "There is no comparison group. Grade 4 dermatitis is 21% in the results and 12% in the discussion."
               }
             ],
-            "interpretation": "The useful content of this series is less the headline 89% five-year control than the pattern of where and why it failed. Every relapse occurred on the nose, every relapse had been treated with the earliest three-catheter version of the wax mold, and four of the five sat on the nasal tip. Two of the five were marginal. That clustering points to a geometric problem, coverage of a highly curved surface by parallel tubes that do not bend enough, rather than an inadequate dose. The two border failures had received 54 and 57 Gy, the upper end of the schedules used, which is hard to reconcile with underdosing as the explanation. A reader planning surface mold work should take the applicator lesson more seriously than the fractionation lesson.\n\nAgainst the comparators the authors themselves tabulate, the flat-surface result (16 of 16 controlled) is in line with what contact HDR series report, and the Guix experience at 60-65 Gy in 1.8 Gy fractions reached 98% at five years. The nose is where this series falls short of that benchmark, and the gap is almost entirely the tip. Excluding the tip, non-tip nasal control of 95% looks comparable to what electrons or orthovoltage would be expected to deliver, though the series offers no internal comparison and the numbers are small enough that one additional failure shifts the estimate visibly.\n\nSeveral design features should temper confidence. This is a retrospective series of 51 lesions from one institution, selected for HDR because of size and location, with thickness capped at 3 mm and thicker lesions diverted to electrons. That selection removes exactly the tumors most likely to fail a 3 mm prescription, so the control rate describes a favorable subset. SCC accounts for nine lesions, too few to say anything about histology. Cosmesis was graded on a four-point physician scale with no patient-reported measure. The paper also reports the severe acute dermatitis rate inconsistently, 21% in Results and 12% in the Discussion, which matters because grade 4 skin reaction in roughly a fifth of an elderly cohort is not a trivial trade for a 48 Gy course.\n\nWhat the series does settle is practical: a 4 Gy by 12 fraction contact HDR course, delivered in short outpatient sessions without anesthesia, is feasible and controls thin lesions on flat facial skin and the nasal dorsum and ala, with surgery available as salvage. What it does not settle is whether the newer multi-catheter molds fix the tip problem, whether a deeper prescription point would have, or how HDR contact BT compares head to head with Mohs or electrons for cosmesis and control. For the tip specifically, the authors' own conclusion is to use another technique, and the data support that reading.",
+            "interpretation": "This is a retrospective series from one department, with no comparison group. Local control can only be judged against the outside series the authors cite. Those series used different techniques, doses and populations. The selection is narrow. Lesions were at most 3 mm thick, and thicker ones went to electrons. Most lesions were BCC, and SCC made up a small share. The series gives no reliable estimate for SCC alone. Local control is actuarial, with a median follow-up of 45 months. Some lesions had short follow-up, with a minimum of 4 months. The split by site carries the main finding. All failures were on the nose, mostly the nasal tip. The authors link the failures to applicator size and to catheters that did not bend enough. They do not blame central dose, because the failing tumours were small. They concede that a deeper prescription point may also have mattered. Every failing case had only three catheters. The authors changed the technique afterwards, but later pts are not reported. The effect of that change is not known. Toxicity reporting is inconsistent within the paper. The results give grade 4 dermatitis in 21%, and the discussion gives 12%. Late effects were graded on a cosmetic scale from poor to very good. No pt-reported measure was used. The authors place their results beside surgical, EBRT and other HDR mold series. These are cross-study comparisons and do not test the techniques against each other. The authors conclude that contact HDR-BT is an alternative for facial BCC and SCC, except on the nasal tip.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Failure tracked the applicator, not the dose: all five relapses had only three catheters, and four sat on the nasal tip (LC 73%) versus 95% on pyramid/wing and 100% on flat skin. The 3 mm prescription depth only fits lesions ≤3 mm, so nasal-tip lesions or thicker tumors argue for electrons, interstitial BT or surgery."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Do multi-catheter nasal molds restore control on the nasal tip?",
-              "Contact HDR-BT vs Mohs or electrons for cosmesis and control",
-              "Would a deeper prescription point reduce marginal failures?"
+              "Which technique controls nasal-tip carcinomas better than three-catheter wax molds?",
+              "Do more catheters on nasal molds lower nasal-tip relapse?",
+              "How does contact HDR-BT compare with electrons or surgery head to head?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -839,13 +1066,14 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "brachytherapy skin cancer"
+                "skin cancer brachytherapy"
               ],
               "queries_failed": [],
               "candidates_returned": 20,
-              "fetched_at": "2026-11-06T09:04:31.966Z",
+              "fetched_at": "2026-12-12T18:18:32.071Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -855,94 +1083,15 @@
             "meeting": null
           },
           {
-            "name": "Hypofractionated HDR plesiotherapy in nonmelanoma skin cancer",
-            "tldr": "3y/5y DFS 95.12%/93.36% after 3 Gy/fx HDR surface brachy for 134 BCC/SCC lesions; CR 98%, recurrent lesions did worse.",
+            "name": "Hypofractionated HDR plesiotherapy in nonmelanoma skin cancer (Arenas)",
+            "tldr": "Overall DFS was 95.12% at 3 years and 93.36% at 5 years.",
             "details": [
-              "🔍 Retrospective single-institution series: 114 pts, 134 lesions (92 BCC, 42 SCC), Nov 2006 to Dec 2011",
-              "🔍 All lesions clinically N0; median f/u 33 mo",
-              {
-                "text": "🔍 Treatment setting and technique",
-                "subdetails": [
-                  "Definitive: 75 BCC + 27 SCC (77.3%)",
-                  "Adjuvant after excision with positive/close margins: 32 lesions (22.7%)",
-                  "Leipzig applicator (2 or 3 cm), ≤2 cm flat lesions: 101 lesions (75.4%)",
-                  "Customized wax/plaster mold, raised areas or >2 cm lesions",
-                  "Molds treated larger lesions: mean 19.38 vs 13.07 mm, p=0.004"
-                ]
-              },
-              {
-                "text": "💊 RT parameters",
-                "subdetails": [
-                  "Ir-192 HDR, 3 Gy/fx, 3 fx/wk",
-                  "Mean dose 48.79 Gy (45-54) BCC, 50.55 Gy (45-57) SCC",
-                  "Dose prescribed 3-5 mm below skin surface",
-                  "PTV: lesion + 0.5-1 cm margin",
-                  "Lower doses for BCC and adjuvant setting than SCC and definitive"
-                ]
-              },
-              {
-                "text": "📊 DFS by subgroup (per lesion, KM)",
-                "table": {
-                  "columns": [
-                    "Group",
-                    "3y DFS",
-                    "5y DFS"
-                  ],
-                  "rows": [
-                    [
-                      "Overall",
-                      "95.12%",
-                      "93.36%"
-                    ],
-                    [
-                      "Leipzig applicator",
-                      "94.9%",
-                      "94.9%"
-                    ],
-                    [
-                      "Customized mold",
-                      "93.1%",
-                      "88%"
-                    ],
-                    [
-                      "Primary lesion",
-                      "97.9%",
-                      "95.6%"
-                    ],
-                    [
-                      "Recurrent lesion",
-                      "85.9%",
-                      "85.9%"
-                    ],
-                    [
-                      "BCC",
-                      "94.1%",
-                      "91.3%"
-                    ],
-                    [
-                      "SCC",
-                      "97.5%",
-                      "97.5%"
-                    ]
-                  ]
-                }
-              },
-              "📐 Primary vs recurrent DFS p=0.003; definitive vs adjuvant 94.86% vs 96.3%, p=0.412",
-              "📊 CR 98%; 2 persistent lesions, both Leipzig; no regional or distant mets",
-              {
-                "text": "📊 Acute toxicity (RTOG, per lesion)",
-                "subdetails": [
-                  "G1-2 57.5%, G3 40.3%, G4 2.2%",
-                  "Definitive > adjuvant: OR 2.928 (95% CI 1.287-6.659), p=0.013",
-                  "Mold vs Leipzig: OR 2.25 (95% CI 1.012-5.003), p=0.067",
-                  "Lesions 5-25 mm: OR 3.533 (95% CI 1.318-9.467), p=0.016"
-                ]
-              },
-              "📊 Late G0-1 95.2%; one G4 ulcer (recurrent 40 mm lower-leg SCC, venous insufficiency, 54 Gy)",
-              "📊 Cosmesis excellent/good 82%, fair 13%, not available 5%",
-              "⚠️ Applicator comparison confounded by lesion size and site; not randomized",
-              "⚠️ Internal inconsistencies: \"six\" recurrences listed as five Leipzig + three mold; abstract acute toxicity 57.3% vs 57.5% in results",
-              "⚠️ Median f/u 33 mo is short for NMSC late recurrence and late cosmesis"
+              "🔍 Retrospective institutional series: 134 lesions (92 BCC, 42 SCC) in 114 pts, 2006-2011",
+              "💊 HDR Ir-192, 3 Gy/fx three times weekly. Mean 48.79 Gy BCC, 50.55 Gy SCC",
+              "📊 DFS 95.12% at 3 yr and 93.36% at 5 yr, median f/u 33 mo",
+              "📊 5-yr DFS 94.9% with Leipzig applicator vs 88% with customized mold",
+              "⚠️ Molds treated larger lesions (mean 19.38 vs 13.07 mm). Technique not randomised",
+              "⚠️ Acute RTOG grade 3 in 40.3% and grade 4 in 2.2% of lesions"
             ],
             "figures": [],
             "nct": null,
@@ -953,61 +1102,188 @@
             "slug": "hdr-plesiotherapy-hypofractionated-nmsc",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Retrospective single-institution series, no comparator arm; applicator comparison confounded by lesion size and location; DFS per lesion with 33-mo median f/u.",
-              "audience": "Clinically N0 BCC/SCC skin, primary or recurrent, definitive or adjuvant"
+              "rationale": "Retrospective institutional series analysed per tumour. Technique followed lesion size, so the applicator comparison is confounded. No primary endpoint stated.",
+              "audience": "BCC or SCC of skin, clinically N0, definitive or adjuvant after close margins"
             },
-            "significance": "Disease status, not applicator, split control: recurrent lesions reached 3y/5y DFS 85.9%/85.9% vs 97.9%/95.6% for primary (p=0.003). Acute G3 was 40.3% at 3 Gy/fx three times weekly, higher with definitive intent and molds, so fraction size and applicator choice gate tolerability more than control for larger or curved lesions.",
-            "monday_clinic": "In older pts with a small flat primary BCC or SCC, this supports HDR surface brachy at 3 Gy/fx as a definitive option with high control; it is weaker support for recurrent lesions, where 5y DFS was 85.9%.",
+            "significance": "Definitive treatment was linked to more acute skin toxicity than adjuvant treatment (OR 2.928, p=0.013). Customized molds had a borderline increase in acute toxicity vs Leipzig applicators (p=0.067).",
+            "monday_clinic": "Useful for counselling pts on control, toxicity and cosmesis with HDR skin brachytherapy for BCC or SCC. It does not show which applicator controls disease better at matched lesion size.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "134 lesions in 114 patients",
+              "arms": [
+                {
+                  "name": "Leipzig applicator",
+                  "regimen": {
+                    "text": "Fixed applicator, 2 or 3 cm diameter"
+                  },
+                  "n": {
+                    "text": "101"
+                  },
+                  "n_label": "lesions",
+                  "aliases": [
+                    "Leipzig applicators",
+                    "fixed applicator"
+                  ]
+                },
+                {
+                  "name": "Customized mold",
+                  "regimen": {
+                    "text": "Handmade wax mold with plastic tubes over a plaster mold"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "customized molds",
+                    "molds",
+                    "mold"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Retrospective, confounded by lesion size"
+              },
+              "topic_subject": "HDR plesiotherapy for BCC and SCC",
+              "question": "What control, toxicity and cosmesis do two HDR skin techniques give?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 33 months"
+              },
+              "safety": {
+                "text": "Acute grade 3 toxicity in 40.3% and grade 4 in 2.2% of lesions."
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Basal cell or squamous cell skin carcinoma"
+                },
+                {
+                  "text": "Adjuvant RT after excision with positive or close margins"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "arm_bars",
+                "title": "5-year disease-free survival by applicator, per lesion",
+                "caption": {
+                  "text": "Not randomised. Molds treated larger lesions."
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "5-year disease-free survival"
+                    },
+                    "stat": null,
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "Leipzig applicator",
+                        "value": 94.9,
+                        "display": "94.9%"
+                      },
+                      {
+                        "arm": "Customized mold",
+                        "value": 88,
+                        "display": "88%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "Overall DFS was 95.12% at 3 years and 93.36% at 5 years."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "5-year DFS was 85.9% for recurrent lesions vs 95.6% for primary lesions (p=0.003)."
+                  },
+                  {
+                    "text": "Complete regression was seen in 98% of lesions."
+                  },
+                  {
+                    "text": "Late toxicity was grade 0 or 1 in 120 cases (95.2%)."
+                  },
+                  {
+                    "text": "Cosmesis was excellent or good in 82% of patients and fair in 13%."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Retrospective institutional series, with technique chosen by lesion size and surface shape."
+                  },
+                  {
+                    "text": "Mean lesion size was 19.38 mm with customized mold vs 13.07 mm with Leipzig applicator."
+                  },
+                  {
+                    "text": "Analyses were per tumour, not per patient."
+                  },
+                  {
+                    "text": "The paper reports six local recurrences but assigns five to Leipzig applicators and three to molds."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite 90.2% local control in 51 pts with facial BCC or SCC treated with HDR molds."
+                  },
+                  {
+                    "text": "The authors cite 96.8% local control in 642 pts treated with wax and paraffin molds and radon."
+                  },
+                  {
+                    "text": "The authors say their overall 5-year DFS compares favorably with the irradiation arm values reported in the only randomized trial of surgery vs. radiotherapy."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Dose was 3 Gy per session, three sessions per week."
+                  },
+                  {
+                    "text": "Mean dose was 48.79 Gy for BCC and 50.55 Gy for SCC."
+                  },
+                  {
+                    "text": "Mold tubes were placed 10 mm apart, and each mold was CT planned."
+                  },
+                  {
+                    "text": "Late toxicity and cosmesis were scored with LENT-SOMA at 6 months, then yearly."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
-                "label": "Design",
-                "body": "**Retrospective** single-institution series, 114 pts and **134 lesions** treated Nov 2006 to Dec 2011. Analysis per lesion; median follow-up **33 mo**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "92 BCC and 42 SCC, all **clinically N0**. 77.3% definitive, 22.7% **adjuvant** after excision with positive or close margins."
-              },
-              {
                 "label": "Radiotherapy",
-                "body": "Ir-192 HDR plesiotherapy, **3 Gy/fx, 3 fx/wk**; mean 48.79 Gy (45-54) for BCC and 50.55 Gy (45-57) for SCC, prescribed 3-5 mm below the surface with a 0.5-1 cm margin. **Leipzig** 2 or 3 cm applicators for flat lesions ≤2 cm (75.4%); **customized molds** for raised or larger lesions."
+                "body": "HDR Ir-192 plesiotherapy gave 3 Gy per fraction, three times per week. Mean dose was 48.79 Gy for BCC and 50.55 Gy for SCC."
               },
               {
                 "label": "Results",
-                "body": "Overall 3y/5y DFS **95.12%/93.36%**, CR 98%. Recurrent lesions did worse than primary (**85.9% vs 95.6%** at 5y, p=0.003); applicator and definitive vs adjuvant did not separate DFS."
+                "body": "Overall 5-year DFS was 93.36%. 5-year DFS was 85.9% for recurrent lesions vs 95.6% for primary lesions (p=0.003)."
               },
               {
                 "label": "Safety",
-                "body": "Acute RTOG G3 **40.3%**, G4 2.2%; toxicity higher with definitive intent (OR 2.928, p=0.013) and borderline with molds (p=0.067). Late G0-1 95.2%; cosmesis excellent/good **82%**."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Authors place results alongside the Kohler Leipzig series (91% complete remission) and Guix's mold series (5y DFS 98%). They cite one randomized surgery vs RT trial as the only head-to-head data, with no numbers given in source."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents clinically N0 BCC/SCC treated definitively or adjuvantly with surface HDR. Does not represent nodal disease, deep-invading tumors beyond a 3-5 mm prescription depth, or melanoma."
+                "body": "Acute RTOG grade 3 toxicity occurred in 40.3% of lesions and grade 4 in 2.2%. Late toxicity was grade 0 or 1 in 95.2% of cases."
               },
               {
                 "label": "Limitations",
-                "body": "Molds treated **larger** lesions, so mold vs Leipzig DFS and toxicity differences cannot be separated from size. Reported recurrence counts do not add up, and the acute toxicity figure differs between abstract and results."
-              },
-              {
-                "label": "Discussion",
-                "body": "Supports surface HDR as a **definitive alternative** to excision for small primary NMSC. It does not settle optimal fraction size, and the high acute G3 rate argues for weighing applicator and dose per fraction for larger lesions."
+                "body": "Retrospective, per-tumour analysis. Molds treated larger lesions, so technique and lesion size are confounded."
               }
             ],
-            "interpretation": "The value of this series is less the headline DFS than how it is distributed. A 5-year DFS of 93.36% across a mixed cohort of BCC and SCC, primary and recurrent, definitive and adjuvant, sits in the range most single-institution brachytherapy reports describe, and the authors place it alongside the Leipzig experience reported by Kohler and the mold technique reported by Guix. That is reassuring but not discriminating; nearly every retrospective NMSC RT series reports control in the 90s, because lesion selection does much of the work. The more useful signal is that recurrent disease separated clearly from primary (5-year DFS 85.9% vs 95.6%, p=0.003), while applicator type and definitive versus adjuvant intent did not separate meaningfully. For a radiation oncologist, that points to disease history, rather than device, as the variable worth weighing when offering surface brachytherapy as an alternative to re-excision or Mohs.\n\nThe applicator comparison is where a reader should be most cautious. Molds were used for larger lesions (mean 19.38 vs 13.07 mm) and for raised or curved surfaces, so any difference in DFS or toxicity between molds and Leipzig cones is confounded by size and anatomy. The authors attempted to address this by restricting to lesions within the Leipzig range, but the toxicity association with molds stayed borderline (p=0.067), and lesion size itself carried a significant odds ratio for acute toxicity. The 5-year DFS of 88% for molds versus 94.9% for Leipzig is better read as a size and site gradient than as evidence that one device controls disease less well. Compounding this, the paper's own accounting is not internally consistent: six recurrences are described as five Leipzig plus three mold, and the acute toxicity figure in the abstract does not match the results section. These are small errors, but in a series this size they are the kind that make subgroup p-values fragile.\n\nThe acute toxicity profile deserves more attention than the conclusion gives it. Roughly two in five lesions developed RTOG grade 3 acute reactions at 3 Gy per fraction three times weekly, and definitive treatment carried higher odds than adjuvant. Late outcomes were favourable, with grade 0-1 late toxicity in 95.2% and good or excellent cosmesis in 82%, which is the trade a surface brachytherapy patient is accepting: a brisk acute reaction that largely resolves. Follow-up of 33 months, though, is short for both late cosmesis and late BCC recurrence, so the late picture is incomplete.\n\nWhat would make this wrong? If the high control reflects selection of small, favourable primaries, the result does not transfer to the recurrent or larger lesions where an RT alternative to surgery is most often requested, and the data in hand already hint that this is the case. The series supports HDR plesiotherapy as a reasonable definitive option for small primary NMSC in older pts, and gives a concrete reason to counsel recurrent-lesion pts on a lower control expectation. It does not establish a preferred fractionation, does not compare against excision or Mohs, and does not show that molds are inferior once size is accounted for.",
+            "interpretation": "This is a retrospective review of consecutive lesions treated in one radiation oncology department. It has no comparison with surgery or external beam RT. The only internal contrast is between the two applicators, and that contrast was not randomised. Technique followed lesion size and surface shape. Leipzig applicators treated small lesions on flat areas. Molds treated larger or raised lesions. Molds therefore treated larger lesions on average, so any DFS or toxicity gap between techniques mixes technique with tumour size. The authors recalculated the technique comparison after excluding lesions too large for a Leipzig applicator. That step narrows the size difference but does not remove it. Analyses were per tumour, not per patient. Some pts contributed more than one lesion, so events are not fully independent. Primary and recurrent lesions were pooled, as were definitive and adjuvant treatments. Recurrent lesions had worse DFS than primary lesions, so the pooled rate overstates control for recurrent disease. The reporting has internal inconsistencies. The paper counts six local recurrences but assigns five to Leipzig applicators and three to molds. The BCC section places every BCC failure after a Leipzig applicator. Table values in this excerpt cannot be tied to their rows. Median follow-up was 33 months, which is short for late toxicity and cosmesis. The authors compare their control rates with other mold and Leipzig series and with the RT arm of a randomized surgery vs RT trial. Those comparisons cross different pts, doses and eras. The authors conclude that flat applicators suit small flat lesions and molds suit large lesions. They add that acute toxicity differences should guide the choice of technique.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Disease status, not applicator, split control: recurrent lesions reached 5y DFS 85.9% vs 95.6% for primary (p=0.003). Acute G3 was 40.3% at 3 Gy/fx three times weekly, higher with definitive intent and molds, so fraction size and applicator choice gate tolerability for larger or curved lesions."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Optimal fraction size for HDR surface brachy in NMSC",
-              "Late recurrence and cosmesis beyond 5 years",
-              "HDR plesiotherapy vs Mohs or excision head-to-head"
+              "Do mold and Leipzig outcomes differ when lesion size is matched?",
+              "How does HDR plesiotherapy compare with surgery for recurrent BCC or SCC?",
+              "What are late toxicity and cosmesis beyond 5 years?"
             ],
             "consort": null,
             "modality": "radiation",
@@ -1017,14 +1293,14 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "skin cancer brachytherapy",
-                "basal cell carcinoma radiotherapy"
+                "skin cancer brachytherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 37,
-              "fetched_at": "2026-11-06T09:04:41.873Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-12T18:18:37.514Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
