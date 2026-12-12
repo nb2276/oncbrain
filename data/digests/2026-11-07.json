@@ -1,250 +1,25 @@
 {
   "date": "2026-11-07",
   "conference": null,
-  "generated_at": 1794128774730,
+  "generated_at": 1797100246826,
   "digest": {
-    "top_line": "Dose-adapted single-isocenter SRS for 4-10 BM: 22 of 40 pts outlived DS-GPA prediction (bar was 17), 1-yr local failure 5%, no G3-5 AEs.",
-    "tldr": "All-CNS day on SRS technique for brain mets. The prospective dose-adapted SIMT trial (4-10 BM) cleared its DS-GPA survival bar with 1-yr local failure 5%; retrospective Minniti and HyperArc series report 1-yr LC 89% and 90.1%. The planning comparisons trade V12Gy against low-dose spill and report dosimetric surrogates only.",
+    "top_line": "HyperArc vs manual VMAT SRS (Popple): median Paddick gradient index 5.42 with HyperArc vs 7.09 with mVMAT (P < .001), one-institution comparison of 693 pts.",
+    "tldr": "The day was CNS SRS only. Three reports compared SRS planning techniques, and two of those reported dosimetric endpoints only, with no clinical outcomes. In Kim's prospective single-arm trial of 4-10 brain metastases, 22 pts outlived DS-GPA prediction vs 17 needed for noninferiority, with median OS 8.1 mo.",
     "sites": [
       {
         "disease_site": "cns",
-        "intro": "Five SRS technique studies for BM; only the dose-adapted SIMT trial is prospective, and the planning comparisons carry no clinical endpoints.",
+        "intro": "Three studies compare SRS planning techniques, one retrospective series tests GTV-to-PTV margins, and one single-arm trial treats 4-10 brain metastases with SRS.",
         "studies": [
           {
-            "name": "DCAT vs CoVMAT vs NcVMAT for single brain metastasis (planning study)",
-            "tldr": "Non-coplanar VMAT gave the lowest normal-brain V12Gy (9.4 vs 11.6 DCAT vs 15.1 cm3 coplanar VMAT) for 2-3 cm single BM SRS plans.",
+            "name": "Elements MME vs RapidArc single-isocenter SRS plan quality (Liu)",
+            "tldr": "Median V12Gy was 19.2 cm3 with RA vs 23.7 cm3 with MME. Median mean brain dose was 2.57 Gy with MME vs 2.76 Gy with RA.",
             "details": [
-              "🔍 Planning study, 15 pts with single BM, longest diameter 2-3 cm, single institution (Kyoto)",
-              "🔍 Each pt re-planned 3 ways: DCAT, coplanar VMAT (1 arc), non-coplanar VMAT (1 coplanar + 2 couch arcs)",
-              {
-                "text": "🔍 Planning parameters (identical across arms)",
-                "subdetails": [
-                  "20 Gy x 1 to PTV, normalized to D99.5%",
-                  "PTV = GTV + 1mm; median PTV 6.4 cm3 (range 3.7-16.2)",
-                  "6 MV TrueBeam STx; Eclipse 15.6, AcurosXB, 1mm grid",
-                  "VMAT plans used a ring contour + Normal Tissue Objective"
-                ]
-              },
-              {
-                "text": "📊 Normal-brain irradiated volume (cm3, mean ± SD)",
-                "table": {
-                  "columns": [
-                    "Index",
-                    "DCAT",
-                    "CoVMAT",
-                    "NcVMAT",
-                    "p NcVMAT vs DCAT"
-                  ],
-                  "rows": [
-                    [
-                      "V20Gy",
-                      "2.44 ± 1.78",
-                      "2.48 ± 1.87",
-                      "1.64 ± 1.13",
-                      "<0.05"
-                    ],
-                    [
-                      "V15Gy",
-                      "7.22 ± 4.08",
-                      "8.52 ± 4.89",
-                      "5.95 ± 3.10",
-                      "<0.05"
-                    ],
-                    [
-                      "V12Gy",
-                      "11.6 ± 6.5",
-                      "15.1 ± 8.2",
-                      "9.4 ± 4.9",
-                      "<0.05"
-                    ],
-                    [
-                      "V10Gy",
-                      "16.8 ± 9.0",
-                      "22.7 ± 12.0",
-                      "13.9 ± 6.8",
-                      "<0.05"
-                    ],
-                    [
-                      "V5Gy",
-                      "49.2 ± 28.4",
-                      "96.8 ± 55.4",
-                      "42.9 ± 20.3",
-                      "<0.05"
-                    ]
-                  ]
-                }
-              },
-              "📊 RTOG-CI and Paddick CI better with NcVMAT vs DCAT; GTV D98% higher with NcVMAT vs both",
-              "⚠️ Coplanar-only VMAT was worse than DCAT on V15Gy through V5Gy; low-dose spill was the largest at V5Gy",
-              "📐 Beam-on time longer for both VMAT techniques vs DCAT; MUs lower with CoVMAT",
-              "⚠️ Dosimetric surrogate only: no local control, radionecrosis, or neurocognitive outcome measured",
-              "🔗 Molinier et al. compared the same 3 techniques across mixed intracranial lesions but with different TPS/algorithms; here one TPS used throughout"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": "10.1093/jrr/rrab092",
-            "tweet_ids": [
-              1000000215
-            ],
-            "slug": "dcat-vs-covmat-vs-ncvmat-single-brain-met",
-            "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Single-institution planning study, N=15; V12Gy and conformity are dosimetric surrogates, with no clinical radionecrosis or local control endpoint.",
-              "audience": "Single brain metastasis, 2-3 cm, LINAC single-fraction SRS"
-            },
-            "significance": "Coplanar-only VMAT, the default at many LINAC centers, was the worst of the three for normal brain, with V12Gy 15.1 vs 11.6 cm3 for DCAT and V5Gy 96.8 vs 49.2 cm3. The gain from VMAT comes from the couch arcs, not modulation alone, which bears on technique choice for 2-3 cm lesions where V12Gy drives radionecrosis risk.",
-            "monday_clinic": "For a 2-3 cm single brain metastasis planned for single-fraction LINAC SRS, this supports non-coplanar VMAT over a coplanar-only arc on normal-brain V12Gy; it does not address multiple metastases, fractionated SRS, or clinical radionecrosis rates.",
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Single-institution **planning study**: each of **15 pts** re-planned with DCAT, CoVMAT, and NcVMAT in the same TPS. Two-way ANOVA with Bonferroni post-hoc for target indices; repeated-measures ANOVA with Holm post-hoc for normal-brain doses."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Pts treated April 2016 to October 2017 for a **single brain metastasis, longest diameter 2-3 cm**. Median PTV 6.4 cm3 (range 3.7-16.2)."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**20 Gy in 1 fraction** to PTV (GTV + 1mm), normalized to D99.5%, PTV D2% set near 142% of prescription. 6 MV TrueBeam STx; DCAT and NcVMAT shared one coplanar arc plus couch arcs at 60 and 300 degrees."
-              },
-              {
-                "label": "Endpoints",
-                "body": "RTOG-CI, Paddick CI, PTV and GTV dose indices, normal-brain V20Gy to V5Gy, MUs, and beam-on time. No clinical endpoints."
-              },
-              {
-                "label": "Results",
-                "body": "NcVMAT gave **lower V20Gy, V15Gy, V12Gy, V10Gy and V5Gy** than both comparators, plus better CIs and GTV D98% than DCAT. Beam-on time was longer for both VMAT plans than for DCAT."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Molinier et al. is the only prior direct three-way comparison, but it pooled primary brain tumors and single and multiple mets, with different TPS, algorithms, and prescriptions. Vogelbaum et al. is cited for higher local recurrence and radionecrosis above 2.0 cm, which is why this lesion size was chosen."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents single 2-3 cm brain metastases planned for single-fraction LINAC SRS with a 1mm PTV margin. Does not represent multiple metastases, single-isocenter multi-target plans, fractionated SRS, or Gamma Knife."
-              },
-              {
-                "label": "Limitations",
-                "body": "Plans optimized by the investigators in one TPS, so planner skill and the ring-contour approach may not transfer. Large SDs on low-dose volumes, and longer beam-on with non-coplanar arcs raises intrafraction motion questions that were not measured."
-              },
-              {
-                "label": "Discussion",
-                "body": "The case for non-coplanar VMAT rests on **V12Gy as a radionecrosis surrogate** and on lowering low and intermediate dose for long survivors who may need repeat SRS. Whether these volume differences change clinical radionecrosis rates is not tested."
-              }
-            ],
-            "interpretation": "The most useful finding here is not that non-coplanar VMAT won, but that coplanar-only VMAT lost to the older technique. Many centers moved from DCAT to VMAT and kept the delivery coplanar for speed and simpler couch workflow. In this dataset that trade gave up normal-brain sparing compared with DCAT at every level from V15Gy down to V5Gy, and the low-dose bath (V5Gy 96.8 vs 49.2 cm3) was the largest gap. Inverse optimization alone did not make up for losing the couch arcs. When the couch arcs went back in, VMAT pulled ahead of DCAT on every normal-brain metric and on conformity. So the geometry of the arcs explains most of the effect, and modulation adds a smaller increment on top.\n\nThe clinical argument depends entirely on V12Gy as a stand-in for radionecrosis risk, which the authors present as an accepted predictor while noting that thresholds vary by modality, lesion type, and size. Lesions of 2-3 cm are where that surrogate matters most, since this is the size band in which Vogelbaum and colleagues reported higher local recurrence and radionecrosis than for smaller lesions. The NcVMAT advantage (V12Gy 9.4 vs 11.6 cm3 for DCAT) is real on paper, but the SDs are wide and no outcome was measured. Whether a difference of this size moves the risk of symptomatic necrosis is the open question, and a planning study cannot answer it.\n\nSeveral design choices should temper confidence. The plans were made by the study team in one TPS with one algorithm. That removes the cross-system confounding that weakened Molinier's earlier comparison, but it means the result reflects this group's planning practice, including a ring contour and Normal Tissue Objective that a different planner might use differently. Prescription and normalization were matched, yet DCAT was shaped by hand-edited MLCs to hit a D2% target, so DCAT quality is also operator-dependent. With 15 pts, single lesions, and a 1mm margin, the result does not cover multi-target single-isocenter plans, larger margins, or fractionated SRS, which many centers now use at 2-3 cm.\n\nThe cost side is beam-on time: both VMAT plans took longer than DCAT, and non-coplanar arcs add couch moves. On a frameless mask workflow, longer delivery means more chance of intrafraction motion, and a 1mm margin leaves little room for it. That cost was not measured here.\n\nFor practice, the defensible read is narrow. If a center plans VMAT for a solitary 2-3 cm metastasis, the data argue against dropping the non-coplanar arcs, and they give no support for coplanar VMAT over DCAT. Showing NcVMAT is clinically better would take outcome data on radionecrosis and local control, ideally across several planners and systems.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Coplanar-only VMAT gave more normal-brain dose than DCAT (V12Gy 15.1 vs 11.6 cm3), and adding couch arcs reversed it (9.4 cm3). For 2-3 cm single-lesion SRS, the non-coplanar geometry, not modulation alone, drives the V12Gy gain."
-            },
-            "open_questions": [
-              "Does lower V12Gy with NcVMAT reduce clinical radionecrosis?",
-              "Does the advantage hold for multiple metastases or fractionated SRS?",
-              "Does longer beam-on time add intrafraction motion error?"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": null,
-            "methodology": null,
-            "significance_perspective": "Radiation oncology",
-            "related_trials": null,
-            "related_trials_provenance": {
-              "queries_fired": [
-                "radiosurgery radionecrosis brain metastases",
-                "fractionated radiosurgery brain metastases"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 28,
-              "fetched_at": "2026-11-08T09:04:40.875Z",
-              "rerank_outcome": "abstained"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 215
-              }
-            ],
-            "meeting": null
-          },
-          {
-            "name": "Elements MME vs RapidArc single-isocenter SRS plan quality",
-            "tldr": "RapidArc VMAT gave lower V12Gy (19.2 vs 23.7 cm3) and better conformity; Elements MME gave lower V5Gy and mean brain dose (2.57 vs 2.76 Gy).",
-            "details": [
-              "🔍 Two-institution treatment planning study: 30 pts, each replanned with both techniques (60 plans)",
-              "🔍 4 to 10 brain mets per pt (217 targets, median 7.5); total PTV median 7.05 cm3",
-              "🔍 Each center planned its own technique: TJU Elements MME v1.5, UAB Eclipse RapidArc 13.6",
-              {
-                "text": "📐 Technique parameters",
-                "subdetails": [
-                  "Rx 14 to 24 Gy single fraction, normalized to D99% = Rx",
-                  "MME: 4 to 9 noncoplanar DCAs, 6 MV FFF, pencil-beam calc",
-                  "RA: 2 to 4 noncoplanar VMAT arcs, 10 MV FFF, AAA calc",
-                  "Both HD120 MLC, 1 mm dose grid, DVH analysis in third-party MIM"
-                ]
-              },
-              {
-                "text": "📊 Plan metrics, medians (paired Wilcoxon)",
-                "table": {
-                  "columns": [
-                    "Metric",
-                    "Elements MME",
-                    "RapidArc",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "RTOG CI (per target)",
-                      "1.38",
-                      "1.23",
-                      "<.0001"
-                    ],
-                    [
-                      "Paddick CI (per target)",
-                      "0.70",
-                      "0.77",
-                      "<.0001"
-                    ],
-                    [
-                      "V12Gy (cm3)",
-                      "23.7",
-                      "19.2",
-                      "<.0001"
-                    ],
-                    [
-                      "V8Gy (cm3)",
-                      "53.6",
-                      "44.1",
-                      ".024"
-                    ],
-                    [
-                      "V5Gy (cm3)",
-                      "141.4",
-                      "142.8",
-                      ".009"
-                    ],
-                    [
-                      "Mean brain dose (Gy)",
-                      "2.57",
-                      "2.76",
-                      "<.0001"
-                    ]
-                  ]
-                }
-              },
-              "📊 RA lower V12Gy in 26 of 30 cases; MME lower V5Gy in 25 of 30",
-              "📊 Exceptions to the V12Gy pattern were all small total PTV (<2.1 cm3); there MME won V12Gy in 4 of 6",
-              "📊 Brain DVHs cross near 6 Gy: RA favorable above, MME favorable below",
-              "📊 Mean coverage 97.5% MME vs 96.9% RA (P=.007)",
-              "💊 Delivery: MME 7.3 arcs, 6871 MU, est. beam-on 6 to 9 min; RA 3.8 arcs, 10225 MU, est. 3 to 4 min",
-              "🔗 vs Gevaert (10 pts, 40 mets): Paddick CI 0.65/0.67 there vs 0.70/0.77 here, suggesting under-optimized plans in that series",
-              "🔗 vs Narayanasamy (8 pts, 40 targets): found the techniques comparable, likely underpowered",
-              "⚠️ Beam energy (6 vs 10 MV FFF) and planning institution are confounded with technique",
-              "⚠️ Dosimetric surrogates only; no radionecrosis, control or cognitive outcomes",
-              "⚠️ Abstract and Results disagree on RA median RTOG CI (1.21 vs 1.23)",
-              "⚠️ Several authors hold Varian research support or consulting ties"
+              "🔍 Planning study: 30 pts, 217 metastases, each planned with MME and RA at 2 institutions",
+              "📊 Median V12Gy 19.2 cm3 with RA vs 23.7 cm3 with MME",
+              "📊 Median mean brain dose 2.57 Gy with MME vs 2.76 Gy with RA, P < .0001",
+              "📊 Median V5Gy 141.4 cm3 with MME vs 142.8 cm3 with RA, P = .009",
+              "⚠️ Beam energy differed: 6 MV FFF for MME, 10 MV FFF for RA",
+              "⚠️ Dosimetric endpoints only. No clinical outcomes."
             ],
             "figures": [],
             "nct": null,
@@ -254,147 +29,172 @@
             ],
             "slug": "elements-mme-vs-rapidarc-smm-srs",
             "verdict": {
-              "soc_implication": "methodologically-limited",
-              "rationale": "Dosimetric surrogates only, no clinical endpoints; beam energy and planning institution confounded with technique; software versions predate HyperArc.",
-              "audience": "4 to 10 brain mets, single-isocenter linac SRS, 14 to 24 Gy x1"
+              "soc_implication": "early-signal",
+              "rationale": "Replanning study with dosimetric endpoints only and no clinical outcomes. Beam energy differed between techniques and one planner made all RA plans.",
+              "audience": "4 to 10 brain metastases, single-fraction linac SRS"
             },
-            "significance": "The V12Gy advantage for RapidArc depends on total target volume: every case where MME matched or beat it had total PTV under 2.1 cm3, and above that threshold the V12 ratio averaged 1.24. V12Gy is the metric tied to radionecrosis, so for multi-met SRS the planning platform matters most in larger-volume cases.",
-            "monday_clinic": "In pts with 4 to 10 brain mets and total PTV above 2.1 cm3 planned for single-isocenter linac SRS, this supports VMAT when V12Gy is the binding constraint; it does not apply to HyperArc, >10 targets, or centers without expert VMAT planning.",
+            "significance": "Below about 6 Gy, MME spilled less dose to normal brain. Above it, RA spilled less. In the 6 cases with total target volume under 2.1 cm3, MME was favorable for V8, V5 and mean brain dose.",
+            "monday_clinic": "Helps compare planning platforms for multiple brain mets SRS. It does not show whether the dose differences change necrosis or cognition.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "30 patients, 217 metastases",
+              "arms": [
+                {
+                  "name": "MME",
+                  "regimen": {
+                    "text": "4 to 9 noncoplanar DCAs, 6 MV FFF"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Elements",
+                    "BrainLAB Multiple Metastases Elements",
+                    "dynamic conformal arc",
+                    "DCA"
+                  ]
+                },
+                {
+                  "name": "RA",
+                  "regimen": {
+                    "text": "2 to 4 noncoplanar VMAT arcs, 10 MV FFF"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "RapidArc",
+                    "Varian RapidArc",
+                    "VMAT"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "methods",
+              "label_reason": {
+                "text": "Dosimetry only, no outcomes"
+              },
+              "topic_subject": "multiple brain metastasis linac SRS planning",
+              "question": "Do Elements MME and RapidArc differ in single-isocenter SRS plan quality?",
+              "key_point": "RapidArc gave tighter conformity and less moderate-dose spill. Elements gave less low-dose spill.",
+              "who": null,
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "4 to 10 metastases, single-isocenter linac SRS"
+                },
+                {
+                  "text": "Single-fraction prescriptions of 14 to 24 Gy"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Clinical effect of the dose differences"
+                }
+              ],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: plan dose volumes fit no chart type."
+              },
+              "share_line": {
+                "text": "Median V12Gy was 19.2 cm3 with RA vs 23.7 cm3 with MME. Median mean brain dose was 2.57 Gy with MME vs 2.76 Gy with RA. The clinical effect of these differences is uncertain."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Median RTOG CI was 1.23 with RA vs 1.38 with MME (P < .0001)."
+                  },
+                  {
+                    "text": "Median V8Gy was 44.1 cm3 with RA vs 53.6 cm3 with MME (P = .024)."
+                  },
+                  {
+                    "text": "Median V5Gy was 141.4 cm3 with MME vs 142.8 cm3 with RA (P = .009)."
+                  },
+                  {
+                    "text": "RA plans achieved less V12Gy in 26 of 30 cases."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This was a replanning study with dosimetric endpoints only. No pt outcomes were measured."
+                  },
+                  {
+                    "text": "MME plans used a 6 MV FFF beam and RA plans a 10 MV FFF beam."
+                  },
+                  {
+                    "text": "An expert VMAT planner made every RA plan, and the authors say RA quality depends on planner skill."
+                  },
+                  {
+                    "text": "The abstract gives RA a median RTOG CI of 1.21. The results text gives 1.23."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Gevaert et al compared both techniques in 10 cases with 40 metastases."
+                  },
+                  {
+                    "text": "Narayanasamy et al found comparable CI, V12Gy and mean brain dose in 8 patients with 40 targets."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "15 cases from each institution were replanned with the other technique."
+                  },
+                  {
+                    "text": "Plans were normalised to a goal of 99% target coverage by the prescription dose."
+                  },
+                  {
+                    "text": "All 60 plans were analysed in MIM, a third-party DVH platform."
+                  },
+                  {
+                    "text": "Plan metrics were compared with a paired Wilcoxon signed-rank test."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Two-institution **treatment planning comparison**: 15 previously treated pts from each center were replanned at the other center with the other technique, giving **30 pts, 60 plans**. Metrics extracted in third-party software (MIM) to remove TPS-dependent DVH differences."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**4 to 10 brain metastases** per pt, 217 targets, median 7.5. Individual target volume 0.014 to 17.73 cm3; total PTV 0.49 to 27.32 cm3, median 7.05 cm3."
+                "body": "Each of 30 cases was planned with both techniques at 2 institutions. Plans were compared with a paired Wilcoxon signed-rank test."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**14 to 24 Gy single fraction**, prescriptions unchanged between plans, normalized so 99% of target volume received Rx. MME: 4 to 9 noncoplanar DCAs, **6 MV FFF**. RA: one 360 axial arc plus up to three noncoplanar half arcs, **10 MV FFF**, UAB three-ring tuning-structure method."
-              },
-              {
-                "label": "Endpoints",
-                "body": "RTOG and Paddick CI per target; V12Gy, V8Gy, V5Gy and mean brain dose per plan; arcs, MU and estimated beam-on time. Paired 2-tailed Wilcoxon at .05."
-              },
-              {
-                "label": "Results",
-                "body": "Both platforms met clinical goals in all cases. **RA favored above roughly 6 Gy** (conformity, V12Gy, V8Gy), **MME favored below** (V5Gy, mean brain dose), with the MME low-dose edge largest at small total PTV."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Larger than prior head-to-head series: Gevaert (10 pts, 40 mets) and Narayanasamy (8 pts, 40 targets). Gevaert's Paddick CI of 0.65 and 0.67 vs **0.70 and 0.77** here suggests earlier comparisons understated both platforms, MME partly from the v1.0 to v1.5 optimizer change."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents 4 to 10 brain mets planned with single-isocenter linac SRS by experienced planners on MME v1.5 or Eclipse 13.6. Does not represent HyperArc, later MME versions, >10 targets, fractionated SRS, or less experienced VMAT planners."
+                "body": "Prescriptions were 14 to 24 Gy in a single fraction to a single isocenter. MME used 4 to 9 dynamic conformal arcs and RA used 2 to 4 VMAT arcs."
               },
               {
                 "label": "Limitations",
-                "body": "Treatment time could not be measured directly in a replanning study. Hotspot and maximum target dose were not compared. RA plan quality reflects one expert planner, and the authors note VMAT quality depends on the planner."
-              },
-              {
-                "label": "Discussion",
-                "body": "The trade is **moderate-dose spill vs low-dose spill**. V8 to V12Gy has retrospective links to radionecrosis, while low-dose spill has none yet, though the authors argue cumulative low dose may matter for cognition after repeat SRS or later WBRT."
+                "body": "Beam energy differed between techniques, and one expert planner made every RA plan. Treatment time, homogeneity and maximum dose were not compared."
               }
             ],
-            "interpretation": "The practical question here is narrower than the abstract suggests. Both platforms produced clinically acceptable plans in all 30 cases, so the study is not choosing between an adequate and an inadequate tool. It is describing a dose-level trade. RapidArc wins wherever dose is moderate to high (conformity, V12Gy, V8Gy) and Elements MME wins below roughly 6 Gy (V5Gy, mean brain dose). Which side of that trade matters depends on which toxicity a reader believes in. V8Gy to V12Gy has retrospective associations with radionecrosis, while low-dose spill has no established toxicity correlate. On current evidence the RapidArc advantage sits on the better-validated metric, and the MME advantage rests on a cognitive hypothesis the authors raise but do not test.\n\nThe size of the differences matters as much as their direction. V5Gy medians of 141.4 and 142.8 cm3 are almost identical. The P value of .009 comes from consistent per-case pairing (MME lower in 25 of 30), not from a meaningful gap in typical volume. Mean brain dose of 2.57 vs 2.76 Gy is the same story. The V12Gy gap of 23.7 vs 19.2 cm3, holding in 26 of 30 cases, is the difference most likely to carry clinical weight. The volume dependence is the most useful finding for planning: every case where MME matched or beat RapidArc on V12Gy had total PTV under 2.1 cm3, and above that threshold the V12 ratio averaged 1.24. A reader with a small-volume, many-target case loses little with MME. A reader with larger total volume has a dosimetric reason to prefer VMAT.\n\nThree design features should limit how far this transfers. First, technique is confounded with beam energy (6 vs 10 MV FFF), dose algorithm (pencil beam vs AAA) and institution. The authors suspect the energy difference affects penumbra and low-dose volume most for small targets, which is exactly where MME looked best. Part of the small-PTV MME advantage may therefore be a beam effect rather than a technique effect. Second, RapidArc quality is planner-dependent, and every VMAT plan came from one expert using a refined in-house method with more than 1000 cases behind it. MME, being template-driven, is easier to reproduce. A center without that VMAT experience should expect its own RapidArc plans to fall short of these, which narrows or reverses the V12Gy edge. The authors' own contrast with Gevaert's Paddick CI of 0.67 for RA makes this point. Third, the software is dated: MME v1.5 and Eclipse 13.6 without automated collimator selection for island blocking. HyperArc is named as the next comparison, so today's VMAT versus today's MME is not answered here.\n\nDelivery efficiency also cuts in RapidArc's favor despite higher MU (10225 vs 6871), because it uses fewer arcs and couch positions, with estimated beam-on of 3 to 4 vs 6 to 9 minutes. These are estimates from a replanning study, not measured treatment times. Vendor ties appear on one side of the comparison, which makes the authors' willingness to report MME advantages somewhat reassuring, but they still warrant noting.\n\nWhat would make this wrong is a link between low-dose brain spill and cognition in long survivors receiving serial radiosurgery. If such a link were shown, the MME advantage would gain weight. Until then, the result supports platform choice by total target volume and planner expertise rather than a single winner.",
+            "interpretation": "This is a planning comparison, not a treatment study. Each case was planned twice, once with each technique. The plans were scored on dose metrics alone. No clinical outcome was measured, and the authors state that the clinical effect of the differences is uncertain. The design has real strengths for a planning study. Each institution planned with the system it uses routinely, so each technique had an experienced team. All 60 plans went through one third-party DVH platform. This removes differences between the planning systems' own dose-volume calculations. Paired testing on the same anatomy controls for case mix. Three choices lower confidence in the size of the differences. The techniques used different beams, 6 MV FFF for MME and 10 MV FFF for RA. Each centre used the beam it had commissioned. The authors say this may explain part of the low-dose difference in small targets. One expert planner made every RA plan, and the authors say VMAT quality depends heavily on planner skill. The software tested, MME version 1.5 and Eclipse version 13.6, has since been updated. The authors plan to retest the same data set with newer algorithms. The authors call the differences subtle. The pattern is not uniform across cases. In cases with total target volume under 2.1 cm3, MME was favorable for V8, V5 and mean brain dose. The authors place their results against two smaller comparisons, of 10 cases and 8 pts. They say one lacked power and both likely used plans that were not fully optimised. Several authors report past consulting for, or unrelated research support from, Varian, the RA vendor.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "RapidArc's V12Gy advantage holds above 2.1 cm3 total PTV (V12 ratio mean 1.24) and disappears below it, where MME won V12Gy in 4 of 6 cases. Because V12Gy tracks radionecrosis risk, total target volume and VMAT planner expertise should guide the platform choice for multi-met SRS."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does lower V12Gy with VMAT translate into less radionecrosis?",
-              "Does cumulative low-dose brain spill affect cognition after repeat SRS?",
-              "How do HyperArc and newer MME versions compare?"
+              "Do lower V5Gy and mean brain dose change cognitive outcomes after repeat SRS?",
+              "Does the lower V12Gy with RA reduce radionecrosis rates?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": null,
             "methodology": null,
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT06466720",
-                "brief_title": "Measuring and Mapping Cognitive Decline After Brain Radiosurgery",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": null,
-                "enrollment_count": 80,
-                "primary_completion_date": "2026-06",
-                "brief_summary": "Background Stereotactic Radiosurgery (SRS) is a localised radiotherapy treatment for patients with brain metastases or other benign tumours in the brain, like meningiomas. The Investigators do not currently know if, or how much, SRS affects brain function. Patients with brain tumours do not get tested routinely for their brain function.\n\nUnderstanding short- and long-term side-effects is important for SRS. Brain metastases patients have short life expectancies (6-months to 1-year). However,…",
-                "conditions": [
-                  "Brain Metastases",
-                  "Meningiomas",
-                  "Stereotactic Radiosurgery",
-                  "Cognitive Decline",
-                  "Quality of Life",
-                  "SRS"
-                ],
-                "interventions": [
-                  {
-                    "name": "Neurocognitive testing",
-                    "type": "BEHAVIORAL"
-                  },
-                  {
-                    "name": "Quality of Life questionnaire",
-                    "type": "BEHAVIORAL"
-                  },
-                  {
-                    "name": "Stereotactic radiosurgery",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion criteria Prospective Cohort\n\nPatients will be eligible for inclusion only if ALL of the following criteria apply:\n\n* Age: above 18 years, no upper limit\n* Diagnosis of brain metastases or meningioma, where the treatment is going to be stereotactic radiosurgery\n* Karnofsky Performance…",
-                "answers_question": "Does cumulative low-dose brain spill affect cognition after repeat SRS?",
-                "relevance_phrase": "prospective neurocognitive testing after SRS"
-              },
-              {
-                "nct": "NCT04343157",
-                "brief_title": "UCSD Image-Guided Cognitive-Sparing Radiosurgery for Intracranial Lesions",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 90,
-                "primary_completion_date": "2028-12",
-                "brief_summary": "In this proposal, the investigators introduce advanced diffusion and volumetric imaging techniques along with innovative, automated image parcellation methods to identify critical brain regions, incorporate into cognitive-sparing SRS for intracranial lesions, and analyze biomarkers of radiation response. This work will advance the investigators' understanding of neurocognitive changes after brain SRS and help create interventions that preserve cognitive-function in patients with intracranial…",
-                "conditions": [
-                  "Brain Metastases, Adult",
-                  "Neurocognitive Function",
-                  "Cancer",
-                  "Meningioma of Brain",
-                  "Arteriovenous Malformations, Cerebral"
-                ],
-                "interventions": [
-                  {
-                    "name": "Cognitive Sparing Brain Stereotactic Radiosurgery (SRS)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients 18 years or older\n2. Eligible for intracranial SRS: Limited brain metastases targets geometrically feasible for SRS (intact or resected tumor bed), meningioma, or cerebral AVM\n3. Eastern cooperative Oncology Group (ECOG) performance status 0-2 (score of 0, no…",
-                "answers_question": "Does cumulative low-dose brain spill affect cognition after repeat SRS?",
-                "relevance_phrase": "cognitive-sparing SRS of mapped critical brain regions"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
-              "queries_fired": [
-                "radiosurgery brain metastases radionecrosis",
-                "radiosurgery brain metastases cognition",
-                "HyperArc brain metastases"
-              ],
-              "queries_failed": [
-                {
-                  "term": "HyperArc brain metastases",
-                  "reason": "empty"
-                }
-              ],
-              "candidates_returned": 29,
-              "fetched_at": "2026-11-08T09:04:51.073Z",
-              "rerank_outcome": "picked_N"
+              "queries_fired": [],
+              "queries_failed": [],
+              "candidates_returned": 0,
+              "fetched_at": "2026-12-12T18:27:40.963Z",
+              "rerank_outcome": "skipped"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -404,290 +204,232 @@
             "meeting": null
           },
           {
-            "name": "Single-isocenter SRS for multiple brain mets with automated planning (Minniti)",
-            "tldr": "1-yr LC 89%, 1-yr OS 68%, no G3-4 toxicity after single-isocenter DCA SRS for 4-10 BM; a 1-mm GTV-to-PTV margin kept dose coverage on every lesion.",
+            "name": "HyperArc vs manual VMAT SRS (Popple)",
+            "tldr": "Median Paddick gradient index was 5.42 with HyperArc vs 7.09 with mVMAT (P < .001). Median RTOG conformity index was 1.14 with HyperArc vs 1.13 with mVMAT (P = .322).",
             "details": [
-              "🔍 Retrospective, 2 Italian centers, 31 consecutive pts, 204 BM <3 cm, Oct 2016 to Sep 2018",
-              "🔍 Median clinical f/u 11 mo (range 4-26); 13 (42%) pts alive at data cutoff",
-              "💊 Systemic therapy given at the time of SRS in 9 pts (IO n=4, targeted n=5)",
+              "🔍 One-institution comparison: HyperArc vs historical manual VMAT (mVMAT), 693 pts",
+              "📊 Median Paddick gradient index 5.42 with HyperArc vs 7.09 with mVMAT (P < .001)",
               {
-                "text": "📐 Technique",
-                "subdetails": [
-                  "Brainlab Elements Multiple Brain Mets SRS v1.5, automated inverse-optimized DCA",
-                  "10 noncoplanar DCA beams at 5 preset couch positions, isocenter at center of mass of all targets",
-                  "20-22 Gy for lesions <2 cm; 16-18 Gy for ≥2 cm or near brainstem/chiasm",
-                  "PTV = GTV + 1 mm (n=176) or 2 mm (n=28)",
-                  "Frameless mask, ExacTrac 6D kV, tolerance 0.5 mm / 0.5°",
-                  "Median conformity index 1.32, gradient index 3.94"
-                ]
-              },
-              {
-                "text": "📊 Local control and survival (KM)",
+                "text": "📐 Plan quality, QA and workflow by technique",
                 "table": {
                   "columns": [
                     "Endpoint",
-                    "1-yr",
-                    "2-yr"
+                    "HyperArc",
+                    "mVMAT",
+                    "P"
                   ],
                   "rows": [
                     [
-                      "LC, per patient",
-                      "89%",
-                      "77%"
+                      "Median Paddick gradient index",
+                      "5.42",
+                      "7.09",
+                      "< .001"
                     ],
                     [
-                      "LC, per lesion",
+                      "Median RTOG conformity index",
+                      "1.14",
+                      "1.13",
+                      ".322"
+                    ],
+                    [
+                      "Median Paddick conformity index",
+                      "0.86",
+                      "0.87",
+                      ".048"
+                    ],
+                    [
+                      "Median mean brain dose",
+                      "4.6%",
+                      "5.1%",
+                      ".04"
+                    ],
+                    [
+                      "TG-218 gamma tolerance met",
+                      "97%",
                       "94%",
-                      "86%"
+                      ".024"
                     ],
                     [
-                      "OS",
-                      "68%",
-                      "40%"
+                      "Median planning time, min",
+                      "77",
+                      "72",
+                      ".61"
+                    ],
+                    [
+                      "Median time in room, min",
+                      "10.5",
+                      "11.4",
+                      "< .001"
                     ]
                   ]
                 }
               },
-              "📊 Median OS 16.1 mo; distant brain failure median 8 mo, 1-yr rate 38%",
-              "📊 Salvage after brain progression: further SRS in 15 pts, WBRT in 3",
-              {
-                "text": "📊 Coverage loss (V95 <95%) from residual setup error",
-                "subdetails": [
-                  "Mean 3D residual error 0.34 mm (range 0.1-0.53)",
-                  "28 targets lost coverage; 7 lesions <39 mm vs 21 lesions ≥39 mm from isocenter (P=.0001)",
-                  "20 lesions <0.40 cm3 vs 8 lesions ≥0.40 cc (P=.015)",
-                  "1-mm margin restored coverage for all lesions; 0-mm simulation left 18 lesions compromised"
-                ]
-              },
-              "📊 Intrafraction: 10 positionings in 7 (22%) pts out of tolerance, max 0.8° and 0.7 mm",
-              "📊 Uncorrected intrafraction shifts cost GTV coverage in 21 (28%) of 74 lesions; 1-mm margin held all but 2",
-              {
-                "text": "📊 Safety",
-                "subdetails": [
-                  "No G3-4 acute or late toxicity",
-                  "Radionecrosis in 5 (16.1%) pts at median 10 mo, G2 motor deficit in 2",
-                  "Per-lesion radionecrosis risk 11% at 12 mo",
-                  "Individual V12Gy >10 cm3 correlated with radionecrosis (P=.01); lesion number and cumulative volume did not"
-                ]
-              },
-              {
-                "text": "📐 Simulated PTV for a spherical lesion by GTV-to-PTV margin (paper's Table 4)",
-                "table": {
-                  "columns": [
-                    "Lesion diameter",
-                    "0 mm",
-                    "1 mm",
-                    "2 mm",
-                    "3 mm"
-                  ],
-                  "rows": [
-                    [
-                      "0.5 cm",
-                      "0.07 cm3",
-                      "0.18 cm3",
-                      "0.38 cm3",
-                      "0.7 cm3"
-                    ],
-                    [
-                      "1 cm",
-                      "0.52 cm3",
-                      "0.9 cm3",
-                      "1.43 cm3",
-                      "2.21 cm3"
-                    ],
-                    [
-                      "1.5 cm",
-                      "1.76 cm3",
-                      "2.57 cm3",
-                      "3.59 cm3",
-                      "4.85 cm3"
-                    ],
-                    [
-                      "2 cm",
-                      "4.18 cm3",
-                      "5.57 cm3",
-                      "7.23 cm3",
-                      "9.2 cm3"
-                    ]
-                  ]
-                }
-              },
-              "🔗 vs Korytko gamma knife series (cited in paper): RN 55.3% for V12Gy >10 cm3 vs 22.5% below, 198 tumors",
-              {
-                "text": "⚠️ Internal inconsistencies in the paper",
-                "subdetails": [
-                  "Abstract: 14 pts with 4-6 and 17 with 7-10 BM; Results: 20 with 4-7 and 11 with 8-10",
-                  "Coverage loss in 28 PTVs: abstract says 10 pts, Results say 12 pts"
-                ]
-              },
-              "⚠️ No neurocognitive testing; KPS was the only functional measure",
-              "⚠️ Margin findings depend on 6D intrafraction imaging; they may not transfer to setups without it"
+              "📊 1-year local control 90.1% with HyperArc, 47 tumors at risk at 1 year",
+              "⚠️ Local control and toxicity reported for HyperArc pts only"
             ],
             "figures": [],
             "nct": null,
-            "doi": "10.1016/j.adro.2020.06.008",
+            "doi": "10.1016/j.prro.2020.10.013",
             "tweet_ids": [
-              1000000216
+              1000000219
             ],
-            "slug": "automated-si-srs-multiple-brain-mets-margins",
+            "slug": "hyperarc-vs-manual-vmat-srs-transition",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Retrospective 31-pt two-center series, median f/u 11 mo, no comparator against multi-isocenter or single-target SRS; margin conclusions rest on offline dosimetric reconstruction.",
-              "audience": "4-10 brain mets <3 cm, frameless linac SRS, adults"
+              "rationale": "One-institution comparison with a historical manual cohort on dosimetric endpoints. Clinical outcomes cover HyperArc pts only, with short follow-up.",
+              "audience": "Brain metastases treated with single-isocenter linac SRS"
             },
-            "significance": "Uncorrected intrafraction shifts dropped GTV coverage in 21 (28%) of 74 lesions, so the 1-mm GTV-to-PTV margin is only valid alongside 6D intrafraction imaging and correction. Coverage loss clustered in lesions <0.40 cm3 and ≥39 mm from isocenter, which is where the margin decision matters most.",
-            "monday_clinic": "In a pt with 4 to 10 BM <3 cm and modest cumulative volume, this supports single-isocenter linac SRS as an option to per-lesion isocenters; it does not extend to >10 lesions or cumulative tumor volumes beyond the <15 cm3 treated here.",
+            "significance": "All plans treated the GTV with no margin from a single isocenter. Metastases larger than 2-3 cm or in deep structures got 30 Gy in five fractions. Others got 18 to 20 Gy in one fraction.",
+            "monday_clinic": "Automated single-isocenter SRS planning gave plan quality similar to expert manual VMAT. It does not show any difference in local control or toxicity.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "693 patients",
+              "arms": [
+                {
+                  "name": "HyperArc",
+                  "regimen": {
+                    "text": "2 to 4 arcs"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "automated VMAT"
+                  ]
+                },
+                {
+                  "name": "mVMAT",
+                  "regimen": null,
+                  "n": {
+                    "text": "320"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "manual VMAT",
+                    "manual volumetric modulated arc therapy"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "cohort",
+              "label_reason": {
+                "text": "Historical comparison, dosimetric endpoints"
+              },
+              "topic_subject": "automated vs manual VMAT SRS planning",
+              "question": "Do automated HyperArc SRS plans match manual VMAT plan quality and efficiency?",
+              "key_point": null,
+              "who": null,
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Pts treated with single-isocenter VMAT SRS, GTV with no margin"
+                },
+                {
+                  "text": "Brain metastases treated with HyperArc (outcome data)"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Manual VMAT outcomes: not included in this analysis"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: plan indices and times are not percentages."
+              },
+              "share_line": {
+                "text": "Median Paddick gradient index was 5.42 with HyperArc vs 7.09 with mVMAT (P < .001). Median RTOG conformity index was 1.14 with HyperArc vs 1.13 with mVMAT (P = .322)."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Median mean brain dose was 4.6% with HyperArc vs 5.1% with mVMAT (P = .04)."
+                  },
+                  {
+                    "text": "Estimated local tumor control rate was 90.1% at 1 year, with 47 tumors at risk."
+                  },
+                  {
+                    "text": "Median time in room was 10.5 minutes with HyperArc vs 11.4 minutes with mVMAT (P < .001)."
+                  },
+                  {
+                    "text": "Median planning time was 77 minutes with HyperArc vs 72 minutes with mVMAT (P = .61), not significant."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "mVMAT plans came from the 15 months before HyperArc, on Eclipse 13.6 for mVMAT vs 15.5 for HyperArc."
+                  },
+                  {
+                    "text": "Local control and toxicity were reported for HyperArc pts only."
+                  },
+                  {
+                    "text": "Toxicity was scored retrospectively from chart review."
+                  },
+                  {
+                    "text": "Several authors report grants, fees or patents with Varian, which makes HyperArc."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite a planning study where some mVMAT plans were inferior to automated VMAT and Gamma Knife plans."
+                  },
+                  {
+                    "text": "The authors say local control matched historical series."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Manual plans followed a published protocol with nested tuning structures."
+                  },
+                  {
+                    "text": "Plan quality was computed per target from exported DICOM data."
+                  },
+                  {
+                    "text": "Pretreatment QA used radiochromic film in a phantom."
+                  },
+                  {
+                    "text": "Planning time came from structure-set timestamps, since effort was not logged."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Retrospective series of **31 consecutive pts** with **204 BM** at two Italian centers, Oct 2016 to Sep 2018. Median clinical f/u **11 mo** (range 4-26)."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Adults with **4 to 10 BM <3 cm**. Median age 60; histologies lung 14, melanoma 8, breast 5, kidney 3, ovary 1. Median total GTV 3.8 cm3 (range 1.4-9.9)."
+                "body": "HyperArc plans were compared with manual VMAT plans from the 15 months before HyperArc. All plans used one isocenter and no PTV margin."
               },
               {
                 "label": "Radiotherapy",
-                "body": "Single-isocenter DCA SRS planned with Brainlab Elements Multiple Brain Mets SRS v1.5, **20-22 Gy** for lesions <2 cm and **16-18 Gy** for ≥2 cm or near critical structures. PTV = GTV + **1 mm** (n=176) or 2 mm (n=28), with ExacTrac 6D setup and intrafraction correction at 0.5 mm / 0.5° tolerance."
-              },
-              {
-                "label": "Endpoints",
-                "body": "Local control, OS and distant brain failure by KM from SRS; toxicity by CTCAE v5. Dosimetric endpoints were V95 and D95 after CBCT-based reconstruction of residual isocenter error."
-              },
-              {
-                "label": "Results",
-                "body": "Coverage loss (V95 <95%) hit **28 targets** and tracked with distance from isocenter (P=.0001) and small volume (P=.015). A **1-mm margin restored coverage for all lesions**; with 0 mm, 18 lesions remained compromised."
-              },
-              {
-                "label": "Safety",
-                "body": "**No G3-4 toxicity.** Radionecrosis in 5 (16.1%) pts, G2 motor deficit in 2; per-lesion risk 11% at 12 mo, driven by **V12Gy >10 cm3** (P=.01)."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Authors place the 89% 1-yr LC alongside published single-target and single-isocenter SRS series for up to 10 BM. Plan quality (CI 1.32, GI 3.94) is described as in line with DCA and VMAT reports, including Ruggeri's Brainlab vs HyperArc comparison."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents adults with 4-10 BM <3 cm and cumulative tumor volume <15 cm3, treated frameless with 6D intrafraction monitoring. Does not represent >10 BM, lesions ≥3 cm, or delivery without intrafraction imaging and correction."
+                "body": "Metastases got 18 to 20 Gy in one fraction, or 30 Gy in five fractions when larger than 2-3 cm or deep. All plans used a 10 MV flattening filter-free beam."
               },
               {
                 "label": "Limitations",
-                "body": "The paper is internally inconsistent on lesion-count strata and on how many pts had coverage loss. Margin adequacy was judged dosimetrically on offline CBCT fusion, not against lesion-level local failure, and no neurocognitive testing was done."
-              },
-              {
-                "label": "Discussion",
-                "body": "The data support a 1-mm margin as a middle ground between coverage and the V12Gy growth that larger margins bring. Whether that holds without 6D correction, or how hippocampal and normal-brain dose affect cognition, is left open."
+                "body": "Clinical outcomes come from HyperArc pts only, with toxicity scored by chart review. Several authors report ties to Varian."
               }
             ],
-            "interpretation": "The question this series addresses is narrower than its title suggests. Single-isocenter multi-target SRS already has a dosimetric literature showing plan quality comparable to one isocenter per lesion. What has been missing is evidence that small rotational errors at a shared isocenter do not quietly underdose the lesions farthest from it. Roper's VMAT simulation, cited by the authors, found little coverage loss at 0.5° but meaningful loss at 2°, and that has pushed some groups toward larger margins. Minniti's group measured the residual error their system actually achieves, reconstructed its dosimetric consequence lesion by lesion, and asked what margin absorbs it. That is the useful contribution, and it should be read as a technique-validation study with clinical outcomes attached, not as an outcomes study.\n\nThe central finding cuts in two directions. Under ExacTrac 6D correction the mean 3D residual error was 0.34 mm, and a 1-mm margin preserved coverage for every lesion, while a 0-mm simulation left 18 lesions underdosed. So zero-margin single-isocenter delivery is not supported here, even with good imaging. But the intrafraction analysis is the real caveat: when out-of-tolerance shifts were left uncorrected, GTV coverage fell in 21 of 74 lesions. The 1-mm margin is therefore a property of the whole workflow, not of the planning software. A center without repeated intrafraction imaging should not borrow it.\n\nThe pattern of failure in coverage matches the geometry. Loss concentrated in small lesions far from isocenter, under 0.40 cm3 and at or beyond 39 mm. This is the subgroup where margin choice and isocenter placement both matter, and where a planner might reasonably add margin selectively rather than uniformly. Table 4 makes the cost concrete: a 1-mm expansion on a 1-cm sphere takes the volume from 0.52 to 0.9 cm3. Given that V12Gy above 10 cm3 predicted radionecrosis here (P=.01), and that the Korytko gamma knife data quoted by the authors put radionecrosis at 55.3% above that threshold, the case for keeping the margin minimal is dosimetric and clinical at once.\n\nThe clinical outcomes are reassuring but cannot carry much weight. With 31 pts, a median follow-up of 11 mo and 13 pts alive at cutoff, the 2-yr estimates rest on few patients at risk. Local control was assessed against a historical benchmark, not a concurrent multi-isocenter cohort. The dosimetric endpoint, V95 on offline CBCT fusion, was never linked to which lesions actually failed, so the paper cannot show that the underdosed lesions recurred more often. The radionecrosis rate of 16.1% of pts is not trivial for a cohort whose cumulative volumes were modest, and KPS is a coarse substitute for neurocognitive testing in a technique whose main selling point over WBRT is cognitive preservation.\n\nThe abstract and results also disagree on the lesion-count strata and on how many patients had coverage loss. That does not change the margin conclusion, but it lowers confidence in the reporting overall. What would make the 1-mm recommendation wrong is a lesion-level local-failure analysis showing excess recurrence in small distal targets, or a cohort treated without 6D correction. Neither is tested here.",
+            "interpretation": "This is a before-and-after comparison at one institution. The manual plans came from the period before HyperArc and the HyperArc plans from after it. The two cohorts also used different Eclipse versions, so the change in software and the change in planning method happened together. The authors report that target size distributions did not differ between the groups, which supports the plan-quality comparison. The plan-quality metrics were computed per target from exported DICOM data, not from planner judgement. RTOG conformity did not differ, and the Paddick conformity medians were close. The gradient advantage for HyperArc held within plans that used the same number of table angles, so it was not only a matter of more arcs. Planning time is a surrogate based on timestamps, because dosimetrists did not log their effort. The authors note long clinic experience with manual planning, so faster planning by less experienced planners is their expectation, not a measured result. The clinical data cover HyperArc pts with metastases only. Toxicity was scored retrospectively from charts, and imaging follow-up was short. Local control was scored per lesion, and few tumours remained at risk at one year. There is no manual-VMAT clinical group, so the data cannot show that HyperArc changes local control or toxicity. The authors call local control congruent with historical series, but the paper presents no formal comparison with them. The authors name an open concern. Targets far from the isocenter, treated with no margin, may be underdosed by small rotational errors. Several authors report grants, fees or patents with Varian, which makes HyperArc.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Uncorrected intrafraction shifts dropped GTV coverage in 21 (28%) of 74 lesions, so the 1-mm margin only holds alongside 6D intrafraction correction. Coverage loss clustered in lesions <0.40 cm3 and ≥39 mm from isocenter, the targets where margin and isocenter placement decide the plan."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Neurocognitive outcome with formal testing after single-isocenter SRS",
-              "Does the 1-mm margin hold without 6D intrafraction correction?"
+              "Does HyperArc's steeper dose gradient lower radionecrosis risk versus manual VMAT?",
+              "Does zero-margin single-isocenter SRS underdose targets far from the isocenter?",
+              "Do less experienced planners plan faster with HyperArc than manually?"
             ],
             "consort": null,
             "modality": "radiation",
-            "intent": "palliative",
-            "methodology": "retrospective",
+            "intent": null,
+            "methodology": null,
             "significance_perspective": "Radiation oncology",
             "related_trials": [
-              {
-                "nct": "NCT06466720",
-                "brief_title": "Measuring and Mapping Cognitive Decline After Brain Radiosurgery",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": null,
-                "enrollment_count": 80,
-                "primary_completion_date": "2026-06",
-                "brief_summary": "Background Stereotactic Radiosurgery (SRS) is a localised radiotherapy treatment for patients with brain metastases or other benign tumours in the brain, like meningiomas. The Investigators do not currently know if, or how much, SRS affects brain function. Patients with brain tumours do not get tested routinely for their brain function.\n\nUnderstanding short- and long-term side-effects is important for SRS. Brain metastases patients have short life expectancies (6-months to 1-year). However,…",
-                "conditions": [
-                  "Brain Metastases",
-                  "Meningiomas",
-                  "Stereotactic Radiosurgery",
-                  "Cognitive Decline",
-                  "Quality of Life",
-                  "SRS"
-                ],
-                "interventions": [
-                  {
-                    "name": "Neurocognitive testing",
-                    "type": "BEHAVIORAL"
-                  },
-                  {
-                    "name": "Quality of Life questionnaire",
-                    "type": "BEHAVIORAL"
-                  },
-                  {
-                    "name": "Stereotactic radiosurgery",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion criteria Prospective Cohort\n\nPatients will be eligible for inclusion only if ALL of the following criteria apply:\n\n* Age: above 18 years, no upper limit\n* Diagnosis of brain metastases or meningioma, where the treatment is going to be stereotactic radiosurgery\n* Karnofsky Performance…",
-                "answers_question": "Neurocognitive outcome with formal testing after single-isocenter SRS",
-                "relevance_phrase": "prospective neurocognitive testing after brain SRS"
-              },
-              {
-                "nct": "NCT03606421",
-                "brief_title": "CBF and NCF Changes With Brain Radiation",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": null,
-                "enrollment_count": 110,
-                "primary_completion_date": "2026-12",
-                "brief_summary": "This study will be a dual-arm prospective longitudinal cohort study for patients with brain metastases, at least one of which is appropriate for radiotherapy, to explore brain and cognitive changes following SRS or WBRT and evaluate the feasibility of a novel MRI protocol to identify potential radiological biomarkers of NCF decline.\n\nPatients diagnosed with brain mets will be assigned to either Arm A or Arm B, depending on their treatment plan. Patients in Arm A will be treated with SRS.…",
-                "conditions": [
-                  "Neurocognitive Dysfunction",
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "SRS and neurocognitive assessments",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "WBRT and neurocognitive assessments",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients with brain metastases will be included in this study. Patients with known malignancies but without brain metastases, or patients with primary brain tumors are not eligible for enrollment.\n* MRI confirmed 1-10 lesions. Each lesion must not be intended for resection.\n*…",
-                "answers_question": "Neurocognitive outcome with formal testing after single-isocenter SRS",
-                "relevance_phrase": "prospective SRS cohort, 1-10 BM, serial NCF testing"
-              },
-              {
-                "nct": "NCT07505979",
-                "brief_title": "SMART Trial: Cognitive Sparing Brain Radiotherapy for Multiple Brain Metastases",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 90,
-                "primary_completion_date": "2029-04",
-                "brief_summary": "The goal of this phase II randomized trial is to determine if Stereotactic Radiosurgery (SRS) or Cognitive Sparing WBRT (CS-WBRT) better preserves neurocognitive function than standard Hippocampal Avoidance WBRT (HA-WBRT) in patients with multiple brain metastases ( $\\\\ge6$ lesions).\n\nThe main questions it aims to answer are:\n\n* Which treatment best preserves cognitive function (memory and executive tasks) at 6 months post-intervention?\n* Can sparing the left hippocampus and corpus callosum…",
-                "conditions": [
-                  "Brain Metastases From Solid Tumors"
-                ],
-                "interventions": [
-                  {
-                    "name": "SRS",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "CS-WBRT",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "HA-WBRT",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients with a histologic diagnosis of non-hematopoietic malignancy and radiographic evidence of brain metastases\n2. Patients with brain metastasis outside a 5-mm margin around either hippocampus or corpus callosum on gadolinium contrast-enhanced MRI obtained within 30 days…",
-                "answers_question": "Neurocognitive outcome with formal testing after single-isocenter SRS",
-                "relevance_phrase": "rand ph2 SRS vs CS-WBRT vs HA-WBRT, ≥6 BM, 6-mo NCF"
-              },
               {
                 "nct": "NCT06857006",
                 "brief_title": "Trial of Differential Margins in Single Isocenter Radiosurgery of Brain Metastases",
@@ -708,84 +450,43 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n1. Stated willingness to comply with all study procedures and availability for the duration of the study\n2. Male or female, aged 19 and older\n3. Brain metastases diagnosis not requiring retreatment to the same tumor\n4. For females of reproductive potential should undergo…",
-                "answers_question": "Does the 1-mm margin hold without 6D intrafraction correction?",
-                "relevance_phrase": "randomised 0mm vs 2mm margin, single-isocenter SRS"
+                "answers_question": "Does zero-margin single-isocenter SRS underdose targets far from the isocenter?",
+                "relevance_phrase": "0 mm vs 2 mm margin in single-isocenter brain met SRS"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "radiosurgery brain metastases cognition",
-                "single isocenter radiosurgery"
+                "brain metastases HyperArc",
+                "brain metastases single-isocenter radiosurgery"
               ],
-              "queries_failed": [],
-              "candidates_returned": 20,
-              "fetched_at": "2026-11-08T09:05:01.281Z",
+              "queries_failed": [
+                {
+                  "term": "brain metastases HyperArc",
+                  "reason": "empty"
+                }
+              ],
+              "candidates_returned": 1,
+              "fetched_at": "2026-12-12T18:27:34.376Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
-                "id": 216
+                "id": 219
               }
             ],
             "meeting": null
           },
           {
-            "name": "Dose-adapted single-isocenter multitarget SRS for 4-10 brain mets",
-            "tldr": "mOS 8.1 mo, 1-yr OS 35.7%; 22 of 40 pts outlived DS-GPA prediction (bar was 17), 1-yr local failure 5%, no G3-5 AEs.",
+            "name": "Dose-adapted single-isocenter SRS for 4 to 10 brain metastases (Kim)",
+            "tldr": "Median OS was 8.1 months, with 1-year OS 35.7%. 22 pts lived longer than DS-GPA predicted, above the 17 the design needed for noninferiority to that benchmark.",
             "details": [
-              "📊 mOS 8.1 mo, 6-mo OS 57.3%, 1-yr OS 35.7% from protocol SRS",
-              "📐 DS-GPA predicted mOS 5.5 mo, 1-yr 20% for this cohort",
-              "📐 22 of 40 pts outlived DS-GPA prediction; prespecified noninferiority bar was 17",
-              "🔍 Prospective single-arm, N=40, Durham NC, accrued Feb 2017 to Aug 2019, median f/u 15.2 mo",
-              {
-                "text": "📊 Per-lesion outcomes by fractionation",
-                "table": {
-                  "columns": [
-                    "Measure",
-                    "Single fraction",
-                    "5 fractions"
-                  ],
-                  "rows": [
-                    [
-                      "Pts / lesions",
-                      "24 / 125",
-                      "16 / 79"
-                    ],
-                    [
-                      "Prescription",
-                      "20 Gy (<2 cm) or 18 Gy (2 to <3 cm)",
-                      "25 Gy/5 fx"
-                    ],
-                    [
-                      "Local control",
-                      "93% (8 of 119 failed, no dose adjustment)",
-                      "98% (2 of 79 failed)"
-                    ],
-                    [
-                      "Radionecrosis",
-                      "3.4% (4 of 119)",
-                      "1.3% (1 of 79)"
-                    ]
-                  ]
-                }
-              },
-              "📊 1-yr local failure 5% (2.6%, 8.7%): 10 of 204 lesions, in 4 of 32 pts",
-              "📊 Distant brain failure cumulative incidence 20% at 6 mo, 35.8% at 12 mo",
-              {
-                "text": "📊 Safety and neuro outcomes",
-                "subdetails": [
-                  "G1-2 SIMT-related AEs in 73%, no G3-5",
-                  "Headache 50%, fatigue 45%, nausea 25%, alopecia 20%",
-                  "Radionecrosis in 5 lesions (4 pts), 1-yr rate 1.5%",
-                  "Neurologic death 20%",
-                  "MMSE, Trail Making, HVLT, FACT-Br unchanged at 3 mo"
-                ]
-              },
-              "🔍 Median beam-on 8 min; median table time 31.5 min/d",
-              "⚠️ Benchmark is DS-GPA predicted survival, not a randomized WBRT or multi-isocenter arm",
-              "⚠️ 11 pts had prior SRS/WBRT, while DS-GPA times survival from first brain met diagnosis",
-              "⚠️ Discussion cites 58% 6-mo distant brain failure; Results report 20%",
+              "🔍 Prospective single-arm trial, 40 pts with 4-10 brain metastases (NCT02886572)",
+              "📊 Median OS 8.1 mo, 1-yr OS 35.7%",
+              "📊 22 pts outlived DS-GPA prediction vs 17 needed for noninferiority",
+              "📊 1-yr local recurrence 5% of lesions (10 of 204)",
+              "⚠️ No control arm. Benchmark is DS-GPA predicted survival",
               "⚠️ Funded by Varian Medical Systems"
             ],
             "figures": [],
@@ -797,142 +498,185 @@
             "slug": "dose-adapted-si-srs-4-10-brain-mets",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Prospective but single-arm, N=40, benchmarked against DS-GPA predicted survival rather than a randomized WBRT or multi-isocenter comparator; vendor-funded.",
-              "audience": "4-10 brain mets, non-SCLC histologies, KPS ≥70, largest lesion ≤4 cm"
+              "rationale": "Rationale withheld: it cited a number the sources do not print.",
+              "audience": "Adults with 4-10 brain metastases, KPS ≥70"
             },
-            "significance": "The transferable piece is the switch rule: if single-fraction brain V12Gy exceeded 20 mL or any lesion was in the brainstem, every lesion got 25 Gy/5 fx. Those 79 lesions had 98% LC and 1.3% radionecrosis, vs 93% and 3.4% with single fraction (P=NS). Aggregate volume, not lesion count, decides whether to fractionate.",
-            "monday_clinic": "In pts with 4-10 brain mets, KPS ≥70 and lesions ≤4 cm, this gives prospective support for SRS alone in place of WBRT; it does not extend to SCLC, leptomeningeal disease, more than 10 mets, or pts who cannot get MRI every 3 mo.",
-            "primary_endpoint": null,
+            "significance": "Median total hippocampal dose was 2.4 Gy with single-isocenter VMAT. Median beam-on time was 8 minutes. Aggregate PTV up to 32 mL was treated in 5 fractions with no serious adverse effects.",
+            "monday_clinic": "Shows dose-adapted single-isocenter SRS is feasible for many brain metastases. It does not compare SRS with WBRT.",
+            "primary_endpoint": {
+              "name": "Overall survival",
+              "klass": "overall-survival",
+              "stat_value": "Median 8.1 months",
+              "stat_detail": "1-year OS 35.7%"
+            },
+            "design_brief": {
+              "size": "40 pts",
+              "arms": [
+                {
+                  "name": "Dose-adapted SIMT SRS",
+                  "regimen": {
+                    "text": "Single fraction per RTOG 90-05, or 5 Gy x 5 fractions"
+                  },
+                  "n": {
+                    "text": "40"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "SIMT SRS",
+                    "dose-adapted SIMT SRS"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Single-arm, no control"
+              },
+              "topic_subject": "single-isocenter multitarget SRS, brain metastases",
+              "question": "Does dose-adapted single-isocenter SRS compromise survival in pts with many brain metastases?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: overall survival, median 8.1 months (1-year OS 35.7%)"
+              },
+              "follow_up": {
+                "text": "Median 15.2 months"
+              },
+              "safety": {
+                "text": "No grade 3-5 treatment-related adverse events. Radionecrosis occurred in 5 of 204 lesions in 4 pts, 1-year rate 1.5%."
+              },
+              "who_withheld": false,
+              "result_from_tldr": false,
+              "fits": [
+                {
+                  "text": "Adults with 4 to 10 brain metastases"
+                },
+                {
+                  "text": "KPS 70 or higher, life expectancy over 3 months"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Small cell, germ-cell, lymphoma, leukemia or myeloma histology"
+                },
+                {
+                  "text": "Leptomeningeal disease"
+                }
+              ],
+              "not_yet": [
+                {
+                  "text": "Time to neurologic death, local failure or radiation necrosis"
+                }
+              ],
+              "not_yet_label": "not_analysed",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: single-arm trial with no comparator arm."
+              },
+              "share_line": {
+                "text": "Median OS was 8.1 months, with 1-year OS 35.7%. 22 pts lived longer than DS-GPA predicted, above the 17 the design needed for noninferiority to that benchmark."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "1-year local recurrence was 5% of lesions (10 of 204), in 4 of 32 pts."
+                  },
+                  {
+                    "text": "Per-lesion local control was 98% with 5-fraction SRS vs 93% with single-fraction SRS, not significant."
+                  },
+                  {
+                    "text": "Cumulative incidence of distant brain recurrence was 20% at 6 months and 35.8% at 12 months."
+                  },
+                  {
+                    "text": "MMSE, Trail Making, HVLT and FACT-Br scores did not change significantly after SRS."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Survival was compared with DS-GPA predicted survival, with no control arm."
+                  },
+                  {
+                    "text": "The authors call the DS-GPA benchmark imperfect because it counts from first brain metastases."
+                  },
+                  {
+                    "text": "11 pts had prior brain RT, which the authors name as a possible confounder."
+                  },
+                  {
+                    "text": "The discussion reports 58% distant brain failure at 6 months, against 20% in the results."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite median survival of 6.2 to 8.6 months after SRS in multi-metastasis trials."
+                  },
+                  {
+                    "text": "Their earlier prospective SRS margin study showed 93% local control at 1 year."
+                  },
+                  {
+                    "text": "The authors point to ongoing randomised SRS vs WBRT trials, such as NCT03550391."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Single-fraction doses were 20 Gy for PTVs under 2 cm and 18 Gy for 2.0 to under 3.0 cm."
+                  },
+                  {
+                    "text": "All lesions got 5 Gy x 5 fractions if normal-brain V12Gy exceeded 20 mL or any lesion was in the brainstem."
+                  },
+                  {
+                    "text": "Twenty-four pts were treated in 1 fraction and 16 in 5 fractions."
+                  },
+                  {
+                    "text": "A 1 mm margin was added to the gross tumor volume."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Prospective **single-arm** trial, N=40, Feb 2017 to Aug 2019, NCT02886572. Noninferiority was defined as **≥17 of 40 pts** outliving their original DS-GPA predicted survival (90% power, one-sided exact test, alpha .10)."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**4-10 untreated brain mets**, age ≥18, **KPS ≥70**, life expectancy >3 mo, DS-GPA ≥0.5, largest lesion ≤4 cm, >2 mm from the optic apparatus. SCLC, germ cell, lymphoma, leukemia, myeloma and leptomeningeal disease were excluded. Median age 61, KPS 90, 6 mets; NSCLC 50%, breast 27.5%."
+                "body": "Prospective single-arm trial of dose-adapted single-isocenter multitarget SRS. Survival was judged against DS-GPA predicted survival."
               },
               {
                 "label": "Radiotherapy",
-                "body": "Single-isocenter VMAT, 1 mm PTV margin, frameless mask, 6DoF couch. PTV <2 cm **20 Gy**, 2 to <3 cm **18 Gy**; PTV >3 cm, brainstem involvement, or brain V12Gy >20 mL moved all lesions to **25 Gy/5 fx**. Median V12Gy 11.7 mL (1 fx), V24Gy 3.5 mL (5 fx); median total hippocampal dose 2.4 Gy."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** overall survival. Secondary: local recurrence, distant brain failure, neurologic death, AEs, steroid use; neurocognition and QoL were exploratory."
-              },
-              {
-                "label": "Results",
-                "body": "**mOS 8.1 mo**, 1-yr OS 35.7%; **22 pts** outlived DS-GPA prediction. **1-yr local failure 5%**; distant brain failure 35.8% at 12 mo. Of the 19 pts with distant failure, 15 got salvage (11 SRS, 4 WBRT)."
-              },
-              {
-                "label": "Safety",
-                "body": "**No G3-5** SIMT-related AEs; G1-2 in 73%, headache most common. Radionecrosis in 5 lesions in 4 pts, 2 of whom needed surgery. All 12 pts on steroids before SIMT came off them."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The authors place median survival in prior multi-met SRS trials at 6.2 to 8.6 mo, so 8.1 mo sits in that range. The randomized SRS vs WBRT question for higher met counts is still open in NCT03550391 (5-15 mets, HA-WBRT), NCT03075072 (5-20) and NCT01592968 (4-15)."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents pts with 4-10 mets, good performance status, and lesions up to 4 cm, including brainstem lesions. Does not represent SCLC, leptomeningeal disease, more than 10 mets, or KPS <70."
+                "body": "Single-fraction lesions got 20 Gy or 18 Gy by PTV size. Large, brainstem or high-V12Gy cases got 5 Gy x 5 to all lesions."
               },
               {
                 "label": "Limitations",
-                "body": "11 pts had prior SRS/WBRT, which skews a benchmark that times survival from first brain met diagnosis. Neurocog compliance collapsed after 6 mo (18 deaths before 6 mo), and the paper reports two different 6-mo distant failure figures (20% vs 58%)."
-              },
-              {
-                "label": "Discussion",
-                "body": "This trial supports the feasibility and safety of a volume-adapted single-isocenter workflow more than any survival claim. Whether SRS alone beats HA-WBRT on neurocognition at 4-10 mets is left to the randomized trials."
+                "body": "Small numbers prevented multivariate survival analysis. 11 pts had prior brain RT, a possible confounder."
               }
             ],
-            "interpretation": "The survival endpoint is what this trial is built around, and it is the weakest part. Showing that 22 of 40 pts outlived their DS-GPA estimate, against a prespecified bar of 17, shows that single-isocenter treatment did not obviously harm anyone, measured against a prognostic model built on an older era. The authors say themselves that the original DS-GPA, not the molecular revisions, was used because molecular data were usually missing. In a 2017 to 2019 cohort on modern systemic therapy, many pts would be expected to outlive an older model. The 11 pts with prior brain RT make it worse: their clock started at protocol SRS while the model's starts at first brain met diagnosis. So the noninferiority result says little about whether SRS alone matches WBRT at 4-10 mets. The trial was not designed to answer that question.\n\nThe useful content is the dose-adaptation rule. Many centers already treat 4-10 mets with a single isocenter. The open question is when to give up on single fraction. Here the trigger was mechanical: brain V12Gy over 20 mL, any brainstem lesion, or a PTV over 3 cm moved every lesion to 25 Gy/5 fx. Those 79 lesions had 98% local control and 1.3% radionecrosis, against 93% and 3.4% for undiluted single fraction, with the LC difference not significant. The fractionated group also carried larger treatment volumes. Volume-driven fractionation does not appear to cost local control, but the event counts are too small to compare the arms, and the paper says there were too few events to model local failure or necrosis properly.\n\nIn practice, the targeting accuracy finding counts for more than it seems. Median longest inter-target distance was 12.0 cm, a setting where rotational error at a single isocenter could erode margins. A 1 mm PTV margin and 1-yr local failure of 5% suggest the 6DoF-corrected linac workflow held up. This only applies to a comparable delivery chain.\n\nDistant brain failure is where readers should be careful. The Results give 6- and 12-mo cumulative incidence of 20% and 35.8% (competing-risk method), but the Discussion cites 58% at 6 mo. The competing-risk figure is the one to use, but the inconsistency should lower confidence in the rest of the reporting. Neurocognitive preservation is reported only for the subset still testing at 3 mo, after a cohort where 18 pts died before 6 mo, so selection toward fitter survivors is likely.\n\nThe result would be wrong if the DS-GPA overestimated mortality enough that any reasonable treatment cleared the bar, or if pts who stopped testing were the ones losing cognition. The randomized trials the authors list, including the HA-WBRT comparison at 5-15 mets, are where the SRS-alone decision gets settled. Until then this is a reasonable dosing template, not evidence that SRS alone matches whole-brain treatment.",
+            "interpretation": "The trial enrolled 40 pts with 4 to 10 brain metastases and gave all of them dose-adapted single-isocenter SRS. There was no control arm. The primary endpoint was overall survival, judged against each pt's survival predicted by the original DS-GPA. The design counted the approach noninferior if 17 or more pts outlived their prediction, and 22 did. The result depends on that benchmark, and the authors concede its limits. The DS-GPA counts survival from the first diagnosis of brain metastases, while this trial counted from protocol SRS. Eleven pts had prior brain RT, which the authors name as a possible confounder. The authors also used the original DS-GPA, because the molecular data for updated versions were usually missing. Measured from any brain RT, median OS was 11.8 months. Local control and toxicity data come from the 32 pts with at least one follow-up MRI. Eight pts died before their first MRI. Local failures were too few for a cumulative incidence analysis. The authors say there were not enough events to time neurologic death, local failure or necrosis. The comparison of single-fraction and 5-fraction lesion control is descriptive. The fractionation groups differed by design in lesion size and location. Neurocognitive and QOL results cover only pts who returned for testing. Compliance dropped quickly after 6 months, as many pts died or skipped testing. The stable scores therefore describe a selected subset over a mean follow-up of 4.2 months. The authors call for a larger trial and point to randomised SRS versus WBRT studies now enrolling. Varian funded the work.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The volume trigger is the transferable rule: brain V12Gy >20 mL or a brainstem lesion moved all lesions to 25 Gy/5 fx, with 98% vs 93% per-lesion LC and 1.3% vs 3.4% radionecrosis against single fraction. Fractionation depends on aggregate volume, not met count."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "SRS alone vs hippocampal-avoidant WBRT at 5-15 mets",
-              "Single-fraction vs hypofractionated SRS for large aggregate volume",
-              "Neurocognitive durability beyond 6 months"
+              "Does single-isocenter SRS match WBRT on survival and cognition with many metastases?",
+              "Is 5-fraction SRS better than single fraction for large aggregate volumes?",
+              "Would an updated molecular DS-GPA change the noninferiority conclusion?"
             ],
             "consort": null,
             "modality": "radiation",
-            "intent": "palliative",
+            "intent": null,
             "methodology": null,
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT03075072",
-                "brief_title": "Hippocampal Sparing Whole Brain Radiation Versus Stereotactic Radiation in Patients With 5-20 Brain Metastases: A Phase III, Randomized Trial",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "nct": "NCT05378633",
+                "brief_title": "The CyberChallenge Trial How Much is Too Much - What is the Role of Cyberknife Radiosurgery in Patients With Multiple Brain Metastases?",
+                "overall_status": "RECRUITING",
                 "phase": [
                   "NA"
                 ],
-                "enrollment_count": 196,
-                "primary_completion_date": "2024-11",
-                "brief_summary": "This research study is studying two different types of radiation as treatment for brain metastases (tumors in the brain that spread from a cancer that originated elsewhere in the body)",
+                "enrollment_count": 190,
+                "primary_completion_date": "2027-02",
+                "brief_summary": "Patients suffering from malignancies in advanced stages often develop brain metastases, which limit both the life span and the quality of life.\n\nTherapy options for multiple brain metastases may vary and range from stereotactic radiosurgery (SRS), whole-brain radiotherapy (WBRT), chemotherapy, immunotherapy to palliative best supportive care. Especially the efficacy and toxicity of SRS compared to WBRT in patients with extensive brain metastases (\\>4) is not yet clear but of incremental…",
                 "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "Whole brain radiation",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Stereotactic radiation (SRS)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Participants must have a biopsy proven solid malignancy with untreated (by radiation) intracranial lesions radiographically consistent with or pathologically proven to be brain metastases. Patients who have undergone prior systemic therapy are eligible\n* Five-twenty…",
-                "answers_question": "SRS alone vs hippocampal-avoidant WBRT at 5-15 mets",
-                "relevance_phrase": "phase 3 randomised HA-WBRT vs SRS, 5-20 mets"
-              },
-              {
-                "nct": "NCT03550391",
-                "brief_title": "Stereotactic Radiosurgery Compared With Hippocampal-Avoidant Whole Brain Radiotherapy (HA-WBRT) Plus Memantine for 5 or More Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 206,
-                "primary_completion_date": "2027-06",
-                "brief_summary": "Stereotactic radiosurgery (SRS) is a commonly used treatment for brain tumors. It is a one-day (or in some cases two day), out-patient procedure during which a high dose of radiation is delivered to small spots in the brain while excluding the surrounding normal brain.\n\nWhole brain radiation therapy with hippocampal avoidance (HA-WBRT) is when radiation therapy is given to the whole brain, while trying to decrease the amount of radiation that is delivered to the area of the hippocampus. The…",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "Memantine",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Hippocampal-avoidant (HA-WBRT) Radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Stereotactic Radiosurgery (SRS)",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients must have 5 or more brain metastases as counted on a T1 contrast enhanced MRI obtained ≤ 30 days from randomization (maximum 15 brain metastases).\n* Patients must have a pathological diagnosis (cytological or histological) of a non-hematopoietic malignancy.\n* The…",
-                "answers_question": "SRS alone vs hippocampal-avoidant WBRT at 5-15 mets",
-                "relevance_phrase": "phase 3 SRS vs HA-WBRT+memantine, 5-15 mets"
-              },
-              {
-                "nct": "NCT07505979",
-                "brief_title": "SMART Trial: Cognitive Sparing Brain Radiotherapy for Multiple Brain Metastases",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 90,
-                "primary_completion_date": "2029-04",
-                "brief_summary": "The goal of this phase II randomized trial is to determine if Stereotactic Radiosurgery (SRS) or Cognitive Sparing WBRT (CS-WBRT) better preserves neurocognitive function than standard Hippocampal Avoidance WBRT (HA-WBRT) in patients with multiple brain metastases ( $\\\\ge6$ lesions).\n\nThe main questions it aims to answer are:\n\n* Which treatment best preserves cognitive function (memory and executive tasks) at 6 months post-intervention?\n* Can sparing the left hippocampus and corpus callosum…",
-                "conditions": [
-                  "Brain Metastases From Solid Tumors"
+                  "Brain Metastases",
+                  "Nsclc"
                 ],
                 "interventions": [
                   {
@@ -940,92 +684,62 @@
                     "type": "RADIATION"
                   },
                   {
-                    "name": "CS-WBRT",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "HA-WBRT",
+                    "name": "Whole Brain Radiotherapy",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients with a histologic diagnosis of non-hematopoietic malignancy and radiographic evidence of brain metastases\n2. Patients with brain metastasis outside a 5-mm margin around either hippocampus or corpus callosum on gadolinium contrast-enhanced MRI obtained within 30 days…",
-                "answers_question": "SRS alone vs hippocampal-avoidant WBRT at 5-15 mets",
-                "relevance_phrase": "randomised SRS vs HA-WBRT vs CS-WBRT, ≥6 mets"
+                "eligibility_brief": "Inclusion Criteria:\n\n* histologically confirmed malignant illness\n* 4-15 suspect intracranial lesions, taking into consideration all available MRI series\n* age ≥ 18 years of age\n* For women with childbearing potential, (and men) adequate contraception.\n* Ability of subject to understand character…",
+                "answers_question": "Does single-isocenter SRS match WBRT on survival and cognition with many metastases?",
+                "relevance_phrase": "SRS vs WBRT in 4-15 brain mets"
               },
               {
-                "nct": "NCT05102747",
-                "brief_title": "Stereotactic Radiotherapy in Oligometastatic Brain Disease: a Randomised Phase III Study Comparing Hypofractionated Stereotactic Radiation Therapy (3*10 Gy) to the Historical Single-dose Radiosurgery (1*20 to 25 Gy) With Medico-economic Evaluation.",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 504,
-                "primary_completion_date": "2030-01",
-                "brief_summary": "Brain metastases (BM) are a common systemic cancer manifestation which incidence increases. Therapeutic options include whole-brain radiotherapy (WBRT), surgery, and stereotactic radiosurgery (SRS). The concept of \"oligometastatic\" cerebral disease (oligoBM) has emerged and led to consider alternative approaches. The main challenge is to preserve neurological function and independence the longest as possible.\n\nStereotactic radiotherapy (SRT) has emerged as an alternative treatment modality for…",
-                "conditions": [
-                  "Brain Metastasis",
-                  "Oligoprogression"
-                ],
-                "interventions": [
-                  {
-                    "name": "Hypofractionated SRT (stereotactic radiotherapy)",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Historical single-dose SRS (stereotactic radiosurgery)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Patients aged ≥ 18 years\n* WHO performance status 0 or 1;\n* Patient eligible for SRT after a multidisciplinary committee decision; Patient with BMs from radioresistant cancer (renal cell carcinoma, sarcoma, melanoma) is eligible\n* Patient having up to 5 BM of solid tumours…",
-                "answers_question": "Single-fraction vs hypofractionated SRS for large aggregate volume",
-                "relevance_phrase": "randomised 3x10 Gy SRT vs single-dose SRS, ≤5 BM"
-              },
-              {
-                "nct": "NCT06466720",
-                "brief_title": "Measuring and Mapping Cognitive Decline After Brain Radiosurgery",
+                "nct": "NCT01592968",
+                "brief_title": "Stereotactic Radiosurgery or Whole Brain Radiation Therapy in Treating Patients With Newly Diagnosed Non-melanoma Brain Metastases",
                 "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": null,
-                "enrollment_count": 80,
-                "primary_completion_date": "2026-06",
-                "brief_summary": "Background Stereotactic Radiosurgery (SRS) is a localised radiotherapy treatment for patients with brain metastases or other benign tumours in the brain, like meningiomas. The Investigators do not currently know if, or how much, SRS affects brain function. Patients with brain tumours do not get tested routinely for their brain function.\n\nUnderstanding short- and long-term side-effects is important for SRS. Brain metastases patients have short life expectancies (6-months to 1-year). However,…",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 88,
+                "primary_completion_date": "2027-09",
+                "brief_summary": "This randomized phase III clinical trial compares stereotactic radiosurgery with whole brain radiation therapy to see how well they work in treating patients with non-melanoma cancer that has recently spread from the first location to the brain. Radiation therapy uses high energy x-rays to kill tumor cells and shrink tumors. Stereotactic radiosurgery is a specialized type of radiation therapy that delivers a single, high dose of radiation directly to the tumor and may kill more tumor cells and…",
                 "conditions": [
-                  "Brain Metastases",
-                  "Meningiomas",
-                  "Stereotactic Radiosurgery",
-                  "Cognitive Decline",
-                  "Quality of Life",
-                  "SRS"
+                  "Metastatic Malignant Neoplasm",
+                  "Metastatic Malignant Neoplasm in the Brain"
                 ],
                 "interventions": [
                   {
-                    "name": "Neurocognitive testing",
-                    "type": "BEHAVIORAL"
+                    "name": "Cognitive Assessment",
+                    "type": "OTHER"
                   },
                   {
-                    "name": "Quality of Life questionnaire",
-                    "type": "BEHAVIORAL"
+                    "name": "Quality-of-Life Assessment",
+                    "type": "OTHER"
                   },
                   {
-                    "name": "Stereotactic radiosurgery",
+                    "name": "Stereotactic Radiosurgery",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Whole-Brain Radiotherapy",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion criteria Prospective Cohort\n\nPatients will be eligible for inclusion only if ALL of the following criteria apply:\n\n* Age: above 18 years, no upper limit\n* Diagnosis of brain metastases or meningioma, where the treatment is going to be stereotactic radiosurgery\n* Karnofsky Performance…",
-                "answers_question": "Neurocognitive durability beyond 6 months",
-                "relevance_phrase": "serial cognitive testing post-SRS, short and long term"
+                "eligibility_brief": "Inclusion Criteria:\n\n* All patients must have histological proof of malignant cancer, which is metastatic. Histological proof may be obtained from the primary tumor or another metastatic site. However, cytology alone is not an acceptable method of diagnosis.\n* All patients must have greater than 3…",
+                "answers_question": "Does single-isocenter SRS match WBRT on survival and cognition with many metastases?",
+                "relevance_phrase": "phase 3 SRS vs WBRT, >3 mets, cognitive assessment"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "brain metastases radiosurgery hippocampal avoidance",
-                "brain metastases hypofractionated radiosurgery",
-                "brain metastases radiosurgery neurocognitive"
+                "brain metastases radiosurgery",
+                "brain metastases hypofractionated radiosurgery"
               ],
               "queries_failed": [],
-              "candidates_returned": 31,
-              "fetched_at": "2026-11-08T09:05:06.892Z",
+              "candidates_returned": 30,
+              "fetched_at": "2026-12-12T18:27:38.511Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -1035,251 +749,384 @@
             "meeting": null
           },
           {
-            "name": "HyperArc vs manual VMAT SRS: automated planning and delivery",
-            "tldr": "Paddick GI 5.42 vs 7.09 (P<.001) favoring automated HyperArc over expert manual VMAT SRS; conformity equal; 1-yr LC 90.1% in HyperArc brain mets.",
+            "name": "Automated-planning single-isocenter SRS for multiple brain metastases (Minniti)",
+            "tldr": "1-year local control was 89%. Residual setup errors cut coverage in 28 PTVs, but a 1 mm GTV-to-PTV margin kept adequate coverage for all lesions.",
             "details": [
-              "🔍 Single-institution retrospective comparison: 693 single-isocenter VMAT SRS pts, HyperArc vs historical manual VMAT (mVMAT) cohort",
-              "🔍 PTV=GTV, no margin, for both techniques; single isocenter for multiple targets",
-              "🔍 Brain mets dosing: 18-20 Gy x1, or 30 Gy/5fx if any lesion >2-3 cm or deep",
-              {
-                "text": "📊 Plan quality, QA and workflow, HyperArc vs mVMAT (medians unless stated)",
-                "table": {
-                  "columns": [
-                    "Metric",
-                    "HyperArc",
-                    "mVMAT",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "RTOG conformity index",
-                      "1.14",
-                      "1.13",
-                      ".322"
-                    ],
-                    [
-                      "Paddick conformity index",
-                      "0.86",
-                      "0.87",
-                      ".048"
-                    ],
-                    [
-                      "Paddick gradient index",
-                      "5.42",
-                      "7.09",
-                      "<.001"
-                    ],
-                    [
-                      "Falloff index",
-                      "6.25",
-                      "8.09",
-                      "<.001"
-                    ],
-                    [
-                      "Mean brain dose",
-                      "4.6%",
-                      "5.1%",
-                      ".04"
-                    ],
-                    [
-                      "Gamma ≥95% at 3%/2 mm (TG-218 tolerance)",
-                      "97%",
-                      "94%",
-                      ".024"
-                    ],
-                    [
-                      "Planning time",
-                      "77 min",
-                      "72 min",
-                      ".61"
-                    ],
-                    [
-                      "Time in room",
-                      "10.5 min",
-                      "11.4 min",
-                      "<.001"
-                    ],
-                    [
-                      "Median number of arcs",
-                      "3",
-                      "2",
-                      "<.001"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📐 Gradient index advantage holds at matched table-angle count",
-                "table": {
-                  "columns": [
-                    "Table angles",
-                    "Plans (HyperArc / mVMAT)",
-                    "Paddick GI HyperArc",
-                    "Paddick GI mVMAT",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "2",
-                      "88 / 261",
-                      "3.68",
-                      "4.67",
-                      "<.001"
-                    ],
-                    [
-                      "4",
-                      "66 / 58",
-                      "7.53",
-                      "9.58",
-                      "<.001"
-                    ]
-                  ]
-                }
-              },
-              "📊 HyperArc clinical cohort: 107 pts, 377 mets, 1-yr LC 90.1% with 47 tumors at risk",
-              "📊 G3 seizures in 3 pts after median clinical f/u 7 mo; no G4/5 events",
-              "⚠️ LC cohort is HyperArc-only; no mVMAT clinical comparator, so 'no compromise' in LC is not tested",
-              "⚠️ Median imaging f/u 5 mo; 1-yr LC rests on 47 tumors at risk",
-              "⚠️ Confound: HyperArc on Eclipse 15.5 vs mVMAT on Eclipse 13.6, sequential eras",
-              "⚠️ Multiple authors report Varian grants, fees or patents"
+              "🔍 Retrospective series: 31 pts, 204 BM, all under 3 cm",
+              "📊 1-yr LC 89%, 2-yr LC 77%",
+              "📊 mOS 16.1 mo, 1-yr OS 68%",
+              "📊 Coverage loss (V95 <95%) in 28 PTVs. 1 mm margin kept all lesions covered",
+              "📊 No grade 3 or 4 toxicity. Imaging necrosis in 5 pts (16.1%)",
+              "⚠️ No comparison group, median f/u 11 mo"
             ],
             "figures": [],
             "nct": null,
-            "doi": "10.1016/j.prro.2020.10.013",
+            "doi": "10.1016/j.adro.2020.06.008",
             "tweet_ids": [
-              1000000219
+              1000000216
             ],
-            "slug": "hyperarc-vs-manual-vmat-srs-transition",
+            "slug": "automated-si-srs-multiple-brain-mets-margins",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Retrospective single-center historical comparison on dosimetric surrogates; LC from a HyperArc-only cohort with 5-mo median imaging f/u and no manual-VMAT clinical comparator.",
-              "audience": "Brain mets (incl. multiple targets) treated with single-isocenter linac SRS"
+              "rationale": "Retrospective series of 31 pts with no comparison group. Margin results come from offline dose reconstruction, not a prospective test.",
+              "audience": "Adults with 4 to 10 brain metastases, each under 3 cm"
             },
-            "significance": "The gradient advantage survives matching arc number: Paddick GI 3.68 vs 4.67 with 2 table angles and 7.53 vs 9.58 with 4, so extra noncoplanar arcs do not explain it. With PTV=GTV single-isocenter delivery and 1-yr LC 90.1%, this supports automated planning for multi-target SRS where planner experience is the bottleneck.",
-            "monday_clinic": "In pts with multiple brain mets planned for single-isocenter linac SRS with no PTV margin, this supports automated planning matching an expert planner's conformity; it does not address benign or vascular targets, or comparison with Gamma Knife.",
+            "significance": "Uncorrected intrafraction shifts lost GTV coverage in 21 (28%) of 74 lesions. With the 1 mm margin, all but 2 lesions kept adequate coverage. The authors recommend a 1 mm margin with intrafraction monitoring and correction.",
+            "monday_clinic": "Shows outcomes and setup accuracy for single-isocenter SRS with image-guided correction. It does not compare it with other SRS techniques.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "31 patients, 204 metastases",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "audit",
+              "label_reason": {
+                "text": "Retrospective series, no comparator"
+              },
+              "topic_subject": "single-isocenter SRS, multiple brain metastases",
+              "question": "How accurate is single-isocenter SRS, and what PTV margin covers targets?",
+              "key_point": null,
+              "who": {
+                "text": "Adults with 4 to 10 brain metastases under 3 cm: 31 pts, 204 metastases"
+              },
+              "primary": null,
+              "follow_up": {
+                "text": "Median 11 months"
+              },
+              "safety": {
+                "text": "No grade 3 or 4 acute or long-term toxicity. Imaging suggested necrosis in 5 pts (16.1%)."
+              },
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "4 to 10 brain metastases, each under 3 cm"
+                },
+                {
+                  "text": "Cumulative tumor volume under 15 cm3"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Quality of life"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: single series with no comparison group."
+              },
+              "share_line": {
+                "text": "1-year local control was 89%. Residual setup errors cut coverage (V95 under 95%) in 28 PTVs. With a 1 mm GTV-to-PTV margin, coverage stayed adequate for all lesions."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Per lesion, local control was 94% at 1 year and 86% at 2 years."
+                  },
+                  {
+                    "text": "Smaller lesions and lesions farther from the isocenter lost coverage more often."
+                  },
+                  {
+                    "text": "With no margin simulated, coverage stayed compromised in 18 lesions."
+                  },
+                  {
+                    "text": "Intrafraction shifts out of tolerance needed correction in 7 pts (22%)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This was a retrospective series of 31 pts with no comparison group."
+                  },
+                  {
+                    "text": "The abstract puts the 28 under-covered targets in 10 pts. The results text says 12 pts."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite Korytko et al: necrosis risk 55.3% with V12Gy over 10 cm3 vs 22.5% below, in 198 tumors."
+                  },
+                  {
+                    "text": "Earlier studies cited by the authors suggested single-isocenter SRS needs larger margins than single-target SRS."
+                  },
+                  {
+                    "text": "The authors call 1-year local control of 89% consistent with published single-target and single-isocenter SRS."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Plans came from Brainlab Elements Multiple Brain Mets automated software, using dynamic conformal arcs."
+                  },
+                  {
+                    "text": "Doses were 20 to 22 Gy for lesions under 2 cm, and 16 to 18 Gy for larger ones."
+                  },
+                  {
+                    "text": "PTV was GTV plus 1 mm for 176 lesions and plus 2 mm for 28."
+                  },
+                  {
+                    "text": "ExacTrac imaging verified setup and was repeated during treatment, with a 0.5 mm translation tolerance."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Single-institution retrospective comparison of **693 pts** with single-isocenter VMAT SRS: 23 pilot + 350 HyperArc pts vs **320 consecutive manual VMAT pts** from the 15 months before adoption. Clinical LC and toxicity were assessed in a **HyperArc-only subgroup of 107 pts / 377 mets**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "Of 693 plans, 59.9% had a single target and 12.0% had 6 to 22 targets; target-size distributions did not differ between techniques (P>.99). Most common histologies in the clinical cohort were lung cancer, breast cancer and melanoma."
+                "body": "Retrospective review of 31 consecutive pts treated with single-isocenter dynamic conformal arc SRS. Plans came from Brainlab automated planning software."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**PTV=GTV, no margin**, single isocenter, 10 MV FFF on an Edge linac with HD120 MLC, open-mask immobilization. Brain mets got **18-20 Gy x1**, or **30 Gy/5fx** if any lesion exceeded 2-3 cm or involved deep structures; HyperArc used 2 to 4 arcs."
-              },
-              {
-                "label": "Endpoints",
-                "body": "Per-target RTOG and Paddick conformity, Paddick gradient, falloff index, bridging, mean normal-brain dose, modulation factor, film-based PSQA, and timestamp-derived planning, imaging and delivery times. LC defined as no 25% diameter increase on MRI, scored per lesion; toxicity per CTCAE v5."
-              },
-              {
-                "label": "Results",
-                "body": "Conformity was equivalent and the **gradient index was lower with HyperArc**; arm-level values are in the detail table. Isodose bridging at the 50% level occurred in 10.8% vs 13.1% of targets."
-              },
-              {
-                "label": "Safety",
-                "body": "**G3 seizures in 3 pts**, no G4/5 events, after median clinical f/u of 7 mo; toxicity was scored retrospectively from chart review."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Manual plans followed the published Clark et al single-isocenter class solution with the Thomas et al low-dose-spill penalty, which this group had previously reported as comparable to clinical Gamma Knife plans. **No Gamma Knife arm here**, so the benchmark is an expert in-house manual linac technique, not GK."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents brain mets, including multi-target cases, treated with single-isocenter linac SRS and no PTV margin at an experienced center. Does not represent benign or vascular targets (no clinical data reported) or comparison with Gamma Knife or multi-isocenter approaches."
+                "body": "Doses were 20 to 22 Gy for lesions under 2 cm and 16 to 18 Gy for larger lesions. PTV was GTV plus 1 or 2 mm."
               },
               {
                 "label": "Limitations",
-                "body": "Techniques ran on different Eclipse versions (15.5 vs 13.6) in consecutive eras, so software and learning effects confound the gradient difference. Planning time was a timestamp surrogate in a clinic with 9 years of manual experience, and several authors have Varian financial ties."
-              },
-              {
-                "label": "Discussion",
-                "body": "The case for automation here is **standardization**: equal conformity, a modestly steeper gradient, and slightly shorter room time. The clinical value of a lower gradient index, and the rotational-error risk for targets far from isocenter with no margin, remain open."
+                "body": "There was no comparison group, and median follow-up was 11 months. Neurocognition was not formally tested."
               }
             ],
-            "interpretation": "This paper is best read as a standardization argument rather than a superiority claim. The manual comparator is not a weak straw man: it is an in-house single-isocenter class solution built on the Clark et al nested-tuning-structure approach and refined with an explicit low-dose brain spill penalty, run by a clinic with 9 years of experience. Matching that on conformity (RTOG 1.14 vs 1.13) while posting a lower Paddick gradient index (5.42 vs 7.09) says the automated optimizer reaches expert-level plans without the months of planner training that manual multi-target SRS usually needs. That is the transferable finding, and it matters more at centers without such a planner than at this one.\n\nThe gradient result deserves the most scrutiny because it is the only plan-quality metric that clearly moved. The obvious objection is that HyperArc plans used more arcs (median 3 vs 2), and more noncoplanar entry naturally steepens falloff. The authors address this directly: stratifying by table-angle count, the difference persists at 2 angles (3.68 vs 4.67) and at 4 angles (7.53 vs 9.58). That stratification is the strongest piece of evidence in the paper. What it cannot remove is the era confound: HyperArc plans ran on Eclipse 15.5 and manual plans on 13.6, so some of the gradient gain may belong to the platform rather than the automated objective. The mean brain dose difference (4.6% vs 5.1%) is small, and the distributions did not differ, so a reader should not convert the gradient gain into a claim about radionecrosis or neurocognition. No such endpoint was measured.\n\nThe clinical data are the weakest part and should be weighted accordingly. Local control of 90.1% at 1 year comes only from HyperArc-treated mets, with a median imaging follow-up of 5 months and 47 tumors at risk at the 1-year mark. There is no manual-VMAT clinical arm, so the conclusion that a no-margin single-isocenter approach did not compromise outcomes is a statement of consistency with historical expectation, not a comparison. Three grade 3 seizures with no grade 4 or 5 events is reassuring for an early cohort but is retrospectively scored from charts.\n\nThe question the paper flags but cannot answer is geometric. Treating many targets anywhere in the brain from one isocenter with zero margin relies on tight rotational alignment, and small rotations translate into larger displacements for distant lesions. This group manages that with 6-degree-of-freedom couch correction and short delivery times; other centers add margin or split isocenters. Before generalizing, a reader would want lesion-level local control stratified by distance from isocenter, longer follow-up, and toxicity outcomes tied to the gradient metrics. The workflow gains (room time 10.5 vs 11.4 minutes) are real but modest, and planning time did not differ in expert hands, which leaves the less-experienced-planner benefit as a reasonable inference rather than something this study demonstrated.",
+            "interpretation": "The clinical results come from 31 consecutive pts, reviewed retrospectively from a prospectively maintained database. There is no comparison group. The authors set local control against published single-target and single-isocenter series, which is an indirect check. Median follow-up was 11 months. Radionecrosis appeared at a median of 10 months after treatment. The margin result is the paper's main contribution, and it is a dosimetric reconstruction. Cone beam CT was fused offline to the planning CT, and the residual isocenter shifts were applied to each target. The authors then evaluated coverage under different GTV-to-PTV margins. Most lesions were already planned with a 1 mm margin, so the analysis mainly checks the margin in use. It does not compare margins in pts. The authors report that no factor was associated with local failure, so coverage loss is not tied to outcome here. The intrafraction data come from 69 ExacTrac verifications. The coverage effect was computed only for positionings out of tolerance. The authors say small margins need continuous monitoring and correction of intrafraction motion. They suggest the 1 mm margin may explain their low rate of symptomatic necrosis, through smaller V12Gy volumes. They offer this as an explanation, without a comparison with larger margins. Neurocognition was judged clinically, and the authors call for formal neuropsychological testing in prospective studies.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The gradient advantage persists at matched table-angle count (Paddick GI 3.68 vs 4.67 at 2 angles), so it is not just extra arcs. With PTV=GTV single-isocenter delivery and 1-yr LC 90.1%, this supports automated planning for multi-target SRS where planner experience limits plan quality."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Does the lower gradient index translate into less radionecrosis?",
-              "Rotational-error underdosing risk for distant targets with single isocenter, no margin",
-              "Automated linac SRS vs Gamma Knife on clinical outcomes"
+              "Does a 1 mm margin hold without intrafraction monitoring and correction?",
+              "Does single-isocenter SRS affect neurocognition on formal testing?",
+              "How does local control compare with multi-isocenter SRS in a matched cohort?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": null,
             "methodology": "retrospective",
             "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT06857006",
-                "brief_title": "Trial of Differential Margins in Single Isocenter Radiosurgery of Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 180,
-                "primary_completion_date": "2028-06",
-                "brief_summary": "Radiosurgery is the use of a focal high dose of radiation therapy to ablate or kill a tumor. This trial will enroll patients with brain metastases 4 cm or less in greatest diameter and will compare 0mm margin to a 2mm margin for treatment.",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "brain metastases radiosurgery",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Stated willingness to comply with all study procedures and availability for the duration of the study\n2. Male or female, aged 19 and older\n3. Brain metastases diagnosis not requiring retreatment to the same tumor\n4. For females of reproductive potential should undergo…",
-                "answers_question": "Rotational-error underdosing risk for distant targets with single isocenter, no margin",
-                "relevance_phrase": "0mm vs 2mm margin, single-isocenter SRS, brain mets"
-              },
-              {
-                "nct": "NCT02747303",
-                "brief_title": "Frameless Stereotactic Radiosurgery for Intact Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 166,
-                "primary_completion_date": "2028-08",
-                "brief_summary": "This is a randomized study to determine if not treating planning target volume (PTV) margins during radiation therapy worsens progression free survival rates in patients with brain metastases.",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Radiosurgery",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Adult patients (≥ 18 years old) with an ECOG Performance Status 0-2 and a life expectancy of 3 months or more.\n* Histologically confirmed systemic malignancy with gadolinium contrast-enhanced MRI scan demonstrating 1-5 intraparenchymal brain metastases.\n* Well-circumscribed,…",
-                "answers_question": "Rotational-error underdosing risk for distant targets with single isocenter, no margin",
-                "relevance_phrase": "randomized PTV margin vs none, PFS endpoint"
-              }
-            ],
+            "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "radiosurgery brain metastases radionecrosis",
-                "single isocenter radiosurgery brain metastases",
-                "gamma knife linac radiosurgery"
+                "brain metastases radiosurgery neurocognitive",
+                "single-isocenter radiosurgery brain metastases"
               ],
               "queries_failed": [],
               "candidates_returned": 21,
-              "fetched_at": "2026-11-08T09:05:47.962Z",
-              "rerank_outcome": "picked_N"
+              "fetched_at": "2026-12-12T18:28:02.480Z",
+              "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
-                "id": 219
+                "id": 216
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "DCAT vs coplanar and non-coplanar VMAT for single brain met (Torizuka)",
+            "tldr": "NcVMAT plans gave significantly smaller normal brain V20Gy, V15Gy, V12Gy, V10Gy and V5Gy than DCAT or CoVMAT plans. Conformity was better with NcVMAT than with DCAT.",
+            "details": [
+              "🔍 Planning study: DCAT, CoVMAT and NcVMAT plans for 15 pts, single brain metastasis 2–3 cm",
+              "🔍 20 Gy single fraction to PTV, normalised to D99.5%",
+              {
+                "text": "📊 Normal brain volumes by technique (Table 3)",
+                "table": {
+                  "columns": [
+                    "Normal brain (cm3, mean ± SD)",
+                    "DCAT",
+                    "CoVMAT",
+                    "NcVMAT"
+                  ],
+                  "rows": [
+                    [
+                      "V20Gy",
+                      "2.44 ± 1.78",
+                      "2.48 ± 1.87",
+                      "1.64 ± 1.13"
+                    ],
+                    [
+                      "V15Gy",
+                      "7.22 ± 4.08",
+                      "8.52 ± 4.89",
+                      "5.95 ± 3.10"
+                    ],
+                    [
+                      "V12Gy",
+                      "11.6 ± 6.5",
+                      "15.1 ± 8.2",
+                      "9.4 ± 4.9"
+                    ],
+                    [
+                      "V10Gy",
+                      "16.8 ± 9.0",
+                      "22.7 ± 12.0",
+                      "13.9 ± 6.8"
+                    ],
+                    [
+                      "V5Gy",
+                      "49.2 ± 28.4",
+                      "96.8 ± 55.4",
+                      "42.9 ± 20.3"
+                    ]
+                  ]
+                }
+              },
+              "📊 Conformity (RTOG-CI, IP-CI) and GTV D98% better with NcVMAT than DCAT",
+              "⚠️ Dosimetric endpoints only. No radionecrosis or local control data",
+              "⚠️ Beam-on time longer with NcVMAT and CoVMAT than DCAT"
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": "10.1093/jrr/rrab092",
+            "tweet_ids": [
+              1000000215
+            ],
+            "slug": "dcat-vs-covmat-vs-ncvmat-single-brain-met",
+            "verdict": {
+              "soc_implication": "early-signal",
+              "rationale": "Planning study of 15 pts at a single institution. Endpoints are dose metrics only. No clinical outcome was measured.",
+              "audience": "Single brain metastasis, longest diameter 2–3 cm, linac SRS"
+            },
+            "significance": "Normal brain V5Gy was 96.8 cm3 with CoVMAT, 49.2 cm3 with DCAT and 42.9 cm3 with NcVMAT (means). The authors suggest NcVMAT for pts at risk of radionecrosis, such as those with a large metastasis.",
+            "monday_clinic": "Useful when choosing a linac SRS technique for a single larger brain metastasis. It does not show a difference in radionecrosis or local control.",
+            "primary_endpoint": null,
+            "design_brief": {
+              "size": "15 pts",
+              "arms": []
+            },
+            "card_brief": {
+              "card_kind": "methods",
+              "label_reason": {
+                "text": "Planning study, no clinical outcomes"
+              },
+              "topic_subject": "linac SRS planning, single brain metastasis",
+              "question": "Does non-coplanar VMAT lower normal brain dose versus DCAT or coplanar VMAT?",
+              "key_point": "Non-coplanar VMAT lowered normal brain dose versus DCAT and coplanar VMAT, with better conformity than DCAT.",
+              "who": null,
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Single brain metastasis, longest diameter 2–3 cm"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Clinical outcomes of the plans"
+                },
+                {
+                  "text": "Dose gradient index"
+                },
+                {
+                  "text": "Delivery QA of the modulated plans"
+                }
+              ],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: normal brain volumes are not percentages."
+              },
+              "share_line": {
+                "text": "NcVMAT gave significantly smaller normal brain V20Gy, V15Gy, V12Gy, V10Gy and V5Gy than DCAT or CoVMAT. Conformity was better with NcVMAT than with DCAT. This was a planning study without clinical outcomes."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "GTV D98% was significantly better with NcVMAT than with DCAT."
+                  },
+                  {
+                    "text": "Beam-on time was longer with NcVMAT and CoVMAT than with DCAT."
+                  },
+                  {
+                    "text": "Monitor units were larger with DCAT and NcVMAT than with CoVMAT."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Plans were made for 15 pts at a single institution."
+                  },
+                  {
+                    "text": "Radionecrosis and local control were not measured in this planning study."
+                  },
+                  {
+                    "text": "The authors cite V12Gy as a radionecrosis predictor and note that reports vary."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors say Molinier et al. compared DCAT, CoVMAT and NcVMAT, but with different planning systems and doses."
+                  },
+                  {
+                    "text": "The authors cite Vogelbaum et al., who reported more recurrence and radionecrosis above 2.0 cm."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Prescription was 20 Gy in a single fraction to the PTV, normalised to D99.5%."
+                  },
+                  {
+                    "text": "NcVMAT used one coplanar arc and two non-coplanar arcs, as DCAT did."
+                  },
+                  {
+                    "text": "All plans used the same planning system and dose algorithm."
+                  },
+                  {
+                    "text": "ANOVA with Bonferroni or Holm post-hoc tests compared the plans."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "A planning study made DCAT, CoVMAT and NcVMAT plans for 15 pts. Each pt had a single brain metastasis of 2–3 cm."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Plans prescribed 20 Gy in a single fraction to the PTV. DCAT and NcVMAT used the same arc arrangement."
+              },
+              {
+                "label": "Results",
+                "body": "Normal brain V12Gy was 9.4 cm3 with NcVMAT, 11.6 cm3 with DCAT and 15.1 cm3 with CoVMAT (means)."
+              },
+              {
+                "label": "Limitations",
+                "body": "Endpoints were dose metrics only. Delivery accuracy and clinical outcomes were not reported."
+              }
+            ],
+            "interpretation": "This is a within-patient planning comparison. Each of the 15 pts had three plans built on the same planning system with the same dose algorithm. That removes the planning-system and algorithm differences the authors point out in the earlier Molinier et al. comparison. The contrast between techniques is fair, but it shows only what each technique achieves on a plan. The endpoints are dose metrics. No pt outcome was measured. Any link to radionecrosis depends on V12Gy as a predictor. The authors say reported V12Gy risk values vary by modality, lesion type, target size and pt selection. The SDs are wide, and the PTV ranged from 3.7 to 16.2 cm3, so the plan-to-plan differences vary by case. The design of each arm shapes the result. DCAT and NcVMAT shared the same arc arrangement. CoVMAT used a single coplanar arc and is the only technique with no non-coplanar entry. The low-dose comparison is therefore mainly between beam geometries, not only between conformal and modulated delivery. The cohort is narrow. All lesions were single metastases of 2–3 cm treated at a single centre. The data do not cover small lesions or multiple metastases. Delivery accuracy of the modulated plans was not reported. NcVMAT also had the longest beam-on time, and the paper does not test what that adds to intrafraction motion.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": null,
+            "open_questions": [
+              "Does lower V12Gy with NcVMAT mean less radionecrosis in treated pts?",
+              "Do the dose gains hold for multiple brain metastases or smaller lesions?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": null,
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "brain metastases VMAT radiosurgery"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 3,
+              "fetched_at": "2026-12-12T18:30:01.012Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_basis": "full_text",
+            "arms_withheld": true,
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 215
               }
             ],
             "meeting": null
