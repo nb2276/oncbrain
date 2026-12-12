@@ -50,7 +50,8 @@ describe('opus r13: the one named arm is the comparator, or the bracket compares
     expect(arm('3-year OS was 43.5% with durvalumab vs 57.0% with placebo.', q2, DURVA)).not.toBeNull();
   });
   it('the readings r12 kept still bind', () => {
-    expect(arm('PFS at 2 years was 60% with SBRT vs 40% with observation.', ['Compared with surveillance, the SBRT arm had higher 2-year PFS (60% vs 40%)'], SO)).toBeNull();
+    // opus r14: refused again (as on ab79abb). "Compared with <not an arm>," cannot be told from "Compared with prior surgical series," (opus-r14.test.ts).
+    expect(arm('PFS at 2 years was 60% with SBRT vs 40% with observation.', ['Compared with surveillance, the SBRT arm had higher 2-year PFS (60% vs 40%)'], SO)).not.toBeNull();
     expect(arm('Grade 2 GI adverse events were 17.5% with radiotherapy vs 1.4% with observation.', ['Grade 2 gastrointestinal adverse events were higher in the radiotherapy arm (17.5% versus 1.4%)'], [{ name: 'Adjuvant radiotherapy', aliases: ['radiotherapy'] }, { name: 'Observation' }])).toBeNull();
     expect(arm('Grade 2 GI adverse events were 17.5% with observation.', ['Grade 2 gastrointestinal adverse events were higher in the radiotherapy arm (17.5% versus 1.4%)'], [{ name: 'Adjuvant radiotherapy', aliases: ['radiotherapy'] }, { name: 'Observation' }])).not.toBeNull();
   });

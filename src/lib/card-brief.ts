@@ -560,7 +560,7 @@ export function groundedFailure(g: G | string | null | undefined, opts: CardGrou
   // v0.66: the number keeps its meaning (meaning-gate.ts).
   return (
     unitFailure(g.text, g.quotes) ??
-    armFailure(g.text, g.quotes, armsForCheck(opts), true, opts.ctx) ??
+    armFailure(g.text, g.quotes, armsForCheck(opts), true, opts.ctx, true) ??
     boundFailure(g.text, g.quotes) ??
     nonSigFailure(g.text, g.quotes) ??
     // An item that names an endpoint or a timepoint must find it in its own
@@ -1670,7 +1670,7 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       nonSigFailure(o.tldr, keptQuotes(out)) ??
       // ... and for its arms: a TL;DR that reverses the kept items' arms is
       // not a Result line (Fable r2 C2.3, Codex 1 variant).
-      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx) ??
+      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx, true) ??
       leadsWithSecondary(o.tldr);
     out.result_from_tldr = why === null;
     if (why && !out.share_line) notes.push(`no Result line: share line withheld and the TL;DR failed (${why})`);
