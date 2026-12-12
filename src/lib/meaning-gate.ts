@@ -24,7 +24,14 @@ const NUM = /(?<![\d.])-?\d*\.?\d+(?![\d.])/g;
 // loose: a short name derived from "X alone" ("RT"). It names the arm only
 // where it stands alone, not joined to another treatment word: "RT plus
 // weekly cisplatin" is the other arm (Opus r5).
-type ArmName = { canon: string; names: string[]; loose?: string[] };
+type ArmName = { canon: string; names: string[]; loose?: string[]; generic?: string[] };
+
+// "the control (51 [16%]" names the arm the card calls "control group": a
+// generic group word from an "X group" / "X arm" alias, read only right after
+// "the" and before a bracket or a clause mark, so "local control" is no arm
+// (2026-12-11 rerun, PRIMARY2).
+const GENERIC_GROUP = /^(control|experimental|intervention|investigational|comparator)\s+(?:group|arm)$/;
+const genericRe = (stem: string) => new RegExp(`(?<=\\bthe\\s+)${escapeRe(stem)}(?=\\s*(?:[(\\[,;.]|$))`, 'g');
 
 // An arm name in text: words may be joined by spaces or hyphens ("sentinel-node
 // biopsy only" vs the PDF's "sentinel-node biopsy– only").
@@ -46,6 +53,7 @@ type ArmHit = { s: number; e: number; canon: string };
 function armHits(t: string, arms: ArmName[]): ArmHit[] {
   const all: ArmHit[] = [];
   for (const a of arms) for (const n of a.names) for (const h of t.matchAll(nameRe(n, a.loose?.includes(n)))) all.push({ s: h.index!, e: h.index! + h[0].length, canon: a.canon });
+  for (const a of arms) for (const g of a.generic ?? []) for (const h of t.matchAll(genericRe(g))) all.push({ s: h.index!, e: h.index! + h[0].length, canon: a.canon });
   all.sort((x, y) => y.e - y.s - (x.e - x.s) || x.s - y.s);
   const out: ArmHit[] = [];
   for (const h of all) if (!out.some((o) => h.s < o.e && h.e > o.s)) out.push(h);
@@ -105,7 +113,8 @@ export function armNames(arms: Array<{ name: string; aliases?: string[] }>): Arm
       // spellings: "radiation" in "radiation dermatitis" is no arm (Opus r6).
       const loose = bare !== canon ? spellings(bare).concat(STANDARD_ALIASES[bare] ?? []).filter((x) => !full.includes(x)) : [];
       const names = [...new Set([...full.flatMap(spellings), ...loose])].filter((x) => x.length >= 2);
-      return { canon, names, loose: loose.filter((x) => x.length >= 2) };
+      const generic = [...new Set(full.map((x) => GENERIC_GROUP.exec(x)?.[1]).filter((x): x is string => !!x))];
+      return { canon, names, loose: loose.filter((x) => x.length >= 2), generic };
     })
     .filter((a) => a.names.length > 0);
 }
@@ -123,11 +132,18 @@ function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string
   const bounds = [...maskParens(t).matchAll(CLAUSE)].map((m) => m.index!);
   const cs = Math.max(0, ...bounds.filter((b) => b < at));
   const ce = Math.min(t.length, ...bounds.filter((b) => b >= end));
-  let best: { d: number; canon: string } | null = null;
+  // An arm on the value's own line comes first: "... in the sentinel-node
+  // biopsy-only group\n92.0% (95% CI ...) in the dissection group" gives 92.0
+  // to dissection, not to the arm that ends the line above (2026-12-11:
+  // adjacent quotes are now read as one passage).
+  const ls = t.lastIndexOf('\n', at - 1) + 1;
+  const le = t.indexOf('\n', end) < 0 ? t.length : t.indexOf('\n', end);
+  let best: { d: number; canon: string; line: boolean } | null = null;
   for (const { s, e, canon } of armHits(t, arms)) {
     if (e <= cs || s >= ce || (s < end && e > at)) continue;
     const d = s >= end ? s - end : at - e;
-    if (!best || d < best.d) best = { d, canon };
+    const line = s >= ls && e <= le;
+    if (!best || (line && !best.line) || (line === best.line && d < best.d)) best = { d, canon, line };
   }
   return best?.canon ?? null;
 }
@@ -329,6 +345,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
         const pe = ps + p[1]!.length;
         if (at < ps || end > pe) continue;
         const inside = namedArms(p[1]!, arms);
+        // opus r11: a bracket that names NO arm ("higher with A than with B
+        // (45% and 30%, respectively)") is the sentence's list: read it below.
+        if (inside.length === 0) break;
         const vals = valuesWithUnit(ps, pe);
         const i = vals.findIndex((k) => k.at === at);
         return inside.length >= 2 && vals.length === inside.length && i >= 0 ? inside[i]!.canon : 'unbound';
@@ -343,10 +362,78 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[]): string
   for (const f of t.matchAll(/\bfrom\s+-?[\d.]+\s*%?\s*(?:\([^)]*\)\s*)?to\s+-?[\d.]+\s*%?/g)) {
     if (at >= f.index! && end <= f.index! + f[0].length) return 'blocked';
   }
+  // "15 (10%) of 155 in the experimental group": the arm the value's
+  // denominator is in, even with another arm nearer before it (2026-12-11
+  // rerun, PRIMARY2 PI-RADS rows).
+  {
+    const of = /^\s*%?\s*[)\]]?\s*of\s+\d+(?:\s+(?:participants?|patients?|pts?|men|women|evaluable|eligible))?\s+in\s+(?:the\s+)?/i.exec(t.slice(end));
+    if (of) {
+      const h = armHits(t, arms).find((x) => x.s === end + of[0].length);
+      if (h) return h.canon;
+    }
+  }
+  const pair = orderedPair(t, at, end, arms, named.length, valuesWithUnit);
+  if (pair) return pair;
   const near = nearestArm(t, at, end, arms);
   if (near) return near;
   if (named.length === 1 && !COMPARISON.test(t)) return named[0]!.canon;
   return 'unbound';
+}
+
+// Words a bare result bracket may hold besides its numbers: "(6.7 months [95%
+// CI, 5.1-9.0] vs 13.4 months [...]; HR, 1.55; P = .34)". Any other word
+// ("control 20%") can carry its own arm order, so the bracket is not read.
+const PAIR_FILLER = /\b(?:vs|versus|ci|c\.i\.|hr|or|rr|p|months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|pts?|participants?|of|n)\b/gi;
+const PAIR_BETWEEN = /\b(?:compared|comparison|versus|vs\.?|than|relative|against)\b/i;
+const PAIR_BEFORE = /\b(?:compared|comparison|versus|vs\.?|than|relative|unlike|against|over|(?:inferior|superior|similar|equivalent|non-?inferior)\s+to)\b/i;
+
+/**
+ * A bare "(x vs y)" bracket after the arms that own it (2026-12-11 rerun):
+ *  - "higher in the aRT group compared to the sRT group (70% vs 54%)":
+ *    two arms before the bracket, in order, a comparison word between them;
+ *    x is the first arm's, y the second's.
+ *  - "the SIB-CRT group showed superior outcomes: DFS (70.8% vs 47.4%)" in a
+ *    two-arm trial: the one arm named is the subject; x is its value, y the
+ *    other arm's. Refused when a comparison word comes before the arm
+ *    ("compared with A, ..."), which puts the other arm first.
+ * The bracket must name no arm and hold exactly two values in the unit of
+ * the value, either side of "vs"; anything else is not read here.
+ */
+function orderedPair(
+  t: string,
+  at: number,
+  end: number,
+  arms: ArmName[],
+  namedCount: number,
+  valuesWithUnit: (from: number, to: number) => Array<{ at: number; end: number }>,
+): string | null {
+  for (const p of t.matchAll(/\(([^()]*)(?:\)|$)/g)) {
+    const ps = p.index! + 1;
+    const pe = ps + p[1]!.length;
+    if (at < ps || end > pe) continue;
+    const inner = p[1]!;
+    if (namedArms(inner, arms).length > 0) return null;
+    if (!/^[\s\d.%,;:=<>≤≥\-–—[\]/+±]*$/.test(inner.replace(PAIR_FILLER, ' '))) return null;
+    const vals = valuesWithUnit(ps, pe);
+    const i = vals.findIndex((k) => k.at === at);
+    if (vals.length !== 2 || i < 0) return null;
+    if (!/(?:^|[^a-z])(?:vs\.?|versus)(?=[^a-z]|$)/i.test(t.slice(vals[0]!.end, vals[1]!.at))) return null;
+    // The sentence before the bracket, brackets blanked so their ";" does not cut it.
+    const flat = t.slice(0, p.index!).replace(/\([^()]*\)/g, (m) => ' '.repeat(m.length));
+    const ss = Math.max(0, ...[...flat.matchAll(/;|\.(?!\d)|\n\n/g)].map((m) => m.index! + m[0].length));
+    const hits = armHits(t.slice(ss, p.index!), arms);
+    if (hits.length === 2 && hits[0]!.canon !== hits[1]!.canon) {
+      if (!PAIR_BETWEEN.test(t.slice(ss + hits[0]!.e, ss + hits[1]!.s))) return null;
+      if (PAIR_BEFORE.test(t.slice(ss, ss + hits[0]!.s))) return null;
+      return hits[i]!.canon;
+    }
+    if (arms.length === 2 && namedCount === 1 && hits.length >= 1 && hits.every((h) => h.canon === hits[0]!.canon)) {
+      if (PAIR_BEFORE.test(t.slice(ss, ss + hits[0]!.s))) return null;
+      return i === 0 ? hits[0]!.canon : arms.find((a) => a.canon !== hits[0]!.canon)!.canon;
+    }
+    return null;
+  }
+  return null;
 }
 
 /** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
@@ -387,6 +474,25 @@ function sentenceAround(q: string, ctx: GroundCtx): { s: string; off: number } |
   return { s: src.slice(a, b), off: i - a };
 }
 
+/** The quotes, with each run of quotes that stand next to each other in the source joined as the source joins them. */
+function joinAdjacentQuotes(qs: string[], ctx: GroundCtx): string[] {
+  const src = flatSource(ctx);
+  const pat = (q: string) => escapeRe(q.replace(/\s+/g, ' ').trim()).replace(/ /g, '\\s+');
+  const out: string[] = [];
+  let run = qs[0] ?? '';
+  for (let i = 1; i < qs.length; i++) {
+    const m = qs[i]!.trim() && run.trim() ? new RegExp(`${pat(run)}(\\s*)${pat(qs[i]!)}`).exec(src) : null;
+    if (m) {
+      run = `${run}${m[1]!.includes('\n') ? '\n' : ' '}${qs[i]}`;
+    } else {
+      out.push(run);
+      run = qs[i]!;
+    }
+  }
+  if (qs.length > 0) out.push(run);
+  return out;
+}
+
 const STAT_SPAN = /\b(?:a?hr|shr|or|rr|irr)\s*[=:]?\s*\d*\.\d+(?![\d.]*\s*%)|\bp\s*[=<>≤≥]\s*\d*\.?\d+|(?:(?:90|95|99)\s*%\s*)?\bci\b[\s:,=\]]*-?\d*\.?\d+\s*(?:-|to|,)\s*-?\d*\.?\d+/gi;
 
 function bothArmWords(left: string, right: string, armNamesLower: string[]): boolean {
@@ -394,6 +500,24 @@ function bothArmWords(left: string, right: string, armNamesLower: string[]): boo
   const inArm = (w: string) => armNamesLower.some((a) => new RegExp(`(?:^|[^a-z0-9])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:$|[^a-z0-9])`).test(a));
   const lw = words(left), rw = words(right);
   return lw.length > 0 && rw.length > 0 && inArm(lw[lw.length - 1]) && inArm(rw[rw.length - 1]);
+}
+
+/**
+ * opus r11: does the card name an arm beside every occurrence of `value`?
+ * The arm checks skip a value with no recognised arm beside it ("30% with
+ * osimertinib and SRS"), so "armFailure passes" does not mean "bound".
+ */
+export function valueHasArm(text: string, value: number, arms: Array<{ name: string; aliases?: string[] }>): boolean {
+  const an = armNames(arms);
+  if (an.length < 2) return true;
+  const t = normText(dataText(text)).toLowerCase();
+  const masked = maskArms(t, an);
+  for (const m of masked.matchAll(NUM)) {
+    if (Math.abs(Number(m[0])) !== value) continue;
+    if (isTimepoint(masked, m.index!, m.index! + m[0].length)) continue;
+    if (!(nearestArm(t, m.index!, m.index! + m[0].length, an) ?? leadingArm(t, m.index!, an))) return false;
+  }
+  return true;
 }
 
 // strict (opus r10): only a quote that BINDS the value to the arm agrees; the
@@ -415,7 +539,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
   // is still read.
   const statSpans = [...masked.matchAll(STAT_SPAN)].map((m) => [m.index!, m.index! + m[0].length] as const);
   // Line breaks stay: a slide table read as a column list binds by line (Fable r3 B2).
-  const qs = quotes.map((q) => q.split('\n').map((l) => normText(l)).filter(Boolean).join('\n').toLowerCase());
+  const single = quotes.map((q) => q.split('\n').map((l) => normText(l)).filter(Boolean).join('\n').toLowerCase());
+  // Quotes that follow each other in the source are one passage cut at PDF
+  // line breaks ("... 180 participants in the control group and 15 (10%) of" /
+  // "155 in the experimental group"), and are read only as that passage: the
+  // fragment "sRT group (70% vs 54%)" alone gives both values to sRT, which
+  // vouched for a swapped card (2026-12-11 rerun, PRIMARY2, RAVES).
+  const qs = ctx ? joinAdjacentQuotes(single, ctx) : single;
   // Each quote's source sentence, for a quote that names no arm (a PDF line
   // break split "for primary liver tumors ... were" from "93%, 89%, 86%").
   const sentenceFor = (q: string): { s: string; off: number } | null => (ctx ? sentenceAround(q, ctx) : null);
@@ -427,6 +557,8 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     if (statSpans.some(([s, e]) => m.index! >= s && m.index! + m[0].length <= e)) continue;
     // "Grade 2", "grade ≥3", "G3": a toxicity grade, not an arm's value (Opus r5 S7).
     if (/\b(?:grade|gr\.?|g)\s*[≥>≤<]?\s*$/i.test(masked.slice(Math.max(0, m.index! - 8), m.index!))) continue;
+    // "noninferior at a 10% margin", "margin of 10%": a design threshold, no arm's result (2026-12-11 rerun, PRIMARY2).
+    if (/\bmargin\s*(?:of\s*)?[:=]?\s*$/i.test(masked.slice(Math.max(0, m.index! - 12), m.index!)) || /^\s*%?\s*(?:absolute\s+)?(?:non-?inferiority\s+)?margin\b/i.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 32))) continue;
     // "3/4" is read by its numerator; "1:1" is an allocation ratio.
     if (/\/\s*$/.test(masked.slice(Math.max(0, m.index! - 2), m.index!))) continue;
     if (/^\s*:\s*\d/.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 4)) || /\d\s*:\s*$/.test(masked.slice(Math.max(0, m.index! - 4), m.index!))) continue;
@@ -612,6 +744,17 @@ function osRateQuote(label: string, quotes: string[]): boolean {
   return quotes.some((q) => {
     const t = normText(q);
     if (!SURV_RATE.test(t) || OTHER_SURVIVAL.test(t)) return false;
+    // opus r11: "local control and survival rates were 90% and 80%,
+    // respectively" is a list: survival is its LAST item, so only the last
+    // value before "respectively" is OS; without "respectively" none is.
+    const list = /(?:\band\b|\bor\b|,|&|\/)\s*survival\s+rates?\b/i.exec(t);
+    if (list) {
+      const rest = t.slice(list.index + list[0].length);
+      const r = /\brespectively\b/i.exec(rest);
+      if (!r) return false;
+      const last = numbersIn(rest.slice(0, r.index)).pop();
+      return last !== undefined && vals.includes(Math.abs(last));
+    }
     return vals.length === 0 || vals.some((v) => numbersIn(t).includes(v));
   });
 }
