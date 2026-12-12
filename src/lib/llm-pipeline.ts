@@ -922,21 +922,27 @@ async function repairCardHead(
   console.log(`  [repair:${slug}] no gain (${failing.length} -> ${afterFailing}); original kept`);
   return study;
 }
-/** Every text a detail bullet carries: its line, its subdetails and its table cells. */
+/** Every text a detail bullet carries: its line, its subdetails and its table row cells. */
 export function detailTexts(d: DigestDetail): string[] {
   if (typeof d === 'string') return [d];
   const out = [d.text];
   if ('subdetails' in d && Array.isArray(d.subdetails)) out.push(...d.subdetails.filter((x): x is string => typeof x === 'string'));
-  if ('table' in d && d.table) out.push([...(d.table.columns ?? []), ...(d.table.rows ?? []).flat()].join(' '));
+  // Row cells only, one per line: validateStudyTables checks the rows, and
+  // a number that is only in a header vouches for nothing (adv-b721de3).
+  if ('table' in d && d.table) out.push(...(d.table.rows ?? []).flat());
   return out;
 }
 
 /** Items the repaired head left empty, filled from the first answer's passing items (the Result line has its own rule). */
 export function restorePassingItems(repaired: CardBrief, kept: CardBrief): CardBrief {
+  // adv-b721de3: items grounded under another card kind are not this card's.
+  if (repaired.card_kind !== kept.card_kind) return repaired;
   const out: CardBrief = { ...repaired, folds: { ...repaired.folds } };
   for (const k of ['label_reason', 'who', 'primary', 'follow_up', 'safety'] as const) if (!out[k] && kept[k]) (out as Record<string, unknown>)[k] = kept[k];
   for (const k of ['fits', 'not_for', 'not_yet'] as const) if ((out[k] ?? []).length === 0 && (kept[k] ?? []).length > 0) out[k] = kept[k];
-  if (out.not_yet.length > 0 && !out.not_yet_label && kept.not_yet_label) out.not_yet_label = kept.not_yet_label;
+  // The label goes with its own items only: "Not yet" over the repair's own
+  // "not reported" item would claim an immaturity no source states.
+  if (out.not_yet === kept.not_yet) out.not_yet_label = kept.not_yet_label;
   for (const k of Object.keys(kept.folds ?? {}) as Array<keyof CardBrief['folds']>) if ((out.folds[k] ?? []).length === 0 && (kept.folds[k] ?? []).length > 0) out.folds[k] = kept.folds[k];
   if ((!out.chart || out.chart.kind === 'abstain') && kept.chart && kept.chart.kind !== 'abstain') out.chart = kept.chart;
   return out;

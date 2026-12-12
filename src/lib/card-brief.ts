@@ -892,6 +892,20 @@ export function exclusionFailure(
   if (!allowed.includes(a.kind)) return `a "${a.kind}" anchor is not allowed under ${line}`;
   if (a.kind === 'quote' || a.kind === 'scope') {
     if (!spanIn(a.span, ctx.source)) return `anchor not in sources: "${a.span}"`;
+    // adv-b721de3: the gate's own rewrite of an inverted eligibility line
+    // (Outside “ECOG 0-1”) passes a second pass. The repair pass puts the
+    // first answer's kept items back, and the final gate re-checks them.
+    const own = /^Outside “(.+)”$/.exec(item.text)?.[1];
+    if (
+      line === 'not_for' &&
+      own !== undefined &&
+      own === normText(a.span).replace(/[.;,:]+$/, '') &&
+      !anchorContexts(a.span, ctx).every((c) => statesExclusion(c.unit)) &&
+      isEligibilityContext(own, a.span, ctx)
+    ) {
+      (item as ExclusionItem & { complement_of?: string }).complement_of = own;
+      return null;
+    }
     // The exact inverse of an eligibility line is a stated exclusion. It is
     // checked first: its numbers and labels are derived by rule ("ECOG 0-1" ->
     // "ECOG 2 or higher", "M0" -> "M1"), so the generic number and label checks

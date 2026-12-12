@@ -130,6 +130,16 @@ wait_for_cron() {
   done
 }
 
+# A held or failed date leaves the tree as it found it: the digest and notes
+# come back, and a note the rebuild wrote under a NEW name (a changed meeting
+# label) goes, or a later run of this date stages it (adv-b721de3).
+reset_date() {
+  git checkout -q -- "data/digests/$d.json" 2>/dev/null
+  git checkout -q -- data/obsidian 2>/dev/null
+  git clean -q -f -- "data/obsidian/$d*.md" 2>/dev/null
+  return 0
+}
+
 since_push=0
 processed=0
 for d in $DATES; do
@@ -166,13 +176,13 @@ for d in $DATES; do
       break
     fi
   done
-  [ $rc -eq 0 ] || { git checkout -q -- "data/digests/$d.json" data/obsidian 2>/dev/null; continue; }
+  [ $rc -eq 0 ] || { reset_date; continue; }
 
   after=$(cards_in "data/digests/$d.json")
   if ! node -e 'const s=require("fs").readFileSync(require("path").resolve(process.argv[1]),"utf8");JSON.parse(s);if(/"(quotes|span|anchor)":/.test(s))process.exit(1)' "data/digests/$d.json"; then
     say "$d: REFUSED: a quote key reached the artifact"
     echo "$d quote-leak" >> "$FAILED"
-    git checkout -q -- "data/digests/$d.json" data/obsidian
+    reset_date
     continue
   fi
   # The baseline is the LIVE site (origin/main), not this branch: a card the
@@ -184,7 +194,7 @@ for d in $DATES; do
     say "$d: card count changed $live (live) -> $after; kept for review, not committed"
     echo "$d count $live->$after" >> "$FAILED"
     cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
-    git checkout -q -- "data/digests/$d.json" data/obsidian
+    reset_date
     continue
   fi
   # A card that lost its result is held like a fallen card count (Fable r3 B3).
@@ -192,7 +202,7 @@ for d in $DATES; do
     say "$d: a card lost its result; kept for review, not committed: $lostres"
     echo "$d lost-result" >> "$FAILED"
     cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
-    git checkout -q -- "data/digests/$d.json" data/obsidian
+    reset_date
     continue
   fi
   git add "data/digests/$d.json"
