@@ -131,6 +131,9 @@ const maskParens = (t: string) => t.replace(/\([^()]*\)/g, (m) => (STAT_PAREN.te
 
 /** The arm named nearest a position, within its clause; null when none is. */
 function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string | null {
+  return nearestArmHit(t, at, end, arms)?.canon ?? null;
+}
+function nearestArmHit(t: string, at: number, end: number, arms: ArmName[]): ArmHit | null {
   const bounds = [...maskParens(t).matchAll(CLAUSE)].map((m) => m.index!);
   const cs = Math.max(0, ...bounds.filter((b) => b < at));
   const ce = Math.min(t.length, ...bounds.filter((b) => b >= end));
@@ -140,14 +143,57 @@ function nearestArm(t: string, at: number, end: number, arms: ArmName[]): string
   // bracket and "in the" / "with" between owns it: "... in the sentinel-node
   // biopsy-only group\n92.0% (95% CI ...) in the dissection group".
   const mp = maskParens(t);
-  let best: { d: number; canon: string; post: boolean } | null = null;
-  for (const { s, e, canon } of armHits(t, arms)) {
+  let best: { d: number; hit: ArmHit; post: boolean } | null = null;
+  for (const hit of armHits(t, arms)) {
+    const { s, e } = hit;
     if (e <= cs || s >= ce || (s < end && e > at)) continue;
     const d = s >= end ? s - end : at - e;
     const post = s >= end && /^[\s%]*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(mp.slice(end, s));
-    if (!best || (post && !best.post) || (post === best.post && d < best.d)) best = { d, canon, post };
+    if (!best || (post && !best.post) || (post === best.post && d < best.d)) best = { d, hit, post };
   }
-  return best?.canon ?? null;
+  return best?.hit ?? null;
+}
+
+// opus r14: an arm named as what patients did NOT get ("4.1% in women who did
+// not receive radiotherapy", "4.1% without radiotherapy", "omission of
+// radiotherapy") is read as "not that arm" (¬arm), on the card and in the
+// quote alike: it agrees only with the same negation. nearestArm read it as
+// the arm itself, so "4.1% with radiotherapy" passed.
+// opus r15: also "not treated with", "not candidates for", "too frail for".
+const NEGATED_ARM = /\b(?:no|not|non|without|never|omi(?:t|tt|ss)\w*|withh[eo]ld\w*|declin\w*|refus\w*|instead|rather|forgo\w*|skip\w*|avoid\w*|absence|ineligible|unfit|unsuitable|unable|frail\w*|contraindicat\w*|deferr?\w*|discontinu\w*|stopp\w*)(?:[\s-]+(?:of|the|a|an|any|to|for|with|than|receiv\w*|undergo\w*|underwent|get|got|given|have|had|treated|managed|offered|planned|candidates?|eligible|suitable|fit|further|adjuvant|postoperative|consolidative|whole[\s-]+breast|breast))*[\s-]*$/i;
+const armNegated = (t: string, h: ArmHit) => NEGATED_ARM.test(t.slice(Math.max(0, h.s - 60), h.s));
+// opus r15: the arm given at crossover or as salvage ("treated with SBRT at
+// progression", "crossed over to SBRT", "salvage SBRT") was given to the
+// OTHER arm's patients: read as "↻arm", which agrees only with the same reading.
+const CROSSOVER_BEFORE = /\b(?:cross(?:ed|es|ing)?[\s-]*over\s+(?:to|onto)|crossed\s+to|salvage)\s+(?:the\s+)?$/i;
+const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence|failure)\b/i;
+const armCrossover = (t: string, h: ArmHit) => CROSSOVER_BEFORE.test(t.slice(Math.max(0, h.s - 40), h.s)) || CROSSOVER_AFTER.test(t.slice(h.e, h.e + 40));
+const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : armCrossover(t, h) ? `↻${h.canon}` : h.canon);
+
+// opus r14: "(4.1% v 1.3%)" (JCO style) is the same bare pair as "(4.1% vs 1.3%)";
+// for the weak reading also "(4.1% compared with 1.3%)".
+const VS_SEP = /(?:^|[^a-z])(?:vs\.?|versus|v\.?)(?=[^a-z]|$)/i;
+const VS_SEP_WIDE = /(?:^|[^a-z])(?:vs\.?|versus|v\.?|compared\s+(?:with|to))(?=[^a-z]|$)/i;
+
+/** opus r14: "4.1% vs 1.3%" with no bracket: two values of one unit either side of vs / versus / v / compared with. */
+function bareVsRun(t: string, at: number, end: number, arms: ArmName[]): boolean {
+  const unit = UNIT_OF(t, end);
+  if (!unit) return false;
+  const m = maskArms(t, arms);
+  const SEP = String.raw`\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:\[[^\]]*\]|\([^()]*\))?\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*`;
+  let v2: { at: number; end: number } | null = null;
+  const after = new RegExp(`^(${SEP})(-?\\d*\\.?\\d+)`, 'i').exec(m.slice(end));
+  // A bracket between that names an arm ("87.1% (adjuvant radiotherapy) versus 76.0% (observation)") labels the value: not bare.
+  if (after && armHits(t.slice(end, end + after[1]!.length), arms).length === 0) v2 = { at: end + after[1]!.length, end: end + after[1]!.length + after[2]!.length };
+  if (!v2) {
+    const before = new RegExp(`(-?\\d*\\.?\\d+)(${SEP})$`, 'i').exec(m.slice(0, at));
+    if (before && armHits(t.slice(at - before[2]!.length, at), arms).length === 0) v2 = { at, end };
+  }
+  if (!v2 || UNIT_OF(t, v2.end) !== unit) return false;
+  // "92.1% (95% CI ...) vs 88.6% for SBRT": the second value carries its own arm label, so the pair is labelled, not bare.
+  // opus r15: the unit may stand between ("12.4 vs 6.1 months with observation").
+  const label = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:\([^()]*\)\s*|\[[^\]]*\]\s*)?(?:(?:in|with|for|among|on)\s+)?(?:the\s+)?/i.exec(m.slice(v2.end))!;
+  return !armHits(t, arms).some((h) => h.s === v2!.end + label[0].length);
 }
 
 function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: number, arms: ArmName[]): string | null {
@@ -161,7 +207,7 @@ function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: n
   return best?.canon ?? null;
 }
 
-function leadingArm(t: string, at: number, arms: ArmName[]): string | null {
+function leadingArmHit(t: string, at: number, arms: ArmName[]): ArmHit | null {
   const start = Math.max(0, ...[...t.slice(0, at).matchAll(/;|\.(?!\d)\s/g)].map((m) => m.index! + m[0].length));
   const hits = armHits(t.slice(start, at), arms);
   const last = hits[hits.length - 1];
@@ -170,7 +216,10 @@ function leadingArm(t: string, at: number, arms: ArmName[]): string | null {
   const between = t.slice(start + last.e, at);
   // "Compared with SBRT, the control arm reached 70%" names the OTHER arm (Opus r6).
   if (/\b(?:compared|comparison|as|unlike|than|versus|contrast|relative)\s+(?:with|to)\s+(?:the\s+)?$/i.test(before)) return null;
-  return /\b(?:with|in|for|after)\s+(?:the\s+)?$/i.test(before) && /^\s*,[^\d,;]{0,30}$/.test(between) ? last.canon : null;
+  return /\b(?:with|in|for|after)\s+(?:the\s+)?$/i.test(before) && /^\s*,[^\d,;]{0,30}$/.test(between) ? { s: start + last.s, e: start + last.e, canon: last.canon } : null;
+}
+function leadingArm(t: string, at: number, arms: ArmName[]): string | null {
+  return leadingArmHit(t, at, arms)?.canon ?? null;
 }
 
 /** Mask arm names (their digits are names, not values: "V12 10 cc"). */
@@ -196,7 +245,17 @@ function isArmResult(t: string, start: number, end: number): boolean {
 // 60% with SBRT"), so its values are not all that arm's.
 const COMPARISON = /\b(?:vs\.?|versus|compared|from|than|relative to|over)\b/i;
 
-const UNIT_OF = (t: string, end: number) => (/^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1] ?? '').toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
+const normUnit = (u: string) => u.toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
+// opus r15: the first value of a pair takes its partner's unit ("6.1 vs 12.4
+// months", "4.1 vs 1.3%"). With no unit of its own it was never read as one
+// of a bare pair, so the arm nearest it (the comparator in "shorter with
+// placebo than with durvalumab (16.4 vs 47.5 months)") took it.
+const UNIT_OF = (t: string, end: number) => {
+  const own = /^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1];
+  if (own) return normUnit(own);
+  const partner = /^\s*(?:vs\.?|versus|v\.?|and|compared\s+(?:with|to))\s*-?\d*\.?\d+\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 40))?.[1];
+  return partner ? normUnit(partner) : '';
+};
 
 function namedArms(t: string, arms: ArmName[]): Array<{ at: number; canon: string }> {
   const hits = armHits(t, arms).map((h) => ({ at: h.s, canon: h.canon }));
@@ -334,10 +393,18 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
       for (const p of t.matchAll(/\(([^()]*)\)/g)) {
         if (p.index! > at || p.index! + p[0].length < end || p.index! < pair.index! + pair[0].length) continue;
         const inner = p[1]!;
-        if (!/\b(?:vs\.?|versus)\b/i.test(inner) || namedArms(inner, arms).length > 0) continue;
+        if (!VS_SEP.test(inner) || namedArms(inner, arms).length > 0) continue;
         // opus r13: "SBRT versus observation differed in oligometastatic relative to
         // oligoprogressive disease (60% vs 40%)": the bracket compares subgroups.
-        if (!pairTailClean(t.slice(pair.index! + pair[0].length, p.index!).replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length)))) return 'unbound';
+        const tail = t.slice(pair.index! + pair[0].length, p.index!).replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length));
+        // opus r14: a tail that names an arm again ("Observation vs SABR:
+        // progression was lower with SABR (19% vs 61%)") or crosses a
+        // sentence end belongs to that later mention, not to the pair.
+        if (armHits(tail, arms).length > 0 || /(?<![\d\u0001])\.(?!\d)|(?<!\u0001\s*);|\n\n/.test(tail)) break;
+        // opus r14: 'blocked', not 'unbound': in the production (non-strict)
+        // check an unbound value is vouched for by the nearest arm with no
+        // number between, which gave x to the second arm of the pair.
+        if (!pairTailClean(tail)) return 'blocked';
         const vals = valuesWithUnit(p.index!, p.index! + p[0].length);
         const i = vals.findIndex((k) => k.at === at);
         if (vals.length === 2 && i >= 0 && c1 && c2 && c1 !== c2) return i === 0 ? c1 : c2;
@@ -360,16 +427,45 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
         const i = vals.findIndex((k) => k.at === at);
         return inside.length >= 2 && vals.length === inside.length && i >= 0 ? inside[i]!.canon : 'unbound';
       }
-      const vals = valuesWithUnit(0, t.length);
-      const i = vals.findIndex((k) => k.at === at);
-      // opus r13: "Compared with placebo, durvalumab improved OS (57.0% and
-      // 43.5%, respectively)": the arm named first is the comparator, so the
-      // order of first mention is not the order of the list.
-      if (COMPARATOR_LEAD.test(t.slice(Math.max(0, t.lastIndexOf('.', named[0]!.at) + 1), named[0]!.at))) return 'unbound';
-      if (vals.length === named.length && i >= 0) return named[i]!.canon;
-      return 'unbound';
+      // opus r14: the list is the value's own sentence, and its order is the
+      // arm list the values point to ("60% and 40% with SBRT and observation,
+      // respectively"), not the order the whole quote first names the arms
+      // in ("Crossover from observation to SBRT was permitted; 2-year PFS
+      // was 60% and 40% with SBRT and observation, respectively" gave 60 to
+      // observation).
+      const flatT = t.replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length));
+      const ends = [...flatT.matchAll(/(?<!\d|\bvs|\bv|\be\.g|\bi\.e|\bal)\.(?!\d)|;|\n\n/g)].map((m) => m.index!);
+      const s0 = Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1));
+      const s1 = Math.min(t.length, ...ends.filter((e) => e >= end));
+      const resp = t.slice(s0, s1).search(/\brespectively\b/i);
+      // A sentence with no "respectively" is read by the rules below.
+      if (resp >= 0) {
+        const vals = valuesWithUnit(s0, s1);
+        const i = vals.findIndex((k) => k.at === at);
+        if (i < 0) return 'unbound';
+        const distinct = (hs: ArmHit[]) => new Set(hs.map((h) => h.canon)).size === hs.length;
+        const lastEnd = vals[vals.length - 1]!.end;
+        const afterVals = armHits(t.slice(lastEnd, s0 + resp), arms);
+        if (afterVals.length > 0) return afterVals.length === vals.length && distinct(afterVals) ? afterVals[i]!.canon : 'unbound';
+        // "In the SBRT and observation arms, PFS was 60% and 40%, respectively",
+        // "improved with durvalumab compared with placebo (57.0% and 43.5%,
+        // respectively)": the arms before the values, standing together.
+        const before = armHits(t.slice(s0, vals[0]!.at), arms);
+        if (before.length !== vals.length || !distinct(before)) return 'unbound';
+        const JOIN = /^\s*(?:(?:arms?|groups?|cohorts?|alone)\s*)?(?:,\s*(?:and|or)?|and|or|vs\.?|versus|\/|&|compared\s+(?:with|to)|relative\s+to|than(?:\s+with)?|over)\s*(?:(?:the|those|with|in|on|receiving|patients?)\s+)*$/i;
+        for (let k = 1; k < before.length; k++) if (!JOIN.test(t.slice(s0 + before[k - 1]!.e, s0 + before[k]!.s))) return 'blocked';
+        // opus r13: "Compared with placebo, durvalumab improved OS (57.0% and
+        // 43.5%, respectively)": the arm named first is the comparator.
+        // opus r14: 'blocked', so the production check's proximity fallback cannot vouch either.
+        if (COMPARATOR_LEAD.test(t.slice(s0, s0 + before[0]!.s))) return 'blocked';
+        return before[i]!.canon;
+      }
     }
   }
+  // opus r15: a difference between the arms ("improved PFS by 20%", "an absolute
+  // difference of 20%", "a 2.8% absolute reduction") is no arm's result: it
+  // agrees only with a difference on the card.
+  if (isDifference(t, at, end, arms)) return DIFFERENCE;
   // "improved OS from 40% to 60%": the arm beside it owns one value, not both.
   for (const f of t.matchAll(/\bfrom\s+-?[\d.]+\s*%?\s*(?:\([^)]*\)\s*)?to\s+-?[\d.]+\s*%?/g)) {
     if (at >= f.index! && end <= f.index! + f[0].length) return 'blocked';
@@ -405,13 +501,34 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
   // The nearest arm is kept as a WEAK reading: it never vouches for the
   // card, but a card that puts x beside a different arm is still refused,
   // as before (a "4.2 Gy" dose is no arm result, so nothing else checks it).
-  if (bareVsBracket(t, at, end, arms)) {
+  // opus r14: also "(4.1% v 1.3%)", "(4.1% compared with 1.3%)" and an
+  // unbracketed "4.1% vs 1.3%" ("Omission of radiotherapy increased IBTR:
+  // 4.1% vs 1.3%"; "SBRT vs observation: PFS 60% vs 40%" gave 60 to observation).
+  if (bareVsBracket(t, at, end, arms) || bareVsRun(t, at, end, arms)) {
     const n = nearestArm(t, at, end, arms);
     return n ? `weak:${n}` : 'unbound';
   }
-  const near = nearestArm(t, at, end, arms);
-  if (near) return near;
-  if (named.length === 1 && !COMPARISON.test(t)) return named[0]!.canon;
+  // opus r15: "With SBRT, observation-arm PFS was 40%": a hyphenated arm word
+  // ("observation-arm", "placebo-treated") is no arm hit, so the one arm the
+  // sentence does name took the value. Another arm named that way in the
+  // value's sentence leaves the proximity readings below unread.
+  {
+    const ends = [...t.matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index!);
+    const s0 = Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1));
+    const s1 = Math.min(t.length, ...ends.filter((e) => e >= end));
+    const sentence = t.slice(s0, s1);
+    const hyph = arms.filter((a) => a.names.some((n) => new RegExp(`(?<![\\w-])${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
+    const plain = new Set(armHits(sentence, arms).map((h) => h.canon));
+    if (hyph.some((a) => !plain.has(a.canon))) return 'unbound';
+  }
+  const near = nearestArmHit(t, at, end, arms);
+  if (near) return readArm(t, near);
+  // "For low-intermediate risk, 95% control needed EQD2 90 Gy": the arm one
+  // comma before the first value of its clause (no number between). Strict
+  // mode (production since 2026-12-11) had no reading for it.
+  const lead = leadingArmHit(t, at, arms);
+  if (lead) return readArm(t, lead);
+  if (named.length === 1 && !COMPARISON.test(t)) return readArm(t, armHits(t, arms)[0]!);
   return 'unbound';
 }
 
@@ -425,7 +542,7 @@ function headerIsProse(line: string, arms: ArmName[]): boolean {
 // Words a bare result bracket may hold besides its numbers: "(6.7 months [95%
 // CI, 5.1-9.0] vs 13.4 months [...]; HR, 1.55; P = .34)". Any other word
 // ("control 20%") can carry its own arm order, so the bracket is not read.
-const PAIR_FILLER = /\b(?:vs|versus|ci|c\.i\.|hr|or|rr|p|months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|pts?|participants?|of|n)\b/gi;
+const PAIR_FILLER = /\b(?:vs|versus|v|ci|c\.i\.|hr|or|rr|p|months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|pts?|participants?|of|n)\b/gi;
 // opus r13: "A improved PFS over B", "A as opposed to B", "A in contrast to B", "A rather than / instead of B".
 const PAIR_BETWEEN = /\b(?:compared|comparison|versus|vs\.?|than|relative|against|over|opposed|contrast|instead)\b/i;
 const PAIR_BEFORE = /\b(?:compared|comparison|versus|vs\.?|than|relative|unlike|against|over|opposed|contrast|(?:inferior|superior|similar|equivalent|non-?inferior)\b[^,;:]{0,40}\bto)\b/i;
@@ -463,7 +580,9 @@ const SUBJECT_LEAD = /(?:^\s*|\b(?:in|with|within|for|among|after|following|rece
 // than in SABR-COMET (60% vs 45%)", "exceeded the historical benchmark").
 // opus r13: also a change within the arm ("from baseline to 3 months", "from 2
 // to 5 years", "before and after") and a crossover subgroup ("SBRT at progression").
-const PAIR_EXTERNAL = /\b(?:than|compared|comparison|relative|against|over|opposed|contrast|exceed\w*|surpass\w*|outperform\w*|benchmark\w*|historic\w*|previous\w*|prior|published|series|literature|similar\s+to|in\s+line\s+with|baseline|pre-?treatment|before|from|at\s+(?:progression|relapse|recurrence)|cross(?:ed|ing)?[\s-]*over)\b/i;
+// opus r15: also a change within the arm after or over its treatment ("improved
+// pain response after treatment (60% vs 30%)", "post-treatment", "over time").
+const PAIR_EXTERNAL = /\b(?:than|compared|comparison|relative|against|over|opposed|contrast|exceed\w*|surpass\w*|outperform\w*|benchmark\w*|historic\w*|previous\w*|prior|published|series|literature|similar\s+to|in\s+line\s+with|baseline|pre-?treatment|post-?treatment|after\s+(?:the\s+)?(?:treatment|therapy|radiotherapy|radiation|irradiation|surgery|completion|intervention)|before|from|at\s+(?:progression|relapse|recurrence)|cross(?:ed|ing)?[\s-]*over)\b/i;
 // opus r12: "in men and women (60% vs 58%)", "at 2 and 5 years (60% vs 41%)":
 // the bracket compares subgroups or times, not the arms. "and" after a
 // previous result bracket ("DFS (...), OS (...), and LRFS (...)") is a list.
@@ -471,6 +590,17 @@ const afterComma = (s: string) => s.slice(Math.max(s.lastIndexOf(','), s.lastInd
 // After the bracket only an outside comparator or a baseline counts: "from"
 // there is ordinary prose ("(17.5% versus 1.4%), driven by proctitis arising from treatment").
 const AFTER_EXTERNAL = /\b(?:than|compared|comparison|relative|against|exceed\w*|surpass\w*|outperform\w*|benchmark\w*|historic\w*|previous\w*|prior|published|series|literature|favou?rabl\w*|similar\s+to|in\s+line\s+with|baseline|pre-?treatment)\b/i;
+// opus r14: rule (b)'s positive forms.
+const COMP_WORDS = 'higher|lower|more|less|fewer|greater|better|worse|superior|inferior|longer|shorter|increased|decreased|reduced|improved|prolonged|elevated|frequent(?:ly)?|common|likely';
+const COMPARATIVE = new RegExp(`\\b(?:${COMP_WORDS}|favou?r\\w*)\\b`, 'i');
+const SUBJECT_FORM = /^\s*(?:(?:the|all)\s+)?(?:(?:patients?|participants?|pts|those|men|women|subjects?)\s+(?:who\s+(?:were\s+)?)?(?:in|on|receiving|received|treated\s+with|given|randomi[sz]ed\s+to|randomly\s+assigned\s+to|assigned\s+to|allocated\s+to|undergoing|underwent)\s+(?:the\s+)?)?$/i;
+const RESULT_IN_FORM = new RegExp(`\\b(?:was|were|is|are|occurred|remained|appeared)\\s+(?:(?:also|significantly|numerically|statistically|substantially|markedly|slightly|much|far|more|less)\\s+)*(?:${COMP_WORDS})\\s+(?:(?!(?:in|with|for|among|at|on|of|after|during|by)\\b)[\\w-]+\\s+){0,2}?(?:in|with|for|among)\\s+(?:the\\s+)?$`, 'i');
+const FAVOURING_FORM = /\bfavou?r(?:ing|s|ed)\s+(?:the\s+)?$/i;
+const ENDPOINT_IN_FORM = /^[^,;:]*\s(?:in|with|for|among)\s+(?:the\s+)?$/i;
+const ENDPOINT_WORD = /\b(?:control|survival|os|pfs|dfs|mfs|efs|lc|lrc|response|recurrence|relapse|progression|failure|toxicit\w*|adverse|events?|mortality|death|quality|qol|pain|incontinence|function)\b/i;
+const PEOPLE = /\b(?:patients?|participants?|pts|those|men|women|subjects?|individuals|responders?|survivors?)\b/i;
+// A subgroup named before the arm: people with a qualifier, or a subgroup noun.
+const LEAD_SUBGROUP = /\b(?:patients?|participants?|pts|men|women|those|subjects?|individuals|cases)\s+(?:with|without|aged|age|whose|having|older|younger|over|under|above|below|deemed|considered|at\s+(?:high|low)|who\s+(?!(?:were\s+)?(?:randomi[sz]ed|assigned|allocated|treated|given|in\b)|received|underwent))|\b(?:responders?|non-?responders?|survivors?|completers?|subgroups?|subsets?|strat(?:um|a)|frail\w*|elderly|older|younger|adherent|compliant|interruptions?|delays?)\b/i;
 const PAIR_SPLIT = /\b(?:and|or|vs\.?|versus|between|whereas|while|but)\b/gi;
 
 /**
@@ -504,12 +634,12 @@ function bareVsBracket(t: string, at: number, end: number, arms: ArmName[]): boo
     const inner = maskArms(t, arms)
       .slice(ps, pe)
       .replace(/\[[^\]]*\]?/g, blank)
-      .replace(/(?:\d+(?:\.\d+)?\s*%\s*)?\b(?:ci|c\.i\.|hr|or|rr|p)\b(?:(?!\bvs\b|\bversus\b)[^;)])*/gi, blank);
+      .replace(/(?:\d+(?:\.\d+)?\s*%\s*)?\b(?:ci|c\.i\.|hr|or|rr|p)\b(?:(?!\bvs\b|\bversus\b|\bv\b|\bcompared\b)[^;)])*/gi, blank);
     const vals = [...inner.matchAll(NUM)]
       .map((k) => ({ at: ps + k.index!, end: ps + k.index! + k[0].length }))
       .filter((k) => UNIT_OF(t, k.end) === unit && !isTimepoint(t, k.at, k.end));
     const i = vals.findIndex((k) => k.at === at);
-    return vals.length === 2 && i >= 0 && /(?:^|[^a-z])(?:vs\.?|versus)(?=[^a-z]|$)/i.test(t.slice(vals[0]!.end, vals[1]!.at));
+    return vals.length === 2 && i >= 0 && VS_SEP_WIDE.test(t.slice(vals[0]!.end, vals[1]!.at));
   }
   return false;
 }
@@ -528,7 +658,7 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
     const vals = valuesWithUnit(ps, pe);
     const i = vals.findIndex((k) => k.at === at);
     if (vals.length !== 2 || i < 0) return null;
-    if (!/(?:^|[^a-z])(?:vs\.?|versus)(?=[^a-z]|$)/i.test(t.slice(vals[0]!.end, vals[1]!.at))) return null;
+    if (!VS_SEP.test(t.slice(vals[0]!.end, vals[1]!.at))) return null;
     // The sentence before the bracket, brackets blanked so their ";" does not cut it.
     const flat = t.slice(0, p.index!).replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length));
     // A footnote mark ("benchmark.1 The OS curves") also ends a sentence.
@@ -549,6 +679,9 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
       const lead0 = flat.slice(ss, ss + hits[0]!.s);
       const mid = flat.slice(ss + hits[0]!.e, ss + hits[1]!.s);
       if (COMPARATOR_LEAD.test(lead0) && !/[,;:]/.test(lead0.replace(/^\s*(?:in\s+)?(?:compared|comparison|relative|unlike|contrast|versus|vs\.?)\b/i, '').slice(0, -1)) && /^\s*(?:(?:arm|group|alone)\s*)?,\s*(?:(?:the|a|an|all|those|patients?|participants?|pts|men|women|in|on|with|receiving|treated|given|(?:randomi[sz]ed|assigned|allocated)\s+to)\s+)*$/i.test(mid) && !PAIR_NEGATION.test(mid)) {
+        // opus r14: the comparator may follow the bracket here too ("Compared
+        // with placebo, durvalumab (57.0% vs 66.3%) fell short of the PACIFIC benchmark").
+        if (AFTER_EXTERNAL.test(`${t.slice(p.index! + p[0].length)} ${rest}`.split(/(?<!\d)\.(?!\d)|;|\n\n/)[0]!.replace(/\([^()]*\)/g, ' '))) return null;
         return i === 0 ? hits[1]!.canon : hits[0]!.canon;
       }
       if (!PAIR_BETWEEN.test(t.slice(ss + hits[0]!.e, ss + hits[1]!.s))) return null;
@@ -563,6 +696,28 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
       const leadOf = (h: ArmHit) => afterComma(flat.slice(ss, ss + h.s));
       if (hits.some((h) => PAIR_BEFORE.test(leadOf(h)) || PAIR_NEGATION.test(leadOf(h))) || !SUBJECT_LEAD.test(leadOf(last!))) return null;
       if (PAIR_EXTERNAL.test(flat.slice(ss + last!.e, p.index!))) return null;
+      // opus r14: the unnamed comparator is taken to be the other arm, so the
+      // sentence must say so in a form that leaves nothing else to compare.
+      // The WHOLE sentence before the arm is read, not only the part after
+      // its last comma: "Compared with prior surgical series, local control
+      // in the SBRT arm ...", "At 5 versus 2 years, PFS in the SBRT arm ...",
+      // "Relative to the PACIFIC benchmark, OS in the durvalumab arm ..."
+      // each gave y to the other arm. A subgroup before the arm ("patients
+      // with treatment interruptions in the SBRT arm", "responders in the
+      // durvalumab arm", "patients aged ≥70 years in") is refused too.
+      const whole = flat.slice(ss, ss + last!.s);
+      if (PAIR_BEFORE.test(whole) || PAIR_NEGATION.test(whole) || PAIR_EXTERNAL.test(whole) || LEAD_SUBGROUP.test(whole)) return null;
+      const lead1 = afterComma(whole);
+      const tail1 = flat.slice(ss + last!.e, p.index!);
+      // The arm is the subject ("the SIB-CRT group showed superior ...",
+      // "patients in the aRT group reported a higher ..."), or the result is
+      // stated as higher / lower IN the arm ("adverse events were higher in
+      // the radiotherapy arm"), or "favoring arm A". A subject needs a
+      // comparative after it.
+      const subject = SUBJECT_FORM.test(lead1) || (ENDPOINT_IN_FORM.test(lead1) && ENDPOINT_WORD.test(lead1) && !PEOPLE.test(lead1));
+      if (!(subject && COMPARATIVE.test(tail1)) && !RESULT_IN_FORM.test(lead1) && !FAVOURING_FORM.test(lead1)) return null;
+      // "SBRT more than doubled median PFS (6 vs 12 months)": a multiplier puts no order on the pair.
+      if (/\b(?:doubl|halv|tripl|quadrupl)\w*/i.test(tail1)) return null;
       // opus r13: "Local control in the SBRT arm (95% vs 85%) compared favourably
       // with prior series": the comparator may follow the bracket.
       const after = `${t.slice(p.index! + p[0].length)} ${rest}`.split(/(?<!\d)\.(?!\d)|;|\n\n/)[0]!;
@@ -572,6 +727,24 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
     return null;
   }
   return null;
+}
+
+const DIFFERENCE = 'the difference between arms';
+/** opus r15: "by 20%", "difference of 20%", "20% absolute reduction", "20 percentage points": a difference between arms. */
+function isDifference(t: string, at: number, end: number, arms: ArmName[], onCard = false): boolean {
+  const before = t.slice(Math.max(0, at - 48), at);
+  const after = t.slice(end, end + 32);
+  // The card's own wording is read wider ("the absolute OS gain with IMNI was
+  // 4.2%"); in a quote an arm between the noun and the value makes it that
+  // arm's change ("the difference was higher with leuprolide of 56").
+  const noun = onCard
+    ? /\b(?:difference|reduction|improvement|benefit|gain)\b(?:[^,;.%\d]{0,40}?(?:\bof|\bwas|\bis|=|:))?\s*(?:an?\s+)?(?:approximately\s+|about\s+)?$/i.exec(before)
+    : /\b(?:difference|reduction|improvement|benefit|gain)\b[^,;:.%\d]{0,40}?\bof\s+(?:an?\s+)?(?:approximately\s+|about\s+)?$/i.exec(before);
+  return (
+    /\bby\s+(?:an?\s+)?(?:absolute\s+|relative\s+)?(?:approximately\s+|about\s+|nearly\s+|almost\s+)?$/i.test(before) && /\b(?:improv\w*|reduc\w*|increas\w*|decreas\w*|lower\w*|rais\w*|prolong\w*|extend\w*|shorten\w*|cut\w*|halv\w*|difference|reduction|improvement|benefit|gain|increase|decrease|change|delta)\b/i.test(before)
+  ) ||
+    (!!noun && (onCard || armHits(noun[0], arms).length === 0)) ||
+    /^\s*%?\s*(?:absolute|relative|percentage[\s-]+points?|points?\b|pp\b)/i.test(after);
 }
 
 /** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
@@ -715,8 +888,18 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     if (/^\s*:\s*\d/.test(masked.slice(m.index! + m[0].length, m.index! + m[0].length + 4)) || /\d\s*:\s*$/.test(masked.slice(Math.max(0, m.index! - 4), m.index!))) continue;
     // "With SBRT, RR 30.1%": the arm of a leading "with ARM," owns the values
     // up to the next arm or ";" (Opus r5 S3-S5).
-    const armT = nearestArm(t, m.index!, m.index! + m[0].length, an) ?? leadingArm(t, m.index!, an);
-    if (!armT) continue;
+    const hitT = nearestArmHit(t, m.index!, m.index! + m[0].length, an);
+    // opus r15: a difference on the card ("improved PFS by 20%") must be a difference in its quote, not one arm's result.
+    const armBeside = (hitT ? readArm(t, hitT) : null) ?? leadingArm(t, m.index!, an);
+    // A card difference that names no arm beside it ties the value to no arm, as before.
+    if (!armBeside) continue;
+    const armT = isDifference(masked, m.index!, m.index! + m[0].length, an, true) ? DIFFERENCE : armBeside;
+    // A difference on the card agrees with a difference in its quote, or with
+    // the quote's arm when the card names that same arm beside it and the
+    // quote calls the value a difference too ("Absolute difference ... compared
+    // with 40Gy/15F: -0.5 for 48Gy/15F" in a three-arm trial). "2-year PFS was
+    // 20% with SBRT" does not vouch for "SBRT improved PFS by 20%".
+    const same = (q: string, quoteSaysDifference = false) => q === armT || (armT === DIFFERENCE && quoteSaysDifference && q === armBeside);
     let agrees = false;
     let other: string | null = null;
     for (const q of qs) {
@@ -732,11 +915,11 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
         if (armQ === 'blocked') continue;
         // opus r13: a weak reading (a bare "(x vs y)" bracket) only disagrees.
         if (armQ.startsWith('weak:')) {
-          if (armQ.slice(5) !== armT) other = armQ.slice(5);
+          if (!same(armQ.slice(5))) other = armQ.slice(5);
           continue;
         }
         if (armQ !== 'unbound') {
-          if (armQ === armT) agrees = true;
+          if (same(armQ, /\b(?:difference|reduction|improvement|benefit|gain)\b/i.test(q.slice(Math.max(0, k.index! - 80), k.index!)))) agrees = true;
           else other = armQ;
           continue;
         }

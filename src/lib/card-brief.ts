@@ -560,7 +560,7 @@ export function groundedFailure(g: G | string | null | undefined, opts: CardGrou
   // v0.66: the number keeps its meaning (meaning-gate.ts).
   return (
     unitFailure(g.text, g.quotes) ??
-    armFailure(g.text, g.quotes, armsForCheck(opts), true, opts.ctx) ??
+    armFailure(g.text, g.quotes, armsForCheck(opts), true, opts.ctx, true) ??
     boundFailure(g.text, g.quotes) ??
     nonSigFailure(g.text, g.quotes) ??
     // An item that names an endpoint or a timepoint must find it in its own
@@ -892,6 +892,20 @@ export function exclusionFailure(
   if (!allowed.includes(a.kind)) return `a "${a.kind}" anchor is not allowed under ${line}`;
   if (a.kind === 'quote' || a.kind === 'scope') {
     if (!spanIn(a.span, ctx.source)) return `anchor not in sources: "${a.span}"`;
+    // adv-b721de3: the gate's own rewrite of an inverted eligibility line
+    // (Outside “ECOG 0-1”) passes a second pass. The repair pass puts the
+    // first answer's kept items back, and the final gate re-checks them.
+    const own = /^Outside “(.+)”$/.exec(item.text)?.[1];
+    if (
+      line === 'not_for' &&
+      own !== undefined &&
+      own === normText(a.span).replace(/[.;,:]+$/, '') &&
+      !anchorContexts(a.span, ctx).every((c) => statesExclusion(c.unit)) &&
+      isEligibilityContext(own, a.span, ctx)
+    ) {
+      (item as ExclusionItem & { complement_of?: string }).complement_of = own;
+      return null;
+    }
     // The exact inverse of an eligibility line is a stated exclusion. It is
     // checked first: its numbers and labels are derived by rule ("ECOG 0-1" ->
     // "ECOG 2 or higher", "M0" -> "M1"), so the generic number and label checks
@@ -1449,9 +1463,13 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     }
     // "Met" / "not met" is the source's adjudication, never inferred from a p
     // value (Codex method review 7).
-    if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(g))) {
-      const said = ((g as G).quotes ?? []).map((q) => normText(wideSentenceOf(q, o.ctx) ?? q)).join(' | ');
-      const notMet = /\bnot\s+met|failed|negative/i.test(gText(g));
+    // Codex v066 branch P1: the row as the statistic check left it. Rebuilding
+    // from the original row put back a statistic that check had removed
+    // ("Primary: PFS, met (90%)" with 90 belonging to OS).
+    const cur = (key === 'primary' && out.primary ? out.primary : g) as G;
+    if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(cur))) {
+      const said = (cur.quotes ?? []).map((q) => normText(wideSentenceOf(q, o.ctx) ?? q)).join(' | ');
+      const notMet = /\bnot\s+met|failed|negative/i.test(gText(cur));
       const ok = notMet
         ? /\bnot\s+met|did\s+not\s+(?:meet|reach|achieve)|failed|negative|not\s+(?:statistically\s+)?significant|no\s+significant/i.test(said)
         : /\bmet\b|\bachieved|\breached|\bpositive\b|\bsignificant(?:ly)?\s+(?:improv|reduc|prolong|longer|better)|\bsuperior|\bnon-?inferior/i.test(said) && !/\bnot\s+met|did\s+not\s+(?:meet|reach)/i.test(said);
@@ -1459,14 +1477,14 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
         // Fable r2 C1.10: the word goes, the line stays ("Primary: MDADI at
         // 12 months, not met (diff +3.9, p=0.326)" keeps its endpoint and
         // statistic). The stripped line is checked again.
-        const stripped = gText(g)
+        const stripped = gText(cur)
           .replace(/,?\s*\b(?:not\s+met|met|achieved|failed|positive|negative)\b\s*(?=\(|,|;|$)/i, ' ')
           .replace(/\s+([,;)])/g, '$1')
           .replace(/\(\s+/g, '(')
           .replace(/\s{2,}/g, ' ')
           .trim();
-        const g2 = { ...(g as G), text: stripped };
-        if (stripped !== gText(g) && !/\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(stripped) && groundedFailure(g2, o) === null) {
+        const g2 = { ...cur, text: stripped };
+        if (stripped !== gText(cur) && !/\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(stripped) && groundedFailure(g2, o) === null) {
           notes.push(`primary: "${notMet ? 'not met' : 'met'}" removed, not stated by its quotes`);
           out.primary = g2;
         } else why = `"${notMet ? 'not met' : 'met'}" is not stated by its quotes`;
@@ -1670,7 +1688,7 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       nonSigFailure(o.tldr, keptQuotes(out)) ??
       // ... and for its arms: a TL;DR that reverses the kept items' arms is
       // not a Result line (Fable r2 C2.3, Codex 1 variant).
-      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx) ??
+      armFailure(o.tldr, keptQuotes(out), armsForCheck(o), true, o.ctx, true) ??
       leadsWithSecondary(o.tldr);
     out.result_from_tldr = why === null;
     if (why && !out.share_line) notes.push(`no Result line: share line withheld and the TL;DR failed (${why})`);
