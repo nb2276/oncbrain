@@ -96,6 +96,18 @@ export function primaryStatMismatch(ep: { name?: string | null; stat_value?: str
   for (const frag of sourceText.split('␞')) {
     for (const m of frag.matchAll(re)) {
       seen = true;
+      // Codex v066 branch: "PFS and OS were 88% and 93%, respectively" is an
+      // ordered list; the last endpoint word does not own every value. The
+      // k-th value is the k-th endpoint's; a list it cannot pair abstains.
+      const listed = respectivelyEndpoint(frag, m.index!, m.index! + m[0].length);
+      // adv-b721de3: an endpoint list it cannot pair is no evidence for the
+      // card's endpoint. Returning null here let any value in such a sentence
+      // pass under any name; this occurrence now vouches for nothing.
+      if (listed === 'abstain') continue;
+      if (listed) {
+        if (mine.has(listed) || (listed === 'pfs' && ['rpfs', 'mpfs', 'icpfs'].some((k) => mine.has(k)))) return null;
+        continue;
+      }
       const back = frag.slice(Math.max(0, m.index! - 800), m.index!);
       // The LAST endpoint word before the value.
       let last: { at: number; key: string } | null = null;
@@ -111,6 +123,100 @@ export function primaryStatMismatch(ep: { name?: string | null; stat_value?: str
     }
   }
   return seen ? `its statistic ${v} is printed under another endpoint, not "${ep.name}"` : null;
+}
+
+/**
+ * The endpoint a value has in an "EP1 and EP2 were x and y, respectively"
+ * sentence: the endpoint key, 'abstain' when the sentence is such a list but
+ * its endpoints and values do not pair, or null when it is no endpoint list.
+ *
+ * adv-b721de3: only a COORDINATED run of two or more endpoint words ("PFS and
+ * OS", "rPFS, MFS and OS") is an endpoint list. "PFS was 60% and 40% in arms
+ * A and B, respectively" lists arms under one endpoint, and "With OS as the
+ * primary endpoint, PFS was 88% and 80% ..." names OS outside the list: both
+ * are no endpoint list (null), so the nearest-endpoint rule gives the value
+ * to PFS. The run may also follow the values ("88% and 93% for PFS and OS,
+ * respectively"). More values than endpoints pair only in a layout the
+ * punctuation shows: "x vs y and z vs w" (one chain per endpoint) or
+ * "x and y, z and w" (one group per cohort, endpoints in order).
+ */
+function respectivelyEndpoint(frag: string, at: number, end: number): string | 'abstain' | null {
+  const tail = /^[^;]*?\brespectively\b/i.exec(frag.slice(end, end + 300).replace(/\.(?!\d)\s[\s\S]*$/, ''));
+  if (!tail) return null;
+  const sStart = Math.max(0, ...[...frag.slice(0, at).matchAll(/;|\.(?!\d)\s/g)].map((x) => x.index! + x[0].length));
+  const sEnd = end + tail[0].length;
+  const sent = frag.slice(sStart, sEnd);
+  const hits: Array<{ s: number; e: number; key: string }> = [];
+  for (const [r, k] of EP_WORDS) for (const h of sent.matchAll(new RegExp(r.source, 'gi'))) hits.push({ s: h.index!, e: h.index! + h[0].length, key: k });
+  hits.sort((a, b) => b.e - b.s - (a.e - a.s) || a.s - b.s);
+  const eps: typeof hits = [];
+  for (const h of hits) if (!eps.some((o) => h.s < o.e && h.e > o.s)) eps.push(h);
+  eps.sort((a, b) => a.s - b.s);
+  const valAt = at - sStart;
+  // The coordinated run that contains endpoint i: neighbours joined only by
+  // a comma, "and", "or", "/" or "&".
+  const SEP = /^\s*(?:,\s*)?(?:(?:and|or|&|\/)\s*)?$/i;
+  const runAround = (i: number): typeof eps => {
+    let a = i;
+    let b = i;
+    while (a > 0 && SEP.test(sent.slice(eps[a - 1]!.e, eps[a]!.s))) a--;
+    while (b < eps.length - 1 && SEP.test(sent.slice(eps[b]!.e, eps[b + 1]!.s))) b++;
+    return eps.slice(a, b + 1);
+  };
+  const lastBefore = eps.map((h, i) => ({ h, i })).filter((x) => x.h.e <= valAt).pop();
+  const firstAfter = eps.findIndex((h) => h.s >= valAt);
+  let run: typeof eps = [];
+  let from = 0;
+  let to = sent.length;
+  if (lastBefore && runAround(lastBefore.i).length >= 2 && runAround(lastBefore.i).at(-1) === lastBefore.h) {
+    run = runAround(lastBefore.i);
+    from = lastBefore.h.e;
+    // The values end where the next endpoint word starts.
+    to = firstAfter >= 0 ? eps[firstAfter]!.s : sent.length;
+  } else if (firstAfter >= 0 && runAround(firstAfter).length >= 2 && runAround(firstAfter)[0] === eps[firstAfter]) {
+    // "88% and 93% for PFS and OS, respectively": the run follows the values.
+    run = runAround(firstAfter);
+    from = lastBefore ? lastBefore.h.e : 0;
+    to = eps[firstAfter]!.s;
+  } else return null;
+  const n = run.length;
+  // The values: numbers between `from` and `to`, outside brackets, not a p
+  // value or a timepoint.
+  const region = sent.slice(from, to).replace(/\([^()]*\)|\[[^\[\]]*\]/g, (x) => ' '.repeat(x.length));
+  const vals = [...region.matchAll(/(?<![\d.])\d+(?:\.\d+)?(?![\d.])/g)]
+    .filter((x) => !/\bp\s*[=<>≤≥]\s*$/i.test(region.slice(Math.max(0, x.index! - 5), x.index!)))
+    // A timepoint is "5-year" or "at 5 years"; "12.1 and 30.2 months" are
+    // the values of a median list, not a timepoint.
+    .filter((x) => {
+      const after = region.slice(x.index! + x[0].length, x.index! + x[0].length + 10);
+      if (/^\s*-\s*(?:years?|yrs?|months?|mos?|weeks?|days?)\b/i.test(after)) return false;
+      const unit = /^\s*(?:years?|yrs?|months?|mos?|weeks?|days?)\b/i.test(after);
+      return !(unit && /\b(?:at|by|after|within|through|beyond|until|over|of)\s*$/i.test(region.slice(Math.max(0, x.index! - 9), x.index!)));
+    })
+    .map((x) => ({ at: from + x.index!, end: from + x.index! + x[0].length }));
+  const i = vals.findIndex((v) => v.at === valAt);
+  if (i < 0) return 'abstain';
+  if (vals.length === n) return run[i]!.key;
+  if (vals.length % n !== 0) return 'abstain';
+  const k = vals.length / n;
+  const gaps = vals.slice(1).map((v, j) => sent.slice(vals[j]!.end, v.at));
+  // Split the values where `split` says a gap starts a new group.
+  const groups = (split: (g: string) => boolean): number[][] => {
+    const out: number[][] = [[0]];
+    gaps.forEach((g, j) => (split(g) ? out.push([j + 1]) : out[out.length - 1]!.push(j + 1)));
+    return out;
+  };
+  if (gaps.some((g) => /\b(?:vs\.?|versus)\s*$/i.test(g))) {
+    const chains = groups((g) => !/\b(?:vs\.?|versus)\s*$/i.test(g));
+    if (chains.length === n && chains.every((c) => c.length === k)) return run[chains.findIndex((c) => c.includes(i))]!.key;
+    return 'abstain';
+  }
+  const cohorts = groups((g) => /[,;]/.test(g));
+  if (cohorts.length === k && cohorts.every((c) => c.length === n)) {
+    const c = cohorts.find((x) => x.includes(i))!;
+    return run[c.indexOf(i)]!.key;
+  }
+  return 'abstain';
 }
 
 export function sourceStatesPrimary(sourceText: string): boolean {
