@@ -1,667 +1,25 @@
 {
   "date": "2026-11-13",
   "conference": null,
-  "generated_at": 1794647182164,
+  "generated_at": 1797118475770,
   "digest": {
-    "top_line": "APBI-IMRT-Florence VMAT update: 30 Gy/5 consecutive fx PBI in 50 pts, no grade >1 acute or late toxicity at median 4.5y, cosmesis excellent/good 98%.",
-    "tldr": "Day is RT technique, not efficacy: two society guidelines set brain-met SRS floors (≤1 mm geometric tolerance, ≤7-day planning MRI; SRS for 1-15 lesions ≤3 cm, fractionate 2-4 cm). Breast adds consecutive-day VMAT PBI without grade >1 toxicity; ASTRO think tank says BRCA1/2, PALB2, CHEK2 and VUS shouldn't alter indicated RT, deleterious ATM excepted.",
+    "top_line": "Radiosurgery Society brain mets guideline: authors say prospective evidence supports SRS for up to 15 lesions, and they recommend surgery for lesions over 4 cm.",
+    "tldr": "Today's studies are guidelines, reviews and one technique series, and none compares randomised arms. Two guidelines set technical standards for SRS to brain mets. In breast, the Florence APBI series (30 Gy/5 fx VMAT) had no toxicity above grade 1 in 50 pts at median 4.5 yr.",
     "sites": [
       {
-        "disease_site": "cns",
-        "intro": "Two brain-met SRS guidelines (ISRS technical, Radiosurgery Society case-based); both lean mostly on retrospective and single-institution data.",
-        "studies": [
-          {
-            "name": "ISRS Technical Guidelines for SRS: Small Brain Metastases (≤1 cm)",
-            "tldr": "≤1 mm end-to-end geometric tolerance, ≤7-day planning MRI, ≤1.5-mm slices, dosimetric accuracy within 5%: the ISRS technical floor for SRS to brain mets ≤1 cm.",
-            "details": [
-              "🔍 PRISMA review, PubMed 2009-2020: 484 abstracts → 37 articles, plus 44 from references; 81 papers total",
-              "⚠️ 57 of 81 papers (70%) single-institution; evidence base is mostly technical reports and retrospective series",
-              "🔍 10-question survey of 14 ISRS guideline committee members, 100% completion",
-              "⚠️ Strong consensus (≥80%) on only 5 questions; no consensus on 3. Authors read this as high practice variability",
-              {
-                "text": "🔍 ISRS recommendations by domain (Table 2)",
-                "table": {
-                  "columns": [
-                    "Domain",
-                    "Recommendation"
-                  ],
-                  "rows": [
-                    [
-                      "Imaging",
-                      "MRI ≤7 days from treatment; slice thickness ≤1.5 mm"
-                    ],
-                    [
-                      "Imaging",
-                      "Scan delay 10 to 15 min after contrast"
-                    ],
-                    [
-                      "Imaging",
-                      "CT slices equal to or thinner than MR slices"
-                    ],
-                    [
-                      "Contouring",
-                      "Contour all targets and OARs; weigh margins by SRS platform"
-                    ],
-                    [
-                      "Treatment",
-                      "Sub-millimeter geometric accuracy; lower energy beams may reduce normal-tissue dose"
-                    ],
-                    [
-                      "Dosimetry",
-                      "Dosimetric accuracy within 5%; small-field dosimetry per IAEA and AAPM"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Margin evidence cited for small mets",
-                "table": {
-                  "columns": [
-                    "Study",
-                    "Design",
-                    "Finding"
-                  ],
-                  "rows": [
-                    [
-                      "LINAC SRS, 93 mets",
-                      "Retrospective, with vs without 2-mm PTV margin",
-                      "Severe parenchymal complications 7.1% and 19.6%; no effect on LC"
-                    ],
-                    [
-                      "LINAC SRS, 80 mets in 49 pts",
-                      "Randomized, 1 vs 3 mm PTV margin",
-                      "No LC difference; more radionecrosis with 3 mm"
-                    ],
-                    [
-                      "Sneed et al, 2200 GK treatments",
-                      "Retrospective, lesions up to 1 cm, ≤20 Gy, no margin",
-                      "1-year adverse radiation effect probability 1% or less"
-                    ]
-                  ]
-                }
-              },
-              "📐 1-mm margin on a 0.8-cm sphere: 0.268 cc → 0.524 cc, roughly doubling target volume",
-              {
-                "text": "📊 Planning-MRI age and growth",
-                "subdetails": [
-                  "151 mets: 12-month local FFP 95% vs 56% with contouring MRI <14 vs ≥14 days from SRS",
-                  "531 lesions: median volume growth 20% over a median interscan interval of 8 days"
-                ]
-              },
-              {
-                "text": "📐 Mask positioning, dedicated SRS mask vs conventional thermoplastic (ExacTrac post-treatment imaging)",
-                "table": {
-                  "columns": [
-                    "Mask",
-                    "Median vector displacement",
-                    "Max residual error"
-                  ],
-                  "rows": [
-                    [
-                      "BrainLab SRS mask",
-                      "0.38 mm",
-                      "1 mm"
-                    ],
-                    [
-                      "Conventional mask",
-                      "0.74 mm",
-                      "2 mm"
-                    ]
-                  ]
-                }
-              },
-              "📐 Single-isocenter noncoplanar arcs + CBCT + 6-DoF couch: within 1 mm for targets within 4 cm of isocenter, 2 mm beyond",
-              "📐 6 MV FFF vs 10 MV FFF (93 lesions, 35 pts): normal-brain volume at 50% isodose 11% lower with 6 MV FFF",
-              "⚠️ MLC ≤5 mm is the only firm conclusion; 2.5 vs 5 mm superiority left unresolved",
-              "⚠️ Commissioning, QA program build, and platform-specific planning explicitly out of scope"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": null,
-            "tweet_ids": [
-              1000000253
-            ],
-            "slug": "isrs-small-brain-mets-srs-guidelines",
-            "significance": "The margin call is where most of the content sits: a 1-mm margin on a 0.8-cm sphere takes it from 0.268 to 0.524 cc, and randomized 1 vs 3 mm margins showed no LC difference but more radionecrosis at 3 mm. Planning-MRI age matters too: 12-month local FFP 95% vs 56% at <14 vs ≥14 days.",
-            "monday_clinic": null,
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "**ISRS consensus technical guideline** built on a PRISMA review of PubMed 2009-2020 (**81 papers**, 57 single-institution) plus 7 international guidelines. A 10-question survey of **14 committee members** reached strong consensus on only 5 questions."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**Geometric tolerance ≤1 mm** on system-specific end-to-end tests, **dosimetric accuracy within 5%**, MLC no wider than 5 mm. Clinical dose for 1 cm lesions ranges **18 to 25 Gy**, lower near eloquent brain; imaging-to-beam-on delay preferably under 5 minutes for mask treatments without real-time monitoring."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Defers QA tolerances to **AAPM TG142, TG198 and TG178** and small-field dosimetry to **IAEA TRS 483** rather than restating them. Its clinical margin claims rest on one small randomized 1 vs 3 mm comparison and retrospective series, including Sneed et al on GK."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents SRS to brain metastases ≤1 cm on Gamma Knife, CyberKnife or SRS-adapted LINACs. Does not represent larger lesions, platform commissioning, or cumulative dose after repeat SRS to the same lesion."
-              },
-              {
-                "label": "Limitations",
-                "body": "The ≤7-day MRI recommendation is tighter than the **<14 vs ≥14 day** split the cited retrospective series tested. The margin-risk modeling study cited included only 1 of 15 lesions under 1 cm."
-              },
-              {
-                "label": "Discussion",
-                "body": "The document sets a technical floor for taking sub-cm targets to modern LINACs rather than resolving the margin question, which it calls **the biggest and most controversial variable**. Margin advice stays platform-dependent with no fixed number."
-              }
-            ],
-            "interpretation": "This is a physics-led technical guideline, and it should be read as one. Its central claim is feasibility: sub-centimeter metastases no longer need a frame-based Gamma Knife or cone-based LINAC, provided the program meets geometric and dosimetric floors. It does not claim, and cannot claim, that any technique produces better control or less necrosis, because almost none of the underlying literature measured that. Of the 81 papers, 57 came from single institutions, and much of the corpus is technical reports and phantom or positioning work. The recommendations are best treated as minimum QA standards for a small-target program, not as an outcome-validated protocol.\n\nThe margin section is where a radiation oncologist should spend attention. The volume arithmetic is the strongest argument in the paper: at 0.8 cm, a 1-mm expansion nearly doubles the treated volume, and in multi-lesion plans that extra normal brain compounds through dose interplay. The clinical evidence is thinner than the arithmetic. One randomized comparison (80 metastases in 49 pts, 1 vs 3 mm) found no local control difference and more necrosis with the larger margin, which supports minimizing but says nothing about zero versus 1 mm. The cited modeling of necrosis risk across 0.5 to 3 mm margins drew on a lesion set with only 1 of 15 under 1 cm, so it barely speaks to this population. The authors then concede that for these targets the baseline necrosis risk is low enough (Sneed et al: 1% or less at 1 year for lesions up to 1 cm at ≤20 Gy without margin) that a relative increase may not move absolute risk much. That concession pulls against their own margin concern, and the guideline leaves margins platform-dependent rather than resolving it.\n\nThe platform caveat carries more weight than it first appears. The no-margin experience is largely frame-based Gamma Knife. On a single-isocenter LINAC with CBCT and a 6-DoF couch, the cited end-to-end data put spatial uncertainty within 1 mm only for targets within 4 cm of isocenter, rising to 2 mm beyond. A reader planning many small, scattered metastases off one isocenter cannot borrow the frame-based no-margin data for the peripheral lesions; the geometry, not the lesion size, decides whether omitting margin is defensible there. Mask choice matters similarly: a dedicated SRS mask roughly halved median displacement against a conventional thermoplastic mask.\n\nOn imaging, the 7-day recommendation is an extrapolation. The retrospective series behind it compared contouring MRI under versus at or beyond 14 days, with 12-month local freedom from progression of 95% and 56%. The separate growth data (median 20% volume growth over a median 8 days) make a shorter window plausible, but no cited study tested 7 days directly.\n\nThe survey is the most candid part of the paper. Strong consensus on only 5 of 10 questions among 14 expert members, and none on 3, means the field has not converged on the controversial technical choices. What would change this guidance is prospective outcome data on margin omission for small off-axis targets on single-isocenter LINAC plans, and on cumulative normal-brain dose as pts live longer and receive repeat SRS, a problem the authors flag but leave open.",
-            "relevant_specialties": [
-              "radonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Margin is the decision this moves: a 1-mm margin on a 0.8-cm sphere takes it from 0.268 to 0.524 cc, and randomized 1 vs 3 mm margins showed equal LC with more radionecrosis at 3 mm. On single-isocenter plans, accuracy holds within 1 mm only inside 4 cm of isocenter."
-            },
-            "open_questions": [
-              "Margin vs no margin for sub-cm mets on single-isocenter LINAC",
-              "Cumulative normal-brain dose after repeat SRS",
-              "2.5 vs 5 mm MLC for sub-cm targets"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": null,
-            "methodology": "consensus-guideline",
-            "content_type": "review",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT06857006",
-                "brief_title": "Trial of Differential Margins in Single Isocenter Radiosurgery of Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 180,
-                "primary_completion_date": "2028-06",
-                "brief_summary": "Radiosurgery is the use of a focal high dose of radiation therapy to ablate or kill a tumor. This trial will enroll patients with brain metastases 4 cm or less in greatest diameter and will compare 0mm margin to a 2mm margin for treatment.",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "brain metastases radiosurgery",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Stated willingness to comply with all study procedures and availability for the duration of the study\n2. Male or female, aged 19 and older\n3. Brain metastases diagnosis not requiring retreatment to the same tumor\n4. For females of reproductive potential should undergo…",
-                "answers_question": "Margin vs no margin for sub-cm mets on single-isocenter LINAC",
-                "relevance_phrase": "0 vs 2 mm margin, single-isocenter SRS, mets ≤4 cm"
-              },
-              {
-                "nct": "NCT02747303",
-                "brief_title": "Frameless Stereotactic Radiosurgery for Intact Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 166,
-                "primary_completion_date": "2028-08",
-                "brief_summary": "This is a randomized study to determine if not treating planning target volume (PTV) margins during radiation therapy worsens progression free survival rates in patients with brain metastases.",
-                "conditions": [
-                  "Brain Metastases"
-                ],
-                "interventions": [
-                  {
-                    "name": "Stereotactic Radiosurgery",
-                    "type": "PROCEDURE"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Adult patients (≥ 18 years old) with an ECOG Performance Status 0-2 and a life expectancy of 3 months or more.\n* Histologically confirmed systemic malignancy with gadolinium contrast-enhanced MRI scan demonstrating 1-5 intraparenchymal brain metastases.\n* Well-circumscribed,…",
-                "answers_question": "Margin vs no margin for sub-cm mets on single-isocenter LINAC",
-                "relevance_phrase": "randomized PTV margin vs none, frameless SRS, PFS"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "brain metastases radiosurgery margin",
-                "brain metastases repeat radiosurgery"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 21,
-              "fetched_at": "2026-11-14T09:04:28.793Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 253
-              }
-            ],
-            "meeting": null
-          },
-          {
-            "name": "Stereotactic Radiosurgery in the Management of Brain Metastases: Case-Based Radiosurgery Society Practice Guideline",
-            "tldr": "Radiosurgery Society case-based guide: SRS suitable for 1-15 lesions ≤3 cm/≤14 cc, fractionate 2-4 cm lesions, surgery first above 4 cm.",
-            "details": [
-              {
-                "text": "🔍 Suitability for SRS (Table 1)",
-                "table": {
-                  "columns": [
-                    "Category",
-                    "Number of lesions",
-                    "Metastasis size",
-                    "Specific scenarios"
-                  ],
-                  "rows": [
-                    [
-                      "Suitable",
-                      "1-15",
-                      "Diameter ≤3 cm, volume ≤14 cc",
-                      "n/a"
-                    ],
-                    [
-                      "Cautionary",
-                      ">15",
-                      "Diameter 3-6 cm, volume >14 cc (operative management preferred)",
-                      "SCLC, nodular leptomeningeal disease"
-                    ],
-                    [
-                      "Unsuitable",
-                      "n/a",
-                      ">6 cm",
-                      "Classical leptomeningeal disease"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "💊 Dose/fractionation by lesion diameter",
-                "table": {
-                  "columns": [
-                    "Diameter",
-                    "Recommendation"
-                  ],
-                  "rows": [
-                    [
-                      "<2 cm",
-                      "20-24 Gy in 1 fraction (per ASTRO guideline)"
-                    ],
-                    [
-                      "2-4 cm",
-                      "27 Gy in 3 fx or 30 Gy in 5 fx; staged SRS an alternative"
-                    ],
-                    [
-                      ">4 cm",
-                      "Surgery recommended; if inoperable, multifraction over single-fraction SRS"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "📊 Single- vs multifraction SRS, large mets (meta-analysis, 24 studies, 1887 lesions)",
-                "table": {
-                  "columns": [
-                    "Group",
-                    "1-yr LC 1 fx vs multi-fx",
-                    "Radionecrosis 1 fx vs multi-fx"
-                  ],
-                  "rows": [
-                    [
-                      "A (4-14 cc)",
-                      "77.6% vs 92.9%",
-                      "23.1% vs 7.3% (P = .003)"
-                    ],
-                    [
-                      "B (>14 cc, >3 cm)",
-                      "77.1% vs 79.2% (P = .76)",
-                      "11.7% vs 6.5% (P = .29)"
-                    ]
-                  ]
-                }
-              },
-              "📐 Single-fraction V12 of 5, 10, >15 cc → symptomatic radionecrosis ~10%, 15%, 20%",
-              "🔗 HyTEC (56 studies), 2.1-4 cm lesions: 1-yr LC 69% to 75% single-fraction vs ~80% fractionated",
-              {
-                "text": "🔍 Common SRS dose constraints (Table 2)",
-                "table": {
-                  "columns": [
-                    "Organ",
-                    "1 fx",
-                    "3 fx",
-                    "5 fx"
-                  ],
-                  "rows": [
-                    [
-                      "Brain",
-                      "V12 <5-10 cc; V10 <12 cc",
-                      "V18 <26 cc; V21 <21 cc; V24 <16.8 cc",
-                      "V25 <16 cc; V28.8 <7 cc; V30 <10.5-30 cc"
-                    ],
-                    [
-                      "Brain stem (not medulla)",
-                      "Dmax <15 Gy; V10 <0.5 cc",
-                      "Dmax <23.1 Gy; V15.9 <0.5 cc",
-                      "Dmax <31 Gy; V23 <0.5 cc"
-                    ],
-                    [
-                      "Spinal cord and medulla",
-                      "Dmax <12.4-14 Gy; V10 <0.35 cc",
-                      "Dmax <20.3-22.5 Gy; V15.9 <0.35 cc",
-                      "Dmax <25.3-28 Gy; V22 <0.35 cc"
-                    ],
-                    [
-                      "Cochlea",
-                      "Dmax <9 Gy",
-                      "Dmax <14.4 Gy",
-                      "Dmax <22 Gy"
-                    ],
-                    [
-                      "Optic pathway",
-                      "Dmax <10 Gy; V8 <0.2 cc",
-                      "Dmax <17.4-20 Gy; V15.3 <0.2 cc",
-                      "Dmax <25 Gy; V23 <0.2 cc"
-                    ]
-                  ]
-                }
-              },
-              {
-                "text": "🔍 Target volumes and margins",
-                "subdetails": [
-                  "Intact mets: GTV on contrast T1, no CTV, PTV 0-2 mm by platform",
-                  "Recommended PTV 1-2 mm, 1 mm whenever possible",
-                  "Margin 0→1 mm doubles V5-V12; 0→2 mm triples (48 plans)",
-                  "Postop CTV: cavity, up to 5 mm along meningeal margin/bone flap",
-                  "Dural contact: up to 10 mm along bone flap; sinus contact: 1-5 mm",
-                  "Postop PTV typically 2 mm; surgical tract coverage individualized"
-                ]
-              },
-              "🔍 Postop SRS within 4 weeks of surgery, planning MRI ≤7 days before SRS",
-              "📊 Preop SRS: meningeal disease 5.8% vs 16% to 21% postop; doses ~20% to 25% lower",
-              "⚠️ Preop SRS risks irradiating a benign/primary CNS lesion in 2% to 11%",
-              "📊 Single- vs multi-isocenter LINAC SRS: 6-mo freedom from recurrence 96% vs 96% (P = .81)",
-              {
-                "text": "💊 Concurrent systemic therapy + SRS",
-                "subdetails": [
-                  "Most studies support concurrency with no washout",
-                  "BRAF inhibitor concurrent with SRS: higher intratumoral bleeding",
-                  "Erlotinib radionecrosis signal was in pts receiving WBRT plus SRS",
-                  "193 pts: concurrent vs SRS alone OS 41.6 vs 21.5 mo (P < .05)"
-                ]
-              },
-              {
-                "text": "🔍 Reirradiation goals",
-                "subdetails": [
-                  "≥5 months since prior course",
-                  "Total brain EQD2 <120 Gy",
-                  "Single fraction: max summed dose <40 Gy, V12 <9 cc",
-                  "Cord cumulative EQD2 ≤70 Gy, reirradiation EQD2 ≤25 Gy"
-                ]
-              },
-              "⚠️ 15-lesion ceiling rests on observational data plus an early-terminated, abstract-only MD Anderson trial",
-              "⚠️ SCLC SRS called acceptable, not default; nodular LMD SRS based on 16 pts"
-            ],
-            "figures": [],
-            "nct": null,
-            "doi": null,
-            "tweet_ids": [
-              1000000252
-            ],
-            "slug": "rss-srs-brain-mets-practice-guideline",
-            "significance": "Dosimetry, not diameter alone, drives the fractionation call: single-fraction V12 of 5, 10 and >15 cc tracks with ~10%, 15% and 20% symptomatic radionecrosis, and in 4-14 cc lesions multifraction SRS cut radionecrosis 23.1% to 7.3% (P = .003). Above 14 cc the gap narrowed, keeping resection first line.",
-            "monday_clinic": null,
-            "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "Case-based practice guideline sponsored by the **Radiosurgery Society**, built around two cases (7 NSCLC mets; single 3.5-cm posterior fossa colon met, resected) with narrative evidence review."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**<2 cm: 20-24 Gy/1 fx**; **2-4 cm: 27 Gy/3 fx or 30 Gy/5 fx**; >4 cm surgery first, multifraction if inoperable. PTV **1-2 mm (1 mm when possible)** intact; postop PTV typically 2 mm, SRS within 4 weeks."
-              },
-              {
-                "label": "vs leading data",
-                "body": "Anchored on RTOG 9508 and the SRS-alone trials (incl. N107C/RTOG 1270 postop) for 1 to 4 mets; extends **suitability to 1-15 lesions** on observational data and an abstract-only trial. Defers to ASTRO and ASCO-SNO-ASTRO guidance on dose and SRS deferral."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents adults with brain metastases, intact or resected, being considered for LINAC or Gamma Knife SRS. Does not represent classical leptomeningeal disease or lesions >6 cm."
-              },
-              {
-                "label": "Limitations",
-                "body": "Several extensions (nodular LMD SRS in **16 pts**, SCLC SRS, preop SRS LMD benefit) rest on small or non-randomized series. Concurrent-systemic survival data are retrospective and open to confounding by fitness."
-              },
-              {
-                "label": "Discussion",
-                "body": "The practical shift is toward **volume and V12** as the gate for single vs multifraction SRS and for SRS vs WBRT. Preop SRS is framed as promising but under prospective test, not a default."
-              }
-            ],
-            "interpretation": "The useful move in this guideline is shifting the SRS eligibility conversation from lesion count toward volume and dose. Its suitability table extends the suitable range to 1-15 lesions, well past the 1 to 4 metastases on which RTOG 9508 and the SRS-alone trials, including N107C/RTOG 1270 in the postoperative bed, built the current standard. The authors are open that this extension sits on softer ground: a prospective observational comparison of 2 to 4 versus 5 to 10 lesions with total volume under 15 cc, and an MD Anderson trial of SRS versus WBRT in 4 to 15 metastases that closed early and exists only as an abstract. A reader should treat the 15-lesion ceiling as a reasonable practice boundary rather than a tested one. The cited multivariable signal that tumor volume, not lesion number, carried prognostic weight is the more defensible frame for the patient with many small lesions.\n\nThe fractionation guidance is where the document is most actionable for a planner. It keeps ASTRO's single-fraction range below 2 cm and names 27 Gy in 3 or 30 Gy in 5 for 2 to 4 cm, but the stronger argument is dosimetric: single-fraction V12 tracks with symptomatic radionecrosis, so the decision to fractionate should follow whether a plan can meet a V12 objective. The pooled comparison supports that framing for 4-14 cc lesions, where multifraction SRS cut radionecrosis from 23.1% to 7.3%. Above 14 cc the radionecrosis difference (11.7% vs 6.5%) did not reach significance and local control was similar, which suggests fractionation alone does not solve the largest lesions and keeps resection first line there.\n\nOn margins the guideline takes a clear position, 1 to 2 mm with 1 mm when setup confidence allows, justified by plan data showing low-dose brain volumes doubling from 0 to 1 mm and tripling at 2 mm. Preoperative SRS is presented as promising rather than established: the lower meningeal disease rate (5.8% vs 16% to 21%) comes from initial non-randomized series, and selection of asymptomatic pts who can wait for treatment likely flatters it. The ongoing prospective trials are the real test.\n\nThe concurrent-systemic section leans on retrospective series whose survival gap (41.6 vs 21.5 months) is what confounding by fitness would produce. The defensible read is that holding effective systemic therapy for SRS is not supported, not that concurrency improves survival. The named exceptions, BRAF inhibitors with intratumoral bleeding and erlotinib in pts also receiving WBRT, are the ones worth remembering.\n\nAs a case-based society document, the source states no evidence grading or panel process, so its recommendations carry the weight of expert synthesis. Where it tracks ASTRO and ASCO-SNO-ASTRO guidance it reinforces current practice; where it extends (15 lesions, nodular LMD, SCLC) it marks a direction, not settled ground.",
-            "relevant_specialties": [
-              "radonc",
-              "medonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "Single-fraction V12 of 5, 10 and >15 cc maps to ~10%, 15% and 20% symptomatic radionecrosis, and multifraction SRS cut radionecrosis 23.1% to 7.3% in 4-14 cc lesions. PTV 1 mm when setup allows, since 0 to 2 mm triples low-dose brain volume.",
-              "medonc": "Most data support SRS concurrent with systemic therapy without a washout, so holding an active regimen for radiosurgery is not supported. Exceptions flagged: BRAF inhibitors (intratumoral bleeding) and erlotinib in pts also receiving WBRT."
-            },
-            "open_questions": [
-              "SRS vs WBRT for 5-15 metastases in mature randomized data",
-              "Does preoperative SRS reduce nodular leptomeningeal disease vs postoperative SRS",
-              "Role of SRS as default in SCLC brain metastases"
-            ],
-            "consort": null,
-            "modality": "radiation",
-            "intent": null,
-            "methodology": "consensus-guideline",
-            "content_type": "review",
-            "discussed_trials": [
-              "RTOG 9508",
-              "N107C/RTOG 1270"
-            ],
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT05378633",
-                "brief_title": "The CyberChallenge Trial How Much is Too Much - What is the Role of Cyberknife Radiosurgery in Patients With Multiple Brain Metastases?",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 190,
-                "primary_completion_date": "2027-02",
-                "brief_summary": "Patients suffering from malignancies in advanced stages often develop brain metastases, which limit both the life span and the quality of life.\n\nTherapy options for multiple brain metastases may vary and range from stereotactic radiosurgery (SRS), whole-brain radiotherapy (WBRT), chemotherapy, immunotherapy to palliative best supportive care. Especially the efficacy and toxicity of SRS compared to WBRT in patients with extensive brain metastases (\\>4) is not yet clear but of incremental…",
-                "conditions": [
-                  "Brain Metastases",
-                  "Nsclc"
-                ],
-                "interventions": [
-                  {
-                    "name": "SRS",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Whole Brain Radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* histologically confirmed malignant illness\n* 4-15 suspect intracranial lesions, taking into consideration all available MRI series\n* age ≥ 18 years of age\n* For women with childbearing potential, (and men) adequate contraception.\n* Ability of subject to understand character…",
-                "answers_question": "SRS vs WBRT for 5-15 metastases in mature randomized data",
-                "relevance_phrase": "randomized SRS vs WBRT, 4-15 brain mets"
-              },
-              {
-                "nct": "NCT07505979",
-                "brief_title": "SMART Trial: Cognitive Sparing Brain Radiotherapy for Multiple Brain Metastases",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE2"
-                ],
-                "enrollment_count": 90,
-                "primary_completion_date": "2029-04",
-                "brief_summary": "The goal of this phase II randomized trial is to determine if Stereotactic Radiosurgery (SRS) or Cognitive Sparing WBRT (CS-WBRT) better preserves neurocognitive function than standard Hippocampal Avoidance WBRT (HA-WBRT) in patients with multiple brain metastases ( $\\\\ge6$ lesions).\n\nThe main questions it aims to answer are:\n\n* Which treatment best preserves cognitive function (memory and executive tasks) at 6 months post-intervention?\n* Can sparing the left hippocampus and corpus callosum…",
-                "conditions": [
-                  "Brain Metastases From Solid Tumors"
-                ],
-                "interventions": [
-                  {
-                    "name": "SRS",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "CS-WBRT",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "HA-WBRT",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Patients with a histologic diagnosis of non-hematopoietic malignancy and radiographic evidence of brain metastases\n2. Patients with brain metastasis outside a 5-mm margin around either hippocampus or corpus callosum on gadolinium contrast-enhanced MRI obtained within 30 days…",
-                "answers_question": "SRS vs WBRT for 5-15 metastases in mature randomized data",
-                "relevance_phrase": "randomized SRS vs HA-WBRT, ≥6 mets, 6-mo cognition"
-              },
-              {
-                "nct": "NCT05124236",
-                "brief_title": "Trial of Preoperative Radiosurgery Versus Postoperative Stereotactic Radiotherapy for Resectable Brain Metastases",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 200,
-                "primary_completion_date": "2028-12",
-                "brief_summary": "The research question is whether a single fraction of preoperative radiosurgery can reduce the incidence of leptomeningeal disease 12 months following resection of a brain metastasis (BM) as compared with 5 fractions of postoperative stereotactic radiotherapy.",
-                "conditions": [
-                  "Brain Metastases, Adult"
-                ],
-                "interventions": [
-                  {
-                    "name": "preoperative radiosurgery",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "postoperative hypofractionated stereotactic radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Provision of signed and dated informed consent form\n2. Stated willingness to comply with all study procedures and availability for the duration of the study\n3. Age ≥18\n4. Karnofsky performance status ≥60\n5. Histological diagnosis of a malignant primary or metastatic…",
-                "answers_question": "Does preoperative SRS reduce nodular leptomeningeal disease vs postoperative SRS",
-                "relevance_phrase": "preop SRS vs postop 5-fx SRT, LMD at 12 mo"
-              },
-              {
-                "nct": "NCT06457906",
-                "brief_title": "SRS/SRT/Hypo-RT Versus HA-WBRT for No More Than 10 Brain Metastases in SCLC",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 340,
-                "primary_completion_date": "2027-08",
-                "brief_summary": "This phase III trial compares the effect of stereotactic radiosurgery and whole brain radiation therapy that avoids the hippocampus (the memory zone of the brain) for the treatment of small cell lung cancer that has spread to the brain.",
-                "conditions": [
-                  "Small-cell Lung Cancer",
-                  "Brain Metastases",
-                  "SRS",
-                  "Stereotactic Radiotherapy",
-                  "Whole Brain Radiotherpay",
-                  "Hippocampal-avoidance"
-                ],
-                "interventions": [
-                  {
-                    "name": "Experimental group (SRS/SRT/Hypo-RT)",
-                    "type": "COMBINATION_PRODUCT"
-                  },
-                  {
-                    "name": "Controled group (HA-WBRT)",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\nInvestigators should consider these factors when selecting patients for this trial. Investigators also should consider all other relevant factors (medical and non-medical), as well as the risks and benefits of the study therapy, when deciding if a patient is an appropriate…",
-                "answers_question": "Role of SRS as default in SCLC brain metastases",
-                "relevance_phrase": "phase 3 SRS vs HA-WBRT, ≤10 SCLC brain mets"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "radiosurgery multiple brain metastases",
-                "preoperative radiosurgery brain metastases",
-                "radiosurgery small cell brain"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 49,
-              "fetched_at": "2026-11-14T09:04:28.828Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_ids": [
-              {
-                "type": "paper",
-                "id": 252
-              }
-            ],
-            "meeting": null
-          }
-        ],
-        "open_questions": null
-      },
-      {
         "disease_site": "breast",
-        "intro": "DCIS natural-history review (recurrence 8.9% CS+RT vs 22.5% CS alone) alongside a consecutive-day VMAT PBI technique update.",
+        "intro": "One review estimates how often untreated DCIS progresses, and one series updates the Florence APBI technique.",
         "studies": [
           {
-            "name": "Natural History of DCIS of the Breast: A Review",
-            "tldr": "14–53% of DCIS misdiagnosed as benign progressed to invasive cancer over 10+ yrs; CS+RT recurrence 8.9% vs 22.5% after CS alone.",
+            "name": "Natural history of DCIS review (Erbas)",
+            "tldr": "Series of DCIS misdiagnosed as benign suggest 14-53% may progress to invasive cancer over 10 or more years. The authors say precise estimates are not possible.",
             "details": [
-              "📊 DCIS misread as benign, biopsy only: 14–53% progressed to invasive cancer over 10 or more yrs",
-              {
-                "text": "📊 Misdiagnosed-DCIS follow-up series (biopsy alone)",
-                "subdetails": [
-                  "Page: 28 misdiagnosed DCIS; 7 invasive at 15 yrs, 2 more at 23 and 31 yrs",
-                  "Eusebi: 80 cases; 11 invasive, avg f/u 17.5 yrs",
-                  "Collins (Nurses' Health study): 13 misdiagnosed; 6 invasive, across low/intermediate/high grade",
-                  "Betsill: 25 low-grade micropapillary; f/u on 10, 7 developed subsequent cancer, avg 9.7 yrs",
-                  "Rosen: 30 micropapillary; f/u on 15, 8 invasive ipsilateral, avg f/u 9 yrs"
-                ]
-              },
-              {
-                "text": "📊 Boyages meta-analysis: recurrence after conservative surgery ± RT",
-                "table": {
-                  "columns": [
-                    "Subgroup",
-                    "CS alone",
-                    "CS+RT"
-                  ],
-                  "rows": [
-                    [
-                      "Overall",
-                      "22.5% (95% CI 16.9–28.2)",
-                      "8.9% (95% CI 6.8–11.0)"
-                    ],
-                    [
-                      "Comedo type",
-                      "34.4%",
-                      "8.3%"
-                    ],
-                    [
-                      "Necrosis present",
-                      "24.7%",
-                      "8.2%"
-                    ],
-                    [
-                      "High nuclear grade",
-                      "23%",
-                      "9.5%"
-                    ],
-                    [
-                      "Intermediate nuclear grade",
-                      "22.7%",
-                      "7.5%"
-                    ]
-                  ]
-                }
-              },
-              "📊 Mastectomy recurrence 1.4% (95% CI 0.7–2.1) in the same meta-analysis",
-              "📊 About half of recurrences after local therapy for DCIS are invasive",
-              "📊 Autopsy: median DCIS prevalence 8.9% (range 0–14.7%) vs 1.3% undiagnosed invasive cancer",
-              "🔍 Kopans model: reservoir up to 20x detected DCIS expected even if all DCIS progresses",
-              "🔗 Low-grade DCIS recurs with longer latency; long-term series show rising low-grade recurrence over time",
-              "⚠️ Misdiagnosed series skew low grade; high-grade DCIS less likely misread as benign",
-              "⚠️ Rosen's 53% rests on f/u for 15 of 30; ascertainment may favor women who became invasive",
-              "⚠️ Autopsy prevalence may be inflated by ADH read as DCIS; criteria varied across studies"
+              "🔍 Narrative review: misdiagnosed-DCIS series, recurrence, autopsy, risk factor, animal and model studies",
+              "📊 Misdiagnosed DCIS series: 14-53% may progress to invasive cancer over 10 or more years",
+              "📊 Autopsy studies: median undiagnosed DCIS prevalence 8.9% (range 0-14.7%)",
+              "🔗 Boyages meta-analysis recurrence: 22.5% CS alone vs 8.9% CS+RT vs 1.4% mastectomy",
+              "⚠️ Most misdiagnosed lesions low grade, so progression may be underestimated",
+              "⚠️ Varying follow-up could bias estimates in either direction"
             ],
             "figures": [],
             "nct": null,
@@ -670,52 +28,116 @@
               1000000254
             ],
             "slug": "dcis-natural-history-review",
-            "significance": "Latency is the RT-relevant detail: low-grade DCIS recurs less often early but its recurrence keeps rising with long follow-up, and Page's untreated cases invaded at 23 and 31 yrs. Omission arguments for low-grade DCIS built on short-horizon ipsilateral event rates are reading an incomplete curve.",
-            "monday_clinic": null,
+            "significance": "In the Boyages meta-analysis the review cites, recurrence was 22.5% after conservative surgery alone vs 8.9% after conservative surgery and radiotherapy. About half of recurrences after breast conservation are invasive.",
+            "monday_clinic": "Helps counsel pts that not all DCIS becomes invasive. It does not show which lesions will progress.",
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": null,
+              "topic_subject": "DCIS natural history and progression",
+              "question": "What proportion of DCIS progresses to invasive breast cancer?",
+              "key_point": null,
+              "who": {
+                "text": "Published misdiagnosed-DCIS follow-up, recurrence, autopsy, risk factor, animal and modelling studies"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Ductal carcinoma in situ of the breast"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": "not_given",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: a narrative review with no pooled estimate of its own."
+              },
+              "share_line": {
+                "text": "Series of DCIS misdiagnosed as benign suggest 14-53% may progress to invasive cancer over 10 or more years. The authors say precise estimates are not possible given the data's limits."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "In long-term series, up to 40% of women treated with breast conserving surgery develop ipsilateral recurrence."
+                  },
+                  {
+                    "text": "Comedo-type DCIS recurred in 34.4% after conservative surgery alone vs 8.3% with radiotherapy (Boyages et al.)."
+                  },
+                  {
+                    "text": "A review of autopsy studies found undiagnosed DCIS in a median 8.9% of women (range 0-14.7%)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Most misdiagnosed lesions were low grade, so the progression range may be an underestimate."
+                  },
+                  {
+                    "text": "Varying follow-up in the misdiagnosed series could bias the estimate in either direction."
+                  },
+                  {
+                    "text": "Rosen et al. reported the highest rate, 53%, with follow-up for only half the original cases."
+                  },
+                  {
+                    "text": "Autopsy prevalence may overstate DCIS, because ADH and DCIS are hard to tell apart."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "In Page et al., 7 of 28 misdiagnosed DCIS cases developed invasive cancer after 15 years follow-up."
+                  },
+                  {
+                    "text": "In Eusebi et al., 11 of 80 women with misdiagnosed DCIS developed invasive cancer."
+                  },
+                  {
+                    "text": "In the Nurses' Health study, 6 of 13 misdiagnosed biopsies later developed invasive cancer."
+                  },
+                  {
+                    "text": "Kopans et al.'s model predicted a DCIS reservoir as much as 20 times the number detected."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "The authors searched MEDLINE and articles cited in key reviews and editorials."
+                  },
+                  {
+                    "text": "Evidence types: misdiagnosed-DCIS follow-up, recurrence, autopsy, risk factor, animal and modelling studies."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Narrative review; MEDLINE plus citation search of key reviews. Six evidence streams: misdiagnosed-as-benign follow-up series, recurrence after local therapy, autopsy, risk-factor epidemiology, animal models, mathematical models. **No formal pooling** of progression estimates."
+                "body": "Narrative review of misdiagnosed-DCIS follow-up, recurrence, autopsy, risk factor, animal and modelling studies. Sources came from MEDLINE and articles cited in key reviews."
               },
               {
                 "label": "Results",
-                "body": "**14–53%** of untreated misdiagnosed DCIS progressed to invasive cancer over 10 or more yrs. Autopsy median DCIS prevalence **8.9%** (range 0–14.7%) vs **1.3%** undiagnosed invasive cancer."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "RT data come from the Boyages meta-analysis comparing CS alone, CS+RT and mastectomy; the RT reduction held across comedo, necrosis and high/intermediate grade subgroups (see table). **No dose, fractionation or boost data** reported."
-              },
-              {
-                "label": "vs leading data",
-                "body": "NSABP B-17 and EORTC 10853 established RT after BCS for DCIS; this review supplies the natural-history frame, not new efficacy data. It predates RTOG 9804 and the active-surveillance trials (LORIS, COMET, LORD), which test low-risk DCIS management prospectively."
+                "body": "Misdiagnosed series suggest 14-53% of DCIS may progress to invasive cancer over 10 or more years. Autopsy studies suggest a reservoir of undetected DCIS."
               },
               {
                 "label": "Limitations",
-                "body": "Misdiagnosis series skew low grade, so they say little about high-grade DCIS. Autopsy prevalence may be inflated by ADH read as DCIS. Recurrence after excision reflects margins and residual disease, **not untreated natural history**."
-              },
-              {
-                "label": "Discussion",
-                "body": "Authors conclude DCIS is a precursor of most invasive breast cancer but **not all DCIS progresses** in the medium term. Kopans' model shows a large autopsy reservoir is expected even if all DCIS progresses, so reservoir size alone does not establish overdiagnosis."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents DCIS natural history inferred largely from low-grade, biopsy-only lesions. Does not represent high-grade DCIS or contemporary cohorts treated to modern margin standards."
+                "body": "The authors say every evidence type has limits that may bias the progression estimate in either direction. Precise estimates are not possible."
               }
             ],
-            "interpretation": "For a radiation oncologist the useful part of this review is less the progression range than how it frames what local therapy is preventing. The direct-observation series, DCIS read as benign and left with biopsy alone, are the only human data on untreated lesions, and they bound progression at 14–53% over a decade or more. The range is wide for structural reasons the authors lay out: the series are small, retrospective, drawn from old pathology archives, and dominated by low-grade lesions because high-grade DCIS was less likely to be misread as benign. Follow-up was incomplete in the highest estimate, where Rosen had outcomes on 15 of 30 women and ascertainment plausibly favoured those who later presented with invasive disease. The range therefore says little about high-grade DCIS, which is the lesion most RT decisions now turn on.\n\nThe recurrence data sit closer to practice. In the Boyages meta-analysis, adding RT to conservative surgery lowered overall recurrence from 22.5% to 8.9%, and the gap was widest in comedo-type and necrotic lesions, where CS alone carried 34.4% and 24.7%. Because about half of recurrences after local therapy are invasive, the RT effect on ipsilateral events translates partly into invasive events prevented. The authors are right that recurrence after excision is not natural history: it is conditioned on margins and on what residual disease surgery left, so these numbers describe treated DCIS, not the untreated lesion.\n\nThe autopsy reservoir, median 8.9% DCIS against 1.3% occult invasive cancer, is often cited as evidence of overdiagnosis. The review undercuts that reading. Kopans' simple growth model predicts a reservoir up to 20 times the detected number even if every lesion eventually invades, because slow linear growth along ducts keeps many lesions below the detection threshold for years. A large reservoir is compatible with universal progression and cannot by itself justify omitting treatment.\n\nThe detail that matters most for de-escalation is latency. Low-grade DCIS recurs less often in short series, but its recurrence rate keeps rising with long follow-up, and in Page's untreated cohort invasive cancers emerged at 23 and 31 years. Any omission argument for low-grade disease built on short-horizon ipsilateral event rates is measuring an incomplete curve. Later work, RTOG 9804 on RT omission and the LORIS, COMET and LORD surveillance trials, are the prospective tests of the question this review could only frame.\n\nWhat would make the conclusion wrong is mainly misclassification and selection: autopsy prevalence inflated by ADH read as DCIS, and misdiagnosis series inflated by selective follow-up or deflated by their low-grade skew. These biases pull in opposite directions, which is why the authors decline to give a point estimate. For a 2005 synthesis that restraint holds up; the field still lacks a grade-specific progression rate for untreated DCIS.",
+            "interpretation": "The review pools no data. It sets out each type of evidence beside its own weakness. DCIS cannot be watched directly, because standard care removes the lesion. So every estimate of progression is indirect. The most direct evidence comes from small series where DCIS was misread as benign and left after biopsy. These series are retrospective, and the lesions were found by re-reading old benign biopsies. Most lesions were low grade, which the authors say may push the progression estimate down. Follow-up was incomplete in some series. In the Rosen series, follow-up may have been more complete for women later diagnosed with invasive cancer. The authors say varying follow-up could bias the result in either direction. Recurrence after breast-conserving surgery is weaker evidence for natural history. The authors say it may not reflect what happens without surgery. Recurrence also depends strongly on excision margins. Autopsy prevalence suggests a reservoir of undetected DCIS. The authors caution that ADH and DCIS are hard to separate, and autopsy subjects may not represent the population. They also cite a model in which such a reservoir is expected even if all DCIS progresses. The methods describe the search only as MEDLINE plus articles cited in key reviews and editorials. The excerpt reports no selection criteria and no quality appraisal of the included studies. The animal models depend on genetic background and hormonal milieu, and the authors question how well they apply to women. The authors conclude that not all DCIS progresses in the medium term, and that precise estimates are not possible.",
             "relevant_specialties": [
               "radonc",
               "surgonc"
             ],
             "significance_by_specialty": {
-              "radonc": "Low-grade DCIS recurs with longer latency, and Page's untreated cases invaded at 23 and 31 yrs, so short-follow-up omission data undercount late events. The RT reduction in the Boyages pooling held in comedo and necrotic subgroups, where CS alone recurrence was highest.",
-              "surgonc": "Recurrence after excision is margin-dependent; mastectomy carried 1.4% recurrence vs 22.5% after CS alone in the Boyages pooling. About half of post-excision recurrences are invasive, which keeps complete excision central even for lesions that might never progress."
+              "radonc": "In the Boyages meta-analysis the review cites, recurrence was 22.5% after conservative surgery alone vs 8.9% after conservative surgery and radiotherapy. About half of recurrences after breast conservation are invasive.",
+              "surgonc": "In the cited Boyages meta-analysis, recurrence was 1.4% after mastectomy. Recurrence risk was linked to necrosis, nuclear grade, size and architectural pattern. The authors say recurrence depends strongly on excision margins."
             },
             "open_questions": [
-              "Grade-specific progression rate of untreated DCIS",
-              "Which low-grade DCIS can safely omit surgery or RT",
-              "Molecular markers predicting invasive progression"
+              "Which DCIS lesions progress, and can genetic markers identify them?",
+              "What proportion of screen-detected DCIS would never become invasive?"
             ],
             "consort": null,
             "modality": null,
@@ -749,35 +171,8 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Diagnosis of unilateral, bilateral, unifocal, multifocal, or multicentric DCIS without invasive breast cancer (date of diagnosis defined as the date of the first pathology report that diagnosed the patient with DCIS) OR: atypia verging on DCIS OR: DCIS + LCIS (mix and/or…",
-                "answers_question": "Which low-grade DCIS can safely omit surgery or RT",
-                "relevance_phrase": "RCT active monitoring vs surgery, low-risk DCIS"
-              },
-              {
-                "nct": "NCT07762885",
-                "brief_title": "Omission of Adjuvant Radiotherapy in Low- and Intermediate-Risk Ductal Carcinoma In Situ After Breast-Conserving Surgery",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 636,
-                "primary_completion_date": "2031-06",
-                "brief_summary": "This is a prospective, multicenter, randomized, open-label, phase III non-inferiority trial designed to evaluate whether omission of postoperative radiotherapy is clinically acceptable in patients with low- and intermediate-risk ductal carcinoma in situ (DCIS) following breast-conserving surgery. Eligible patients include women aged ≥40 years with ER-positive, low- or intermediate-grade DCIS, tumor size ≤2.5 cm, negative surgical margins ≥3 mm, absence of comedo necrosis, and screen-detected…",
-                "conditions": [
-                  "Ductal Carcinoma In Situ, DCIS"
-                ],
-                "interventions": [
-                  {
-                    "name": "Adjuvant Radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "tamoxifen",
-                    "type": "DRUG"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. Female patients aged ≥40 years；\n2. Histologically confirmed low- or intermediate-grade ductal carcinoma in situ (DCIS) without invasive carcinoma, including incidental DCIS identified within benign breast lesions；\n3. Tumor size ≤2.5 cm on final pathology；\n4. Negative…",
-                "answers_question": "Which low-grade DCIS can safely omit surgery or RT",
-                "relevance_phrase": "Phase 3 RT omission, low/int-grade DCIS post-BCS"
+                "answers_question": "What proportion of screen-detected DCIS would never become invasive?",
+                "relevance_phrase": "Low-risk DCIS randomized: active monitoring vs surgery"
               },
               {
                 "nct": "NCT02492607",
@@ -807,92 +202,20 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion criteria\n\n* Written informed consent according to ICH GCP, and national andlocal regulations\n* Women ≥ 45 years old, any menopausal status\n* Unilateral DCIS grade I or II of any size\n* American Society of Anesthesiologists (ASA) score 1-2 or 3, only if able to undergo surgery and yearly…",
-                "answers_question": "Which low-grade DCIS can safely omit surgery or RT",
-                "relevance_phrase": "Phase 3 active surveillance for grade I/II DCIS"
-              },
-              {
-                "nct": "NCT04916808",
-                "brief_title": "The AUS-PREDICT Registry for DCIS Patients With DCISionRT Testing",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": null,
-                "enrollment_count": 1500,
-                "primary_completion_date": "2025-07",
-                "brief_summary": "This is a prospective cohort study for patients diagnosed with ductal carcinoma in situ (DCIS) of the breast. The primary objective of the study is to create a de-identified database of patients, test results, treatment decisions and outcomes that can be queried to determine the utility of the DCISionRT™ test in the diagnosis and treatment of ductal carcinoma in situ of the breast.",
-                "conditions": [
-                  "DCIS"
-                ],
-                "interventions": [
-                  {
-                    "name": "DCISionRT Test",
-                    "type": "DIAGNOSTIC_TEST"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n1. A clinical decision has been made to order the DCISionRT™ Test as part of routine patient care\n2. Patient must have histologically confirmed ductal carcinoma in situ (DCIS) in a single breast (presence of lobular carcinoma in situ (LCIS) or other benign breast disease in…",
-                "answers_question": "Molecular markers predicting invasive progression",
-                "relevance_phrase": "DCISionRT registry linking test results to outcomes"
-              },
-              {
-                "nct": "NCT02352883",
-                "brief_title": "MRI and Gene Expression in Diagnosing Patients With Ductal Breast Cancer In Situ",
-                "overall_status": "ACTIVE_NOT_RECRUITING",
-                "phase": [
-                  "NA"
-                ],
-                "enrollment_count": 368,
-                "primary_completion_date": "2027-11",
-                "brief_summary": "This clinical trial studies magnetic resonance imaging (MRI) and gene expression in diagnosing patients with abnormal cells in the breast duct that have not spread outside the duct. MRI uses radio waves and a powerful magnet linked to a computer to create detailed pictures of areas inside the body. MRI may help find and diagnose patients with breast cancer. It may also help doctors predict a patient's response to treatment and help plan the best treatment. Genetic studies may help doctors…",
-                "conditions": [
-                  "Ductal Breast Carcinoma In Situ"
-                ],
-                "interventions": [
-                  {
-                    "name": "Magnetic Resonance Imaging",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Therapeutic Conventional Surgery",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Therapeutic Surgical Procedure",
-                    "type": "PROCEDURE"
-                  },
-                  {
-                    "name": "Radiation Therapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "Endocrine Therapy",
-                    "type": "DRUG"
-                  },
-                  {
-                    "name": "Quality-of-Life Assessment",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Laboratory Biomarker Analysis",
-                    "type": "OTHER"
-                  },
-                  {
-                    "name": "Cytology Specimen Collection Procedure",
-                    "type": "OTHER"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Registration to Step 1:\n* Patients must have pathologically confirmed diagnosis of unilateral ductal carcinoma in situ with no evidence of microinvasive or invasive disease obtained by core needle biopsy within 4 months of registration; patients diagnosed by surgical excision…",
-                "answers_question": "Molecular markers predicting invasive progression",
-                "relevance_phrase": "MRI + gene expression in biopsy-proven DCIS"
+                "answers_question": "What proportion of screen-detected DCIS would never become invasive?",
+                "relevance_phrase": "Grade I/II DCIS: mammographic surveillance vs standard"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "DCIS active surveillance",
-                "ductal carcinoma in situ biomarker"
+                "DCIS active surveillance"
               ],
               "queries_failed": [],
-              "candidates_returned": 35,
-              "fetched_at": "2026-11-14T09:04:30.964Z",
+              "candidates_returned": 15,
+              "fetched_at": "2026-12-12T23:31:43.611Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -902,115 +225,58 @@
             "meeting": null
           },
           {
-            "name": "APBI-IMRT-Florence Technique Update (IMRT to VMAT)",
-            "tldr": "30 Gy/5 consecutive-fraction VMAT PBI in 50 pts: no grade >1 acute or late toxicity at median 4.5y; cosmesis excellent/good 98%.",
+            "name": "APBI-IMRT-Florence technique update (Marrazzo)",
+            "tldr": "At a median 4.5 years, 32% of 50 pts had grade 1 acute and 16% grade 1 late toxicity. None had grade >1.",
             "details": [
-              "🔍 Single-center series of 50 consecutive pts (39 left, 11 right), all planned and treated free breathing",
-              "🔍 Delivery moved from 5-field 6-MV step-and-shoot IMRT to patient-specific partial-arc VMAT",
-              "🔍 Schedule moved from every-other-day to consecutive daily 30 Gy/5 fx",
+              "🔍 Technique update plus dosimetry of 50 consecutive pts, Florence",
+              "📐 30 Gy/5 fx, partial-arc VMAT, consecutive days, free breathing",
+              "📊 Grade 1 acute 32%, grade 1 late 16%, none above grade 1 at median 4.5 yr",
               {
-                "text": "🔍 Volume definitions updated (authors: formal change only, no actual change in treated volume)",
-                "subdetails": [
-                  "Original: CTV = clips + 1 cm, PTV = CTV + 1 cm",
-                  "Current: CTV = clips + 1.5 cm, PTV = CTV + 0.5 cm",
-                  "PTV may extend ≤4 mm into ipsilateral lung, cropped 3 mm inside skin"
-                ]
-              },
-              {
-                "text": "🔍 Dose constraints, original protocol vs updated (Table 1); failing the accepted tier → WBI",
+                "text": "📐 Updated plan constraints (Table 1)",
                 "table": {
                   "columns": [
                     "Structure",
-                    "Original",
-                    "Updated ideal",
+                    "Ideal",
                     "Accepted deviation"
                   ],
                   "rows": [
                     [
                       "PTV",
-                      "V28.5 Gy = 100%; Dmax ≤105%; Dmin ≥28 Gy",
-                      "V28.5 Gy ≥98%; V31.5 Gy ≤5%; Dmax ≤110%",
-                      "V28.5 Gy ≥95%; V31.5 Gy ≤10%"
+                      "V28.5 Gy ≥98%, V31.5 Gy ≤5%, Dmax ≤110%",
+                      "V28.5 Gy ≥95%, V31.5 Gy ≤10%"
                     ],
                     [
                       "Ipsilateral uninvolved breast",
-                      "V15 Gy ≤50%",
                       "V15 Gy ≤50%",
                       "V15 Gy ≤60%"
                     ],
                     [
                       "Ipsilateral lung",
                       "V10 Gy ≤20%",
-                      "V10 Gy ≤20%",
                       "-"
                     ],
                     [
                       "Contralateral lung",
-                      "V5 Gy ≤10%",
                       "V5 Gy ≤10%",
                       "-"
                     ],
                     [
                       "Contralateral breast",
                       "Dmax ≤1 Gy",
-                      "Dmax ≤1 Gy",
                       "Dmax ≤2 Gy"
                     ],
                     [
                       "Heart",
-                      "V3 Gy ≤10%",
                       "V3 Gy ≤10%",
                       "-"
                     ]
                   ]
                 }
               },
-              "📐 Ipsilateral breast V15Gy correlates with PTV/ipsilateral breast volume ratio, R2 0.911",
-              {
-                "text": "📊 Acute G1 any: 32% (n=16); no grade >1",
-                "subdetails": [
-                  "Dermatitis 28%",
-                  "Fatigue 4%",
-                  "Edema 2%, breast pain 2%"
-                ]
-              },
-              {
-                "text": "📊 Late G1 any: 16% (n=8); no grade >1",
-                "subdetails": [
-                  "Fibrosis 14%",
-                  "Telangiectasia 2%"
-                ]
-              },
-              "📊 Physician-assessed cosmesis (Harvard 4-point): excellent 84%, good 14%, fair 2%",
-              {
-                "text": "🔗 Any-grade toxicity: consecutive-day series vs parent trial (every other day)",
-                "table": {
-                  "columns": [
-                    "Toxicity (any grade)",
-                    "Consecutive-day VMAT series",
-                    "APBI-IMRT-Florence trial"
-                  ],
-                  "rows": [
-                    [
-                      "Acute",
-                      "32%",
-                      "21.1%"
-                    ],
-                    [
-                      "Early late",
-                      "16%",
-                      "4.5%"
-                    ]
-                  ]
-                }
-              },
-              "🔗 Parent phase 3: no significant IBTR or survival difference vs WBI at 10y; toxicity and cosmesis favored PBI",
-              "⚠️ No IBTR or local control reported for the consecutive-day series",
-              "⚠️ Follow-up range 0.6-5y (mean 3.4), short for late fibrosis and cosmesis",
-              "⚠️ Requires inverse planning; authors flag access gaps and US insurance authorization barriers for IMRT/VMAT"
+              "⚠️ No comparison group and no local recurrence data for this series"
             ],
             "figures": [],
-            "nct": "NCT02104895",
+            "nct": null,
             "doi": "10.1016/j.prro.2022.05.010",
             "tweet_ids": [
               1000000255
@@ -1018,130 +284,199 @@
             "slug": "apbi-imrt-florence-vmat-update",
             "verdict": {
               "soc_implication": "early-signal",
-              "rationale": "Single-center 50-pt series with no comparator; daily schedule departs from the alternate-day phase 3, and no recurrence data are reported for it.",
-              "audience": "Low-risk early breast cancer, postoperative PBI candidates"
+              "rationale": "Single-centre technical series of 50 pts with no comparison group and short follow-up. No efficacy data for the consecutive-day schedule.",
+              "audience": "Early breast cancer selected for postoperative partial breast RT"
             },
-            "significance": "The usable detail is the planning screen: ipsilateral breast V15Gy tracks the PTV/ipsilateral breast volume ratio (R2 0.911), so a high ratio flags a pt likely to fail the V15Gy constraint before optimization. Constraints now carry ideal and accepted tiers, and failing the accepted tier sends the pt to WBI.",
-            "monday_clinic": "In a low-risk early breast cancer pt planned for PBI with VMAT, this supports the Florence 30 Gy/5 fx schedule on consecutive days from a toxicity standpoint; it does not address 3D-CRT delivery.",
+            "significance": "Florence now gives 30 Gy in 5 fractions on consecutive days, not alternate days. The PTV to ipsilateral breast volume ratio gives planners an early estimate of breast V15Gy before planning.",
+            "monday_clinic": "Useful as a planning template for Florence-style partial breast VMAT. It does not show local control with consecutive-day treatment.",
             "primary_endpoint": null,
+            "design_brief": {
+              "size": "50 pts",
+              "arms": [
+                {
+                  "name": "VMAT",
+                  "regimen": {
+                    "text": "30 Gy in 5 fractions on consecutive days"
+                  },
+                  "n": {
+                    "text": "50"
+                  },
+                  "n_label": "patients",
+                  "aliases": [
+                    "partial arc VMAT"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "methods",
+              "label_reason": {
+                "text": "No comparison group"
+              },
+              "topic_subject": "partial breast VMAT technique",
+              "question": "What plan constraints and doses does Florence's current VMAT PBI technique use?",
+              "key_point": "Florence moved PBI from step-and-shoot IMRT on alternate days to partial-arc VMAT on consecutive days.",
+              "who": null,
+              "primary": null,
+              "follow_up": {
+                "text": "Median 4.5 years"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Pts planned and treated while free breathing"
+                },
+                {
+                  "text": "Left-sided (39) and right-sided (11) cases"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Local recurrence with the consecutive-day VMAT schedule"
+                }
+              ],
+              "not_yet_label": "not_reported",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: one series with no comparison group."
+              },
+              "share_line": {
+                "text": "At a median 4.5 years, 32% of 50 pts had grade 1 acute toxicity. 16% had grade 1 late toxicity. None had grade >1."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "Grade 1 acute events were dermatitis in 28%, edema 2%, breast pain 2% and fatigue 4%."
+                  },
+                  {
+                    "text": "Grade 1 late events were fibrosis in 14% and telangiectasia in 2%."
+                  },
+                  {
+                    "text": "Physician-assessed cosmesis was excellent in 84%, good in 14% and fair in 2%."
+                  },
+                  {
+                    "text": "Ipsilateral breast V15Gy correlated with the PTV to ipsilateral breast volume ratio (R2 = .911)."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This is a technical report on one centre's consecutive pts, with no comparison group."
+                  },
+                  {
+                    "text": "The authors note the short follow-up of this series."
+                  },
+                  {
+                    "text": "Median follow-up is given as 4.5 years (mean 3.4), yet VMAT began in the past 3 years."
+                  },
+                  {
+                    "text": "Toxicity and cosmesis were physician-assessed."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Any-grade early late toxicity was 16% in this series vs 4.5% in the alternate-day trial, per the authors."
+                  },
+                  {
+                    "text": "In FAST-Forward, 5-year moderate or marked breast effects were 9.9% with 40 Gy vs 11.9% with 26 Gy."
+                  },
+                  {
+                    "text": "Stelczer et al found mean ipsilateral lung dose 5.6 Gy with 3D-CRT vs 9.9 Gy with arc therapy."
+                  },
+                  {
+                    "text": "In the parent trial at median 10.5 years, 6 APBI pts had second tumours, none in the lung."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Partial-arc VMAT with pt-specific gantry start and stop angles replaced multiple-field step-and-shoot IMRT."
+                  },
+                  {
+                    "text": "CTV is a uniform 1.5-cm 3D margin on the surgical clips, and PTV adds a .5-cm margin."
+                  },
+                  {
+                    "text": "PTV may extend up to 4 mm into the ipsilateral lung and is cropped 3 mm inside the skin."
+                  },
+                  {
+                    "text": "If a plan cannot meet at least the accepted constraints, the pt gets WBI instead."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "Single-center technical update with a dosimetric and toxicity analysis of **50 consecutive pts** treated on consecutive days (39 left, 11 right), free breathing. Median follow-up **4.5 years** (mean 3.4; range 0.6-5)."
+                "body": "Technical report from the Florence department. It gives dosimetry and toxicity for 50 consecutive pts, with no comparison group."
               },
               {
                 "label": "Radiotherapy",
-                "body": "**30 Gy in 5 consecutive daily fractions** via patient-specific partial-arc VMAT, replacing the trial's 5-field step-and-shoot IMRT given every other day. CTV = clips + 1.5 cm, PTV = CTV + 0.5 cm, cropped 3 mm from skin and ≤4 mm into lung. If at least the accepted constraints cannot be met, the pt is moved to **WBI**."
-              },
-              {
-                "label": "Results",
-                "body": "Mean ipsilateral breast 731 cm3 and mean PTV 139 cm3. Ipsilateral breast V15Gy tracks the PTV/breast volume ratio (**R2 0.911**), so the ratio works as a pre-planning screen for the V15Gy constraint."
+                "body": "30 Gy in 5 fractions on consecutive days with partial-arc VMAT, free breathing. The CTV is a 1.5-cm margin on the surgical clips."
               },
               {
                 "label": "Safety",
-                "body": "Acute G1 32% and late G1 16%, with **no grade >1** event. Physician-rated cosmesis excellent or good in **98%**."
-              },
-              {
-                "label": "vs leading data",
-                "body": "The parent APBI-IMRT-Florence phase 3 showed no significant IBTR or survival difference vs WBI at 10 years, with less toxicity. FAST-Forward made 26 Gy/5 fx WBI noninferior to 40 Gy/15 fx, but that schedule has not been tested in a PBI phase 3. Toxicity in this series runs numerically above the trial's every-other-day rates, all grade 1."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents low-risk early breast cancer PBI candidates planned with inverse-planned VMAT at free breathing. Does not represent centers limited to 3D-CRT, prone setups, or pts whose PTV/breast volume ratio fails the V15Gy constraint."
+                "body": "Grade 1 acute toxicity occurred in 32% and grade 1 late toxicity in 16% at median 4.5 years. No grade >1 toxicity was observed."
               },
               {
                 "label": "Limitations",
-                "body": "No IBTR or local control is reported for the consecutive-day series, so efficacy of the schedule change rests on the alternate-day trial. Follow-up starts at 0.6 years, short for late fibrosis and cosmesis."
-              },
-              {
-                "label": "Discussion",
-                "body": "Daily delivery trades a **numerically higher grade 1 rate** for a 1-week course. The authors cite prone 5-fx data (Shah et al) with 68% treated on consecutive days. Whether consecutive scheduling holds IBTR at trial levels remains open."
+                "body": "The authors note short follow-up. No local recurrence data are given for this series."
               }
             ],
-            "interpretation": "A radiation oncologist reading this paper is not asking whether 30 Gy in 5 fractions to the partial breast works. The parent APBI-IMRT-Florence phase 3 already reported no significant difference from WBI in ipsilateral breast tumor recurrence or survival at 10 years, with toxicity and cosmesis favoring PBI. The real question is whether the Florence regimen survives two changes most departments would make on adoption: VMAT in place of multifield step-and-shoot IMRT, and daily rather than alternate-day delivery. This report answers the toxicity half of that question in 50 consecutive pts and says nothing about the efficacy half.\n\nOn toxicity the read is reassuring but not neutral. Every event was grade 1, and physician-rated cosmesis was excellent or good in 98%. Both acute and early late grade 1 rates still sit above the trial's alternate-day experience, and the authors acknowledge the direction. With 50 pts the gap could be noise, case mix, or scoring drift between eras. It could also be the expected cost of compressing five fractions into one week. A reader should treat it as an unresolved signal rather than dismiss it because the grades are low. Late fibrosis keeps evolving beyond the follow-up much of this cohort has, and the range begins under one year.\n\nThe FAST-Forward context the authors cite cuts both ways. Five-fraction whole breast RT has 5-year normal tissue data, and moderate or marked effects rose at 27 Gy relative to 40 Gy in 15 fractions, showing that dose per fraction in a one-week course has a cost. The Florence regimen gives its 30 Gy in 5 fractions to a much smaller volume, which is the usual argument for why PBI tolerates the schedule, but this series is too small to test that argument directly.\n\nThe most transferable content is the planning framework rather than the outcomes. The updated constraint set separates ideal targets from accepted deviations and makes failure of the accepted tier a trigger to switch to WBI, which gives a new program a defensible exit rule. The near-linear relation between ipsilateral breast V15Gy and the PTV to breast volume ratio lets a planner screen candidates before optimization; the authors note the relation breaks down for ratios above 50%, where the constraint itself caps V15Gy. The margin redesign (larger CTV expansion, smaller PTV expansion) is described as formal, so the treated volume should be comparable to the trial's.\n\nWhat would make daily-schedule adoption wrong is an excess of ipsilateral recurrence or late fibrosis that this cohort cannot detect. Until a larger daily-schedule series reports recurrence with longer follow-up, the defensible position is that the trial's efficacy evidence belongs to the alternate-day schedule, and the daily version has a plausible but unproven claim to it. The authors also flag that inverse-planned delivery is not universally available or reimbursed. The planning comparison they cite suggests 3D-CRT can meet acceptable target coverage and organ doses with some loss of homogeneity and conformity, which matters for centers that cannot use VMAT.",
+            "interpretation": "This report has two parts. It describes how one department now plans and delivers 5-fraction partial breast RT. It then reviews dosimetry and toxicity in 50 consecutive pts treated that way. There is no comparison group, so the toxicity rates stand alone. Efficacy evidence for the schedule comes from the parent APBI-IMRT-Florence trial. That trial treated every other day with step-and-shoot IMRT. This series changed two things. Delivery moved to partial-arc VMAT, and fractions moved to consecutive days. The report gives no local recurrence data for the new schedule. Its efficacy is assumed from the trial, not shown here. The authors concede short follow-up. They report acute and early late toxicity slightly higher than in the trial. All events were grade 1, and all were physician-scored. The paper gives median follow-up of 4.5 years and mean of 3.4 years. It also dates the VMAT switch to the past 3 years. So it is not clear whether every pt had the current technique. The updated dose constraints come from the department's planning experience and outcomes, not from a dose-response analysis. Pts whose plans fail the constraints go to WBI. The series therefore holds only pts who could be planned within them, and 39 of the 50 were left-sided. The authors compare lung doses with a planning study and a prone series. Stelczer used 36.9 Gy in 9 fractions, and Shah treated pts prone. Dose comparisons across these reports are approximate.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "Ipsilateral breast V15Gy tracks the PTV/ipsilateral breast volume ratio (R2 0.911), giving a pre-planning screen for the V15Gy constraint. The updated constraints add an accepted-deviation tier, and failing it routes the pt to WBI, which gives a clear exit rule for adopting the daily 30 Gy/5 fx schedule."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "IBTR with consecutive vs alternate-day 30 Gy/5 fx PBI",
-              "Late fibrosis and cosmesis beyond 5 years with daily delivery",
-              "Can 3D-CRT meet the updated Florence constraints?"
+              "Does consecutive-day 30 Gy in 5 fractions PBI keep the trial's local control?",
+              "Do grade 1 late effects increase with longer follow-up on the consecutive schedule?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": "curative",
-            "methodology": "retrospective",
+            "methodology": null,
             "significance_perspective": "Radiation oncology",
             "related_trials": [
               {
-                "nct": "NCT06008158",
-                "brief_title": "Evaluation of a Once Per Day Regimen of Accelerated Partial Breast Irradiation for Improved Breast Appearance in Pts w/Low Risk, Hormone Responsive Brst Ca",
+                "nct": "NCT02755896",
+                "brief_title": "Trial to Compare Radiation Fibrosis With Five Versus Three Fractions",
                 "overall_status": "ACTIVE_NOT_RECRUITING",
                 "phase": [
                   "PHASE2"
                 ],
-                "enrollment_count": 48,
-                "primary_completion_date": "2027-05",
-                "brief_summary": "This phase II trial tests how well accelerated partial breast irradiation (APBI) delivered once per day works in ensuring an acceptable breast appearance in patients with low risk, hormone responsive breast cancer. APBI uses precise radiation beams to kill cancerous cells in a smaller area of the breast (partial breast) instead of the whole breast or chest area as in standard therapy. Additionally, APBI is given in a shorter course of treatment than whole breast radiation therapy, over fewer…",
+                "enrollment_count": 264,
+                "primary_completion_date": "2026-12",
+                "brief_summary": "Post meno-pausal women with T1 Breast cancers will be randomized to receive either 600 centiGray (cGy) X 5 over five consecutive days (arm 1) versus 800 cGy X 3 fractions given every other day (arm 2). Patients will complete treatment in one week. All patients will be followed a month after the completion of treatment then q6 months for the first year, then yearly for the next 10 years.",
                 "conditions": [
-                  "Anatomic Stage 0 Breast Cancer AJCC v8",
-                  "Anatomic Stage IA Breast Cancer AJCC v8",
-                  "Estrogen Receptor-Positive Breast Carcinoma",
-                  "HER2-Negative Breast Carcinoma"
+                  "Malignant Neoplasm of Breast Stage I"
                 ],
                 "interventions": [
                   {
-                    "name": "Accelerated Partial Breast Irradiation",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* Documented informed consent of the participant and/or legally authorized representative\n* Age: \\>= 40 years\n* Female\n* Ability to read and understand English or Spanish for questionnaires\n* Anatomic pathologic stage 0 (ductal carcinoma in situ \\[DCIS\\]) or stage IA (invasive)…",
-                "answers_question": "Late fibrosis and cosmesis beyond 5 years with daily delivery",
-                "relevance_phrase": "Once-daily APBI phase 2, breast appearance endpoint"
-              },
-              {
-                "nct": "NCT05417516",
-                "brief_title": "A Randomized Trial of Five Fraction Partial Breast Irradiation (RAPID2)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 910,
-                "primary_completion_date": "2029-11",
-                "brief_summary": "The primary objective of this study is to determine in women with node negative BC ≤3cm in size, if PBI compared to WBI, both given once-a-day over 1 week following BCS, is non-inferior for LR and reduces adverse cosmesis. The primary outcomes are LR and patient-assessed cosmesis at 3 years post randomization.",
-                "conditions": [
-                  "Breast Neoplasm Female",
-                  "Radiotherapy",
-                  "Cosmetic Outcome"
-                ],
-                "interventions": [
-                  {
-                    "name": "Whole Breast Irradiation (WBI)",
+                    "name": "Arm 1 600 cGY x 5 fractions",
                     "type": "RADIATION"
                   },
                   {
-                    "name": "Partial Breast Irradiation (PBI)",
+                    "name": "Arm 2 800 cGY x 3 fractions",
                     "type": "RADIATION"
                   }
                 ],
-                "eligibility_brief": "Inclusion Criteria:\n\nFor inclusion in this study, patients must fulfill all of the following criteria:\n\n1. Female with a new histological diagnosis of invasive carcinoma of the breast with no evidence of metastatic disease (see AJCC TNM Cancer Staging, Appendix II).\n2. Treated by BCS with…",
-                "answers_question": "Late fibrosis and cosmesis beyond 5 years with daily delivery",
-                "relevance_phrase": "Phase 3 once-daily 1-wk PBI vs WBI, cosmesis at 3y"
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Post-menopausal women with status post segmental mastectomy defined as either 1) at least 2 years without menstrual period or 2) or patients older than 50 with serological evidence of post-menopausal status or 3) hysterectomized patients of any age with Follicle Stimulating…",
+                "answers_question": "Do grade 1 late effects increase with longer follow-up on the consecutive schedule?",
+                "relevance_phrase": "6 Gy x5 consecutive days arm, fibrosis f/u to 10 yrs"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "accelerated partial breast irradiation",
-                "partial breast irradiation cosmesis"
+                "breast cancer partial irradiation"
               ],
               "queries_failed": [],
-              "candidates_returned": 33,
-              "fetched_at": "2026-11-14T09:04:48.429Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-12T23:33:17.766Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
@@ -1154,63 +489,606 @@
         "open_questions": null
       },
       {
-        "disease_site": "multi-site",
-        "intro": "ASTRO think tank on germline variants and RT: treat VUS as normal; deleterious heterozygous ATM is the one that argues against optional RT.",
+        "disease_site": "cns",
+        "intro": "Both are SRS guidelines for brain mets, covering imaging, dose, margins and treatment accuracy.",
         "studies": [
           {
-            "name": "Implications of Genetic Testing on RT Decisions: A Guide for Radiation Oncologists",
-            "tldr": "ASTRO think tank: heterozygous germline variants (BRCA1/2, PALB2, CHEK2, VUS) should not alter indicated RT; deleterious ATM in young pts is the exception.",
+            "name": "ISRS technical guidelines, small brain mets SRS (Grishchuk)",
+            "tldr": "SRS for small brain metastases can be safely performed on Gamma Knife, CyberKnife or SRS-tailored modern LINACs, the review concludes. It requires considerable expertise and resources.",
             "details": [
-              "🔍 ASTRO-convened think tank (February 2019): genetics, genomics, radiosensitivity, risk-estimate and clinical oncology experts",
+              "🔍 PRISMA systematic review plus ISRS committee survey",
+              "📊 81 papers included, 7 of them international guidelines",
+              "📊 Strong consensus on 5 survey questions, none on 3",
+              "⚠️ 57 included articles (70%) single-institution",
               {
-                "text": "🔍 Consensus RT read by variant class",
+                "text": "🔍 Key ISRS recommendations",
                 "table": {
                   "columns": [
-                    "Variant / syndrome",
-                    "Consensus RT read"
+                    "Area",
+                    "Recommendation"
                   ],
                   "rows": [
                     [
-                      "VUS",
-                      "Consider normal for RT decision-making"
+                      "Imaging",
+                      "Recent MR (≤7 days from treatment) before contouring"
                     ],
                     [
-                      "BRCA1/2",
-                      "No increased RT toxicity or RT-induced second cancer with standard adjuvant RT"
+                      "Imaging",
+                      "Fine-cut MR, ≤1.5-mm slice thickness"
                     ],
                     [
-                      "PALB2, CHEK2, RAD50/51",
-                      "Should not affect RT decisions (extended from BRCA data)"
+                      "Imaging",
+                      "Scan delay of 10 to 15 minutes after contrast"
                     ],
                     [
-                      "Deleterious heterozygous ATM",
-                      "Avoid optional RT, esp. young pts; close CBC screening after indicated RT"
+                      "Imaging",
+                      "Planning CT slices equal to or thinner than MR"
                     ],
                     [
-                      "RB1, NF1, TP53, PTCH1 syndromes",
-                      "No known excess acute/late toxicity; in-field second malignancy risk thought elevated"
+                      "Contouring",
+                      "Contour all targets and OARs"
                     ],
                     [
-                      "NF1 neurofibromas",
-                      "Avoid RT; RT for MPNST considered if margin-negative resection not achievable"
+                      "Treatment",
+                      "Sub-millimeter geometric accuracy"
+                    ],
+                    [
+                      "Dosimetry",
+                      "Dosimetric accuracy within 5%"
                     ]
                   ]
                 }
+              }
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              1000000253
+            ],
+            "slug": "isrs-small-brain-mets-srs-guidelines",
+            "significance": "The authors call margin use the biggest and most controversial variable for small metastases. A 1-mm margin effectively doubles a 0.8-cm sphere's volume, from 0.268 cc to 0.524 cc.",
+            "monday_clinic": "It gives a technical checklist for SRS of small brain metastases. It does not compare clinical outcomes across platforms.",
+            "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Expert consensus, no outcome data"
               },
-              "📊 ATM missense/truncating carriers: 5-yr CBC risk 2.9% → 3.8% (RR 1.3, EAR 0.9%), worked example",
-              "⚠️ ATM toxicity data evenly split: as much evidence of no excess risk as of modest excess risk",
-              "📐 ATM rs1801516 SNP (~24% of 5456 breast/prostate pts): acute toxicity OR 1.5, late OR 1.2; not deemed actionable",
-              "📊 Hereditary retinoblastoma: EBRT → 30-yr second cancer incidence 35% vs 6% without RT",
-              "📊 Somatic ATM truncation: better radiographic local control after palliative RT vs ATM VUS/wildtype (P < .001); OS no different",
-              {
-                "text": "🔍 Second-cancer baseline, 647,672 adult 5-yr survivors",
-                "subdetails": [
-                  "9% developed a second solid malignancy at mean 12-yr f/u",
-                  "~8% of second cancers attributed to RT",
-                  "EAR of RT-attributable second solid malignancy 0.5% by 15 yr"
+              "topic_subject": "SRS technique for small brain metastases",
+              "question": "How should SRS be delivered technically for small brain metastases?",
+              "key_point": null,
+              "who": {
+                "text": "ISRS guidelines committee. 81 papers reviewed, plus a 10-question member survey."
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "SRS to brain metastases ≤1 cm in maximal diameter"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Commissioning, QA programme design and platform-specific planning"
+                }
+              ],
+              "not_yet_label": "not_studied",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: technical recommendations, not measurements."
+              },
+              "share_line": {
+                "text": "The review concludes SRS for small brain metastases can be safely performed on Gamma Knife, CyberKnife or SRS-tailored modern LINACs. Considerable expertise and resources are required."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The guideline makes MR imaging ≤7 days from treatment a prerequisite for contouring."
+                  },
+                  {
+                    "text": "The guideline recommends fine-cut MR scans of ≤1.5-mm slice thickness."
+                  },
+                  {
+                    "text": "The authors' consensus is a geometric tolerance of ≤1 mm on system-specific end-to-end tests."
+                  },
+                  {
+                    "text": "The guideline requires dosimetric accuracy within 5%."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "Strong consensus was reached on only 5 survey questions, and 3 reached none."
+                  },
+                  {
+                    "text": "57 included articles (70%) were single-institution publications."
+                  },
+                  {
+                    "text": "Several authors disclose ties to SRS vendors, including Elekta and BrainLAB."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "Sneed et al: 1-year adverse radiation effects 1% or less for lesions up to 1 cm, ≤20 Gy, no margin."
+                  },
+                  {
+                    "text": "A cited randomised trial of 1- or 3-mm PTV margins: more radionecrosis with 3 mm, no local control difference."
+                  },
+                  {
+                    "text": "Cited retrospective study: 12-month local freedom from progression 95% with MRI <14 days vs 56% with ≥14 days."
+                  },
+                  {
+                    "text": "Laoui et al: normal brain within the 50% isodose was 11% lower with 6 MV FFF than 10 MV FFF."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "PRISMA search of English-language PubMed papers published between 2009 and 2020."
+                  },
+                  {
+                    "text": "484 abstracts screened, 37 articles reviewed in detail, 44 more found in references."
+                  },
+                  {
+                    "text": "Strong consensus meant 80% or more of committee members agreed."
+                  }
                 ]
               },
-              "⚠️ Many cited series lack a no-RT control, so predictive vs prognostic effects can't be separated"
+              "not_for_status": "none"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "PRISMA systematic review of PubMed papers published between 2009 and 2020. A survey consisting of 10 questions went to ISRS committee members."
+              },
+              {
+                "label": "Results",
+                "body": "81 papers were included. Strong consensus was reached on 5 survey questions and no consensus on 3."
+              },
+              {
+                "label": "Limitations",
+                "body": "Most included articles were single-institution publications. Commissioning, QA programme design and platform-specific planning are out of scope."
+              }
+            ],
+            "interpretation": "This guideline is based on a PRISMA literature search plus a survey of its own committee. It pools no outcomes. Its recommendations are expert judgement built on the papers it collected. Most included articles were single-institution publications. Technical reports and dosimetric or positioning studies make up much of the base. Only 7 retrospective reviews described clinical outcomes. Most recommendations therefore come from physics and workflow data. Few come from tumour control or toxicity in pts with lesions of this size. The survey shows how unsettled practice is. Strong consensus was reached on only 5 questions, and 3 questions reached none. The authors read this as high variability in current practice. Several authors disclose ties to Elekta, BrainLAB or Accuray, the makers of the platforms discussed. The margin section shows the limits of the clinical base. The modelling study by Ma et al included only 1 of 15 lesions under 1 cm. The authors say the low baseline radionecrosis risk for small targets may limit any absolute increase. The clinical margin evidence they cite is one retrospective series and one small randomised trial. The authors keep commissioning, QA programme design and platform-specific planning out of scope. They flag cumulative normal-brain dose after repeated SRS as a concern that needs study. Their LINAC conclusion is conditional. The LINAC must be adapted and carefully verified for radiosurgery. The authors also warn that a program needs considerable expertise and resources.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": null,
+            "open_questions": [
+              "What cumulative normal-brain dose is safe after repeated SRS to small metastases?",
+              "Does a 1-mm PTV margin change local control for lesions under 1 cm?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": null,
+            "content_type": "review",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT06857006",
+                "brief_title": "Trial of Differential Margins in Single Isocenter Radiosurgery of Brain Metastases",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 180,
+                "primary_completion_date": "2028-06",
+                "brief_summary": "Radiosurgery is the use of a focal high dose of radiation therapy to ablate or kill a tumor. This trial will enroll patients with brain metastases 4 cm or less in greatest diameter and will compare 0mm margin to a 2mm margin for treatment.",
+                "conditions": [
+                  "Brain Metastases"
+                ],
+                "interventions": [
+                  {
+                    "name": "brain metastases radiosurgery",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Stated willingness to comply with all study procedures and availability for the duration of the study\n2. Male or female, aged 19 and older\n3. Brain metastases diagnosis not requiring retreatment to the same tumor\n4. For females of reproductive potential should undergo…",
+                "answers_question": "Does a 1-mm PTV margin change local control for lesions under 1 cm?",
+                "relevance_phrase": "0 mm vs 2 mm margin, single-isocenter SRS, mets ≤4 cm"
+              },
+              {
+                "nct": "NCT02747303",
+                "brief_title": "Frameless Stereotactic Radiosurgery for Intact Brain Metastases",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 166,
+                "primary_completion_date": "2028-08",
+                "brief_summary": "This is a randomized study to determine if not treating planning target volume (PTV) margins during radiation therapy worsens progression free survival rates in patients with brain metastases.",
+                "conditions": [
+                  "Brain Metastases"
+                ],
+                "interventions": [
+                  {
+                    "name": "Stereotactic Radiosurgery",
+                    "type": "PROCEDURE"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Adult patients (≥ 18 years old) with an ECOG Performance Status 0-2 and a life expectancy of 3 months or more.\n* Histologically confirmed systemic malignancy with gadolinium contrast-enhanced MRI scan demonstrating 1-5 intraparenchymal brain metastases.\n* Well-circumscribed,…",
+                "answers_question": "Does a 1-mm PTV margin change local control for lesions under 1 cm?",
+                "relevance_phrase": "randomised SRS with vs without PTV margin, PFS endpoint"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "brain metastases radiosurgery",
+                "brain metastases radiosurgery margin"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 27,
+              "fetched_at": "2026-12-12T23:32:31.165Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_basis": "full_text",
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 253
+              }
+            ],
+            "meeting": null
+          },
+          {
+            "name": "Radiosurgery Society case-based SRS guideline for brain metastases (Ladbury)",
+            "tldr": "The authors say prospective evidence supports SRS for up to 15 lesions. They recommend surgery for lesions over 4 cm, or multifraction SRS when surgery is not possible.",
+            "details": [
+              "🔍 Radiosurgery Society case-based practice guideline built on illustrative patient cases",
+              "📐 Under 2 cm: 20 to 24 Gy x1 per ASTRO. 2 to 4 cm: 27 Gy/3 fx or 30 Gy/5 fx",
+              "📐 Over 4 cm: surgery recommended, multifraction SRS if surgery not possible",
+              "📐 PTV margin 1 to 2-mm, 1-mm whenever possible",
+              "⚠️ Support for up to 15 lesions is based partly on an early-terminated trial, abstract only",
+              {
+                "text": "🔍 SRS suitability (Table 1)",
+                "table": {
+                  "columns": [
+                    "Category",
+                    "Lesions",
+                    "Size",
+                    "Scenarios"
+                  ],
+                  "rows": [
+                    [
+                      "Suitable",
+                      "1-15",
+                      "Diameter ≤3 cm, volume ≤14 cc",
+                      ""
+                    ],
+                    [
+                      "Cautionary",
+                      ">15",
+                      "Diameter 3-6 cm, volume >14 cc (operative management preferred)",
+                      "Small cell lung cancer, nodular leptomeningeal disease"
+                    ],
+                    [
+                      "Unsuitable",
+                      "",
+                      ">6 cm",
+                      "Classical leptomeningeal disease"
+                    ]
+                  ]
+                }
+              }
+            ],
+            "figures": [],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              1000000252
+            ],
+            "slug": "rss-srs-brain-mets-practice-guideline",
+            "significance": "For 2 to 4 cm lesions, 27 Gy in 3 fractions or 30 Gy in 5 fractions is recommended. Per the cited ASTRO guidelines, lesions under 2 cm are recommended 20 to 24 Gy in one fraction.",
+            "monday_clinic": "It helps plan SRS selection, dose, margins and timing. It reports no new outcome data.",
+            "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Case-based society guideline"
+              },
+              "topic_subject": "SRS for brain metastases",
+              "question": "How should SRS be planned and delivered for brain metastases?",
+              "key_point": null,
+              "who": {
+                "text": "Pts with brain metastases treated with SRS, framed around illustrative cases"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Pts with brain metastases treated with SRS"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: a guideline review with no estimate of its own."
+              },
+              "share_line": {
+                "text": "The authors say prospective evidence supports SRS for up to 15 lesions. For lesions over 4 cm they recommend surgery, or multifraction SRS when surgery is not possible."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "If a PTV margin is used, the authors recommend a 1 to 2-mm margin, 1-mm whenever possible."
+                  },
+                  {
+                    "text": "After resection, the cited consensus is SRS within 4 weeks, with planning MRI 7 days or fewer before SRS."
+                  },
+                  {
+                    "text": "The authors read most studies as supporting concurrent systemic therapy with SRS, with no washout period."
+                  },
+                  {
+                    "text": "Before reirradiation, the authors say typically a minimum of 5 months should have elapsed."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The MD Anderson trial behind the upper lesion limit stopped early and is published only in abstract form."
+                  },
+                  {
+                    "text": "The authors call the evidence limited for SRS in SCLC and in nodular leptomeningeal disease."
+                  },
+                  {
+                    "text": "The authors say consensus on reirradiation dose constraints is limited."
+                  },
+                  {
+                    "text": "Recommendations are framed around illustrative patient cases."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "The authors cite RTOG 9508: WBRT plus SRS gave superior local control vs WBRT alone for 1 to 3 metastases."
+                  },
+                  {
+                    "text": "In a cited meta-analysis of 4-14 cc lesions, radionecrosis was 23.1% with single-fraction vs 7.3% with multifraction SRS (P = .003)."
+                  },
+                  {
+                    "text": "Cited initial studies report meningeal disease in 5.8% after preoperative SRS vs 16% to 21% after postoperative SRS."
+                  },
+                  {
+                    "text": "A cited retrospective series found 6-month freedom from recurrence of 96% with SIT and 96% with MIT (P = .81)."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "Each case details simulation, contouring, margins, dose and delivery."
+                  },
+                  {
+                    "text": "A table lists organ dose constraints for single-fraction and multifraction SRS."
+                  },
+                  {
+                    "text": "The Radiosurgery Society sponsored the guideline."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "A case-based practice guideline sponsored by the Radiosurgery Society. It walks through illustrative cases and the evidence behind each choice."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "For 2 to 4 cm lesions, 27 Gy in 3 fractions or 30 Gy in 5 fractions is recommended. Lesions over 4 cm go to surgery, or to multifraction SRS if surgery is not possible."
+              },
+              {
+                "label": "Limitations",
+                "body": "The authors call the data limited for SRS in SCLC and nodular leptomeningeal disease. Consensus on reirradiation constraints is limited."
+              }
+            ],
+            "interpretation": "This is a case-based guide, not a systematic review. The excerpt describes no search strategy, evidence grading or voting process. Its recommendations come from the authors' reading of cited studies. Each one is only as strong as the study behind it. The strength of that evidence varies. The postoperative SRS recommendation is based on randomised data, which the authors name. The upper lesion limit is based on a prospective observational study and a trial that stopped early. That trial is published only as an abstract. The listed advantages of preoperative SRS come from initial studies. The authors call them theoretical considerations in Table 3. Some contrasts come from separate series. The meningeal disease rates for preoperative and postoperative SRS do not come from a randomised comparison. The single-isocenter data come from a retrospective analysis. The authors name their own gaps. They call the evidence limited for SRS in SCLC and for nodular leptomeningeal disease. They say consensus on reirradiation dose constraints is limited. They say the constraints in Table 2 are not strict. They add that the tumour should not be underdosed to meet them. Several dose recommendations follow ASTRO guidelines rather than new analysis. The two cases show workflow, not outcomes. One patient had no intracranial progression at fifteen months. The other had a cavity recurrence at twelve months. Single cases cannot show how often either course occurs.",
+            "relevant_specialties": [
+              "radonc"
+            ],
+            "significance_by_specialty": null,
+            "open_questions": [
+              "Does preoperative SRS lower leptomeningeal disease risk vs postoperative SRS?",
+              "What is the role of SRS for SCLC brain metastases?",
+              "Should the surgical tract be included in the postoperative CTV?"
+            ],
+            "consort": null,
+            "modality": "radiation",
+            "intent": null,
+            "methodology": null,
+            "content_type": "review",
+            "discussed_trials": [
+              "RTOG 9508",
+              "N107C/RTOG 1270"
+            ],
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT03741673",
+                "brief_title": "Pre-operative SRS or Post-operative SRS in Treating Cancer Patients With Brain Metastases",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 180,
+                "primary_completion_date": "2027-01",
+                "brief_summary": "This phase III trial studies stereotactic radiosurgery (SRS) before surgery to see how well it works compared with SRS after surgery in treating patients with cancer that has spread to the brain (brain metastases). SRS is the delivery of focused, high-dose radiation given in a single session to the tumors, with a minimal dose given to uninvolved areas of the brain.",
+                "conditions": [
+                  "Malignant Neoplasm",
+                  "Metastatic Malignant Neoplasm in the Brain"
+                ],
+                "interventions": [
+                  {
+                    "name": "Quality-of-Life Assessment",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Questionnaire Administration",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Stereotactic Radiosurgery",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* The primary lesion pre-operatively can have a maximum diameter of =\\< 4 cm for single fraction and =\\< 7 cm for multifraction therapy\n* Patients must be considered candidates for SRS within +/- 30 days of surgical resection as defined by either history and physical (H\\&P) or…",
+                "answers_question": "Does preoperative SRS lower leptomeningeal disease risk vs postoperative SRS?",
+                "relevance_phrase": "phase 3 preop vs postop SRS for resected brain mets"
+              },
+              {
+                "nct": "NCT05124236",
+                "brief_title": "Trial of Preoperative Radiosurgery Versus Postoperative Stereotactic Radiotherapy for Resectable Brain Metastases",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "NA"
+                ],
+                "enrollment_count": 200,
+                "primary_completion_date": "2028-12",
+                "brief_summary": "The research question is whether a single fraction of preoperative radiosurgery can reduce the incidence of leptomeningeal disease 12 months following resection of a brain metastasis (BM) as compared with 5 fractions of postoperative stereotactic radiotherapy.",
+                "conditions": [
+                  "Brain Metastases, Adult"
+                ],
+                "interventions": [
+                  {
+                    "name": "preoperative radiosurgery",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "postoperative hypofractionated stereotactic radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n1. Provision of signed and dated informed consent form\n2. Stated willingness to comply with all study procedures and availability for the duration of the study\n3. Age ≥18\n4. Karnofsky performance status ≥60\n5. Histological diagnosis of a malignant primary or metastatic…",
+                "answers_question": "Does preoperative SRS lower leptomeningeal disease risk vs postoperative SRS?",
+                "relevance_phrase": "preop SRS vs postop 5-fx SRT, 12-mo LMD rate"
+              },
+              {
+                "nct": "NCT04804644",
+                "brief_title": "Testing if High Dose Radiation Only to the Sites of Brain Cancer Compared to Whole Brain Radiation That Avoids the Hippocampus is Better at Preventing Loss of Memory and Thinking Ability",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 152,
+                "primary_completion_date": "2026-06",
+                "brief_summary": "This phase III trial compares the effect of stereotactic radiosurgery to standard of care memantine and whole brain radiation therapy that avoids the hippocampus (the memory zone of the brain) for the treatment of small cell lung cancer that has spread to the brain. Stereotactic radiosurgery is a specialized radiation therapy that delivers a single, high dose of radiation directly to the tumor and may cause less damage to normal tissue. Whole brain radiation therapy delivers a low dose of…",
+                "conditions": [
+                  "Metastatic Lung Small Cell Carcinoma",
+                  "Metastatic Malignant Neoplasm in the Brain",
+                  "Recurrent Lung Small Cell Carcinoma",
+                  "Stage IV Lung Cancer AJCC v8"
+                ],
+                "interventions": [
+                  {
+                    "name": "Biospecimen Collection",
+                    "type": "PROCEDURE"
+                  },
+                  {
+                    "name": "Magnetic Resonance Imaging",
+                    "type": "PROCEDURE"
+                  },
+                  {
+                    "name": "Memantine Hydrochloride",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Neurocognitive Assessment",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Stereotactic Radiosurgery",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Survey Administration",
+                    "type": "OTHER"
+                  },
+                  {
+                    "name": "Whole-Brain Radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Pathologically (histologically or cytologically) proven diagnosis of small cell lung cancer within 5 years of registration. If the original histologic proof of malignancy is greater than 5 years, then pathological (i.e., more recent) confirmation is required (e.g., from a…",
+                "answers_question": "What is the role of SRS for SCLC brain metastases?",
+                "relevance_phrase": "phase 3 SRS vs HA-WBRT + memantine in SCLC"
+              },
+              {
+                "nct": "NCT06457906",
+                "brief_title": "SRS/SRT/Hypo-RT Versus HA-WBRT for No More Than 10 Brain Metastases in SCLC",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 340,
+                "primary_completion_date": "2027-08",
+                "brief_summary": "This phase III trial compares the effect of stereotactic radiosurgery and whole brain radiation therapy that avoids the hippocampus (the memory zone of the brain) for the treatment of small cell lung cancer that has spread to the brain.",
+                "conditions": [
+                  "Small-cell Lung Cancer",
+                  "Brain Metastases",
+                  "SRS",
+                  "Stereotactic Radiotherapy",
+                  "Whole Brain Radiotherpay",
+                  "Hippocampal-avoidance"
+                ],
+                "interventions": [
+                  {
+                    "name": "Experimental group (SRS/SRT/Hypo-RT)",
+                    "type": "COMBINATION_PRODUCT"
+                  },
+                  {
+                    "name": "Controled group (HA-WBRT)",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\nInvestigators should consider these factors when selecting patients for this trial. Investigators also should consider all other relevant factors (medical and non-medical), as well as the risks and benefits of the study therapy, when deciding if a patient is an appropriate…",
+                "answers_question": "What is the role of SRS for SCLC brain metastases?",
+                "relevance_phrase": "phase 3 SRS vs HA-WBRT, ≤10 SCLC brain mets"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "brain metastases preoperative radiosurgery",
+                "small cell brain metastases radiosurgery"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 39,
+              "fetched_at": "2026-12-12T23:33:47.951Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_basis": "full_text",
+            "source_ids": [
+              {
+                "type": "paper",
+                "id": 252
+              }
+            ],
+            "meeting": null
+          }
+        ],
+        "open_questions": null
+      },
+      {
+        "disease_site": "multi-site",
+        "intro": null,
+        "studies": [
+          {
+            "name": "Genetic testing and RT decisions guide (Bergom)",
+            "tldr": "Panel consensus: offer RT when indicated regardless of mutation status. Exception: deleterious heterozygous ATM in young pts, where deferring optional RT may be preferable.",
+            "details": [
+              "🔍 ASTRO think tank consensus, February 2019",
+              "📊 VUS: treat as normal for RT decisions",
+              "📊 BRCA1/2: no excess RT toxicity or RT-induced cancers in data so far",
+              "📊 Heterozygous ATM, young pts: deferring optional RT may be preferable",
+              "📊 Hereditary retinoblastoma: 30-yr second cancer incidence 35% with EBRT vs 6% without RT",
+              "⚠️ Many smaller studies have no no-RT control group"
             ],
             "figures": [],
             "nct": null,
@@ -1219,50 +1097,130 @@
               1000000256
             ],
             "slug": "genetic-testing-rt-decisions-guide",
-            "significance": "The ATM carve-out rests on small absolute numbers: a carrier's 5-yr contralateral breast cancer risk moves from 2.9% to 3.8% (EAR 0.9%), and toxicity data are evenly split. Somatic ATM truncation points the other way, with better local control after palliative RT (P < .001), which is the case for genomically adjusted dose rather than omission.",
-            "monday_clinic": "In a young pt with a deleterious heterozygous ATM mutation weighing optional RT, this supports deferral or close CBC screening after indicated RT; it does not extend to BRCA1/2, PALB2, CHEK2 or VUS carriers, whose indicated RT is unchanged.",
+            "significance": "Somatic ATM truncation was linked to less local progression after palliative RT vs ATM VUS or wild-type (P < .001). OS did not differ. Tumour mutations alone do not imply excess normal-tissue toxicity, per the authors.",
+            "monday_clinic": "It helps counsel pts with a VUS or a BRCA, PALB2, CHEK2 or RAD50 variant before indicated RT. It does not settle the risk for heterozygous ATM carriers.",
             "primary_endpoint": null,
+            "design_brief": null,
+            "card_brief": {
+              "card_kind": "review",
+              "label_reason": {
+                "text": "Think tank consensus"
+              },
+              "topic_subject": "germline mutations and RT decisions",
+              "question": "Should germline or somatic mutation results change RT recommendations?",
+              "key_point": null,
+              "who": {
+                "text": "American Society for Radiation Oncology think tank of physicians and scientists"
+              },
+              "primary": null,
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Heterozygous mutations found on genetic screening, with RT clinically indicated"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [
+                {
+                  "text": "Clinically actionable SNP tests for RT toxicity"
+                },
+                {
+                  "text": "Polygenic tests for RT toxicity risk"
+                }
+              ],
+              "not_yet_label": "not_yet",
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: a review with no estimate of its own."
+              },
+              "share_line": {
+                "text": "The think tank reached consensus that RT should be offered when indicated, independent of mutation status. For deleterious heterozygous ATM in young pts, the authors say deferring optional RT may be preferable."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The panel agreed that a VUS should be treated as normal for RT decisions."
+                  },
+                  {
+                    "text": "Data fairly consistently show no excess RT toxicity or RT-induced cancers in germline BRCA1 or BRCA2 carriers."
+                  },
+                  {
+                    "text": "In the authors' example, an ATM missense or truncating carrier's 5-yr CBC risk is estimated to rise from 2.9% to 3.8%."
+                  },
+                  {
+                    "text": "ATM rs1801516 was linked to acute (odds ratio 1.5) and late (odds ratio 1.2) toxicity in 5456 pts."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "As much data show no excess RT toxicity with heterozygous ATM as show a modest increase."
+                  },
+                  {
+                    "text": "Many smaller studies have no no-RT control group, per the authors."
+                  },
+                  {
+                    "text": "For some mutations, few or no studies address RT risk."
+                  },
+                  {
+                    "text": "Mutation carriers are rare, so even large studies will have too few for definitive conclusions."
+                  }
+                ],
+                "compare": [
+                  {
+                    "text": "In 647,672 adult 5-yr cancer survivors, an estimated 8% of second cancers were due to RT."
+                  },
+                  {
+                    "text": "Mandelker et al found pathogenic germline variants in 17% of 1040 pts with advanced cancers."
+                  },
+                  {
+                    "text": "The authors cite REQUITE as a model prospective database for RT toxicity genetics."
+                  }
+                ],
+                "methods": [
+                  {
+                    "text": "The American Society for Radiation Oncology convened the think tank in February 2019."
+                  },
+                  {
+                    "text": "Experts in genetic screening, genomics, radiosensitivity, risk estimates and clinical oncology took part."
+                  },
+                  {
+                    "text": "The panel focused on excess risk from RT above each mutation's background risk."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
             "analysis_sections": [
               {
                 "label": "Design",
-                "body": "**ASTRO think tank** convened February 2019; expert consensus across genetic screening, radiosensitivity, risk estimation and clinical oncology. Emphasis on the **excess risk conferred by RT** above a variant's background risk."
+                "body": "ASTRO convened a think tank of physicians and scientists in February 2019. It summarised clinical and preclinical data on germline and somatic mutations and RT."
               },
               {
-                "label": "Results",
-                "body": "**VUS = normal.** **BRCA1/2, PALB2, CHEK2, RAD50/51 should not change RT decisions.** **Deleterious heterozygous ATM**: avoid optional RT in young pts, screen for CBC after indicated RT."
-              },
-              {
-                "label": "vs leading data",
-                "body": "BRCA reassurance aligns with NCCN counseling guidance and multiple adjuvant RT series. The PALB2/CHEK2 extension is by **phenotypic analogy** to BRCA, not carrier-specific RT outcome data."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents pts with heterozygous germline variants found on screening or paired tumor-normal sequencing. Does not represent rare radiosensitivity syndromes such as ataxia telangiectasia or Li-Fraumeni, which carry their own risks."
+                "label": "Radiotherapy",
+                "body": "In NF1, the authors say RT for neurofibromas should be avoided because of malignant transformation. RT for malignant peripheral nerve sheath tumours can be considered when margin-negative resection is not achievable."
               },
               {
                 "label": "Limitations",
-                "body": "Candidate SNP findings often failed replication; low mutation frequency limits even large cohorts. Current registries lack **dose distribution** and prospective toxicity grading needed to validate variants."
-              },
-              {
-                "label": "Discussion",
-                "body": "Actionable toxicity prediction is expected to be **polygenic**, not single-gene. Future genomically guided RT trials should include a **no-RT arm** to separate prognostic from predictive value."
+                "body": "Pathogenic variants are rare, so even large studies have few carriers. Many smaller studies have no no-RT control group."
               }
             ],
-            "interpretation": "The document's value is that it turns a recurring clinic anxiety into a default: a heterozygous germline DNA-repair variant is not, by itself, a reason to modify or withhold indicated RT. That default is strongest where the data are strongest. For BRCA1/2 the panel describes fairly consistent clinical data showing no excess toxicity or RT-induced second cancer with standard adjuvant regimens, and it sits comfortably beside NCCN counseling guidance for those carriers. The extension to PALB2, CHEK2 and RAD50/51 is weaker in kind. It is an argument by phenotypic analogy from BRCA, not a body of carrier-specific RT outcome data, and a reader should hold it with that in mind.\n\nATM is where the consensus applies caution, and also where it is least certain. The panel states that the evidence for and against excess toxicity in heterozygous carriers is evenly balanced, so the advice to defer optional RT in young carriers is driven mainly by the second-cancer question. Even there, the worked contralateral breast example (5-yr risk 2.9% to 3.8%, EAR 0.9%) frames the stake as small in absolute terms, which is why the same document says indicated RT still outweighs it. The decision that moves is narrow: optional RT, where omission is a reasonable alternative, not adjuvant RT with a clear benefit.\n\nMethodologically this is expert consensus from a single convened meeting, built on observational series, candidate-gene and SNP studies, and preclinical work. Many underlying studies lack an unirradiated control group, which the authors flag as the reason predictive and prognostic effects cannot be separated. Candidate SNP findings have often failed replication; the ATM rs1801516 association is the exception with meta-analytic support, yet its odds ratios (1.5 acute, 1.2 late) are modest and not considered actionable. Low mutation frequency means even large cohorts will struggle to reach definitive conclusions for any single variant.\n\nThe forward argument is that single-gene screening is the wrong unit. The panel expects actionable prediction to come from polygenic scores built in prospective resources such as REQUITE and the Radiogenomics Consortium, with dose distribution and prospective toxicity grading linked to genotype. The somatic ATM signal (better local control after palliative RT with truncating mutations, OS unchanged) points the other way: the same repair defect that might raise normal tissue risk may raise tumor sensitivity, which is the rationale for genomically adjusted dose trials that include a no-RT arm.\n\nWhat would make this wrong is a carrier-specific dataset showing clinically meaningful excess late toxicity or in-field malignancy in PALB2 or CHEK2 carriers; the reassurance there is inferential. This is a 2019 position, so a reader applying it should check whether later data have narrowed the ATM uncertainty.",
+            "interpretation": "This is a consensus summary from an ASTRO think tank. It is not a trial or a pooled analysis. The recommendations are based on the panel's reading of published clinical, epidemiological and preclinical data, and on expert judgement. The strength of each point varies with the data behind it. The firmest point concerns BRCA1 and BRCA2. The authors describe fairly consistent data showing no excess RT toxicity or RT-induced second cancers with standard adjuvant RT. The advice for PALB2, CHEK2 and RAD50 is by analogy. The authors say the BRCA data may give some reassurance for these phenotypically similar variants, not that these genes were studied directly. Heterozygous ATM is the one exception the panel names, and the evidence is mixed. The authors state that as much data show no added toxicity as show a modest increase. The contralateral breast cancer example applies a relative risk from one epidemiology study to a SEER baseline. The authors call it a rough estimate. Their advice for young carriers reflects this uncertainty more than a measured harm. The authors concede several limits. Pathogenic variants are rare, so even large cohorts will hold few carriers. Many smaller studies have no unirradiated control group, which makes RT-specific risk hard to separate from background cancer risk. For some mutations there are few or no studies. Dose distribution and other pt covariates affect toxicity, and current registries do not record them. The authors expect actionable polygenic markers from large prospective efforts such as REQUITE, not from single genes found on screening.",
             "relevant_specialties": [
               "radonc"
             ],
-            "significance_by_specialty": {
-              "radonc": "The ATM carve-out rests on small absolute numbers: 5-yr contralateral breast cancer risk 2.9% to 3.8% (EAR 0.9%), with toxicity data evenly split. Somatic ATM truncation instead predicted better local control after palliative RT (P < .001), favoring dose individualization over omission."
-            },
+            "significance_by_specialty": null,
             "open_questions": [
-              "Validated polygenic predictors of RT toxicity",
-              "Genomically adjusted RT dose vs standard protocol"
+              "Does heterozygous ATM raise late RT toxicity in breast cancer?",
+              "Can polygenic scores predict RT toxicity well enough to change dose?",
+              "Do somatic DNA repair mutations predict tumour response to RT?"
             ],
             "consort": null,
             "modality": "radiation",
             "intent": null,
-            "methodology": "consensus-guideline",
+            "methodology": null,
             "content_type": "review",
             "discussed_trials": [
               "REQUITE"
@@ -1271,19 +1229,21 @@
             "related_trials": null,
             "related_trials_provenance": {
               "queries_fired": [
-                "radiogenomics radiation toxicity",
-                "genomic adjusted radiation dose"
+                "ATM breast radiotherapy",
+                "polygenic radiotherapy toxicity",
+                "DNA repair mutation radiotherapy"
               ],
               "queries_failed": [
                 {
-                  "term": "radiogenomics radiation toxicity",
+                  "term": "polygenic radiotherapy toxicity",
                   "reason": "empty"
                 }
               ],
-              "candidates_returned": 7,
-              "fetched_at": "2026-11-14T09:05:54.315Z",
+              "candidates_returned": 22,
+              "fetched_at": "2026-12-12T23:32:53.728Z",
               "rerank_outcome": "abstained"
             },
+            "source_basis": "full_text",
             "source_ids": [
               {
                 "type": "paper",
