@@ -197,6 +197,10 @@ for d in $DATES; do
   fi
   git add "data/digests/$d.json"
   for f in data/obsidian/"$d"*.md; do [ -f "$f" ] && git add "$f"; done
+  # Codex v066 branch: a rebuild that renames the day's note (a new meeting
+  # label) deletes the old one; stage that deletion too, or the next
+  # `git pull --rebase` stops on a dirty tree.
+  git ls-files --deleted -- "data/obsidian/$d*.md" | while IFS= read -r f; do git rm -q --cached -- "$f"; done
   if git diff --cached --quiet; then
     say "$d: no change"
   else

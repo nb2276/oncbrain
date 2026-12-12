@@ -1449,9 +1449,13 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     }
     // "Met" / "not met" is the source's adjudication, never inferred from a p
     // value (Codex method review 7).
-    if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(g))) {
-      const said = ((g as G).quotes ?? []).map((q) => normText(wideSentenceOf(q, o.ctx) ?? q)).join(' | ');
-      const notMet = /\bnot\s+met|failed|negative/i.test(gText(g));
+    // Codex v066 branch P1: the row as the statistic check left it. Rebuilding
+    // from the original row put back a statistic that check had removed
+    // ("Primary: PFS, met (90%)" with 90 belonging to OS).
+    const cur = (key === 'primary' && out.primary ? out.primary : g) as G;
+    if (!why && key === 'primary' && /\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(gText(cur))) {
+      const said = (cur.quotes ?? []).map((q) => normText(wideSentenceOf(q, o.ctx) ?? q)).join(' | ');
+      const notMet = /\bnot\s+met|failed|negative/i.test(gText(cur));
       const ok = notMet
         ? /\bnot\s+met|did\s+not\s+(?:meet|reach|achieve)|failed|negative|not\s+(?:statistically\s+)?significant|no\s+significant/i.test(said)
         : /\bmet\b|\bachieved|\breached|\bpositive\b|\bsignificant(?:ly)?\s+(?:improv|reduc|prolong|longer|better)|\bsuperior|\bnon-?inferior/i.test(said) && !/\bnot\s+met|did\s+not\s+(?:meet|reach)/i.test(said);
@@ -1459,14 +1463,14 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
         // Fable r2 C1.10: the word goes, the line stays ("Primary: MDADI at
         // 12 months, not met (diff +3.9, p=0.326)" keeps its endpoint and
         // statistic). The stripped line is checked again.
-        const stripped = gText(g)
+        const stripped = gText(cur)
           .replace(/,?\s*\b(?:not\s+met|met|achieved|failed|positive|negative)\b\s*(?=\(|,|;|$)/i, ' ')
           .replace(/\s+([,;)])/g, '$1')
           .replace(/\(\s+/g, '(')
           .replace(/\s{2,}/g, ' ')
           .trim();
-        const g2 = { ...(g as G), text: stripped };
-        if (stripped !== gText(g) && !/\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(stripped) && groundedFailure(g2, o) === null) {
+        const g2 = { ...cur, text: stripped };
+        if (stripped !== gText(cur) && !/\b(?:not\s+met|met|achieved|failed|positive|negative)\b/i.test(stripped) && groundedFailure(g2, o) === null) {
           notes.push(`primary: "${notMet ? 'not met' : 'met'}" removed, not stated by its quotes`);
           out.primary = g2;
         } else why = `"${notMet ? 'not met' : 'met'}" is not stated by its quotes`;

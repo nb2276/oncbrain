@@ -845,7 +845,7 @@ async function repairCardHead(
   // Scripted-client tests do not expect an extra model call.
   if (process.env.VITEST && process.env.DIGEST_REPAIR !== 'on') return study;
   const before: string[] = [];
-  validateCardBrief(validateDesignBrief(structuredClone(study), tweets, undefined, before), tweets, undefined, before);
+  const keptFirst = validateCardBrief(validateDesignBrief(structuredClone(study), tweets, undefined, before), tweets, undefined, before);
   const failing = before.filter((n) => WITHHELD_NOTE.test(n));
   if (failing.length === 0) return study;
   const sources = tweets.map((t) => ({ id: t.id, text: t.text, slide_ocr: t.image_ocr_texts ?? [] }));
@@ -889,6 +889,10 @@ async function repairCardHead(
     card_brief: withoutTldrFlag(parseCardBrief(repaired.card_brief)) ?? study.card_brief,
     design_brief: repaired.design_brief ? (parseDesignBrief(repaired.design_brief) ?? study.design_brief) : study.design_brief,
   };
+  // Codex v066 branch P2: a repair that leaves out an item the first answer
+  // had passing (Who, Follow-up, a fold) no longer drops it; the passing item
+  // goes back in and is checked again with the rest.
+  if (candidate.card_brief && keptFirst.card_brief) candidate.card_brief = restorePassingItems(candidate.card_brief, keptFirst.card_brief);
   const after: string[] = [];
   validateCardBrief(validateDesignBrief(structuredClone(candidate), tweets, undefined, after), tweets, undefined, after);
   const afterFailing = after.filter((n) => WITHHELD_NOTE.test(n)).length;
@@ -918,6 +922,26 @@ async function repairCardHead(
   console.log(`  [repair:${slug}] no gain (${failing.length} -> ${afterFailing}); original kept`);
   return study;
 }
+/** Every text a detail bullet carries: its line, its subdetails and its table cells. */
+export function detailTexts(d: DigestDetail): string[] {
+  if (typeof d === 'string') return [d];
+  const out = [d.text];
+  if ('subdetails' in d && Array.isArray(d.subdetails)) out.push(...d.subdetails.filter((x): x is string => typeof x === 'string'));
+  if ('table' in d && d.table) out.push([...(d.table.columns ?? []), ...(d.table.rows ?? []).flat()].join(' '));
+  return out;
+}
+
+/** Items the repaired head left empty, filled from the first answer's passing items (the Result line has its own rule). */
+export function restorePassingItems(repaired: CardBrief, kept: CardBrief): CardBrief {
+  const out: CardBrief = { ...repaired, folds: { ...repaired.folds } };
+  for (const k of ['label_reason', 'who', 'primary', 'follow_up', 'safety'] as const) if (!out[k] && kept[k]) (out as Record<string, unknown>)[k] = kept[k];
+  for (const k of ['fits', 'not_for', 'not_yet'] as const) if ((out[k] ?? []).length === 0 && (kept[k] ?? []).length > 0) out[k] = kept[k];
+  if (out.not_yet.length > 0 && !out.not_yet_label && kept.not_yet_label) out.not_yet_label = kept.not_yet_label;
+  for (const k of Object.keys(kept.folds ?? {}) as Array<keyof CardBrief['folds']>) if ((out.folds[k] ?? []).length === 0 && (kept.folds[k] ?? []).length > 0) out.folds[k] = kept.folds[k];
+  if ((!out.chart || out.chart.kind === 'abstain') && kept.chart && kept.chart.kind !== 'abstain') out.chart = kept.chart;
+  return out;
+}
+
 /** The claude-cli / API usage-limit messages ("You've hit your 5-hour limit · resets 11:30am"). */
 export const SESSION_LIMIT_RE = /hit your (?:\d+-hour |weekly |usage )?limit|usage limit|session limit|rate.?limit|\b429\b|limit reached|resets? (?:at |in )?\d/i;
 
@@ -1623,7 +1647,10 @@ export async function buildDigest(
   const cardTexts = sitesWithSourceIds.flatMap((site) =>
     site.studies.map((st) =>
       [st.name, st.tldr, st.card_brief?.share_line?.text, st.primary_endpoint?.stat_value, st.primary_endpoint?.stat_detail]
-        .concat((st.details ?? []).map((d) => (typeof d === 'string' ? d : d.text)))
+        // Codex v066 branch: Phase 3 reads the subdetails and tables too, so
+        // their validated numbers count (a sourced "Median follow-up was 17
+        // months." in a subdetail was withheld from the day summary).
+        .concat((st.details ?? []).flatMap((d) => detailTexts(d)))
         .filter(Boolean)
         .join('\n'),
     ),
