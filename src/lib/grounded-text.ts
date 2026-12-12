@@ -33,8 +33,9 @@ export function normText(s: string): string {
   // Stored abstracts can carry HTML entities ("15&#xb7;1 months", RADIOSA):
   // decode numeric and common named ones before anything else (2026-12-11 rerun).
   let t = String(s)
-    .replace(/&#x([0-9a-f]{1,6});/gi, (_m, h: string) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&#(\d{1,7});/g, (_m, d: string) => String.fromCodePoint(Number(d)))
+    // opus r11: an out-of-range code point threw RangeError and stopped the whole build.
+    .replace(/&#x([0-9a-f]{1,6});/gi, (m, h: string) => (parseInt(h, 16) <= 0x10ffff ? String.fromCodePoint(parseInt(h, 16)) : m))
+    .replace(/&#(\d{1,7});/g, (m, d: string) => (Number(d) <= 0x10ffff ? String.fromCodePoint(Number(d)) : m))
     .replace(/&(?:nbsp|thinsp|ensp|emsp);/g, ' ')
     .replace(/&middot;/g, '·')
     .replace(/&ndash;|&minus;/g, '-')

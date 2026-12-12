@@ -1549,14 +1549,18 @@ export async function buildDigest(
       // The statistic is tested against the endpoint the SOURCES call primary
       // when they state one, not the model's endpoint name (Fable checkpoint
       // r4 P1: Wait or Treat kept "Intracranial PFS ... sub-HR 0.35").
-      const stated = statedPrimaryPhrases(src)[0];
+      // opus r11: every stated phrase, not the first: a co-primary stated in
+      // its own sentence ("The co-primary endpoint was OS") is primary too.
+      const stated = statedPrimaryPhrases(src).join('; ');
       let pm = primaryEndpointMismatch(study.primary_endpoint?.name, src) ?? primaryStatMismatch(study.primary_endpoint, src) ?? (stated && study.primary_endpoint ? primaryStatMismatch({ ...study.primary_endpoint, name: stated }, src) : null);
       // ... and it must agree with the card: a Primary row whose statistic was
       // removed, or a statistic neither the Primary row nor the Result line
       // carries, is not the headline (share image, JSON API).
       const cb = study.card_brief as { primary?: { text: string } | null; share_line?: { text: string } | null } | null | undefined;
       const pv = study.primary_endpoint?.stat_value ?? '';
-      const nums = (x: string | undefined) => x?.match(/\d+(?:\.\d+)?/g) ?? [];
+      // opus r11: numbers read as numbers ("0·52" is 0.52, "88.0" is 88), and a
+      // confidence level ("95% CI") is no statistic: it matched every card with a CI.
+      const nums = (x: string | undefined) => (x ? numbersIn(x.replace(/\b(?:80|90|95|99)\s*%\s*(?:CI|C\.I\.|confidence)/gi, ' ')).map((n) => Math.abs(n)) : []);
       if (!pm && cb && pv && /\d/.test(pv)) {
         const card = [...nums(cb.primary?.text), ...nums(cb.share_line?.text)];
         if (card.length > 0 && !nums(pv).some((v) => card.includes(v))) pm = `its statistic "${pv}" is on neither the Primary row nor the Result line`;

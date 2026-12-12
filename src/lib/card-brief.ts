@@ -47,7 +47,7 @@ import {
   labelTokens,
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
-import { armFailure, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
+import { armFailure, valueHasArm, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
 import { sourceStatesPrimary, primaryEndpointMismatch, primaryStatMismatch, statedPrimaryPhrases, epKeys } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
@@ -1596,11 +1596,13 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       // own quotes, so "own quotes hold it" exempted every value. Exempt only
       // a line whose quotes BIND each arm value to its arm (no proximity
       // fallback): a line repeating the withheld chart's swap stays refused.
+      // opus r11: and a repeated value must sit beside an arm the check
+      // recognises; "30% with osimertinib and SRS" names none, so the strict
+      // check had nothing to refuse.
       (chartWhy &&
-      armFailure(g.text, g.quotes ?? [], armsForCheck(o), true, o.ctx, true) !== null &&
       chartCells(originalChart).some((c) => {
         const v = numbersIn(dataText(c.value))[0];
-        return v !== undefined && numbersIn(dataText(g.text)).includes(v);
+        return v !== undefined && numbersIn(dataText(g.text)).includes(v) && (armFailure(g.text, g.quotes ?? [], armsForCheck(o), true, o.ctx, true) !== null || !valueHasArm(g.text, Math.abs(v), armsForCheck(o)));
       })
         ? 'it repeats a value from the withheld chart'
         : null);

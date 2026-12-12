@@ -34,8 +34,11 @@ export function authEnvToken(dirs: string[] = [fileURLToPath(new URL('../..', im
   for (const d of dirs) {
     const f = join(d, 'auth.env');
     if (!existsSync(f)) continue;
-    const m = /^\s*(?:export\s+)?CLAUDE_CODE_OAUTH_TOKEN\s*=\s*["']?([^"'\s#]+)["']?/m.exec(readFileSync(f, 'utf8'));
-    if (m) return m[1]!;
+    // opus r11: one line only ([ \t], not \s, which crossed an empty value into
+    // the next line's secret), and the last assignment wins, as in a shell.
+    const all = [...readFileSync(f, 'utf8').matchAll(/^[ \t]*(?:export[ \t]+)?CLAUDE_CODE_OAUTH_TOKEN[ \t]*=[ \t]*["']?([^"'\s#]*)["']?[ \t]*(?:#.*)?\r?$/gm)];
+    const m = all[all.length - 1];
+    if (m && m[1]) return m[1];
   }
   return null;
 }
