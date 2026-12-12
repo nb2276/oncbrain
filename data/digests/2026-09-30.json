@@ -4,83 +4,222 @@
     "slug": "astro-2026",
     "name": "ASTRO Annual Meeting 2026"
   },
-  "generated_at": 1790928321942,
+  "generated_at": 1797072056117,
   "digest": {
-    "top_line": "RTOG 3506 (STEEL): enzalutamide added to SRT + 24mo ADT in high-risk post-RP BCR, PFS HR 0.62 (80% CI 0.42-0.91, one-sided p=0.052); 2y BF 11% vs 19%.",
-    "tldr": "Prostate RT carried the day. STEEL is a randomized phase II screening signal for adding an ARSI to salvage RT + 24mo ADT in high-risk post-RP BCR. SRT dose and volume were not reported. REVELUTION's post hoc PROs favor relugolix over leuprolide with RT at 12 mo (IPSS 5.66 vs 9.22).",
+    "top_line": "RTOG 3506 (STEEL): PFS HR 0.62 with SRT+ENH ADT vs SRT+STD ADT, one-sided p=0.052, in BCR after RP. The design allowed a one-sided type I error of 0.10.",
+    "tldr": "Both prostate studies changed the ADT given with RT. In STEEL, for BCR after RP, PFS HR was 0.62 with SRT+ENH ADT vs SRT+STD ADT (one-sided p=0.052). A post hoc QoL analysis of REVELUTION reported 12-mo IPSS 5.66 with Relugolix + RT vs 9.22 with Leuprolide + RT (p=0.039).",
     "sites": [
       {
         "disease_site": "prostate",
-        "intro": "Both readouts change the hormonal partner given with RT, not the RT itself: an ARSI added to salvage RT + ADT, and oral vs injectable ADT alongside definitive RT.",
+        "intro": "Both studies changed the hormone therapy given with prostate RT. STEEL added enzalutamide to salvage RT, and REVELUTION compared relugolix with leuprolide.",
         "studies": [
           {
-            "name": "REVELUTION (relugolix vs leuprolide + RT, PROs)",
-            "tldr": "At 12 mo, relugolix vs leuprolide with RT: IPSS 5.66 vs 9.22 (p=0.039), EPIC-CP total 12.25 vs 17.25 (p=0.02); post hoc.",
+            "name": "RTOG 3506 (STEEL)",
+            "tldr": "PFS HR 0.62 with SRT+ENH ADT vs SRT+STD ADT, one-sided p=0.052. The design allowed a one-sided type I error of 0.10.",
             "details": [
-              "🔍 RCT 1:1, N=65, localized intermediate- or high-risk PCa, RT + ADT, no prior ADT",
-              "🔍 Parent trial 1° EP: 12-mo change in total coronary plaque volume by coronary CT angiography",
-              "⚠️ This QoL analysis is post hoc; PROs were not the parent trial's endpoint",
-              "💊 Relugolix oral daily vs leuprolide injection every 3 months, both with RT",
+              "🔍 Randomised phase II per the post, 1:1 per the slide",
+              "💊 SRT + 24 mo GnRHa, with or without enzalutamide 160 mg",
+              "🔍 BCR after RP, PSA ≥ 0.2 ng/mL, plus at least 1 aggressive feature",
+              "📊 PFS HR 0.62 with SRT+ENH ADT vs SRT+STD ADT, one-sided p=0.052",
+              "⚠️ 80% CI lower bound: 0.41 in the post, 0.42 on the slide",
+              "🔍 n=188, mFU 33.1 mo per the post"
+            ],
+            "figures": [
               {
-                "text": "📊 12-mo PROs, covariate-adjusted means (lower = better)",
-                "table": {
-                  "columns": [
-                    "Endpoint",
-                    "Relugolix + RT",
-                    "Leuprolide + RT",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "IPSS",
-                      "5.66",
-                      "9.22",
-                      "0.039"
-                    ],
-                    [
-                      "EPIC-CP total",
-                      "12.25",
-                      "17.25",
-                      "0.02"
-                    ]
+                "url": "https://pbs.twimg.com/media/HTZtoubWEAAGqJL.jpg",
+                "caption": "PFS: HR 0.62, 80% CI 0.42-0.91, one-sided p=0.052"
+              },
+              {
+                "url": "https://pbs.twimg.com/media/HTZtmcyXAAAgs6r.jpg",
+                "caption": "Primary endpoint: PFS (designed with one-sided type I error=0.10)"
+              },
+              {
+                "url": "https://pbs.twimg.com/media/HTZtpsDW0AAAL1j.jpg",
+                "caption": null
+              }
+            ],
+            "nct": null,
+            "doi": null,
+            "tweet_ids": [
+              80
+            ],
+            "slug": "rtog3506-steel",
+            "verdict": {
+              "soc_implication": "early-signal",
+              "rationale": "Phase II per the post, seen only through an X post with slides. PFS was tested one-sided with a wide type I error.",
+              "audience": "BCR after RP with aggressive features, undergoing salvage RT"
+            },
+            "significance": "Both arms received SRT with 24 months of GnRHa. The trial tests adding enzalutamide, not the RT itself.",
+            "monday_clinic": "Shows a PFS difference from adding enzalutamide to SRT plus long-course GnRHa. It does not show an effect on metastasis or survival.",
+            "primary_endpoint": {
+              "name": "Progression-free survival",
+              "klass": "surrogate",
+              "stat_value": "HR 0.62",
+              "stat_detail": "one-sided p=0.052"
+            },
+            "design_brief": {
+              "size": "N=188",
+              "arms": [
+                {
+                  "name": "SRT+ENH ADT",
+                  "regimen": {
+                    "text": "SRT + 24 mo GnRHa + enzalutamide 160 mg"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Enza + ADT",
+                    "SRT + enhanced AR suppression"
+                  ]
+                },
+                {
+                  "name": "SRT+STD ADT",
+                  "regimen": {
+                    "text": "SRT + 24 mo GnRHa"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "ADT",
+                    "SRT + standard ADT"
                   ]
                 }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Known from post and slides"
               },
-              "📊 Two further EPIC-CP domains (bowel, vitality) read 0.4 vs 2.1 (P=.003) and 1.8 vs 3.2 (P=.053) per slide OCR",
-              "📊 No 12-mo difference in EPIC-CP incontinence, irritation, sexual, or SHIM (all P≥.15)",
-              "⚠️ Mean T at 12 mo higher on relugolix (199.7 vs 142.0 ng/dL); ADT on/off status at 12 mo not stated in source",
-              "⚠️ Small N, single parent trial, unblinded route difference (oral vs injection) could shape PRO reporting",
-              "🔗 Context: HERO established relugolix vs leuprolide in advanced PCa; REVELUTION adds PRO data in the RT setting"
+              "topic_subject": "enzalutamide with salvage RT and ADT",
+              "question": "Does adding enzalutamide to SRT plus GnRHa improve PFS?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: PFS (HR 0.62, one-sided p=0.052)"
+              },
+              "follow_up": {
+                "text": "Median 33.1 months"
+              },
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "BCR after RP with PSA ≥ 0.2 ng/mL"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: the post and the slide disagree on the confidence interval."
+              },
+              "share_line": {
+                "text": "PFS HR 0.62 with SRT+ENH ADT vs SRT+STD ADT, one-sided p=0.052. The trial was designed with a one-sided type I error of 0.10."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "The post gives 2-yr biochemical failure of 11% vs 19%, without naming the arm for each value."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The post gives an 80% CI of 0.41-0.91 for the PFS HR. The slide reads 0.42-0.91."
+                  },
+                  {
+                    "text": "The HR is reported with an 80% CI and a one-sided p-value."
+                  },
+                  {
+                    "text": "Phase II design is per the post. The slide shows 1:1 randomisation."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Both arms got SRT with 24 months of GnRHa. The experimental arm added enzalutamide 160 mg."
+                  },
+                  {
+                    "text": "Secondary endpoints included biochemical failure, distant metastasis, cause-specific and overall mortality, and toxicity."
+                  },
+                  {
+                    "text": "Fatigue was measured with PROMIS-F SF 7a and global QoL with EQ-5D-5L."
+                  }
+                ]
+              },
+              "not_for_status": "none"
+            },
+            "analysis_sections": null,
+            "interpretation": null,
+            "relevant_specialties": [
+              "radonc",
+              "medonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "Both arms received SRT with 24 months of GnRHa. The trial tests adding enzalutamide to that backbone, not a change in RT.",
+              "medonc": "The intensification was enzalutamide 160 mg added to 24 months of GnRHa. Eligibility required BCR with at least one aggressive feature, such as Gleason 8-10, SVI or pN1."
+            },
+            "open_questions": [
+              "Does the PFS difference lead to fewer distant metastases?",
+              "Which aggressive features identify pts who gain from enzalutamide?",
+              "How much grade 3-4 toxicity does enzalutamide add to GnRHa?"
+            ],
+            "consort": null,
+            "modality": "systemic",
+            "intent": "curative",
+            "methodology": null,
+            "significance_perspective": "Radiation oncology",
+            "related_trials": null,
+            "related_trials_provenance": {
+              "queries_fired": [
+                "prostate enzalutamide salvage radiation"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 7,
+              "fetched_at": "2026-12-12T10:40:15.927Z",
+              "rerank_outcome": "abstained"
+            },
+            "source_basis": "post_slides",
+            "source_slides": 3,
+            "source_ids": [
+              {
+                "type": "tweet",
+                "id": 80
+              }
+            ],
+            "meeting": {
+              "slug": "astro-2026",
+              "name": "ASTRO Annual Meeting 2026"
+            }
+          },
+          {
+            "name": "REVELUTION PROs",
+            "tldr": "12-month IPSS was 5.66 with Relugolix + RT vs 9.22 with Leuprolide + RT (p=0.039). EPIC-CP total was 12.25 with Relugolix + RT vs 17.25 with Leuprolide + RT (p=0.02).",
+            "details": [
+              "🔍 Post hoc QoL analysis of REVELUTION, 65 pts randomized 1:1",
+              "💊 Relugolix oral daily vs leuprolide injection every 3 months, both with RT",
+              "📊 12-mo IPSS 5.66 with Relugolix + RT vs 9.22 with Leuprolide + RT, p=0.039",
+              "📊 12-mo EPIC-CP total 12.25 with Relugolix + RT vs 17.25 with Leuprolide + RT, p=0.02",
+              "📊 12-mo mean T 199.7 ng/dL with Relugolix + RT vs 142.0 ng/dL with Leuprolide + RT, p=0.01",
+              "⚠️ Parent trial primary endpoint was coronary plaque volume, not QoL"
             ],
             "figures": [
               {
                 "url": "https://pbs.twimg.com/media/HTfEj5yW0AAj2Vg.jpg",
-                "caption": "Covariate-adjusted PROs. 12 months: IPSS 5.7 vs 9.2; EPIC-CP total 12.3 vs 17.3 (P = .020); 0.4 vs 2.1 (P=.003); 1.8 vs 3.2 (P = .053)."
+                "caption": null
               },
               {
                 "url": "https://pbs.twimg.com/media/HTfEixOWsAEnnsL.jpg",
-                "caption": {
-                  "columns": [
-                    "Arm",
-                    "Mean testosterone at 12 MONTHS (ng/dL)",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "Relugolix",
-                      "199.7",
-                      ".010"
-                    ],
-                    [
-                      "Leuprolide",
-                      "142.0",
-                      ".010"
-                    ]
-                  ]
-                }
+                "caption": "12 months: 199.7 Relugolix vs 142.0 Leuprolide (P= .010)"
               },
               {
                 "url": "https://pbs.twimg.com/media/HTfEhYrWoAAfOU5.jpg",
+                "caption": "65 randomized 1:1"
+              },
+              {
+                "url": "https://pbs.twimg.com/media/HTfElzXXsAAznj7.jpg",
                 "caption": null
               }
             ],
@@ -92,58 +231,109 @@
             "slug": "revelution",
             "verdict": {
               "soc_implication": "methodologically-limited",
-              "rationale": "Post hoc QoL analysis of a trial powered for coronary plaque, N=65; PRO differences not a prespecified endpoint and route of administration unblinded.",
-              "audience": "Localized intermediate/high-risk prostate cancer, RT + ADT, ADT-naive"
+              "rationale": "Post hoc QoL analysis of a small randomised trial with a cardiac primary endpoint. Known only from an X post with slides.",
+              "audience": "Localized intermediate- or high-risk prostate cancer, RT + ADT, no prior ADT"
             },
-            "significance": "The PRO gap tracks with faster testosterone recovery on relugolix (mean 199.7 vs 142.0 ng/dL at 12 mo, P=.010), which plausibly explains better urinary and EPIC-CP total scores. For RT + short-course ADT, that recovery kinetic is the relevant variable when choosing GnRH agent; whether it costs anything in biochemical control is untested here.",
-            "monday_clinic": "In an ADT-naive man with localized intermediate- or high-risk prostate cancer starting RT + ADT, this offers hypothesis-level support for relugolix on 12-mo urinary and overall PRO burden; it says nothing about biochemical or oncologic control.",
+            "significance": "Mean testosterone at 12 months was 199.7 ng/dL with Relugolix + RT vs 142.0 ng/dL with Leuprolide + RT (p=0.01). Both arms received RT, so score differences come from the ADT agent, not RT.",
+            "monday_clinic": "This can help counsel pts on urinary and overall QoL with oral vs injectable ADT given with RT. It does not address cancer control or cardiac outcomes.",
             "primary_endpoint": null,
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "**Post hoc QoL analysis** of a 1:1 randomized trial, **N=65**. Parent trial **primary:** 12-month change in total coronary plaque volume by coronary CT angiography."
+            "design_brief": {
+              "size": "N=65",
+              "arms": [
+                {
+                  "name": "Relugolix + RT",
+                  "regimen": {
+                    "text": "Oral therapy daily"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Relugolix"
+                  ]
+                },
+                {
+                  "name": "Leuprolide + RT",
+                  "regimen": {
+                    "text": "Injection every 3 months"
+                  },
+                  "n": null,
+                  "n_label": null,
+                  "aliases": [
+                    "Leuprolide"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Post hoc QoL analysis"
               },
-              {
-                "label": "Population & inclusion",
-                "body": "**Localized intermediate- or high-risk prostate cancer**, receiving RT + ADT, **no prior ADT**."
+              "topic_subject": "relugolix vs leuprolide with prostate RT",
+              "question": "Does relugolix vs leuprolide with RT change patient-reported QoL?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: parent trial 12-month change in total coronary plaque volume, result not shown in the post"
               },
-              {
-                "label": "Regimen",
-                "body": "**Relugolix** oral daily vs **leuprolide** injection every 3 months, each with RT."
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "Localized intermediate- or high-risk prostate cancer"
+                }
+              ],
+              "not_for": [],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "abstain",
+                "reason": "No chart: symptom scores, not rates or ratios."
               },
-              {
-                "label": "Results",
-                "body": "Relugolix favored on IPSS and EPIC-CP total at 12 mo; incontinence, irritation, sexual and SHIM did **not differ** (all P≥.15). Mean testosterone at 12 mo **199.7 vs 142.0 ng/dL** (P=.010), higher on relugolix."
+              "share_line": {
+                "text": "In this post hoc analysis, 12-month IPSS was 5.66 with Relugolix + RT vs 9.22 with Leuprolide + RT (p=0.039). EPIC-CP total was 12.25 with Relugolix + RT vs 17.25 with Leuprolide + RT (p=0.02)."
               },
-              {
-                "label": "vs leading data",
-                "body": "HERO compared relugolix with leuprolide in advanced prostate cancer; this analysis extends the comparison to the curative RT setting, but only on PROs and testosterone, not disease control."
+              "folds": {
+                "more": [
+                  {
+                    "text": "EPIC-CP incontinence, irritation, sexual and SHIM scores did not differ significantly at 12 months."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "This was a post hoc QoL analysis of a trial whose primary endpoint was coronary plaque volume."
+                  },
+                  {
+                    "text": "Scores are covariate-adjusted means. Lower is better."
+                  },
+                  {
+                    "text": "The post is cut off at EPIC-CP bowel, and the slide OCR does not show which bowel and vitality values belong to which panel."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Relugolix was given orally daily and leuprolide by injection every 3 months, each with RT."
+                  }
+                ]
               },
-              {
-                "label": "Applies to",
-                "body": "Represents ADT-naive localized intermediate- or high-risk prostate cancer treated with RT + ADT. Does not represent metastatic, castration-resistant, or post-prostatectomy salvage settings."
-              },
-              {
-                "label": "Limitations",
-                "body": "Open route difference (oral vs injection) could bias self-reported outcomes. Whether pts were still on ADT at 12 mo is not stated, so the testosterone and PRO gaps may reflect recovery timing rather than on-treatment tolerability."
-              },
-              {
-                "label": "Discussion",
-                "body": "The urinary and global PRO advantage aligns with faster testosterone recovery on relugolix. Whether that recovery trades against biochemical control after RT is the unanswered question."
-              }
-            ],
+              "not_for_status": "none"
+            },
+            "analysis_sections": null,
             "interpretation": null,
             "relevant_specialties": [
               "radonc",
               "medonc"
             ],
             "significance_by_specialty": {
-              "radonc": "In RT + ADT for localized intermediate/high-risk disease, relugolix was linked to lower IPSS (5.66 vs 9.22) and EPIC-CP total (12.25 vs 17.25) at 12 mo, with higher mean testosterone. That informs agent choice when RT-related urinary and bowel symptoms are the concern, pending oncologic data.",
-              "medonc": "Mean testosterone at 12 mo was higher on relugolix (199.7 vs 142.0 ng/dL), consistent with faster recovery after an oral antagonist. The PRO benefit may reflect that recovery; disease control with relugolix in this curative RT setting is not addressed by this analysis."
+              "radonc": "Both arms received RT, so the urinary score difference comes from the ADT agent. This may help choose the ADT agent given with RT. The cohort was small and the analysis post hoc.",
+              "medonc": "Oral daily relugolix was compared with leuprolide injection every 3 months. Mean testosterone at 12 months was higher with Relugolix + RT than with Leuprolide + RT (p=0.01)."
             },
             "open_questions": [
-              "Does faster testosterone recovery on relugolix affect biochemical control after RT?",
-              "Do PRO differences hold in a prespecified, larger trial?"
+              "Do the QoL differences persist after testosterone recovery?",
+              "Did relugolix vs leuprolide change coronary plaque volume, the parent primary endpoint?"
             ],
             "consort": null,
             "modality": "systemic",
@@ -176,234 +366,66 @@
                   }
                 ],
                 "eligibility_brief": "Inclusion Criteria:\n\n* Participants must have a histologic diagnosis of prostate adenocarcinoma.\n* Participants must be eligible for treatment with 6 months of ADT with leuprolide depot or relugolix without additional systemic therapies other than first generation androgen receptor antagonists (eg.…",
-                "answers_question": "Do PRO differences hold in a prespecified, larger trial?",
-                "relevance_phrase": "relugolix vs leuprolide, 6 mo ADT, QoL as stated aim"
+                "answers_question": "Do the QoL differences persist after testosterone recovery?",
+                "relevance_phrase": "relugolix vs leuprolide QoL with 6 mo ADT"
+              },
+              {
+                "nct": "NCT05320406",
+                "brief_title": "RElugolix VErsus LeUprolide Cardiac Trial",
+                "overall_status": "ACTIVE_NOT_RECRUITING",
+                "phase": [
+                  "PHASE2"
+                ],
+                "enrollment_count": 94,
+                "primary_completion_date": "2025-01",
+                "brief_summary": "This clinical trial investigates the impact of prostate cancer treatment, specifically androgen deprivation therapy (ADT), on the heart and coronary vessels among men with localized, non-metastatic prostate cancer undergoing definitive radiation therapy and concomitant ADT. Recently, cardiovascular toxicity from hormone therapy that is routinely used for prostate cancer (e.g. leuprolide) has emerged as a concern, yet studies identifying who is at risk and the mechanism of cardiac damage are…",
+                "conditions": [
+                  "Biochemically Recurrent Prostate Carcinoma",
+                  "Localized Prostate Carcinoma",
+                  "Stage I Prostate Cancer AJCC v8",
+                  "Stage II Prostate Cancer AJCC v8",
+                  "Stage IIA Prostate Cancer AJCC v8",
+                  "Stage IIB Prostate Cancer AJCC v8",
+                  "Stage IIC Prostate Cancer AJCC v8",
+                  "Stage III Prostate Cancer AJCC v8",
+                  "Stage IIIA Prostate Cancer AJCC v8",
+                  "Stage IIIB Prostate Cancer AJCC v8",
+                  "Stage IIIC Prostate Cancer AJCC v8"
+                ],
+                "interventions": [
+                  {
+                    "name": "Radiation therapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "Leuprolide",
+                    "type": "DRUG"
+                  },
+                  {
+                    "name": "Relugolix",
+                    "type": "DRUG"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* Men \\>= 18 years old\n* Non-metastatic prostate cancer\n* Non-metastatic, biochemically recurrent prostate cancer\n* Plan to undergo curative-intent pelvic radiation therapy with or without ADT\n\nExclusion Criteria:\n\n* Metastatic prostate cancer requiring \\> 24 months of ADT\n*…",
+                "answers_question": "Did relugolix vs leuprolide change coronary plaque volume, the parent primary endpoint?",
+                "relevance_phrase": "parent trial: ADT effect on heart and coronary vessels"
               }
             ],
             "related_trials_provenance": {
               "queries_fired": [
-                "relugolix prostate radiotherapy",
-                "relugolix quality of life prostate"
+                "prostate relugolix radiotherapy"
               ],
               "queries_failed": [],
-              "candidates_returned": 26,
-              "fetched_at": "2026-10-02T08:04:43.611Z",
+              "candidates_returned": 20,
+              "fetched_at": "2026-12-12T10:40:17.429Z",
               "rerank_outcome": "picked_N"
             },
+            "source_basis": "post_slides",
+            "source_slides": 4,
             "source_ids": [
               {
                 "type": "tweet",
                 "id": 79
-              }
-            ],
-            "meeting": {
-              "slug": "astro-2026",
-              "name": "ASTRO Annual Meeting 2026"
-            }
-          },
-          {
-            "name": "RTOG 3506 (STEEL)",
-            "tldr": "PFS HR 0.62 (80% CI 0.42-0.91, one-sided p=0.052) adding enzalutamide to SRT + 24mo ADT in high-risk post-RP BCR; BF at 2y 11% vs 19%.",
-            "details": [
-              "🔍 Randomized phase II, 1:1, n=188, mFU 33.1 mos",
-              "🔍 Primary endpoint PFS, designed with one-sided type I error=0.10 (screening design)",
-              "💊 Control: SRT + 24 months GnRHa · Exp: SRT + 24 months GnRHa + enzalutamide 160 mg",
-              {
-                "text": "🔍 Eligibility: BCR after RP with PSA ≥0.2 ng/mL (or ≥0.1 ng/mL ultrasensitive) + ≥1 aggressive feature",
-                "subdetails": [
-                  "Gleason 8-10",
-                  "SVI",
-                  "pN1",
-                  "Persistently elevated PSA post-RP (>0.1 ng/mL)",
-                  "PSA ≥0.7 ng/mL"
-                ]
-              },
-              "📊 Biochemical failure at 2 yrs: 11% vs 19% (enza + ADT vs ADT)",
-              {
-                "text": "📊 Gr 3-4 AEs higher with enza in the top two rows",
-                "subdetails": [
-                  "Lymphocyte count decreased: 13 (15%) vs 5 (5%)",
-                  "Hypertension: 7 (8%) vs 5 (5%)"
-                ]
-              },
-              "⚠️ SRT dose, fractionation and target volume (bed vs pelvic nodes) not reported in source",
-              "⚠️ Tweet gives 80% CI 0.41-0.91; slide reads 0.42-0.91",
-              "🔗 Builds on the SRT + ADT evidence base (RTOG 9601, GETUG-AFU 16, SPPORT); tests ARSI intensification on a 24mo backbone"
-            ],
-            "figures": [
-              {
-                "url": "https://pbs.twimg.com/media/HTZtoubWEAAGqJL.jpg",
-                "caption": {
-                  "columns": [
-                    "Arm",
-                    "PFS HR (80% CI)",
-                    "p"
-                  ],
-                  "rows": [
-                    [
-                      "SRT+ENH ADT",
-                      "0.62 (0.42, 0.91)",
-                      "one-sided p=0.052"
-                    ],
-                    [
-                      "SRT+STD ADT",
-                      "Referent",
-                      "n/a"
-                    ]
-                  ]
-                }
-              },
-              {
-                "url": "https://pbs.twimg.com/media/HTZtpsDW0AAAL1j.jpg",
-                "caption": {
-                  "columns": [
-                    "AE (all grades)",
-                    "SRT + enhanced AR suppression (N=89)",
-                    "SRT + standard ADT (N=98)"
-                  ],
-                  "rows": [
-                    [
-                      "Lymphocyte count decreased",
-                      "19 (21%)",
-                      "11 (11%)"
-                    ],
-                    [
-                      "Hot flashes",
-                      "72 (81%)",
-                      "69 (70%)"
-                    ],
-                    [
-                      "WBC decreased",
-                      "15 (17%)",
-                      "8 (8%)"
-                    ],
-                    [
-                      "Anemia",
-                      "23 (26%)",
-                      "11 (11%)"
-                    ],
-                    [
-                      "Diarrhea",
-                      "44 (49%)",
-                      "57 (58%)"
-                    ],
-                    [
-                      "Urinary incontinence",
-                      "15 (17%)",
-                      "24 (24%)"
-                    ],
-                    [
-                      "Hyperglycemia",
-                      "11 (12%)",
-                      "3 (3%)"
-                    ]
-                  ]
-                }
-              },
-              {
-                "url": "https://pbs.twimg.com/media/HTZtmcyXAAAgs6r.jpg",
-                "caption": "Randomize 1:1: SRT + 24 months GnRHa ± enzalutamide 160 mg. Primary endpoint PFS (one-sided type I error=0.10)."
-              }
-            ],
-            "nct": null,
-            "doi": null,
-            "tweet_ids": [
-              80
-            ],
-            "slug": "rtog3506-steel",
-            "verdict": {
-              "soc_implication": "early-signal",
-              "rationale": "Randomized phase II screening design: one-sided α 0.10, 80% CI, surrogate PFS endpoint, 33mo median f/u. Needs phase III confirmation before ARSI intensification with SRT.",
-              "audience": "Post-RP BCR with ≥1 high-risk feature, receiving SRT + 24mo ADT"
-            },
-            "significance": "Both arms received SRT + 24 months GnRHa, so the trial isolates ARSI intensification, not the RT contribution; SRT dose and field are not reported in source. BF at 2y dropped 19% to 11%, but Gr 3-4 lymphopenia rose 15% vs 5%, worth weighing if pelvic nodal fields are in the plan.",
-            "monday_clinic": "In post-RP BCR with Gleason 8-10, SVI, pN1, persistent PSA or PSA ≥0.7 already planned for SRT + 24 months ADT, this supports discussing enzalutamide as investigational intensification; it does not extend to lower-risk BCR or shorter ADT courses.",
-            "primary_endpoint": {
-              "name": "Progression-free survival",
-              "klass": "surrogate",
-              "stat_value": "HR 0.62",
-              "stat_detail": "80% CI 0.42-0.91, one-sided p=0.052"
-            },
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "**Randomized phase II**, 1:1, **n=188**, final results. Median follow-up **33.1 mos**. Designed with a **one-sided type I error of 0.10**."
-              },
-              {
-                "label": "Population & inclusion",
-                "body": "**BCR after RP** with PSA ≥0.2 ng/mL (or ≥0.1 ng/mL ultrasensitive) plus **≥1 aggressive feature**: Gleason 8-10, SVI, pN1, persistently elevated post-RP PSA >0.1 ng/mL, or PSA ≥0.7 ng/mL."
-              },
-              {
-                "label": "Regimen",
-                "body": "Control: **24 months GnRHa**. Experimental: 24 months GnRHa + **enzalutamide 160 mg**."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "**Salvage RT in both arms.** Dose, fractionation and target volume (prostate bed vs pelvic nodes) are **not reported in source**."
-              },
-              {
-                "label": "Endpoints",
-                "body": "**Primary:** PFS. **Secondary:** biochemical failure, hormone-refractory disease, distant metastasis, cause-specific and overall mortality, physician- and patient-reported toxicity, fatigue (PROMIS-F SF 7a), global QoL (EQ-5D-5L)."
-              },
-              {
-                "label": "Results",
-                "body": "PFS **HR 0.62** (80% CI 0.42-0.91), one-sided p=0.052. **BF at 2 yrs 11% vs 19%**."
-              },
-              {
-                "label": "Safety",
-                "body": "More **Gr 3-4 lymphopenia** with enza, 13 (15%) vs 5 (5%), and Gr 3-4 hypertension 7 (8%) vs 5 (5%). All-grade hot flashes 81% vs 70%."
-              },
-              {
-                "label": "vs leading data",
-                "body": "RTOG 9601, GETUG-AFU 16 and SPPORT established adding ADT to SRT; STEEL asks the next question, whether an **ARSI on top of long-course ADT** adds further. EMBARK tested enzalutamide in high-risk BCR without RT, a different setting."
-              },
-              {
-                "label": "Applies to",
-                "body": "Represents post-RP BCR with high-risk pathology or PSA kinetics receiving SRT + 24 months ADT. Does not represent lower-risk BCR, short-course ADT, or RT-naive intact-prostate disease."
-              },
-              {
-                "label": "Limitations",
-                "body": "SRT technique not reported, so RT transferability can't be judged. PFS definition and blinding not stated in source. The 24-month ADT control is itself intensified relative to many current practices."
-              },
-              {
-                "label": "Discussion",
-                "body": "The signal clears the trial's own screening threshold, but **no OS or metastasis data** in source, so the cost in lymphopenia and hypertension is set against a surrogate benefit only. The question is now phase III-ready, not practice-ready."
-              }
-            ],
-            "interpretation": null,
-            "relevant_specialties": [
-              "radonc",
-              "medonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "RT was fixed across arms, so this informs what to pair with SRT, not dose or field; technique is not reported in source. BF at 2y 11% vs 19% suggests the SRT + 24mo ADT backbone still leaves room for intensification in high-risk BCR.",
-              "medonc": "Enzalutamide 160 mg on top of 24 months GnRHa cut PFS hazard (HR 0.62, 80% CI 0.42-0.91) in a screening design. Gr 3-4 lymphopenia 15% vs 5% and hypertension 8% vs 5% are the toxicity trade to weigh pending phase III."
-            },
-            "open_questions": [
-              "Does PFS gain translate to MFS or OS?",
-              "Phase III confirmation of ARSI intensification with salvage RT",
-              "Role of pelvic nodal RT alongside enhanced AR suppression"
-            ],
-            "consort": null,
-            "modality": "systemic",
-            "intent": "curative",
-            "methodology": "phase-2-trial",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": null,
-            "related_trials_provenance": {
-              "queries_fired": [
-                "enzalutamide salvage radiotherapy prostate",
-                "pelvic nodal salvage radiotherapy prostate"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 20,
-              "fetched_at": "2026-10-02T08:05:02.362Z",
-              "rerank_outcome": "abstained"
-            },
-            "source_ids": [
-              {
-                "type": "tweet",
-                "id": 80
               }
             ],
             "meeting": {
