@@ -137,6 +137,10 @@ reset_date() {
   git checkout -q -- "data/digests/$d.json" 2>/dev/null
   git checkout -q -- data/obsidian 2>/dev/null
   git clean -q -f -- "data/obsidian/$d*.md" 2>/dev/null
+  # A date with no tracked digest (a hand-set RERUN_DATES) leaves an untracked
+  # one that would stop a later rebase (r16 LOW); the held copy is already in
+  # $LOG_DIR.
+  git clean -q -f -- "data/digests/$d.json" 2>/dev/null
   return 0
 }
 

@@ -166,7 +166,10 @@ const armNegated = (t: string, h: ArmHit) => NEGATED_ARM.test(t.slice(Math.max(0
 // progression", "crossed over to SBRT", "salvage SBRT") was given to the
 // OTHER arm's patients: read as "↻arm", which agrees only with the same reading.
 const CROSSOVER_BEFORE = /\b(?:cross(?:ed|es|ing)?[\s-]*over\s+(?:to|onto)|crossed\s+to|salvage)\s+(?:the\s+)?$/i;
-const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence|failure)\b/i;
+// r16: not a population's prior course ("SBRT after progression on
+// osimertinib", "after failure of first-line therapy") and not "SBRT on
+// progression-free survival": those name the arm itself.
+const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence)(?![\w-])(?!\s+(?:on|of|after|with|during|while|despite|to|under)\b)/i;
 const armCrossover = (t: string, h: ArmHit) => CROSSOVER_BEFORE.test(t.slice(Math.max(0, h.s - 40), h.s)) || CROSSOVER_AFTER.test(t.slice(h.e, h.e + 40));
 const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : armCrossover(t, h) ? `↻${h.canon}` : h.canon);
 
@@ -193,7 +196,83 @@ function bareVsRun(t: string, at: number, end: number, arms: ArmName[]): boolean
   // "92.1% (95% CI ...) vs 88.6% for SBRT": the second value carries its own arm label, so the pair is labelled, not bare.
   // opus r15: the unit may stand between ("12.4 vs 6.1 months with observation").
   const label = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:\([^()]*\)\s*|\[[^\]]*\]\s*)?(?:(?:in|with|for|among|on)\s+)?(?:the\s+)?/i.exec(m.slice(v2.end))!;
-  return !armHits(t, arms).some((h) => h.s === v2!.end + label[0].length);
+  // r16: an arm LIST after the pair ("12.4 vs 6.1 months in the SBRT and
+  // observation arms", "for SBRT vs observation") labels both values, not the second.
+  return !armHits(t, arms).some((h) => h.s === v2!.end + label[0].length && !inArmList(t, h, arms));
+}
+
+// r16: an arm that stands in a coordinated arm list ("the SBRT and observation
+// arms", "SBRT vs observation", "SBRT/observation") names the arms of a group of
+// values, not the value nearest it. nearestArm gave 6.1 to SBRT in "12.4 vs 6.1
+// months in the SBRT and observation arms".
+// A bare comma is no join ("Compared with placebo, durvalumab ..." is a
+// comparator and a subject), and nor is a list whose first arm follows a
+// comparator word.
+const ARM_LIST_JOIN = /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and|or)|and|or|vs\.?|versus|v\.?|\/|&|compared\s+(?:with|to))\s*(?:the\s+)?$/i;
+function armList(t: string, h: ArmHit, arms: ArmName[]): ArmHit[] | null {
+  const hits = armHits(t, arms);
+  const i = hits.findIndex((x) => x.s === h.s);
+  if (i < 0) return null;
+  let a = i;
+  let b = i;
+  while (a > 0 && ARM_LIST_JOIN.test(t.slice(hits[a - 1]!.e, hits[a]!.s))) a--;
+  while (b < hits.length - 1 && ARM_LIST_JOIN.test(t.slice(hits[b]!.e, hits[b + 1]!.s))) b++;
+  const list = hits.slice(a, b + 1);
+  const sStart = Math.max(0, ...[...t.slice(0, list[0]!.s).matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index! + 1));
+  if (COMPARATOR_LEAD.test(t.slice(sStart, list[0]!.s))) return null;
+  return list.length >= 2 && new Set(list.map((x) => x.canon)).size === list.length ? list : null;
+}
+function inArmList(t: string, h: ArmHit, arms: ArmName[]): boolean {
+  return armList(t, h, arms) !== null;
+}
+/** r16: the arm list a value is read against: its nearest arm, or the first arm after it (or the last before it) in its sentence, when that arm stands in a list. */
+function listHitFor(t: string, at: number, end: number, arms: ArmName[]): ArmHit | null {
+  const near = nearestArmHit(t, at, end, arms);
+  if (near) return inArmList(t, near, arms) ? near : null;
+  const ends = [...t.replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length)).matchAll(/(?<!\d)\.(?!\d)|;|:|\n\n/g)].map((m) => m.index!);
+  const s0 = Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1));
+  const s1 = Math.min(t.length, ...ends.filter((e) => e >= end));
+  const hits = armHits(t, arms).filter((h) => h.s >= s0 && h.e <= s1);
+  const next = hits.find((h) => h.s >= end);
+  if (next && inArmList(t, next, arms)) return next;
+  const prev = hits.filter((h) => h.e <= at).pop();
+  if (prev && inArmList(t, prev, arms)) return prev;
+  return null;
+}
+/**
+ * r16: the value's arm from an arm list in its sentence, by order: "12.4 vs
+ * 6.1 months in the SBRT and observation arms" (values before the list) or
+ * "In the SBRT and observation arms, PFS was 60% and 40%" (values after it).
+ * The k-th value of the unit is the k-th arm's; any other count binds nothing.
+ */
+function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[]): string | 'unbound' {
+  const list = armList(t, h, arms);
+  if (!list) return 'unbound';
+  const unit = UNIT_OF(t, end);
+  const ends = [...t.replace(/\([^()]*\)/g, (m) => '\u0001'.repeat(m.length)).matchAll(/(?<!\d)\.(?!\d)|;|:|\n\n/g)].map((m) => m.index!);
+  const ls = list[0]!.s;
+  const le = list[list.length - 1]!.e;
+  const before = at < ls;
+  const from = before ? Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1)) : le;
+  const to = before ? ls : Math.min(t.length, ...ends.filter((e) => e >= end));
+  // Another arm named between the values and the list labels its own values.
+  if (armHits(t.slice(from, to), arms).length > 0) return 'unbound';
+  // A unitless number ("grade 3 + 4", a count) is no arm result here.
+  if (!unit) return 'unbound';
+  const region = maskArms(t, arms).slice(from, to).replace(/\([^()]*\)|\[[^\]]*\]/g, (m) => ' '.repeat(m.length));
+  const vals = [...region.matchAll(NUM)].map((k) => ({ at: from + k.index!, end: from + k.index! + k[0].length })).filter((k) => UNIT_OF(t, k.end) === unit && !isTimepoint(t, k.at, k.end));
+  const i = vals.findIndex((k) => k.at === at);
+  if (i < 0) return 'unbound';
+  // The values stand together as one run ("12.4 vs 6.1 months", "94.8% (...)
+  // and 94.1%"), not on separate lines or endpoints.
+  const RUN_GAP = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:,\s*(?:and|or)?|and|or|vs\.?|versus|v\.?|\/|compared\s+(?:with|to))\s*$/i;
+  for (let k = 1; k < vals.length; k++) if (!RUN_GAP.test(region.slice(vals[k - 1]!.end - from, vals[k]!.at - from))) return 'unbound';
+  if (vals.length === list.length) return readArm(t, list[i]!);
+  // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
+  // and 48Gy stays below 5%"): it agrees only with the same list.
+  const joins = list.slice(1).map((h, k) => t.slice(list[k]!.e, h.s));
+  if (vals.length === 1 && joins.every((j) => /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and)?|and|&)\s*(?:the\s+)?$/i.test(j))) return `all:${list.map((h) => readArm(t, h)).sort().join('+')}`;
+  return 'unbound';
 }
 
 function nearestArmNoNumberBetween(masked: string, t: string, at: number, end: number, arms: ArmName[]): string | null {
@@ -465,7 +544,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
   // opus r15: a difference between the arms ("improved PFS by 20%", "an absolute
   // difference of 20%", "a 2.8% absolute reduction") is no arm's result: it
   // agrees only with a difference on the card.
-  if (isDifference(t, at, end, arms)) return DIFFERENCE;
+  // r16: with its direction: the arm the sentence says made the difference
+  // ("SBRT improved PFS by 20%" is not "observation improved PFS by 20%").
+  if (isDifference(t, at, end, arms)) return differenceReading(t, at, end, arms);
   // "improved OS from 40% to 60%": the arm beside it owns one value, not both.
   for (const f of t.matchAll(/\bfrom\s+-?[\d.]+\s*%?\s*(?:\([^)]*\)\s*)?to\s+-?[\d.]+\s*%?/g)) {
     if (at >= f.index! && end <= f.index! + f[0].length) return 'blocked';
@@ -504,6 +585,13 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
   // opus r14: also "(4.1% v 1.3%)", "(4.1% compared with 1.3%)" and an
   // unbracketed "4.1% vs 1.3%" ("Omission of radiotherapy increased IBTR:
   // 4.1% vs 1.3%"; "SBRT vs observation: PFS 60% vs 40%" gave 60 to observation).
+  // r16: the arm nearest the value stands in an arm list ("12.4 vs 6.1 months
+  // in the SBRT and observation arms"): the list's order binds, or nothing does.
+  // nearestArm gave 6.1 to SBRT, the first arm of the list.
+  {
+    const lh = listHitFor(t, at, end, arms);
+    if (lh) return listOrder(t, at, end, lh, arms);
+  }
   if (bareVsBracket(t, at, end, arms) || bareVsRun(t, at, end, arms)) {
     const n = nearestArm(t, at, end, arms);
     return n ? `weak:${n}` : 'unbound';
@@ -519,7 +607,10 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
     const sentence = t.slice(s0, s1);
     const hyph = arms.filter((a) => a.names.some((n) => new RegExp(`(?<![\\w-])${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
     const plain = new Set(armHits(sentence, arms).map((h) => h.canon));
-    if (hyph.some((a) => !plain.has(a.canon))) return 'unbound';
+    // r16: not when the arm labels the value right after it ("60% with SBRT
+    // vs 40% in observation-arm patients"): that label is the value's own.
+    const labelled = armHits(t, arms).some((h) => h.s >= end && /^[\s%]*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, h.s)) && !inArmList(t, h, arms));
+    if (!labelled && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
   }
   const near = nearestArmHit(t, at, end, arms);
   if (near) return readArm(t, near);
@@ -747,6 +838,30 @@ function isDifference(t: string, at: number, end: number, arms: ArmName[], onCar
     /^\s*%?\s*(?:absolute|relative|percentage[\s-]+points?|points?\b|pp\b)/i.test(after);
 }
 
+/**
+ * r16: a difference reading carries its direction: "Δ:<arm>" for the one arm
+ * the value's sentence names as the subject of the change (an arm after a
+ * comparator word, "over SBRT", "compared with placebo", is the reference, not
+ * the subject), or plain DIFFERENCE when the sentence names none or several.
+ * b6420ce read every difference as one token, so "SBRT improved PFS by 20%"
+ * vouched for "Observation improved PFS by 20%".
+ */
+function differenceReading(t: string, at: number, end: number, arms: ArmName[]): string {
+  const ends = [...t.matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index!);
+  const s0 = Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1));
+  const s1 = Math.min(t.length, ...ends.filter((e) => e >= end));
+  // An arm is the reference when a comparison word stands between it and the
+  // arm before it (or the sentence start): "60% with SBRT vs 40% with
+  // observation, an absolute difference of 20%" is SBRT's difference.
+  const hs = armHits(t.slice(s0, s1), arms);
+  const subj = new Set(
+    hs
+      .filter((h, i) => !COMPARATOR_LEAD.test(t.slice(s0, s0 + h.s)) && !/\b(?:vs\.?|versus|compared|than|over|relative|against)\b/i.test(t.slice(s0 + (i > 0 ? hs[i - 1]!.e : 0), s0 + h.s)))
+      .map((h) => readArm(t, { s: s0 + h.s, e: s0 + h.e, canon: h.canon })),
+  );
+  return subj.size === 1 ? `${DIFFERENCE}:${[...subj][0]}` : DIFFERENCE;
+}
+
 /** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
 function isTimepoint(t: string, at: number, end: number): boolean {
   const after = t.slice(end, end + 12);
@@ -890,16 +1005,40 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // up to the next arm or ";" (Opus r5 S3-S5).
     const hitT = nearestArmHit(t, m.index!, m.index! + m[0].length, an);
     // opus r15: a difference on the card ("improved PFS by 20%") must be a difference in its quote, not one arm's result.
-    const armBeside = (hitT ? readArm(t, hitT) : null) ?? leadingArm(t, m.index!, an);
+    // r16: on the card too, an arm list binds by order ("6.1 vs 12.4 months
+    // with SBRT and observation" puts 6.1 beside SBRT); a list it cannot pair
+    // ties the value to no one arm ("with 40+16Gy and 48Gy stays below 5%").
+    const lhT = listHitFor(t, m.index!, m.index! + m[0].length, an);
+    const listT = lhT ? listOrder(t, m.index!, m.index! + m[0].length, lhT, an) : null;
+    // A list it cannot read keeps the nearest-arm reading, as before.
+    const armBeside = (listT && listT !== 'unbound' ? listT : null) ?? (hitT ? readArm(t, hitT) : null) ?? leadingArm(t, m.index!, an);
     // A card difference that names no arm beside it ties the value to no arm, as before.
     if (!armBeside) continue;
-    const armT = isDifference(masked, m.index!, m.index! + m[0].length, an, true) ? DIFFERENCE : armBeside;
+    // r16: the card's difference carries its direction too (differenceReading).
+    const armT = isDifference(masked, m.index!, m.index! + m[0].length, an, true) ? differenceReading(t, m.index!, m.index! + m[0].length, an) : armBeside;
+    const cardDiff = armT.startsWith(DIFFERENCE);
     // A difference on the card agrees with a difference in its quote, or with
     // the quote's arm when the card names that same arm beside it and the
     // quote calls the value a difference too ("Absolute difference ... compared
     // with 40Gy/15F: -0.5 for 48Gy/15F" in a three-arm trial). "2-year PFS was
     // 20% with SBRT" does not vouch for "SBRT improved PFS by 20%".
-    const same = (q: string, quoteSaysDifference = false) => q === armT || (armT === DIFFERENCE && quoteSaysDifference && q === armBeside);
+    // r16: a difference with no named direction on either side vouches for nothing.
+    const same = (q: string, quoteSaysDifference = false) => (q === armT && armT !== DIFFERENCE) || (cardDiff && quoteSaysDifference && q === armBeside);
+    // r16: the quote calls the value a difference only when, in the value's
+    // own sentence, a difference noun is followed by the reference arm it is
+    // measured against ("Absolute difference in OS ... compared with 40Gy/15F:
+    // -0.5 for 48Gy/15F"). "Pain improvement at 3 months was 20% with SBRT" is
+    // SBRT's rate, and a "difference" in an earlier clause is about another
+    // endpoint; both vouched for "SBRT improved pain by 20%" on b6420ce.
+    const quoteSaysDifference = (q: string, at: number) => {
+      const head = q.slice(0, at);
+      const s0 = Math.max(0, ...[...head.matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((x) => x.index! + 1));
+      const sent = head.slice(s0);
+      const noun = [...sent.matchAll(/\b(?:difference|reduction|improvement|benefit|gain)\b/gi)].pop();
+      if (!noun) return false;
+      const after = sent.slice(noun.index!);
+      return armHits(after, an).some((h) => h.canon !== armBeside && COMPARATOR_LEAD.test(after.slice(0, h.s)));
+    };
     let agrees = false;
     let other: string | null = null;
     for (const q of qs) {
@@ -908,7 +1047,10 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
         if (Math.abs(Number(k[0])) !== v) continue;
         // null (quote not found in the source): the ordered-pair rule is not read.
         let armQ = bindInText(q, k.index!, k.index! + k[0].length, an, ctx ? sentenceFor(q) : undefined);
-        if (armQ === 'unbound' && namedArms(q, an).length === 0) {
+        // r16: also a difference with no direction in a quote that names no
+        // arm: its source sentence may name who made it ("IMNI reduced ...
+        // leading to an absolute OS gain of 4.2%").
+        if ((armQ === 'unbound' || armQ === DIFFERENCE) && namedArms(q, an).length === 0) {
           const sw = sentenceFor(q);
           if (sw) armQ = bindInText(sw.s, sw.off + k.index!, sw.off + k.index! + k[0].length, an);
         }
@@ -919,8 +1061,9 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
           continue;
         }
         if (armQ !== 'unbound') {
-          if (same(armQ, /\b(?:difference|reduction|improvement|benefit|gain)\b/i.test(q.slice(Math.max(0, k.index! - 80), k.index!)))) agrees = true;
-          else other = armQ;
+          if (same(armQ, quoteSaysDifference(q, k.index!))) agrees = true;
+          // r16: a quote difference with no direction neither agrees nor contradicts.
+          else if (!(cardDiff && armQ === DIFFERENCE)) other = armQ;
           continue;
         }
         // No arm in the value's clause: "For low-intermediate risk, 95%
