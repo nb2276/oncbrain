@@ -159,9 +159,16 @@ function nearestArmHit(t: string, at: number, end: number, arms: ArmName[]): Arm
 // radiotherapy") is read as "not that arm" (¬arm), on the card and in the
 // quote alike: it agrees only with the same negation. nearestArm read it as
 // the arm itself, so "4.1% with radiotherapy" passed.
-const NEGATED_ARM = /\b(?:no|not|non|without|never|omi(?:t|tt|ss)\w*|withh[eo]ld\w*|declin\w*|refus\w*|instead|rather|forgo\w*|skip\w*|avoid\w*|absence|ineligible|unfit|unsuitable|unable|contraindicat\w*|deferr?\w*|discontinu\w*|stopp\w*)(?:[\s-]+(?:of|the|a|an|any|to|for|with|than|receiv\w*|undergo\w*|underwent|get|got|given|have|had|further|adjuvant|postoperative|consolidative|whole[\s-]+breast|breast))*[\s-]*$/i;
+// opus r15: also "not treated with", "not candidates for", "too frail for".
+const NEGATED_ARM = /\b(?:no|not|non|without|never|omi(?:t|tt|ss)\w*|withh[eo]ld\w*|declin\w*|refus\w*|instead|rather|forgo\w*|skip\w*|avoid\w*|absence|ineligible|unfit|unsuitable|unable|frail\w*|contraindicat\w*|deferr?\w*|discontinu\w*|stopp\w*)(?:[\s-]+(?:of|the|a|an|any|to|for|with|than|receiv\w*|undergo\w*|underwent|get|got|given|have|had|treated|managed|offered|planned|candidates?|eligible|suitable|fit|further|adjuvant|postoperative|consolidative|whole[\s-]+breast|breast))*[\s-]*$/i;
 const armNegated = (t: string, h: ArmHit) => NEGATED_ARM.test(t.slice(Math.max(0, h.s - 60), h.s));
-const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : h.canon);
+// opus r15: the arm given at crossover or as salvage ("treated with SBRT at
+// progression", "crossed over to SBRT", "salvage SBRT") was given to the
+// OTHER arm's patients: read as "↻arm", which agrees only with the same reading.
+const CROSSOVER_BEFORE = /\b(?:cross(?:ed|es|ing)?[\s-]*over\s+(?:to|onto)|crossed\s+to|salvage)\s+(?:the\s+)?$/i;
+const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence|failure)\b/i;
+const armCrossover = (t: string, h: ArmHit) => CROSSOVER_BEFORE.test(t.slice(Math.max(0, h.s - 40), h.s)) || CROSSOVER_AFTER.test(t.slice(h.e, h.e + 40));
+const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : armCrossover(t, h) ? `↻${h.canon}` : h.canon);
 
 // opus r14: "(4.1% v 1.3%)" (JCO style) is the same bare pair as "(4.1% vs 1.3%)";
 // for the weak reading also "(4.1% compared with 1.3%)".
@@ -184,7 +191,8 @@ function bareVsRun(t: string, at: number, end: number, arms: ArmName[]): boolean
   }
   if (!v2 || UNIT_OF(t, v2.end) !== unit) return false;
   // "92.1% (95% CI ...) vs 88.6% for SBRT": the second value carries its own arm label, so the pair is labelled, not bare.
-  const label = /^\s*%?\s*(?:\([^()]*\)\s*|\[[^\]]*\]\s*)?(?:(?:in|with|for|among|on)\s+)?(?:the\s+)?/i.exec(m.slice(v2.end))!;
+  // opus r15: the unit may stand between ("12.4 vs 6.1 months with observation").
+  const label = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:\([^()]*\)\s*|\[[^\]]*\]\s*)?(?:(?:in|with|for|among|on)\s+)?(?:the\s+)?/i.exec(m.slice(v2.end))!;
   return !armHits(t, arms).some((h) => h.s === v2!.end + label[0].length);
 }
 
@@ -237,7 +245,17 @@ function isArmResult(t: string, start: number, end: number): boolean {
 // 60% with SBRT"), so its values are not all that arm's.
 const COMPARISON = /\b(?:vs\.?|versus|compared|from|than|relative to|over)\b/i;
 
-const UNIT_OF = (t: string, end: number) => (/^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1] ?? '').toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
+const normUnit = (u: string) => u.toLowerCase().replace(/^(month|mo)s?$/, 'months').replace(/^(year|yr)s?$/, 'years');
+// opus r15: the first value of a pair takes its partner's unit ("6.1 vs 12.4
+// months", "4.1 vs 1.3%"). With no unit of its own it was never read as one
+// of a bare pair, so the arm nearest it (the comparator in "shorter with
+// placebo than with durvalumab (16.4 vs 47.5 months)") took it.
+const UNIT_OF = (t: string, end: number) => {
+  const own = /^\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 8))?.[1];
+  if (own) return normUnit(own);
+  const partner = /^\s*(?:vs\.?|versus|v\.?|and|compared\s+(?:with|to))\s*-?\d*\.?\d+\s*(%|months?|mos?\b|years?|yrs?\b|gy\b)/i.exec(t.slice(end, end + 40))?.[1];
+  return partner ? normUnit(partner) : '';
+};
 
 function namedArms(t: string, arms: ArmName[]): Array<{ at: number; canon: string }> {
   const hits = armHits(t, arms).map((h) => ({ at: h.s, canon: h.canon }));
@@ -444,6 +462,10 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
       }
     }
   }
+  // opus r15: a difference between the arms ("improved PFS by 20%", "an absolute
+  // difference of 20%", "a 2.8% absolute reduction") is no arm's result: it
+  // agrees only with a difference on the card.
+  if (isDifference(t, at, end, arms)) return DIFFERENCE;
   // "improved OS from 40% to 60%": the arm beside it owns one value, not both.
   for (const f of t.matchAll(/\bfrom\s+-?[\d.]+\s*%?\s*(?:\([^)]*\)\s*)?to\s+-?[\d.]+\s*%?/g)) {
     if (at >= f.index! && end <= f.index! + f[0].length) return 'blocked';
@@ -485,6 +507,19 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
   if (bareVsBracket(t, at, end, arms) || bareVsRun(t, at, end, arms)) {
     const n = nearestArm(t, at, end, arms);
     return n ? `weak:${n}` : 'unbound';
+  }
+  // opus r15: "With SBRT, observation-arm PFS was 40%": a hyphenated arm word
+  // ("observation-arm", "placebo-treated") is no arm hit, so the one arm the
+  // sentence does name took the value. Another arm named that way in the
+  // value's sentence leaves the proximity readings below unread.
+  {
+    const ends = [...t.matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index!);
+    const s0 = Math.max(0, ...ends.filter((e) => e < at).map((e) => e + 1));
+    const s1 = Math.min(t.length, ...ends.filter((e) => e >= end));
+    const sentence = t.slice(s0, s1);
+    const hyph = arms.filter((a) => a.names.some((n) => new RegExp(`(?<![\\w-])${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
+    const plain = new Set(armHits(sentence, arms).map((h) => h.canon));
+    if (hyph.some((a) => !plain.has(a.canon))) return 'unbound';
   }
   const near = nearestArmHit(t, at, end, arms);
   if (near) return readArm(t, near);
@@ -545,7 +580,9 @@ const SUBJECT_LEAD = /(?:^\s*|\b(?:in|with|within|for|among|after|following|rece
 // than in SABR-COMET (60% vs 45%)", "exceeded the historical benchmark").
 // opus r13: also a change within the arm ("from baseline to 3 months", "from 2
 // to 5 years", "before and after") and a crossover subgroup ("SBRT at progression").
-const PAIR_EXTERNAL = /\b(?:than|compared|comparison|relative|against|over|opposed|contrast|exceed\w*|surpass\w*|outperform\w*|benchmark\w*|historic\w*|previous\w*|prior|published|series|literature|similar\s+to|in\s+line\s+with|baseline|pre-?treatment|before|from|at\s+(?:progression|relapse|recurrence)|cross(?:ed|ing)?[\s-]*over)\b/i;
+// opus r15: also a change within the arm after or over its treatment ("improved
+// pain response after treatment (60% vs 30%)", "post-treatment", "over time").
+const PAIR_EXTERNAL = /\b(?:than|compared|comparison|relative|against|over|opposed|contrast|exceed\w*|surpass\w*|outperform\w*|benchmark\w*|historic\w*|previous\w*|prior|published|series|literature|similar\s+to|in\s+line\s+with|baseline|pre-?treatment|post-?treatment|after\s+(?:the\s+)?(?:treatment|therapy|radiotherapy|radiation|irradiation|surgery|completion|intervention)|before|from|at\s+(?:progression|relapse|recurrence)|cross(?:ed|ing)?[\s-]*over)\b/i;
 // opus r12: "in men and women (60% vs 58%)", "at 2 and 5 years (60% vs 41%)":
 // the bracket compares subgroups or times, not the arms. "and" after a
 // previous result bracket ("DFS (...), OS (...), and LRFS (...)") is a list.
@@ -557,7 +594,7 @@ const AFTER_EXTERNAL = /\b(?:than|compared|comparison|relative|against|exceed\w*
 const COMP_WORDS = 'higher|lower|more|less|fewer|greater|better|worse|superior|inferior|longer|shorter|increased|decreased|reduced|improved|prolonged|elevated|frequent(?:ly)?|common|likely';
 const COMPARATIVE = new RegExp(`\\b(?:${COMP_WORDS}|favou?r\\w*)\\b`, 'i');
 const SUBJECT_FORM = /^\s*(?:(?:the|all)\s+)?(?:(?:patients?|participants?|pts|those|men|women|subjects?)\s+(?:who\s+(?:were\s+)?)?(?:in|on|receiving|received|treated\s+with|given|randomi[sz]ed\s+to|randomly\s+assigned\s+to|assigned\s+to|allocated\s+to|undergoing|underwent)\s+(?:the\s+)?)?$/i;
-const RESULT_IN_FORM = new RegExp(`\\b(?:was|were|is|are|occurred|remained|appeared)\\s+(?:(?:also|significantly|numerically|statistically|substantially|markedly|slightly|much|far|more|less)\\s+)*(?:${COMP_WORDS})\\s+(?:[\\w-]+\\s+){0,2}?(?:in|with|for|among)\\s+(?:the\\s+)?$`, 'i');
+const RESULT_IN_FORM = new RegExp(`\\b(?:was|were|is|are|occurred|remained|appeared)\\s+(?:(?:also|significantly|numerically|statistically|substantially|markedly|slightly|much|far|more|less)\\s+)*(?:${COMP_WORDS})\\s+(?:(?!(?:in|with|for|among|at|on|of|after|during|by)\\b)[\\w-]+\\s+){0,2}?(?:in|with|for|among)\\s+(?:the\\s+)?$`, 'i');
 const FAVOURING_FORM = /\bfavou?r(?:ing|s|ed)\s+(?:the\s+)?$/i;
 const ENDPOINT_IN_FORM = /^[^,;:]*\s(?:in|with|for|among)\s+(?:the\s+)?$/i;
 const ENDPOINT_WORD = /\b(?:control|survival|os|pfs|dfs|mfs|efs|lc|lrc|response|recurrence|relapse|progression|failure|toxicit\w*|adverse|events?|mortality|death|quality|qol|pain|incontinence|function)\b/i;
@@ -690,6 +727,24 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
     return null;
   }
   return null;
+}
+
+const DIFFERENCE = 'the difference between arms';
+/** opus r15: "by 20%", "difference of 20%", "20% absolute reduction", "20 percentage points": a difference between arms. */
+function isDifference(t: string, at: number, end: number, arms: ArmName[], onCard = false): boolean {
+  const before = t.slice(Math.max(0, at - 48), at);
+  const after = t.slice(end, end + 32);
+  // The card's own wording is read wider ("the absolute OS gain with IMNI was
+  // 4.2%"); in a quote an arm between the noun and the value makes it that
+  // arm's change ("the difference was higher with leuprolide of 56").
+  const noun = onCard
+    ? /\b(?:difference|reduction|improvement|benefit|gain)\b(?:[^,;.%\d]{0,40}?(?:\bof|\bwas|\bis|=|:))?\s*(?:an?\s+)?(?:approximately\s+|about\s+)?$/i.exec(before)
+    : /\b(?:difference|reduction|improvement|benefit|gain)\b[^,;:.%\d]{0,40}?\bof\s+(?:an?\s+)?(?:approximately\s+|about\s+)?$/i.exec(before);
+  return (
+    /\bby\s+(?:an?\s+)?(?:absolute\s+|relative\s+)?(?:approximately\s+|about\s+|nearly\s+|almost\s+)?$/i.test(before) && /\b(?:improv\w*|reduc\w*|increas\w*|decreas\w*|lower\w*|rais\w*|prolong\w*|extend\w*|shorten\w*|cut\w*|halv\w*|difference|reduction|improvement|benefit|gain|increase|decrease|change|delta)\b/i.test(before)
+  ) ||
+    (!!noun && (onCard || armHits(noun[0], arms).length === 0)) ||
+    /^\s*%?\s*(?:absolute|relative|percentage[\s-]+points?|points?\b|pp\b)/i.test(after);
 }
 
 /** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
@@ -834,8 +889,17 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // "With SBRT, RR 30.1%": the arm of a leading "with ARM," owns the values
     // up to the next arm or ";" (Opus r5 S3-S5).
     const hitT = nearestArmHit(t, m.index!, m.index! + m[0].length, an);
-    const armT = (hitT ? readArm(t, hitT) : null) ?? leadingArm(t, m.index!, an);
-    if (!armT) continue;
+    // opus r15: a difference on the card ("improved PFS by 20%") must be a difference in its quote, not one arm's result.
+    const armBeside = (hitT ? readArm(t, hitT) : null) ?? leadingArm(t, m.index!, an);
+    // A card difference that names no arm beside it ties the value to no arm, as before.
+    if (!armBeside) continue;
+    const armT = isDifference(masked, m.index!, m.index! + m[0].length, an, true) ? DIFFERENCE : armBeside;
+    // A difference on the card agrees with a difference in its quote, or with
+    // the quote's arm when the card names that same arm beside it and the
+    // quote calls the value a difference too ("Absolute difference ... compared
+    // with 40Gy/15F: -0.5 for 48Gy/15F" in a three-arm trial). "2-year PFS was
+    // 20% with SBRT" does not vouch for "SBRT improved PFS by 20%".
+    const same = (q: string, quoteSaysDifference = false) => q === armT || (armT === DIFFERENCE && quoteSaysDifference && q === armBeside);
     let agrees = false;
     let other: string | null = null;
     for (const q of qs) {
@@ -851,11 +915,11 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
         if (armQ === 'blocked') continue;
         // opus r13: a weak reading (a bare "(x vs y)" bracket) only disagrees.
         if (armQ.startsWith('weak:')) {
-          if (armQ.slice(5) !== armT) other = armQ.slice(5);
+          if (!same(armQ.slice(5))) other = armQ.slice(5);
           continue;
         }
         if (armQ !== 'unbound') {
-          if (armQ === armT) agrees = true;
+          if (same(armQ, /\b(?:difference|reduction|improvement|benefit|gain)\b/i.test(q.slice(Math.max(0, k.index! - 80), k.index!)))) agrees = true;
           else other = armQ;
           continue;
         }
