@@ -1318,8 +1318,14 @@ function quoteNotSignificant(q: string): boolean {
   return false;
 }
 
+// A benefit verb the sentence itself negates is not a benefit claim: "SBRT
+// failed to improve OS", "OS was not improved", "no improvement in PFS"
+// (Codex r18). Only the negated verb is removed; another benefit verb in the
+// same sentence is still checked.
+const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|lower|benefit)\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
+
 export function nonSigFailure(text: string, quotes: string[]): string | null {
-  if (!BENEFIT.test(text) || HEDGE.test(text) || quotes.length === 0) return null;
+  if (!BENEFIT.test(text.replace(NEGATED_BENEFIT, ' ')) || HEDGE.test(text) || quotes.length === 0) return null;
   // Only quotes that carry a statistic decide; a rate quote alone says nothing
   // about significance.
   // A table cell "OS 0.85 (0.70-1.03)" is a ratio with its interval too.

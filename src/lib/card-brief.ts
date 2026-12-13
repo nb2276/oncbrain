@@ -48,7 +48,7 @@ import {
 } from './grounded-text.ts';
 import { basisScope, type SourceBasis } from './source-basis.ts';
 import { armFailure, valueHasArm, unitFailure, boundFailure, nonSigFailure, labelFailure as chartLabelFailure, favoursFailure } from './meaning-gate.ts';
-import { sourceStatesPrimary, primaryEndpointMismatch, primaryStatMismatch, statedPrimaryPhrases, epKeys } from './primary-claim.ts';
+import { sourceStatesPrimary, primaryEndpointMismatch, primaryStatMismatch, statedPrimaryPhrases, epKeys, endpointAgrees } from './primary-claim.ts';
 import { unlicensedArmWord, type DesignArm, type DesignBrief } from './design-brief.ts';
 
 export type CardKind =
@@ -1578,8 +1578,7 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     const prev = (out.chart as { caption?: G | null }).caption ?? null;
     // A generic PFS label over a stated rPFS / mPFS / icPFS agrees (as in primaryStatMismatch; Opus r6).
     // ...unless the label qualifies it as another PFS ("extracranial PFS"; Opus r7).
-    const otherPfs = /\b(?:extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\b/i.test(labels.join(' '));
-    const agrees = [...shown].some((k) => stated.has(k) || (k === 'pfs' && !otherPfs && ['rpfs', 'mpfs', 'icpfs'].some((q) => stated.has(q))));
+    const agrees = endpointAgrees(shown, stated, labels.join(' '));
     if (stated.size > 0 && shown.size > 0 && !agrees && !(prev && /not the primary endpoint/i.test(gText(prev)))) {
       const lead = 'Not the primary endpoint.';
       const caption: G = prev ? { ...(prev as G), text: `${lead} ${gText(prev)}` } : ({ text: lead, quotes: [] } as unknown as G);
@@ -1591,8 +1590,10 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
   const leadsWithSecondary = (text: string): string | null => {
     if (!sourceStatesPrimary(o.sourceText)) return null;
     const stated = new Set(statedPrimaryPhrases(o.sourceText).flatMap((p) => [...epKeys(p)]));
-    const first = epKeys(dataText(text).split(/(?<=[.;])\s/)[0] ?? '');
-    if (stated.size === 0 || first.size === 0 || [...first].some((k) => stated.has(k))) return null;
+    const lead = dataText(text).split(/(?<=[.;])\s/)[0] ?? '';
+    const first = epKeys(lead);
+    // A generic "PFS" result over a stated rPFS agrees, as on the chart (Codex r18).
+    if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, lead)) return null;
     return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
   };
   if (out.share_line) {

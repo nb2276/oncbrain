@@ -250,8 +250,18 @@ for d in $DATES; do
   if git diff --cached --quiet; then
     say "$d: no change"
   else
-    git commit -q -m "content: v0.66 re-run $d ($after cards)" && say "$d: committed ($before -> $after cards)"
-    since_push=$((since_push + 1))
+    if git commit -q -m "content: v0.66 re-run $d ($after cards)"; then
+      say "$d: committed ($before -> $after cards)"
+      since_push=$((since_push + 1))
+    else
+      # A failed commit (a hook, signing) is not done: unstage, restore the
+      # live files and hold the date, so no later commit carries it (Codex r18).
+      say "$d: commit failed; held"
+      echo "$d commit-failed" >> "$FAILED"
+      git reset -q -- "data/digests/$d.json" data/obsidian 2>/dev/null
+      reset_date
+      continue
+    fi
   fi
   echo "$d" >> "$DONE"
   if [ $since_push -ge "$PUSH_EVERY" ]; then

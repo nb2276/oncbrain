@@ -32,7 +32,8 @@ export function statedPrimaryPhrases(sourceText: string): string[] {
   const out: string[] = [];
   const t = sourceText.replace(/[•·▪●]/g, ' ');
   const res = [
-    /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?)\s+(?:was|were|is|:|of\s+the\s+(?:study|trial)\s+was)\s*([^.;\n]{3,90})/gi,
+    // "Primary endpoint: OS" has no space before the colon (Codex r18).
+    /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?)(?:\s+(?:was|were|is|of\s+the\s+(?:study|trial)\s+was)|\s*:)\s*([^.;\n]{3,90})/gi,
     /(?<!\b(?:site|sites|origin|unknown)\s+of\s+)\bprimary\s*:\s*\n?\s*([^\n.;]{3,80})/gi,
     /1°\s?(?:EP|end\s?point|outcome)\s*[:=]?\s*([^\n.;]{3,80})/gi,
     // A slide list: "Primary" (or "Primary endpoint") alone on a line, the
@@ -61,6 +62,17 @@ const EP_WORDS: Array<[RegExp, string]> = [
   [/\bquality\s+of\s+life\b|\bqol\b|\bepic\b/i, 'qol'],
 ];
 export const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x)).map(([, k]) => k));
+
+/**
+ * Does an endpoint shown on the card agree with one the sources call primary?
+ * A generic "PFS" agrees with a stated rPFS / mPFS / icPFS (the source's own
+ * shorthand; Opus r6), unless the shown text qualifies it as another PFS
+ * ("extracranial PFS"; Opus r7).
+ */
+export function endpointAgrees(shown: Set<string>, stated: Set<string>, shownText: string): boolean {
+  const otherPfs = /\b(?:extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\b/i.test(shownText);
+  return [...shown].some((k) => stated.has(k) || (k === 'pfs' && !otherPfs && ['rpfs', 'mpfs', 'icpfs'].some((q) => stated.has(q))));
+}
 
 /**
  * Does the card's primary endpoint name match an endpoint the sources call
