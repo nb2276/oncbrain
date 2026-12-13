@@ -1607,7 +1607,10 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const lines = o.sourceText.slice(Math.max(0, i - 40), i).split('\n');
       const own = lines[lines.length - 1]!;
       const prev = lines.length > 1 ? lines[lines.length - 2]! : '';
-      const w = own.trim() === '' && QUAL.test(prev) ? prev.match(QUAL)![0] : own;
+      // A quote that starts a line in lower case continues the line above's
+      // sentence ("PSA progression-free\nsurvival was 60%") (Codex r19d).
+      const wrapped = own.trim() === '' && (QUAL.test(prev) || /^[a-z]/.test(q));
+      const w = wrapped ? `${prev} ${own}` : own;
       return w.slice(w.search(/[^.;]*$/));
     }).join(' ');
     if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, `${before} ${lead}`, true)) return null;

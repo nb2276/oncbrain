@@ -1316,7 +1316,11 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // a pool word that modifies the value itself cancels it too ("21% overall",
       // "21% in total") (Codex r19b), but not one in a later phrase ("21% after a
       // total dose of 60 Gy") (Codex r19c).
-      return EACH_BEFORE.test(q.slice(0, k.index!)) && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
+      // Later in the clause, a pool word that pools the ARMS still counts ("21%
+      // when both arms were pooled", "in the pooled analysis") (Codex r19d).
+      const clause = tail.split(/[.;,]/)[0] ?? '';
+      const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
+      return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
