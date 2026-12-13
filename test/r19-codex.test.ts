@@ -52,6 +52,11 @@ describe('Codex P2: a shared result in other units and with the phrase first', (
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% in the pooled analysis.'], SO)).not.toBeNull();
     // r19e: a pool phrase for a later value is not this value's.
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and survival was 80% in the pooled analysis.'], SO)).toBeNull();
+    // r19f: a CI or a timepoint between the value and the pool phrase.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (95% CI 18-24%) in the pooled analysis.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% [18-24] in the pooled analysis.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% at 2 years when both arms were pooled.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% (95% CI 18-24%) at 2 years.'], SO)).toBeNull();
     expect(run('Grade 3 toxicity was 21% with SBRT and observation.', ['We randomised 21 each to SBRT and observation; grade 3 toxicity was 30%'], SO)).not.toBeNull();
     expect(run('Median OS was 12 months with SBRT and observation.', ['Median OS was 12% in each arm.'], SO)).not.toBeNull();
   });

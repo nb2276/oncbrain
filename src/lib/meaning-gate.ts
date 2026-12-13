@@ -1320,7 +1320,12 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // when both arms were pooled", "in the pooled analysis") (Codex r19d).
       // The clause ends at the next value too: "21% and survival was 80% in the
       // pooled analysis" pools the 80%, not the 21% (Codex r19e).
-      const clause = tail.split(/[.;,]|\d/)[0] ?? '';
+      // A bracket (a CI) or a timepoint is a modifier of this value, not a new
+      // value: "21% (95% CI 18-24%) at 2 years in the pooled analysis" (Codex r19f).
+      const clause = tail
+        .replace(/\([^()]*\)|\[[^\]]*\]/g, ' ')
+        .replace(/\b(?:at|by|after|over|within|through)\s+\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/gi, ' ')
+        .split(/[.;,]|\d/)[0] ?? '';
       const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
       return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));
