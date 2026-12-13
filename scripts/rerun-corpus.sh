@@ -62,6 +62,19 @@ export BUILD_CACHE_TTL_HOURS="${BUILD_CACHE_TTL_HOURS:-720}"
 
 say() { echo "$(date '+%Y-%m-%d %H:%M') $*" | tee -a "$PROGRESS"; }
 
+# A claude CLI sign-in failure: it fails every date the same way, so the run
+# stops instead of skipping each date as failed. The CLI's own text (2.1.340)
+# is "This computer's sign-in has ended. Sign in again to go on." (Opus r21).
+SIGNIN_FAILED="sign-in has ended|sign in again to go on|please run /login|not logged in|invalid api key|oauth token (has )?expired|authentication_error"
+
+# Remove the last line of a file (the per-day line of a date that never ran),
+# the same on BSD and GNU (Codex r22: `sed -i ''` fails on GNU after editing).
+drop_last_line() {
+  local tmp
+  tmp="$(mktemp)" && sed '$d' "$1" > "$tmp" && cat "$tmp" > "$1"
+  rm -f "$tmp"
+}
+
 # Bring origin/main into this branch before each date and before a push, so a
 # build reads the live overrides (a curator edit or a Telegram "drop" made on
 # main) and the live card count. Merge, never rebase: this branch carries merge
@@ -75,13 +88,21 @@ sync_main() {
     return 1
   fi
   git merge-base --is-ancestor FETCH_HEAD HEAD && return 0
-  if ! git diff --quiet HEAD...FETCH_HEAD -- scripts/rerun-corpus.sh; then
+  if ! git merge -q --no-ff --no-commit FETCH_HEAD; then
+    say "sync: merge of origin/main failed; aborting the merge and stopping"
+    git merge --abort 2>/dev/null
+    exit 2
+  fi
+  # Checked on the merged result, so a runner fix main got by cherry-pick (the
+  # same text) passes (Opus r21).
+  if ! git diff --cached --quiet HEAD -- scripts/rerun-corpus.sh; then
+    git merge --abort 2>/dev/null
     say "sync: main changed scripts/rerun-corpus.sh; merge it with the runner stopped; stopping"
     exit 2
   fi
-  if ! git merge -q --no-edit FETCH_HEAD; then
-    say "sync: merge of origin/main failed; aborting the merge and stopping"
+  if ! git commit -q --no-edit; then
     git merge --abort 2>/dev/null
+    say "sync: the merge commit failed; stopping"
     exit 2
   fi
   return 0
@@ -89,6 +110,9 @@ sync_main() {
 
 push_main() {
   [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
+  # Not during the 1am cron: the push step now runs the test suite and two
+  # astro builds, which share node_modules caches with the cron (Opus r21).
+  if declare -F wait_for_cron >/dev/null; then wait_for_cron; fi
   if ! sync_main; then
     say "push: the commits stay local and are pushed on the next attempt or restart"
     return 1
@@ -159,12 +183,16 @@ fi
 
 # The claude CLI child needs the unattended token: a worktree has no auth.env
 # unless it is linked, and the browser sign-in ends (Opus r20: every date would
-# fail at sign-in and be skipped). The value is never read here.
-if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && ! [ -s auth.env ]; then
-  say "preflight: no auth.env (ln -s <checkout>/auth.env auth.env); stopping"
+# fail at sign-in and be skipped). Only the claude-cli backend needs it (Codex
+# r22); the backend comes from the environment, else .env, else api (the
+# builder's default). The token value is never read into the shell or printed.
+backend="${LLM_BACKEND:-$(sed -nE 's/^[[:space:]]*(export[[:space:]]+)?LLM_BACKEND[[:space:]]*=[[:space:]]*["'\'']?([a-z-]+).*/\2/p' .env 2>/dev/null | tail -n 1)}"
+if [ "${backend:-api}" = claude-cli ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] \
+  && ! grep -qE '^[[:space:]]*(export[[:space:]]+)?CLAUDE_CODE_OAUTH_TOKEN[[:space:]]*=[[:space:]]*["'\'']?[^"'\''[:space:]#]' auth.env 2>/dev/null; then
+  say "preflight: claude-cli backend and no token in auth.env (ln -s <checkout>/auth.env auth.env); stopping"
   exit 2
 fi
-say "preflight: auth.env present"
+say "preflight: LLM backend ${backend:-api}; unattended token checked"
 
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin
@@ -282,10 +310,10 @@ for d in $DATES; do
       continue
     fi
     # A sign-in failure fails every date the same way: stop, do not skip.
-    if grep -qiE "please run /login|not logged in|invalid api key|oauth token (has )?expired|authentication_error" "$log"; then
+    if grep -qiE "$SIGNIN_FAILED" "$log"; then
       say "$d: claude CLI sign-in failed ($log); stopping"
       reset_date
-      sed -i '' -e '$d' "$PER_DAY_LOG" 2>/dev/null || sed -i -e '$d' "$PER_DAY_LOG"
+      drop_last_line "$PER_DAY_LOG"
       exit 2
     fi
     if [ $attempt -ge 2 ]; then

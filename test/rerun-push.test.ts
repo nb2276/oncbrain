@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -127,15 +127,94 @@ describe('rerun-corpus push step', () => {
     expect(sh(root, 'git --git-dir=origin.git rev-parse main').trim()).toBe(before);
   });
 
-  it('the main loop syncs before each date, stops on a sign-in failure, and checks auth.env first', () => {
+  it('a runner fix main got by cherry-pick (the same text) does not stop the sync', () => {
+    const { wt, other } = setup();
+    sh(wt, `mkdir -p scripts && echo fix > scripts/rerun-corpus.sh && git add -A && git commit -qm 'runner fix'`);
+    sh(other, `mkdir -p scripts && echo fix > scripts/rerun-corpus.sh && git add -A && git commit -qm 'runner fix (cherry-pick)' && git push -q origin HEAD:main`);
+    const r = push(wt);
+    expect(r.out).toContain('rc=0');
+    expect(sh(wt, 'git status --porcelain --untracked-files=no').trim()).toBe('');
+  });
+
+  it('the main loop syncs before each date and stops (not skips) on a sign-in failure', () => {
     expect(script).toMatch(/wait_for_cron\n\s*sync_main \|\| true\n\s*echo "\$\(run_day\) \$d" >> "\$PER_DAY_LOG"/);
-    expect(script).toMatch(/please run \/login\|not logged in[^\n]*\n\s*say "\$d: claude CLI sign-in failed[^\n]*stopping"\n\s*reset_date\n[^\n]*PER_DAY_LOG[^\n]*\n\s*exit 2/);
-    expect(script.indexOf('preflight: no auth.env')).toBeGreaterThan(0);
-    expect(script.indexOf('preflight: no auth.env')).toBeLessThan(script.indexOf('# Commits left unpushed by an earlier run'));
+    expect(script).toMatch(/grep -qiE "\$SIGNIN_FAILED" "\$log"; then\n\s*say "\$d: claude CLI sign-in failed[^\n]*stopping"\n\s*reset_date\n\s*drop_last_line "\$PER_DAY_LOG"\n\s*exit 2/);
+    // checked before the two-attempt failure path, so a sign-in failure never lands in failed.txt
+    expect(script.indexOf('grep -qiE "$SIGNIN_FAILED"')).toBeLessThan(script.indexOf('if [ $attempt -ge 2 ]; then'));
+  });
+});
+
+const helpers = script.slice(script.indexOf('# A claude CLI sign-in failure: it fails'), script.indexOf('\n}\n', script.indexOf('drop_last_line() {')) + 3);
+
+function bash(cwd: string, body: string): { out: string; code: number } {
+  try {
+    return { out: execFileSync('bash', ['-c', `set -uo pipefail\n${body}`], { cwd, encoding: 'utf8', env: { PATH: process.env.PATH ?? '' } }), code: 0 };
+  } catch (e) {
+    const err = e as { stdout?: string; status?: number };
+    return { out: err.stdout ?? '', code: err.status ?? -1 };
+  }
+}
+
+describe('rerun-corpus sign-in stop', () => {
+  const matches = (text: string) => {
+    const d = mkdtempSync(join(tmpdir(), 'rerun-signin-')); dirs.push(d);
+    writeFileSync(join(d, 'x.log'), text);
+    return bash(d, `${helpers}\ngrep -qiE "$SIGNIN_FAILED" x.log && echo yes || echo no`).out.trim() === 'yes';
+  };
+  it('matches the CLI sign-in failures', () => {
+    expect(matches("claude -p exited with code 1: stderr: This computer's sign-in has ended. Sign in again to go on.")).toBe(true);
+    expect(matches('Invalid API key · Please run /login')).toBe(true);
+    expect(matches('Not logged in · Please run /login')).toBe(true);
+    expect(matches('OAuth token has expired. Please obtain a new token or refresh your existing token.')).toBe(true);
+    expect(matches('{"type":"error","error":{"type":"authentication_error"}}')).toBe(true);
+  });
+  it('does not match the sign-in WARNING or a usage limit (real 2026-11-17 log text)', () => {
+    expect(matches('DigestParseError: synthesis failed after 2 attempts: claude -p exited with code 1: stderr: Warning: this sign-in can end at any time from now until 2026-12-16.')).toBe(false);
+    expect(matches("You've hit your 5-hour limit · resets 11:30am")).toBe(false);
+    expect(matches('Phase 2: 401 patients randomised; HR 0.71')).toBe(false);
+  });
+  it('drop_last_line removes only the last line', () => {
+    const d = mkdtempSync(join(tmpdir(), 'rerun-drop-')); dirs.push(d);
+    writeFileSync(join(d, 'per-day.txt'), '2026-12-12 2026-09-23\n2026-12-13 2026-11-10\n');
+    bash(d, `${helpers}\ndrop_last_line per-day.txt`);
+    expect(readFileSync(join(d, 'per-day.txt'), 'utf8')).toBe('2026-12-12 2026-09-23\n');
+  });
+});
+
+describe('rerun-corpus auth preflight', () => {
+  const pre = script.slice(script.indexOf('backend="${LLM_BACKEND'), script.indexOf('# Commits left unpushed by an earlier run'));
+  const run = (envFile: string | null, authFile: string | null, env: Record<string, string> = {}) => {
+    const d = mkdtempSync(join(tmpdir(), 'rerun-auth-')); dirs.push(d);
+    if (envFile !== null) writeFileSync(join(d, '.env'), envFile);
+    if (authFile !== null) writeFileSync(join(d, 'auth.env'), authFile);
+    const vars = Object.entries(env).map(([k, v]) => `${k}='${v}'`).join(' ');
+    return bash(d, `say() { echo "say: $*"; }\n${vars ? `export ${vars}` : ''}\n${pre}\necho passed`);
+  };
+  it('claude-cli backend from .env with no auth.env stops', () => {
+    const r = run('LLM_BACKEND=claude-cli\n', null);
+    expect(r.code).toBe(2);
+    expect(r.out).toContain('say: preflight: claude-cli backend and no token in auth.env');
+  });
+  it('claude-cli with an auth.env that has no token line (or an empty one) stops', () => {
+    expect(run('LLM_BACKEND="claude-cli"\n', '# nothing here\n').code).toBe(2);
+    expect(run('export LLM_BACKEND=claude-cli\n', 'CLAUDE_CODE_OAUTH_TOKEN=\n').code).toBe(2);
+  });
+  it('claude-cli with a token line passes and never prints the token', () => {
+    const r = run('LLM_BACKEND=claude-cli\n', 'CLAUDE_CODE_OAUTH_TOKEN=sk-test-not-real\n');
+    expect(r.out).toContain('passed');
+    expect(r.out).not.toContain('sk-test-not-real');
+  });
+  it('the api backend (env, .env, or the default) does not need auth.env', () => {
+    expect(run('LLM_BACKEND=api\n', null).out).toContain('passed');
+    expect(run(null, null).out).toContain('passed');
+    expect(run('LLM_BACKEND=claude-cli\n', null, { LLM_BACKEND: 'api' }).out).toContain('passed');
+  });
+  it('the token in the environment is enough', () => {
+    expect(run('LLM_BACKEND=claude-cli\n', null, { CLAUDE_CODE_OAUTH_TOKEN: 'x' }).out).toContain('passed');
   });
 
   it('the script no longer rebases', () => {
     expect(pushFn).not.toMatch(/^\s*[^\s#].*git pull.*--rebase/m);
-    expect(pushFn).toMatch(/git merge -q --no-edit FETCH_HEAD/);
+    expect(pushFn).toMatch(/git merge -q --no-ff --no-commit FETCH_HEAD/);
   });
 });

@@ -129,6 +129,22 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
   echo "  node:    $(command -v node || echo 'NOT FOUND')  |  git: $(command -v git || echo 'NOT FOUND')"
   echo "════════════════════════════════════════════════════════════"
 
+  # A run on main fast-forwards to origin first. The v0.66 corpus rerun pushes
+  # to main from its own worktree, and this run commits and pushes without a
+  # pull, so a checkout left behind builds on old code and its push is rejected
+  # (2026-12-13). Best-effort: offline or diverged continues with local main,
+  # and the push below reports loudly. (Git replaces a changed file with a new
+  # one, so bash keeps reading the copy of this script it started with.)
+  if [ "$(git symbolic-ref --short -q HEAD)" = main ]; then
+    echo ""
+    echo "→ Fast-forwarding main from origin"
+    if git fetch origin main >/dev/null 2>&1 && git merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
+      echo "  main at $(git log --oneline -1 | cut -c1-70)"
+    else
+      echo "  ⚠ could not fast-forward main from origin (continuing with local main)"
+    fi
+  fi
+
   echo ""
   echo "→ Pulling Telegram → inbox"
   critical "pull:telegram" npm run pull:telegram --silent
