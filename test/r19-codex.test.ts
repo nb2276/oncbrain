@@ -50,8 +50,13 @@ describe('Codex P2: a shared result in other units and with the phrase first', (
     // r19d: a later phrase that pools the arms.
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% when both arms were pooled.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% in the pooled analysis.'], SO)).not.toBeNull();
-    // r19e: a pool phrase for a later value is not this value's.
-    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and survival was 80% in the pooled analysis.'], SO)).toBeNull();
+    // r19e/r19g: a pool phrase anywhere later in the sentence refuses (fail
+    // closed). A true card in this rare form is withheld, by design.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and survival was 80% in the pooled analysis.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (in the pooled analysis).'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and median survival was over 2 years in the pooled analysis.'], SO)).not.toBeNull();
+    // A pool phrase in the NEXT sentence is not this one's.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21%. Survival was 80% in the pooled analysis.'], SO)).toBeNull();
     // r19f: a CI or a timepoint between the value and the pool phrase.
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (95% CI 18-24%) in the pooled analysis.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% [18-24] in the pooled analysis.'], SO)).not.toBeNull();
