@@ -1596,7 +1596,9 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     // The words before each quote in the source too: a card that drops "PSA" from "PSA PFS" (r19).
     // Only the quote's own sentence: "Clinical PFS was also assessed." before
     // "Radiographic PFS was 60%" is another endpoint (Codex r19).
-    const before = quotes.map((q) => { const i = o.sourceText.indexOf(q); if (i <= 0) return ''; const w = o.sourceText.slice(Math.max(0, i - 40), i); return w.slice(w.search(/[^.;\n]*$/)); }).join(' ');
+    // A single newline is a PDF line wrap ("PSA\nPFS was 60%"), not a sentence
+    // end; a blank line is (Codex r19b).
+    const before = quotes.map((q) => { const i = o.sourceText.indexOf(q); if (i <= 0) return ''; const w = o.sourceText.slice(Math.max(0, i - 40), i).replace(/\n\s*\n/g, '. ').replace(/\n/g, ' '); return w.slice(w.search(/[^.;]*$/)); }).join(' ');
     if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, `${before} ${lead}`, true)) return null;
     return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
   };

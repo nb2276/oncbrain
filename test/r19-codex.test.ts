@@ -39,6 +39,10 @@ describe('Codex P2: a shared result in other units and with the phrase first', (
     expect(run('Toxicity was 21% with SBRT and observation.', ['Across both arms, overall toxicity was 21%.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms combined, toxicity was 21%.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, overall toxicity was 21%.'], SO)).not.toBeNull();
+    // r19b: a pool word after the value.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% overall.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% in total.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21%, and overall survival was similar.'], SO)).toBeNull();
     expect(run('Grade 3 toxicity was 21% with SBRT and observation.', ['We randomised 21 each to SBRT and observation; grade 3 toxicity was 30%'], SO)).not.toBeNull();
     expect(run('Median OS was 12 months with SBRT and observation.', ['Median OS was 12% in each arm.'], SO)).not.toBeNull();
   });
@@ -54,6 +58,12 @@ describe('Codex P2: only the quoted endpoint\'s own qualifier counts', () => {
   it('still refuses a dropped "PSA" qualifier', () => {
     const src = 'The primary endpoint was radiographic progression-free survival. PSA PFS was 60% with SBRT and 40% with observation.';
     expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['PFS was 60% with SBRT and 40% with observation']), o(src)).brief?.share_line ?? null).toBeNull();
+  });
+  it('r19b: a PDF line wrap keeps the qualifier; a blank line ends it', () => {
+    const wrap = 'The primary endpoint was radiographic progression-free survival. PSA\nPFS was 60% with SBRT and 40% with observation.';
+    expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['PFS was 60% with SBRT and 40% with observation']), o(wrap)).brief?.share_line ?? null).toBeNull();
+    const para = 'The primary endpoint was radiographic progression-free survival. Secondary: clinical PFS\n\nRadiographic PFS was 60% with SBRT and 40% with observation.';
+    expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['Radiographic PFS was 60% with SBRT and 40% with observation']), o(para)).brief?.share_line ?? null).not.toBeNull();
   });
 });
 

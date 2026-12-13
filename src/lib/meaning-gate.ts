@@ -1312,8 +1312,10 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       const tail = q.slice(k.index! + k[0].length);
       const e = EACH.exec(tail);
       if (e) return !POOLED_AFTER.test(tail.slice(e[0].length));
-      // The lookahead in EACH_BEFORE refuses a pool word anywhere up to the value.
-      return EACH_BEFORE.test(q.slice(0, k.index!));
+      // The lookahead in EACH_BEFORE refuses a pool word anywhere up to the value;
+      // the rest of the value's clause must not pool it either ("21% overall") (Codex r19b).
+      const clause = tail.split(/[.;,]/)[0] ?? '';
+      return EACH_BEFORE.test(q.slice(0, k.index!)) && !/\b(?:combined|pooled|together|overall(?!\s+(?:survival|response)\b)|total|across)\b/i.test(clause);
     }));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
