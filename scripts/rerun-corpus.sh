@@ -19,7 +19,8 @@
 #     write, so a failure never unpublishes anything);
 #   - checks the artifact (parses, no quote/span/anchor key, the card count did
 #     not fall) and commits ONLY that date's digest and Obsidian note;
-#   - every RERUN_PUSH_EVERY dates: merge origin/main, astro build, push.
+#   - merges origin/main before each date (live overrides and card counts);
+#   - every RERUN_PUSH_EVERY dates: npm test, astro check, astro build, push.
 #
 # Env: RERUN_DATES="d1 d2" (default: every data/digests date), RERUN_PUSH_EVERY
 # (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_MAX_DATES=N (stop
@@ -61,19 +62,46 @@ export BUILD_CACHE_TTL_HOURS="${BUILD_CACHE_TTL_HOURS:-720}"
 
 say() { echo "$(date '+%Y-%m-%d %H:%M') $*" | tee -a "$PROGRESS"; }
 
-push_main() {
-  [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
-  # Merge, never rebase: this branch carries merge commits (fix branches, main),
-  # and `git pull --rebase` flattens them from the fork point and replays every
-  # commit, which conflicted on a cherry-picked one (2026-12-13, 193 commits).
+# Bring origin/main into this branch before each date and before a push, so a
+# build reads the live overrides (a curator edit or a Telegram "drop" made on
+# main) and the live card count. Merge, never rebase: this branch carries merge
+# commits (fix branches, main), and `git pull --rebase` flattens them from the
+# fork point and replays every commit, which conflicted on a cherry-picked one
+# (2026-12-13, 193 commits). bash reads this script as it runs, so a merge that
+# would rewrite it stops the run instead.
+sync_main() {
   if ! git fetch -q origin main; then
-    say "push: fetch failed; the commits stay local and are pushed on the next attempt or restart"
+    say "sync: fetch failed; building on the last fetched main"
     return 1
   fi
-  if ! git merge-base --is-ancestor FETCH_HEAD HEAD && ! git merge -q --no-edit FETCH_HEAD; then
-    say "push: merge of origin/main failed; aborting the merge and stopping"
+  git merge-base --is-ancestor FETCH_HEAD HEAD && return 0
+  if ! git diff --quiet HEAD...FETCH_HEAD -- scripts/rerun-corpus.sh; then
+    say "sync: main changed scripts/rerun-corpus.sh; merge it with the runner stopped; stopping"
+    exit 2
+  fi
+  if ! git merge -q --no-edit FETCH_HEAD; then
+    say "sync: merge of origin/main failed; aborting the merge and stopping"
     git merge --abort 2>/dev/null
     exit 2
+  fi
+  return 0
+}
+
+push_main() {
+  [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
+  if ! sync_main; then
+    say "push: the commits stay local and are pushed on the next attempt or restart"
+    return 1
+  fi
+  # A push to main deploys every code commit on this branch: run what CLAUDE.md
+  # requires before any push (Opus r20), then the site build.
+  if ! npm test > "$LOG_DIR/push-test.log" 2>&1; then
+    say "push: npm test failed (see push-test.log); not pushing"
+    return 1
+  fi
+  if ! npx astro check > "$LOG_DIR/push-check.log" 2>&1; then
+    say "push: astro check failed (see push-check.log); not pushing"
+    return 1
   fi
   if ! npm run build --silent > "$LOG_DIR/site-build.log" 2>&1; then
     say "push: astro build failed (see site-build.log); not pushing"
@@ -128,6 +156,15 @@ if [ "$(uname)" = Darwin ]; then
   printf '%s' "$ocr" | grep -q "canary" && printf '%s' "$ocr" | grep -q "0.62" || { say "preflight: scripts/vision-ocr missing or misreads the canary (ln -s <checkout>/scripts/vision-ocr scripts/vision-ocr); stopping"; exit 2; }
   say "preflight: Vision OCR reads the canary"
 fi
+
+# The claude CLI child needs the unattended token: a worktree has no auth.env
+# unless it is linked, and the browser sign-in ends (Opus r20: every date would
+# fail at sign-in and be skipped). The value is never read here.
+if [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] && ! [ -s auth.env ]; then
+  say "preflight: no auth.env (ln -s <checkout>/auth.env auth.env); stopping"
+  exit 2
+fi
+say "preflight: auth.env present"
 
 # Commits left unpushed by an earlier run (a failed push, a restart) go first.
 git fetch -q origin
@@ -222,6 +259,7 @@ for d in $DATES; do
   wait_for_day_cap
   wait_for_spacing
   wait_for_cron
+  sync_main || true
   echo "$(run_day) $d" >> "$PER_DAY_LOG"
   before=$(cards_in "data/digests/$d.json")
   attempt=0
@@ -242,6 +280,13 @@ for d in $DATES; do
       wait_for_cron
       attempt=$((attempt - 1))
       continue
+    fi
+    # A sign-in failure fails every date the same way: stop, do not skip.
+    if grep -qiE "please run /login|not logged in|invalid api key|oauth token (has )?expired|authentication_error" "$log"; then
+      say "$d: claude CLI sign-in failed ($log); stopping"
+      reset_date
+      sed -i '' -e '$d' "$PER_DAY_LOG" 2>/dev/null || sed -i -e '$d' "$PER_DAY_LOG"
+      exit 2
     fi
     if [ $attempt -ge 2 ]; then
       say "$d: FAILED rc=$rc ($log)"

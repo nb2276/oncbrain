@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 // and replayed 193 commits; one conflicted and nothing was pushed. The step now
 // merges origin/main instead. npm (the astro build) is stubbed.
 const script = readFileSync(resolve(process.cwd(), 'scripts/rerun-corpus.sh'), 'utf8');
-const pushFn = script.slice(script.indexOf('push_main() {'), script.indexOf('\n}\n', script.indexOf('push_main() {')) + 3);
+const pushFn = script.slice(script.indexOf('sync_main() {'), script.indexOf('\n}\n', script.indexOf('push_main() {')) + 3);
 
 const dirs: string[] = [];
 afterEach(() => { while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true }); });
@@ -51,6 +51,7 @@ function push(wt: string, extra = ''): { out: string; code: number } {
 LOG_DIR=$(mktemp -d); PROGRESS=/dev/null
 say() { echo "say: $*"; }
 npm() { return 0; }
+npx() { return 0; }
 ${pushFn}
 ${extra}
 push_main; echo "rc=$?"`;
@@ -91,7 +92,7 @@ describe('rerun-corpus push step', () => {
     const head = sh(wt, 'git rev-parse HEAD').trim();
     const r = push(wt);
     expect(r.code).toBe(2);
-    expect(r.out).toContain('say: push: merge of origin/main failed; aborting the merge and stopping');
+    expect(r.out).toContain('say: sync: merge of origin/main failed; aborting the merge and stopping');
     expect(sh(wt, 'git status --porcelain --untracked-files=no').trim()).toBe('');
     expect(sh(wt, 'git rev-parse HEAD').trim()).toBe(head);
   });
@@ -100,8 +101,37 @@ describe('rerun-corpus push step', () => {
     const { wt } = setup();
     sh(wt, 'git remote set-url origin /nonexistent/repo.git');
     const r = push(wt);
-    expect(r.out).toContain('say: push: fetch failed');
+    expect(r.out).toContain('say: sync: fetch failed');
+    expect(r.out).toContain('say: push: the commits stay local');
     expect(r.out).toContain('rc=1');
+  });
+
+  it('stops before a merge that would rewrite the running script', () => {
+    const { wt, other } = setup();
+    sh(other, `mkdir -p scripts && echo changed > scripts/rerun-corpus.sh && git add -A && git commit -qm 'main edits the runner' && git push -q origin HEAD:main`);
+    const head = sh(wt, 'git rev-parse HEAD').trim();
+    const r = push(wt);
+    expect(r.code).toBe(2);
+    expect(r.out).toContain('say: sync: main changed scripts/rerun-corpus.sh');
+    expect(sh(wt, 'git rev-parse HEAD').trim()).toBe(head);
+  });
+
+  it('a failing npm test or astro check does not push', () => {
+    const { wt, root } = setup();
+    const before = sh(root, 'git --git-dir=origin.git rev-parse main').trim();
+    const t1 = push(wt, 'npm() { [ "$1" = test ] && return 1; return 0; }');
+    expect(t1.out).toContain('say: push: npm test failed');
+    expect(t1.out).toContain('rc=1');
+    const t2 = push(wt, 'npx() { return 1; }');
+    expect(t2.out).toContain('say: push: astro check failed');
+    expect(sh(root, 'git --git-dir=origin.git rev-parse main').trim()).toBe(before);
+  });
+
+  it('the main loop syncs before each date, stops on a sign-in failure, and checks auth.env first', () => {
+    expect(script).toMatch(/wait_for_cron\n\s*sync_main \|\| true\n\s*echo "\$\(run_day\) \$d" >> "\$PER_DAY_LOG"/);
+    expect(script).toMatch(/please run \/login\|not logged in[^\n]*\n\s*say "\$d: claude CLI sign-in failed[^\n]*stopping"\n\s*reset_date\n[^\n]*PER_DAY_LOG[^\n]*\n\s*exit 2/);
+    expect(script.indexOf('preflight: no auth.env')).toBeGreaterThan(0);
+    expect(script.indexOf('preflight: no auth.env')).toBeLessThan(script.indexOf('# Commits left unpushed by an earlier run'));
   });
 
   it('the script no longer rebases', () => {
