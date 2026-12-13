@@ -52,6 +52,7 @@ LOG_DIR=$(mktemp -d); PROGRESS=/dev/null
 say() { echo "say: $*"; }
 npm() { return 0; }
 npx() { return 0; }
+wait_for_cron() { echo waited-for-cron; }
 ${pushFn}
 ${extra}
 push_main; echo "rc=$?"`;
@@ -134,6 +135,14 @@ describe('rerun-corpus push step', () => {
     const r = push(wt);
     expect(r.out).toContain('rc=0');
     expect(sh(wt, 'git status --porcelain --untracked-files=no').trim()).toBe('');
+  });
+
+  it('a push waits outside the cron window, at startup too', () => {
+    const { wt } = setup();
+    expect(push(wt).out).toMatch(/^waited-for-cron\n/);
+    // the startup push runs only after wait_for_cron exists (Codex r23)
+    expect(script.indexOf('wait_for_cron() {')).toBeLessThan(script.indexOf('  push_main || exit 2'));
+    expect(pushFn).toMatch(/\n  wait_for_cron\n/);
   });
 
   it('the main loop syncs before each date and stops (not skips) on a sign-in failure', () => {

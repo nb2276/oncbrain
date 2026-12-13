@@ -112,7 +112,7 @@ push_main() {
   [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
   # Not during the 1am cron: the push step now runs the test suite and two
   # astro builds, which share node_modules caches with the cron (Opus r21).
-  if declare -F wait_for_cron >/dev/null; then wait_for_cron; fi
+  wait_for_cron
   if ! sync_main; then
     say "push: the commits stay local and are pushed on the next attempt or restart"
     return 1
@@ -194,13 +194,6 @@ if [ "${backend:-api}" = claude-cli ] && [ -z "${CLAUDE_CODE_OAUTH_TOKEN:-}" ] \
 fi
 say "preflight: LLM backend ${backend:-api}; unattended token checked"
 
-# Commits left unpushed by an earlier run (a failed push, a restart) go first.
-git fetch -q origin
-if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then
-  say "pushing $(git rev-list --count origin/main..HEAD) commit(s) left by an earlier run"
-  push_main || exit 2
-fi
-
 # The nightly cron gets the claude-cli session from RERUN_PAUSE_FROM to 02:30
 # (default 00:40). A retry after a usage limit waits too: on 2026-12-11 the
 # checkpoint retried at 01:02 and the 1am build found no capacity left.
@@ -217,6 +210,15 @@ wait_for_cron() {
     break
   done
 }
+
+# Commits left unpushed by an earlier run (a failed push, a restart) go first.
+# After wait_for_cron is defined: push_main waits outside the cron window
+# (Codex r23).
+git fetch -q origin
+if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEAD)" -gt 0 ]; then
+  say "pushing $(git rev-list --count origin/main..HEAD) commit(s) left by an earlier run"
+  push_main || exit 2
+fi
 
 # The run day: the calendar date 2 h 30 min ago, so a day starts at 02:30.
 run_day() { date -v-150M +%F 2>/dev/null || date -d '-150 min' +%F; }
