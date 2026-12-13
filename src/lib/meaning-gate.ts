@@ -1329,7 +1329,9 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // Quotes arrive lower-cased here, so no capital-letter test.
       let flat = tail;
       for (let n = 0; n < 3; n++) flat = flat.replace(/\(([^()]*)\)|\[([^[\]]*)\]/g, (_s, a, b) => ` ${String(a ?? b).replace(/[.;]/g, ' ')} `);
-      const clause = flat.split(/;|(?<!\b(?:fig|figs|tab|al|vs|approx|no|ref|e\.g|i\.e|cf))\.(?=\s+[a-z(]|\s*$)/i)[0] ?? '';
+      // A sentence may start with a number or a citation too ("21%. 2-year
+      // survival was ...", "21%. [12] ...") (Codex r19i); a decimal has no space.
+      const clause = flat.split(/;|(?<!\b(?:fig|figs|tab|al|vs|approx|no|ref|e\.g|i\.e|cf|p))\.(?=\s+[a-z0-9([]|\s*$)/i)[0] ?? '';
       const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
       return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));
