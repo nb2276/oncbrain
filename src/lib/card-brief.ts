@@ -2019,6 +2019,13 @@ export function isEligibilityContext(item: string, span: string, ctx: GroundCtx)
       const l = lines[j]!.trim();
       if (!l) continue;
       const isHeading = l.split(/\s+/).length <= 5 && !/[.;]$/.test(l) && /^[A-Z]/.test(l);
+      // r16: an exclusion heading ("Key exclusions") between the anchor and an
+      // eligibility heading makes the anchor an EXCLUSION criterion: its
+      // complement ("Outside “Prior thoracic radiotherapy”") inverts it.
+      if (isHeading && /\bexclu\w*|\bineligib\w*/i.test(l)) {
+        headingAbove = false;
+        break;
+      }
       if (isHeading && (ELIGIBILITY_HEADING.test(l) || /^(?:results?|outcomes?|discussion|conclusions?|methods?|background|safety|efficacy|endpoints?)\b/i.test(l))) {
         headingAbove = ELIGIBILITY_HEADING.test(l);
         break;
