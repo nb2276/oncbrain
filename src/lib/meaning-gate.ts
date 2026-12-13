@@ -1323,7 +1323,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // it to this value (next value, CI, timepoint) each let a pooled rate
       // through (Codex r19e-r19g). The cost is a rare withheld true card ("21%
       // and survival was 80% in the pooled analysis"), never a published wrong one.
-      const clause = tail.split(/;|\.(?!\d)/)[0] ?? '';
+      // The sentence ends at a ";" or a full stop before a word or the end,
+      // never inside a bracket ("(95% CI: 18-24%; n=100)", "(Fig. 2)") and not
+      // after an abbreviation (Codex r19h). Bracket words stay in the scan.
+      // Quotes arrive lower-cased here, so no capital-letter test.
+      let flat = tail;
+      for (let n = 0; n < 3; n++) flat = flat.replace(/\(([^()]*)\)|\[([^[\]]*)\]/g, (_s, a, b) => ` ${String(a ?? b).replace(/[.;]/g, ' ')} `);
+      const clause = flat.split(/;|(?<!\b(?:fig|figs|tab|al|vs|approx|no|ref|e\.g|i\.e|cf))\.(?=\s+[a-z(]|\s*$)/i)[0] ?? '';
       const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
       return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));

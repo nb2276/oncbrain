@@ -55,6 +55,10 @@ describe('Codex P2: a shared result in other units and with the phrase first', (
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and survival was 80% in the pooled analysis.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (in the pooled analysis).'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% and median survival was over 2 years in the pooled analysis.'], SO)).not.toBeNull();
+    // r19h: punctuation inside a bracket or an abbreviation does not end the sentence.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (95% CI: 18–24%; n=100) in the pooled analysis.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (Fig. 2) in the pooled analysis.'], SO)).not.toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% (see Fig. 2), pooled analysis.'], SO)).not.toBeNull();
     // A pool phrase in the NEXT sentence is not this one's.
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21%. Survival was 80% in the pooled analysis.'], SO)).toBeNull();
     // r19f: a CI or a timepoint between the value and the pool phrase.
