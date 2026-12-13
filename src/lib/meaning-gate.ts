@@ -455,6 +455,14 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
   // Order lists come first: in "85% and 70% with A and B, respectively" the
   // arm nearest 70 is A, which is wrong.
   if (named.length >= 2) {
+    // "IBTR-free survival (boost vs no-boost groups) of 97.1% (95% CI ...) vs
+    // 96.3% (...) at 5 years, 94.1% vs 92.5% at 10 years": a bracket that holds
+    // only the two arms and "vs" states the order of every "x vs y" pair after
+    // it in the sentence (2026-12-11 full run, DCIS boost pooled analysis).
+    {
+      const hdr = orderHeaderBinding(t, at, end, arms, valuesWithUnit);
+      if (hdr) return hdr;
+    }
     // "(A vs B)" right after the values it labels.
     for (const p of t.matchAll(/\(([^()]*)\)/g)) {
       const inside = namedArms(p[1]!, arms);
@@ -860,6 +868,55 @@ function differenceReading(t: string, at: number, end: number, arms: ArmName[]):
       .map((h) => readArm(t, { s: s0 + h.s, e: s0 + h.e, canon: h.canon })),
   );
   return subj.size === 1 ? `${DIFFERENCE}:${[...subj][0]}` : DIFFERENCE;
+}
+
+/**
+ * An arm-order bracket before value pairs: "(A vs B) of x vs y at 5 years,
+ * x2 vs y2 at 10 years". The bracket holds the two arms, "vs" and at most a
+ * group word; the values after it up to the sentence end, outside brackets
+ * and in the value's unit, must alternate "x vs y" exactly (a "vs" inside
+ * each pair, none between pairs), and no arm may be named between the
+ * bracket and the value. Anything else reads nothing here.
+ */
+function orderHeaderBinding(
+  t: string,
+  at: number,
+  end: number,
+  arms: ArmName[],
+  valuesWithUnit: (from: number, to: number) => Array<{ at: number; end: number }>,
+): string | null {
+  for (const p of t.matchAll(/\(([^()]*)\)/g)) {
+    const pe = p.index! + p[0].length;
+    if (pe > at) break;
+    const inner = p[1]!;
+    const hits = armHits(inner, arms);
+    if (hits.length !== 2 || hits[0]!.canon === hits[1]!.canon) continue;
+    const left = inner.slice(0, hits[0]!.s);
+    const mid = inner.slice(hits[0]!.e, hits[1]!.s);
+    const right = inner.slice(hits[1]!.e);
+    if (left.trim() || !/^\s*(?:vs\.?|versus|v\.?)\s*$/i.test(mid) || !/^\s*(?:groups?|arms?|cohorts?|patients)?\s*$/i.test(right)) continue;
+    const after = t.slice(pe, at);
+    if (/;|\.(?!\d)\s|\.$/.test(after) || armHits(after, arms).length > 0) continue;
+    // The sentence end after the value.
+    const tail = t.slice(end);
+    const stop = /;|\.(?!\d)(?:\s|$)/.exec(tail);
+    const sEnd = stop ? end + stop.index : t.length;
+    const inBracket = (i: number) => {
+      const before = t.slice(pe, i);
+      return (before.match(/\(/g) ?? []).length > (before.match(/\)/g) ?? []).length;
+    };
+    const vals = valuesWithUnit(pe, sEnd).filter((k) => !inBracket(k.at));
+    if (vals.length < 2 || vals.length % 2 !== 0) return null;
+    const isVs = (a: number, b: number) => /(?:^|[^a-z])(?:vs\.?|versus|v\.?)(?=[^a-z]|$)/i.test(t.slice(a, b).replace(/\([^()]*\)/g, ' '));
+    for (let k = 0; k + 1 < vals.length; k++) {
+      const vs = isVs(vals[k]!.end, vals[k + 1]!.at);
+      if (k % 2 === 0 ? !vs : vs) return null;
+    }
+    const i = vals.findIndex((k) => k.at === at);
+    if (i < 0) return null;
+    return (i % 2 === 0 ? hits[0] : hits[1])!.canon;
+  }
+  return null;
 }
 
 /** "5-year OS", "at 24 months", "follow-up of 9 years": a time, not an arm's result. */
