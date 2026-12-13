@@ -279,7 +279,7 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   const sStart = Math.max(0, ...ends.filter((e) => e < ls).map((e) => e + 1));
   const pooled =
     /\b(?:both|either|neither|each\s+of|across|pooled|combined)\s+(?:(?:the|of|patients?|in)\s+)*$/i.test(t.slice(sStart, ls)) ||
-    /^\s*(?:arms?|groups?|cohorts?)?\s*(?:combined|pooled|together|overall)\b/i.test(t.slice(le));
+    /^\s*(?:arms?|groups?|cohorts?)?\s*(?:combined|pooled|together|overall(?!\s+(?:survival|response|rates?)\b))\b/i.test(t.slice(le));
   // Only the values' own line counts: a title "A vs B" over lines of
   // "mPFS NR vs 5.7m" / "ORR 70.2% vs 42.0%" (an X post) keeps its order.
   const gapToVals = t.slice(le, vals[0]!.at);
@@ -288,7 +288,7 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // death", "grade 3 and above") is not a second endpoint (Codex r18b).
   // A conjunction between two numbers ("grade 3 or 4") or a fixed phrase
   // ("head and neck", "progression or death") is one endpoint (Codex r18c).
-  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b|\bhead\s+and\s+neck\b/gi, ' ');
+  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b|\bhead\s+and\s+neck\b|\bnausea\s+and\s+vomiting\b|\bskin\s+and\s+subcutaneous\b|\bpneumonitis\s+or\s+radiation\s+pneumonitis\b|\b(?:local|loco-?regional)\s+(?:and|or)\s+distant\s+(?:progression|recurrence|failure|relapse)\b/gi, ' ');
   const nounPair = !before && /[a-z][\w-]*\s+(?:and|or|vs\.?|versus|&)\s+(?:the\s+)?[a-z]/i.test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
   if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
@@ -298,7 +298,12 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   if (vals.length === 1 && joins.every((j) => /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and)?|and|&)\s*(?:the\s+)?$/i.test(j))) return `all:${list.map((h) => readArm(t, h)).sort().join('+')}`;
   // One value labelled by the first arm of "A vs / compared with B" ("60% with
   // SBRT compared with observation") is that arm's: B is the comparator.
-  if (vals.length === 1 && list.length === 2 && before && /^\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*(?:the\s+)?$/i.test(joins[0]!) && /^[\s%]*(?:months?|mos?|years?|yrs?|gy)?\s*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, ls))) return readArm(t, list[0]!);
+  // Not "60% in the SBRT vs observation arms / trial" (the pair names one
+  // population) and not a difference ("the PFS difference was 20% with SBRT
+  // compared with observation") (r19).
+  const collective = /^\s*(?:arms?|groups?|cohorts?|trials?|stud(?:y|ies)|comparisons?|analys[ie]s|randomi[sz]ations?|populations?|settings?)\b/i.test(t.slice(le));
+  const diffNoun = /\b(?:difference|reduction|improvement|benefit|gain|delta)\b/i.test(t.slice(sStart, at));
+  if (vals.length === 1 && list.length === 2 && before && !pooled && !collective && !diffNoun && /^\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*(?:the\s+)?$/i.test(joins[0]!) && /^[\s%]*(?:months?|mos?|years?|yrs?|gy)?\s*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, ls))) return readArm(t, list[0]!);
   return 'unbound';
 }
 
@@ -1031,7 +1036,15 @@ function orderHeaderBinding(
     };
     // An arm named after the bracket in the same sentence ("40% vs 60% in the
     // observation and SBRT arms, respectively") labels the values itself.
-    if (armHits(t.slice(pe, sEnd), arms).length > 0) return null;
+    // Only an arm that labels the values: before the last value, right after it
+    // ("... 60% in the observation and SBRT arms"), or a "respectively" list.
+    // "..., and toxicity was low with SBRT" does not (r19).
+    {
+      const later = armHits(t.slice(pe, sEnd), arms).map((h) => ({ ...h, s: h.s + pe, e: h.e + pe }));
+      const all = valuesWithUnit(pe, sEnd);
+      const lastEnd = all.length > 0 ? all[all.length - 1]!.end : pe;
+      if (/\brespectively\b/i.test(t.slice(pe, sEnd)) || later.some((h) => h.s < lastEnd || /^[\s%]*(?:(?:months?|mos?|years?|yrs?)\s+)?(?:\([^()]*\)\s*)?(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(lastEnd, h.s)))) return null;
+    }
     const vals = valuesWithUnit(pe, sEnd).filter((k) => !inBracket(k.at));
     if (vals.length < 2 || vals.length % 2 !== 0) return null;
     const isVs = (a: number, b: number) => /(?:^|[^a-z])(?:vs\.?|versus|v\.?)(?=[^a-z]|$)/i.test(t.slice(a, b).replace(/\([^()]*\)/g, ' '));
@@ -1054,7 +1067,11 @@ function isTimepoint(t: string, at: number, end: number): boolean {
   const before = t.slice(Math.max(0, at - 30), at);
   // "stabilised from 12 months" is a timepoint; "from 12 months to 18 months"
   // is a change of value, read by the from-to rule (r18b).
-  if (/\bfrom\s*$/i.test(before) && !/\bto\s+-?\d/i.test(t.slice(end).split(/;|\.(?!\d)/)[0] ?? '')) return true;
+  // Only a from-phrase that names when something starts ("stabilised from 12
+  // months", "from 12 months onwards"): "up from 12 months with observation"
+  // is a value and is checked (r19).
+  const startsFrom = /\b(?:stabili[sz]\w*|plateau\w*|persist\w*|sustain\w*|maintain\w*|start\w*|begin\w*|emerg\w*|apparent|evident)\s+(?:\w+\s+){0,2}?from\s*$/i.test(before) || /^\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\s+on(?:wards?)?\b/i.test(t.slice(end, end + 24));
+  if (/\bfrom\s*$/i.test(before) && startsFrom && !/\bto\s+-?\d/i.test(t.slice(end).split(/;|\.(?!\d)/)[0] ?? '')) return true;
   return /\b(?:at|by|within|after|beyond|over|through|to|until|up to|first|of follow-?up|follow-?up(?: of)?|f\/u|followed(?: up)? for)\s*(?:a\s+)?(?:median\s+(?:of\s+)?)?$/i.test(before) || /\bfollow-?up\b|\bf\/u\b/i.test(before);
 }
 
@@ -1226,7 +1243,10 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // "(absolute difference, 9.5%)", "the absolute benefit of SBRT in 2-year PFS was 20%":
       // an absolute / relative difference noun before the value, no other value between.
       const gap = sent.slice(noun.index!).replace(/\d+[\s-]*(?:years?|yrs?|months?|mos?)\b/gi, ' ');
-      if (/\b(?:absolute|relative)\s+(?:[\w-]+\s+){0,3}$/i.test(sent.slice(0, noun.index!)) && !/\d/.test(gap)) return true;
+      // The value must close the noun phrase ("absolute benefit of SBRT in PFS was 20%"), not
+      // sit in a later clause ("absolute difference ... favoured SBRT (60% with SBRT vs ...)") (r19).
+      const NP = /^(?:difference|reduction|improvement|benefit|gain)s?\b(?:\s+(?:in|of|for|with|at)\s+(?:(?!\b(?:was|were|is|are|seen|observed|favou?r\w*|large|small|significant)\b)[^,;:()]){1,60}?)?\s*(?:[,:=]|\bwas\b|\bwere\b|\bis\b|\bof\b)?\s*(?:an?\s+|about\s+|approximately\s+)?$/i;
+      if (/\b(?:absolute|relative)\s+(?:[\w-]+\s+){0,3}$/i.test(sent.slice(0, noun.index!)) && !/\d/.test(gap) && NP.test(gap)) return true;
       const after = sent.slice(noun.index!);
       return armHits(after, an).some((h) => h.canon !== armBeside && COMPARATOR_LEAD.test(after.slice(0, h.s)));
     };
@@ -1275,7 +1295,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // both arms", "21% per arm". "Across both arms, overall toxicity was 21%"
     // is a pooled rate, not each arm's (Codex r18c).
     const EACH = /^\s*%?\s*(?:each\b|(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b|per\s+(?:arm|group|cohort)\b)/i;
-    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => Math.abs(Number(k[0])) === v && EACH.test(q.slice(k.index! + k[0].length))));
+    // Same unit as the card's value ("21 each" is a count, not 21%), and not a pooled rate ("21% in both arms combined") (r19).
+    const cardUnit = UNIT_OF(masked, m.index! + m[0].length);
+    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => {
+      const tail = q.slice(k.index! + k[0].length);
+      const e = EACH.exec(tail);
+      return Math.abs(Number(k[0])) === v && !!e && UNIT_OF(q, k.index! + k[0].length) === cardUnit && !/^\s*(?:combined|pooled|together|overall)\b/i.test(tail.slice(e[0].length));
+    }));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;
@@ -1372,7 +1398,7 @@ function quoteNotSignificant(q: string): boolean {
 // failed to improve OS", "OS was not improved", "no improvement in PFS"
 // (Codex r18). Only the negated verb is removed; another benefit verb in the
 // same sentence is still checked.
-const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|lower|benefit)\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
+const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|benefit)\w*|\bnot\s+(?:been\s+|be\s+)?(?:significantly\s+)?lower\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
 
 export function nonSigFailure(text: string, quotes: string[]): string | null {
   if (!BENEFIT.test(text.replace(NEGATED_BENEFIT, ' ')) || HEDGE.test(text) || quotes.length === 0) return null;

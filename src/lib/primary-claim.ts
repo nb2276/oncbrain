@@ -40,7 +40,8 @@ export function statedPrimaryPhrases(sourceText: string): string[] {
     // endpoint on the next.
     /(?:^|\n)\s*primary(?:\s+(?:end\s?-?points?|outcomes?|objectives?))?\s*:?\s*\n\s*([^\n]{3,60})/gi,
   ];
-  for (const re of res) for (const m of t.matchAll(re)) out.push(m[1]!.trim());
+  // "Primary endpoint: OS, key secondary endpoint PFS": the phrase stops where a secondary one starts (r19).
+  for (const re of res) for (const m of t.matchAll(re)) out.push(m[1]!.split(/[,(]?\s*\b(?:(?:key|main|other)\s+)?(?:secondary|exploratory|tertiary)\b/i)[0]!.trim());
   return out;
 }
 
@@ -69,9 +70,12 @@ export const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x
  * shorthand; Opus r6), unless the shown text qualifies it as another PFS
  * ("extracranial PFS"; Opus r7).
  */
-export function endpointAgrees(shown: Set<string>, stated: Set<string>, shownText: string): boolean {
-  const otherPfs = /\b(?:extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\b/i.test(shownText);
-  return [...shown].some((k) => stated.has(k) || (k === 'pfs' && !otherPfs && ['rpfs', 'mpfs', 'icpfs'].some((q) => stated.has(q))));
+export function endpointAgrees(shown: Set<string>, stated: Set<string>, shownText: string, lead = false): boolean {
+  const otherPfs = /\b(?:extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\b/i.test(shownText) || (lead && /\b(?:overall|psa|biochemical|clinical)\s+(?:pfs|progression)/i.test(shownText));
+  // A Result line's generic "PFS" is not a stated icPFS: brain-metastasis
+  // sources report overall PFS beside it as its own endpoint (r19).
+  const qualified = lead ? ['rpfs', 'mpfs'] : ['rpfs', 'mpfs', 'icpfs'];
+  return [...shown].some((k) => stated.has(k) || (k === 'pfs' && !otherPfs && qualified.some((q) => stated.has(q))));
 }
 
 /**

@@ -63,6 +63,47 @@ describe('rerun-corpus daily cap', () => {
   });
 });
 
+describe('rerun-corpus spacing (RERUN_EVERY_DAYS)', () => {
+  const go = 'wait_for_spacing; echo go';
+
+  it('unset: never waits', () => {
+    expect(run(go, { NOW: '2026-12-13 10:00', NEXT: '' }, '2026-12-13 a\n')).toBe('go\n');
+  });
+
+  it('no date started yet: starts at once', () => {
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-13 10:00', NEXT: '' }, '')).toBe('go\n');
+  });
+
+  it('N=2: the day after a start waits; the second day after starts', () => {
+    const wait = run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-14 03:00', NEXT: '2026-12-15 02:31' }, '2026-12-13 a\n');
+    expect(wait).toBe('say: spacing: last date started on run day 2026-12-13; next start 2 run days later, at 02:30\nslept\ngo\n');
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-15 02:31', NEXT: '' }, '2026-12-13 a\n')).toBe('go\n');
+  });
+
+  it('a run day starts at 02:30: 02:00 two calendar days later still waits', () => {
+    const out = run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-15 02:00', NEXT: '2026-12-15 02:30' }, '2026-12-13 a\n');
+    expect(out).toContain('slept\ngo\n');
+  });
+
+  it('only the LAST start counts, and a month or DST change does not move the count', () => {
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-31 10:00', NEXT: '2027-01-01 03:00' }, '2026-12-01 a\n2026-12-30 b\n')).toContain('slept');
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2027-01-01 03:00', NEXT: '' }, '2026-12-01 a\n2026-12-30 b\n')).toBe('go\n');
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-11-02 03:00', NEXT: '' }, '2026-10-31 a\n')).toBe('go\n');
+    expect(run(go, { RERUN_EVERY_DAYS: '2', NOW: '2026-03-08 23:00', NEXT: '2026-03-09 03:00' }, '2026-03-07 a\n')).toBe('say: spacing: last date started on run day 2026-03-07; next start 2 run days later, at 02:30\nslept\ngo\n');
+  });
+
+  it('an unreadable last day waits instead of building', () => {
+    // No clock fixes a bad log line, so this sleep ends the shell after one wait.
+    const out = run(`sleep() { echo slept; exit 0; }; ${go}`, { RERUN_EVERY_DAYS: '2', NOW: '2026-12-13 10:00', NEXT: '' }, 'garbage a\n');
+    expect(out).toBe('say: spacing: last date started on run day garbage; next start 2 run days later, at 02:30\nslept\n');
+  });
+
+  it('the script rejects a spacing that is not a positive integer, and waits for it before each date', () => {
+    expect(script).toMatch(/RERUN_EVERY_DAYS" =~ \^\[1-9\]\[0-9\]\*\$/);
+    expect(script).toMatch(/wait_for_day_cap\n\s*wait_for_spacing\n\s*wait_for_cron/);
+  });
+});
+
 describe('rerun-corpus approved card count', () => {
   const ok = (d: string, live: string, n: string, accept: string) =>
     run(`count_approved ${d} ${live} ${n} && echo yes || echo no`, { RERUN_ACCEPT_COUNT: accept, NOW: '2026-12-13 10:00', NEXT: '' }, '').trim();

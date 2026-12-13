@@ -1587,13 +1587,15 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     }
   }
 
-  const leadsWithSecondary = (text: string): string | null => {
+  const leadsWithSecondary = (text: string, quotes: string[] = []): string | null => {
     if (!sourceStatesPrimary(o.sourceText)) return null;
     const stated = new Set(statedPrimaryPhrases(o.sourceText).flatMap((p) => [...epKeys(p)]));
     const lead = dataText(text).split(/(?<=[.;])\s/)[0] ?? '';
     const first = epKeys(lead);
     // A generic "PFS" result over a stated rPFS agrees, as on the chart (Codex r18).
-    if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, lead)) return null;
+    // The words before each quote in the source too: a card that drops "PSA" from "PSA PFS" (r19).
+    const before = quotes.map((q) => { const i = o.sourceText.indexOf(q); return i > 0 ? o.sourceText.slice(Math.max(0, i - 40), i) : ''; }).join(' ');
+    if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, `${before} ${lead}`, true)) return null;
     return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
   };
   if (out.share_line) {
@@ -1601,7 +1603,7 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       groundedFailure(g, o) ??
       // Fable r2 C2.2: the Result line leads with the endpoint the sources
       // call primary (Wait or Treat led with a secondary result).
-      leadsWithSecondary(g.text) ??
+      leadsWithSecondary(g.text, g.quotes ?? []) ??
       // Bound against the ORIGINAL chart, so a value from a dropped group still
       // has to sit beside its own arm (gate review round 4).
       bindingFailure(originalChart, g.text, o.designBrief?.arms ?? []) ??
