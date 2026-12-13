@@ -23,7 +23,11 @@
 #
 # Env: RERUN_DATES="d1 d2" (default: every data/digests date), RERUN_PUSH_EVERY
 # (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_MAX_DATES=N (stop
-# after N dates this run: the first-10 checkpoint), RERUN_LOG_DIR.
+# after N dates this run: the first-10 checkpoint), RERUN_LOG_DIR,
+# RERUN_PER_DAY=N (start at most N dates a day; a day starts at 02:30, after the
+# 1am cron, so the cap's work runs overnight and leaves the daytime usage
+# window free; the count survives a restart), RERUN_ACCEPT_COUNT="date:n ..."
+# (the curator approved that date's new card count n: e.g. a new talk card).
 #
 # First run: RERUN_NO_PUSH=1 RERUN_MAX_DATES=10 scripts/rerun-corpus.sh, grade
 # those 10 dates, then run again without either variable (done.txt resumes).
@@ -38,6 +42,12 @@ FAILED="$LOG_DIR/failed.txt"
 PROGRESS="$LOG_DIR/progress.txt"
 touch "$DONE" "$FAILED" "$PROGRESS"
 PUSH_EVERY="${RERUN_PUSH_EVERY:-3}"
+PER_DAY_LOG="$LOG_DIR/per-day.txt"
+touch "$PER_DAY_LOG"
+if [ -n "${RERUN_PER_DAY:-}" ] && ! [[ "$RERUN_PER_DAY" =~ ^[1-9][0-9]*$ ]]; then
+  echo "RERUN_PER_DAY must be a positive integer" >&2
+  exit 2
+fi
 DATES="${RERUN_DATES:-$(ls data/digests/*.json | sed 's#.*/##; s#\.json$##' | sort)}"
 
 export TRIAL_LINEAGE=off
@@ -130,6 +140,24 @@ wait_for_cron() {
   done
 }
 
+# The run day: the calendar date 2 h 30 min ago, so a day starts at 02:30.
+run_day() { date -v-150M +%F 2>/dev/null || date -d '-150 min' +%F; }
+# RERUN_PER_DAY: wait for the next run day when today's dates are used up.
+wait_for_day_cap() {
+  [ -n "${RERUN_PER_DAY:-}" ] || return 0
+  local said=""
+  while [ "$(grep -c "^$(run_day) " "$PER_DAY_LOG")" -ge "$RERUN_PER_DAY" ]; do
+    [ -n "$said" ] || { say "daily cap: $RERUN_PER_DAY dates started on run day $(run_day); waiting for 02:30"; said=1; }
+    sleep 600
+  done
+}
+# RERUN_ACCEPT_COUNT: is "$1:$2" an approved card count?
+count_approved() {
+  local e
+  for e in ${RERUN_ACCEPT_COUNT:-}; do [ "$e" = "$1:$2" ] && return 0; done
+  return 1
+}
+
 # A held or failed date leaves the tree as it found it: the digest and notes
 # come back, and a note the rebuild wrote under a NEW name (a changed meeting
 # label) goes, or a later run of this date stages it (adv-b721de3).
@@ -153,7 +181,9 @@ for d in $DATES; do
     break
   fi
   processed=$((processed + 1))
+  wait_for_day_cap
   wait_for_cron
+  echo "$(run_day) $d" >> "$PER_DAY_LOG"
   before=$(cards_in "data/digests/$d.json")
   attempt=0
   rc=1
@@ -194,7 +224,9 @@ for d in $DATES; do
   # be added (Fable checkpoint r4 P2: 05-18 and 05-30 each gained a card).
   git show "origin/main:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
   live=$(cards_in "$LOG_DIR/$d.live.json")
-  if [ "$after" -ne "$live" ]; then
+  if [ "$after" -ne "$live" ] && count_approved "$d" "$after"; then
+    say "$d: card count $live (live) -> $after approved by RERUN_ACCEPT_COUNT"
+  elif [ "$after" -ne "$live" ]; then
     say "$d: card count changed $live (live) -> $after; kept for review, not committed"
     echo "$d count $live->$after" >> "$FAILED"
     cp "data/digests/$d.json" "$LOG_DIR/$d.review.json"
@@ -218,7 +250,7 @@ for d in $DATES; do
   if git diff --cached --quiet; then
     say "$d: no change"
   else
-    git commit -q -m "content: v0.66 re-run $d ($before cards)" && say "$d: committed ($before -> $after cards)"
+    git commit -q -m "content: v0.66 re-run $d ($after cards)" && say "$d: committed ($before -> $after cards)"
     since_push=$((since_push + 1))
   fi
   echo "$d" >> "$DONE"
