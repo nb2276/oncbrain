@@ -569,6 +569,18 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
       if (h) return h.canon;
     }
   }
+  // r17: a bracket of arm-labelled values: "(no RNI, 9.4%; RNI, 8.1%; P = .62)".
+  {
+    const ll = labelListArm(t, at, end, arms, unit);
+    if (ll) return ll;
+  }
+  // r17: a value run that ends in its arm: "14% and 8% in the fSRS arm and 10%
+  // and 9% in the SRS arm" (Alliance A071801). The clause split at "and" left
+  // 14 with no arm.
+  {
+    const run = valueRunArm(t, at, end, arms, unit);
+    if (run) return run;
+  }
   // opus r12: the ordered pair is read in the quote's SOURCE sentence. A
   // fragment ("sRT group (70% vs 54%)") cut after "higher in the aRT group
   // compared to the" names one arm and looks like its subject.
@@ -632,6 +644,62 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
 }
 
 /** A line that names arms inside a sentence ("Compared with observation, patients in the SBRT arm"), not a column header. */
+/**
+ * r17: a bracket whose ";" items each open with one arm and hold one value in
+ * the value's unit ("(no RNI, 9.4%; RNI, 8.1%; P Z .62)"): the value is its
+ * item's arm. A statistics item ("P = .62", "HR 0.5") may stand among them.
+ * Two or more labelled items, each a different arm; anything else reads nothing.
+ */
+function labelListArm(t: string, at: number, end: number, arms: ArmName[], unit: string | null): string | null {
+  for (const p of t.matchAll(/\(([^()]*)(?:\)|$)/g)) {
+    const ps = p.index! + 1;
+    const pe = ps + p[1]!.length;
+    if (at < ps || end > pe) continue;
+    let off = ps;
+    const items: Array<{ s: number; e: number }> = [];
+    for (const part of p[1]!.split(';')) {
+      items.push({ s: off, e: off + part.length });
+      off += part.length + 1;
+    }
+    const labelled: Array<{ hit: ArmHit; s: number; e: number }> = [];
+    for (const it of items) {
+      const part = t.slice(it.s, it.e);
+      if (!part.trim() || /^\s*(?:p|hr|or|rr|ci|\d+(?:\.\d+)?\s*%\s*ci|hazard\s+ratio|odds\s+ratio)\b/i.test(part)) continue;
+      const hs = armHits(part, arms);
+      if (hs.length !== 1 || !/^\s*(?:the\s+)?$/i.test(part.slice(0, hs[0]!.s))) return null;
+      const masked = blankStats(maskArms(part, arms));
+      const vals = [...masked.matchAll(NUM)].filter((k) => UNIT_OF(part, k.index! + k[0].length) === unit);
+      if (vals.length !== 1 || !/^\s*(?:arms?|groups?)?\s*[:,=]?\s*$/i.test(part.slice(hs[0]!.e, vals[0]!.index!))) return null;
+      labelled.push({ hit: { ...hs[0]!, s: it.s + hs[0]!.s, e: it.s + hs[0]!.e }, s: it.s, e: it.e });
+    }
+    if (labelled.length < 2 || new Set(labelled.map((l) => l.hit.canon)).size !== labelled.length) return null;
+    const mine = labelled.find((l) => at >= l.s && end <= l.e);
+    return mine ? readArm(t, mine.hit) : null;
+  }
+  return null;
+}
+
+/**
+ * r17: "14% and 8% in the fSRS arm": values of one unit joined by "and" / ","
+ * and then "in / with / for / among (the) ARM", the arm closing its clause or
+ * followed by the next value run ("and 10% ..."). Not an arm list ("in the
+ * SBRT and observation arms").
+ */
+function valueRunArm(t: string, at: number, end: number, arms: ArmName[], unit: string | null): string | null {
+  const RUN = /^\s*%?(?:\s*(?:,\s*(?:and\s+)?|and\s+)-?\d+(?:\.\d+)?\s*%?)*\s+(?:in|with|for|among)\s+(?:the\s+)?$/i;
+  for (const h of armHits(t, arms)) {
+    if (h.s < end) continue;
+    const gap = t.slice(end, h.s);
+    if (!RUN.test(gap)) return null;
+    // Every number in the run is in the value's unit.
+    const nums = [...gap.matchAll(NUM)];
+    if (nums.some((k) => UNIT_OF(t, end + k.index! + k[0].length) !== unit)) return null;
+    if (!/^\s*(?:arms?|groups?|cohorts?)?\s*(?:$|[;.)]|,|\band\s+-?\d)/i.test(t.slice(h.e))) return null;
+    return readArm(t, h);
+  }
+  return null;
+}
+
 function headerIsProse(line: string, arms: ArmName[]): boolean {
   let r = line;
   for (const h of armHits(line, arms).reverse()) r = `${r.slice(0, h.s)} ${r.slice(h.e)}`;
@@ -641,7 +709,22 @@ function headerIsProse(line: string, arms: ArmName[]): boolean {
 // Words a bare result bracket may hold besides its numbers: "(6.7 months [95%
 // CI, 5.1-9.0] vs 13.4 months [...]; HR, 1.55; P = .34)". Any other word
 // ("control 20%") can carry its own arm order, so the bracket is not read.
-const PAIR_FILLER = /\b(?:vs|versus|v|ci|c\.i\.|hr|or|rr|p|months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|pts?|participants?|of|n)\b/gi;
+// r17: also "hazard ratio" / "odds ratio" spelled out (UNION, 2026-11-02).
+const PAIR_FILLER = /\b(?:vs|versus|v|ci|c\.i\.|hr|or|rr|p|hazard|odds|ratio|months?|mos?|years?|yrs?|weeks?|wks?|days?|patients?|pts?|participants?|of|n)\b/gi;
+// r17: a label before the bracket's first value: "(1 year rate 87% versus
+// 81%)" (Alliance A071801), "(median OS 29 vs 20 months)", "(5-year EFS 91%
+// vs 77%)". Only time and endpoint words: an arm-like word ("control 20% vs
+// 30%") may carry its own order, and a label BETWEEN the values ("OS 60% vs
+// PFS 40%") compares endpoints, so neither is read.
+const PAIR_LEAD = /^\s*(?:(?:\d+(?:\.\d+)?[\s-]*(?:years?|yrs?|y|months?|mos?)\b|median|mean|estimated|actuarial|cumulative|incidence|rates?|probabilit(?:y|ies)|os|pfs|dfs|efs|mfs|dmfs|lc|lrc|lrr|css|orr|pcr)[\s,:-]*)+(?=\d)/i;
+// r17: the statistics inside a result bracket, blanked before its values are
+// counted: "[95% CI, 83.9-95.4]", "95%CI 34-57", "HR 1.17", "hazard
+// ratio=0.33", "p=0.046". bareVsBracket blanks the same.
+const blankStats = (s: string): string =>
+  s
+    // Only a bracket of statistics: "(60 [38%] vs 126 [43%])" keeps its values.
+    .replace(/\[[^\]]*\]?/g, (m) => (/\b(?:ci|c\.i\.|iqr|range|hr|or|rr|p)\b|\d\s*[-–—]\s*\d/i.test(m) ? ' '.repeat(m.length) : m))
+    .replace(/(?:\d+(?:\.\d+)?\s*%\s*)?\b(?:ci|c\.i\.|hr|or|rr|p|hazard\s+ratio|odds\s+ratio)\b(?:(?!\bvs\b|\bversus\b|\bv\b|\bcompared\b)[^;)])*/gi, (m) => ' '.repeat(m.length));
 // opus r13: "A improved PFS over B", "A as opposed to B", "A in contrast to B", "A rather than / instead of B".
 const PAIR_BETWEEN = /\b(?:compared|comparison|versus|vs\.?|than|relative|against|over|opposed|contrast|instead)\b/i;
 const PAIR_BEFORE = /\b(?:compared|comparison|versus|vs\.?|than|relative|unlike|against|over|opposed|contrast|(?:inferior|superior|similar|equivalent|non-?inferior)\b[^,;:]{0,40}\bto)\b/i;
@@ -753,8 +836,11 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
     if (at < ps || end > pe) continue;
     const inner = p[1]!;
     if (namedArms(inner, arms).length > 0) return null;
-    if (!/^[\s\d.%,;:=<>≤≥\-–—[\]/+±]*$/.test(inner.replace(PAIR_FILLER, ' '))) return null;
-    const vals = valuesWithUnit(ps, pe);
+    if (!/^[\s\d.%,;:=<>≤≥\-–—[\]/+±]*$/.test(inner.replace(PAIR_LEAD, ' ').replace(PAIR_FILLER, ' '))) return null;
+    const masked = blankStats(maskArms(t, arms).slice(ps, pe));
+    const vals = [...masked.matchAll(NUM)]
+      .map((k) => ({ at: ps + k.index!, end: ps + k.index! + k[0].length }))
+      .filter((k) => UNIT_OF(t, k.end) === unit && !isTimepoint(t, k.at, k.end));
     const i = vals.findIndex((k) => k.at === at);
     if (vals.length !== 2 || i < 0) return null;
     if (!VS_SEP.test(t.slice(vals[0]!.end, vals[1]!.at))) return null;
@@ -783,8 +869,15 @@ function orderedPair(t: string, at: number, end: number, arms: ArmName[], rest =
         if (AFTER_EXTERNAL.test(`${t.slice(p.index! + p[0].length)} ${rest}`.split(/(?<!\d)\.(?!\d)|;|\n\n/)[0]!.replace(/\([^()]*\)/g, ' '))) return null;
         return i === 0 ? hits[1]!.canon : hits[0]!.canon;
       }
-      if (!PAIR_BETWEEN.test(t.slice(ss + hits[0]!.e, ss + hits[1]!.s))) return null;
       const lead = afterComma(flat.slice(ss, ss + hits[0]!.s));
+      // r17: "not different between active surveillance and standard surgery
+      // (50% vs. 54%)" (SANO): the arms in a "between A and B" pair, in order.
+      if (/\bbetween\s+(?:the\s+)?$/i.test(lead) && /^\s*(?:arms?|groups?|cohorts?)?\s*and\s+(?:the\s+)?$/i.test(mid)) {
+        if (PAIR_NEGATION.test(lead.replace(/\bnot?\b/gi, ' ')) || PAIR_EXTERNAL.test(lead)) return null;
+        if (AFTER_EXTERNAL.test(`${t.slice(p.index! + p[0].length)} ${rest}`.split(/(?<!\d)\.(?!\d)|;|\n\n/)[0]!.replace(/\([^()]*\)/g, ' '))) return null;
+        return hits[i]!.canon;
+      }
+      if (!PAIR_BETWEEN.test(t.slice(ss + hits[0]!.e, ss + hits[1]!.s))) return null;
       if (PAIR_BEFORE.test(lead) || PAIR_NEGATION.test(lead)) return null;
       return hits[i]!.canon;
     }
