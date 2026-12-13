@@ -1609,7 +1609,9 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
       const prev = lines.length > 1 ? lines[lines.length - 2]! : '';
       // A quote that starts a line in lower case continues the line above's
       // sentence ("PSA progression-free\nsurvival was 60%") (Codex r19d).
-      const wrapped = own.trim() === '' && (QUAL.test(prev) || /^[a-z]/.test(q));
+      // Not an abbreviation that starts in lower case ("rPFS was 60%"): that is a
+      // new entry (Codex r19e).
+      const wrapped = own.trim() === '' && (QUAL.test(prev) || /^[a-z][a-z-]*\b/.test(q));
       const w = wrapped ? `${prev} ${own}` : own;
       return w.slice(w.search(/[^.;]*$/));
     }).join(' ');

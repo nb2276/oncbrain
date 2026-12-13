@@ -1318,7 +1318,9 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       // total dose of 60 Gy") (Codex r19c).
       // Later in the clause, a pool word that pools the ARMS still counts ("21%
       // when both arms were pooled", "in the pooled analysis") (Codex r19d).
-      const clause = tail.split(/[.;,]/)[0] ?? '';
+      // The clause ends at the next value too: "21% and survival was 80% in the
+      // pooled analysis" pools the 80%, not the 21% (Codex r19e).
+      const clause = tail.split(/[.;,]|\d/)[0] ?? '';
       const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
       return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));
