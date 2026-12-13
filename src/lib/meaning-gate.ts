@@ -286,8 +286,10 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   const valLine = gapToVals.slice(gapToVals.lastIndexOf('\n') + 1);
   // A conjunction inside one endpoint ("grade 3 or higher", "progression or
   // death", "grade 3 and above") is not a second endpoint (Codex r18b).
-  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b/gi, ' ');
-  const nounPair = !before && /\b(?:and|or|vs\.?|versus|&)\b/i.test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
+  // A conjunction between two numbers ("grade 3 or 4") or a fixed phrase
+  // ("head and neck", "progression or death") is one endpoint (Codex r18c).
+  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b|\bhead\s+and\s+neck\b/gi, ' ');
+  const nounPair = !before && /[a-z][\w-]*\s+(?:and|or|vs\.?|versus|&)\s+(?:the\s+)?[a-z]/i.test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
   if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
   // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
@@ -1052,7 +1054,7 @@ function isTimepoint(t: string, at: number, end: number): boolean {
   const before = t.slice(Math.max(0, at - 30), at);
   // "stabilised from 12 months" is a timepoint; "from 12 months to 18 months"
   // is a change of value, read by the from-to rule (r18b).
-  if (/\bfrom\s*$/i.test(before) && !/\bto\s+-?\d/i.test(t.slice(end).split(/[.;]/)[0] ?? '')) return true;
+  if (/\bfrom\s*$/i.test(before) && !/\bto\s+-?\d/i.test(t.slice(end).split(/;|\.(?!\d)/)[0] ?? '')) return true;
   return /\b(?:at|by|within|after|beyond|over|through|to|until|up to|first|of follow-?up|follow-?up(?: of)?|f\/u|followed(?: up)? for)\s*(?:a\s+)?(?:median\s+(?:of\s+)?)?$/i.test(before) || /\bfollow-?up\b|\bf\/u\b/i.test(before);
 }
 
@@ -1269,8 +1271,11 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // vouched for by a quote that says the value is each arm's ("21% each",
     // "in both arms"). An overall rate ("overall grade 3 toxicity was 21%")
     // does not say each arm had it (Codex r18b).
-    const EACH = /\b(?:each|both|either)\b|\ball\s+(?:the\s+)?(?:arms|groups|cohorts)\b|\bacross\s+(?:the\s+)?(?:arms|groups|cohorts)\b|\bper\s+(?:arm|group)\b/i;
-    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => Math.abs(Number(k[0])) === v && EACH.test(q.slice(Math.max(0, k.index! - 40), k.index! + k[0].length + 40))));
+    // The value itself is distributed: "21% each", "21% in each arm", "21% in
+    // both arms", "21% per arm". "Across both arms, overall toxicity was 21%"
+    // is a pooled rate, not each arm's (Codex r18c).
+    const EACH = /^\s*%?\s*(?:each\b|(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b|per\s+(?:arm|group|cohort)\b)/i;
+    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => Math.abs(Number(k[0])) === v && EACH.test(q.slice(k.index! + k[0].length))));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;

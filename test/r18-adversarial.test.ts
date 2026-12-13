@@ -97,3 +97,21 @@ describe('r18b: "from N months"', () => {
   // ("its quote gives it to observation"). Not this batch.
   it.todo('"from X with A to Y with B" keeps the true card');
 });
+
+describe('r18c (Codex review of the r18 batch)', () => {
+  it('a pooled rate near "both arms" does not vouch for "in each arm"', () => {
+    const q = 'Across both arms, overall toxicity was 21%.';
+    expect(run('Toxicity was 21% in each arm, SBRT and observation.', [q], SO, `Patients received SBRT or observation. ${q}`)).not.toBeNull();
+    expect(run('Toxicity was 21% in each arm, SBRT and observation.', ['Toxicity was 21% in both arms.'], SO)).toBeNull();
+  });
+  it('a decimal CI does not hide "to 18 months": the swapped card is refused', () => {
+    const q = ['Median OS improved from 12 months (95% CI 10.5-13.5) with observation to 18 months with SBRT.'];
+    expect(run('Median OS was 12 months with SBRT vs 18 months with observation.', q, SO)).not.toBeNull();
+  });
+  it('"grade 3 or 4" and "head and neck" are one endpoint', () => {
+    expect(run('Grade 3 or 4 toxicity was 60% with SBRT and 40% with observation.', ['In the SBRT and observation arms, grade 3 or 4 toxicity was 60% and 40%.'], SO)).toBeNull();
+    expect(run('Grade 3 or 4 toxicity was 40% with SBRT and 60% with observation.', ['In the SBRT and observation arms, grade 3 or 4 toxicity was 60% and 40%.'], SO)).not.toBeNull();
+    expect(run('Head and neck toxicity was 60% with SBRT and 40% with observation.', ['In the SBRT and observation arms, head and neck toxicity was 60% and 40%.'], SO)).toBeNull();
+    expect(run('Acute toxicity was 60% with SBRT.', ['In the SBRT and observation arms, acute and late toxicity were 60% and 40%.'], SO)).not.toBeNull();
+  });
+});
