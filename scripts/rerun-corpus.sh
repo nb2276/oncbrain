@@ -19,7 +19,7 @@
 #     write, so a failure never unpublishes anything);
 #   - checks the artifact (parses, no quote/span/anchor key, the card count did
 #     not fall) and commits ONLY that date's digest and Obsidian note;
-#   - every RERUN_PUSH_EVERY dates: rebase on origin/main, astro build, push.
+#   - every RERUN_PUSH_EVERY dates: merge origin/main, astro build, push.
 #
 # Env: RERUN_DATES="d1 d2" (default: every data/digests date), RERUN_PUSH_EVERY
 # (default 3), RERUN_NO_PUSH=1 (commit locally only), RERUN_MAX_DATES=N (stop
@@ -63,9 +63,16 @@ say() { echo "$(date '+%Y-%m-%d %H:%M') $*" | tee -a "$PROGRESS"; }
 
 push_main() {
   [ "${RERUN_NO_PUSH:-}" = "1" ] && return 0
-  if ! git pull -q --rebase origin main; then
-    say "push: rebase failed; aborting the rebase and stopping"
-    git rebase --abort 2>/dev/null
+  # Merge, never rebase: this branch carries merge commits (fix branches, main),
+  # and `git pull --rebase` flattens them from the fork point and replays every
+  # commit, which conflicted on a cherry-picked one (2026-12-13, 193 commits).
+  if ! git fetch -q origin main; then
+    say "push: fetch failed; the commits stay local and are pushed on the next attempt or restart"
+    return 1
+  fi
+  if ! git merge-base --is-ancestor FETCH_HEAD HEAD && ! git merge -q --no-edit FETCH_HEAD; then
+    say "push: merge of origin/main failed; aborting the merge and stopping"
+    git merge --abort 2>/dev/null
     exit 2
   fi
   if ! npm run build --silent > "$LOG_DIR/site-build.log" 2>&1; then
@@ -197,7 +204,7 @@ reset_date() {
   git checkout -q -- data/obsidian 2>/dev/null
   git clean -q -f -- "data/obsidian/$d*.md" 2>/dev/null
   # A date with no tracked digest (a hand-set RERUN_DATES) leaves an untracked
-  # one that would stop a later rebase (r16 LOW); the held copy is already in
+  # one that would stop a later merge (r16 LOW); the held copy is already in
   # $LOG_DIR.
   git clean -q -f -- "data/digests/$d.json" 2>/dev/null
   return 0
@@ -277,7 +284,7 @@ for d in $DATES; do
   for f in data/obsidian/"$d"*.md; do [ -f "$f" ] && git add "$f"; done
   # Codex v066 branch: a rebuild that renames the day's note (a new meeting
   # label) deletes the old one; stage that deletion too, or the next
-  # `git pull --rebase` stops on a dirty tree.
+  # merge of origin/main stops on a dirty tree.
   git ls-files --deleted -- "data/obsidian/$d*.md" | while IFS= read -r f; do git rm -q --cached -- "$f"; done
   if git diff --cached --quiet; then
     say "$d: no change"
