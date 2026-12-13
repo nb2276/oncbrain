@@ -169,7 +169,7 @@ const CROSSOVER_BEFORE = /\b(?:cross(?:ed|es|ing)?[\s-]*over\s+(?:to|onto)|cross
 // r16: not a population's prior course ("SBRT after progression on
 // osimertinib", "after failure of first-line therapy") and not "SBRT on
 // progression-free survival": those name the arm itself.
-const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence)(?![\w-])(?!\s+(?:on|of|after|with|during|while|despite|to|under)\b)/i;
+const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence|failure)(?![\w-])(?!\s+(?:on|of(?!\s+(?:the\s+)?disease\b)|after|with|during(?!\s+follow)|while|despite|to|under)\b)/i;
 const armCrossover = (t: string, h: ArmHit) => CROSSOVER_BEFORE.test(t.slice(Math.max(0, h.s - 40), h.s)) || CROSSOVER_AFTER.test(t.slice(h.e, h.e + 40));
 const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : armCrossover(t, h) ? `↻${h.canon}` : h.canon);
 
@@ -208,7 +208,8 @@ function bareVsRun(t: string, at: number, end: number, arms: ArmName[]): boolean
 // A bare comma is no join ("Compared with placebo, durvalumab ..." is a
 // comparator and a subject), and nor is a list whose first arm follows a
 // comparator word.
-const ARM_LIST_JOIN = /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and|or)|and|or|vs\.?|versus|v\.?|\/|&|compared\s+(?:with|to))\s*(?:the\s+)?$/i;
+const ARM_LIST_JOIN = /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and|or)?|and|or|vs\.?|versus|v\.?|\/|&|compared\s+(?:with|to))\s*(?:the\s+)?$/i;
+const BARE_COMMA = /^\s*(?:arms?|groups?|cohorts?)?\s*,\s*(?:the\s+)?$/i;
 function armList(t: string, h: ArmHit, arms: ArmName[]): ArmHit[] | null {
   const hits = armHits(t, arms);
   const i = hits.findIndex((x) => x.s === h.s);
@@ -218,6 +219,10 @@ function armList(t: string, h: ArmHit, arms: ArmName[]): ArmHit[] | null {
   while (a > 0 && ARM_LIST_JOIN.test(t.slice(hits[a - 1]!.e, hits[a]!.s))) a--;
   while (b < hits.length - 1 && ARM_LIST_JOIN.test(t.slice(hits[b]!.e, hits[b + 1]!.s))) b++;
   const list = hits.slice(a, b + 1);
+  // A bare comma joins only inside a list closed by and / or / vs ("A, B, and C").
+  const joinsOf = list.slice(1).map((x, k) => t.slice(list[k]!.e, x.s));
+  if (joinsOf.length > 0 && joinsOf.every((j) => BARE_COMMA.test(j))) return null;
+  if (joinsOf.length > 0 && BARE_COMMA.test(joinsOf[joinsOf.length - 1]!)) return null;
   const sStart = Math.max(0, ...[...t.slice(0, list[0]!.s).matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index! + 1));
   if (COMPARATOR_LEAD.test(t.slice(sStart, list[0]!.s))) return null;
   return list.length >= 2 && new Set(list.map((x) => x.canon)).size === list.length ? list : null;
@@ -267,11 +272,28 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // and 94.1%"), not on separate lines or endpoints.
   const RUN_GAP = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:,\s*(?:and|or)?|and|or|vs\.?|versus|v\.?|\/|compared\s+(?:with|to))\s*$/i;
   for (let k = 1; k < vals.length; k++) if (!RUN_GAP.test(region.slice(vals[k - 1]!.end - from, vals[k]!.at - from))) return 'unbound';
+  // "both the SBRT and observation arms", "the SBRT and observation arms
+  // combined": one pooled population, so several values are not one per arm.
+  // Values after the list that a coordinated noun comes first for ("acute and
+  // late toxicity were 60% and 40%", "PFS and OS were ...") pair with it.
+  const sStart = Math.max(0, ...ends.filter((e) => e < ls).map((e) => e + 1));
+  const pooled =
+    /\b(?:both|either|neither|each\s+of|across|pooled|combined)\s+(?:(?:the|of|patients?|in)\s+)*$/i.test(t.slice(sStart, ls)) ||
+    /^\s*(?:arms?|groups?|cohorts?)?\s*(?:combined|pooled|together|overall)\b/i.test(t.slice(le));
+  // Only the values' own line counts: a title "A vs B" over lines of
+  // "mPFS NR vs 5.7m" / "ORR 70.2% vs 42.0%" (an X post) keeps its order.
+  const gapToVals = t.slice(le, vals[0]!.at);
+  const valLine = gapToVals.slice(gapToVals.lastIndexOf('\n') + 1);
+  const nounPair = !before && /\b(?:and|or|vs\.?|versus|&)\b/i.test(valLine.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
+  if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
   // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
   // and 48Gy stays below 5%"): it agrees only with the same list.
   const joins = list.slice(1).map((h, k) => t.slice(list[k]!.e, h.s));
   if (vals.length === 1 && joins.every((j) => /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and)?|and|&)\s*(?:the\s+)?$/i.test(j))) return `all:${list.map((h) => readArm(t, h)).sort().join('+')}`;
+  // One value labelled by the first arm of "A vs / compared with B" ("60% with
+  // SBRT compared with observation") is that arm's: B is the comparator.
+  if (vals.length === 1 && list.length === 2 && before && /^\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*(?:the\s+)?$/i.test(joins[0]!) && /^[\s%]*(?:months?|mos?|years?|yrs?|gy)?\s*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, ls))) return readArm(t, list[0]!);
   return 'unbound';
 }
 
@@ -630,7 +652,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
     // r16: not when the arm labels the value right after it ("60% with SBRT
     // vs 40% in observation-arm patients"): that label is the value's own.
     const labelled = armHits(t, arms).some((h) => h.s >= end && /^[\s%]*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, h.s)) && !inArmList(t, h, arms));
-    if (!labelled && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
+    // ...and only when each hyphenated arm word itself labels a value ("vs 40% in observation-arm patients").
+    const hyphLabelsValue = hyph.every((a) => a.names.some((n) => new RegExp(`\\d\\s*%?\\s*(?:months?\\s+)?(?:in|with|for|among)\\s+(?:the\\s+)?${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
+    if (!(labelled && hyphLabelsValue) && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
   }
   const near = nearestArmHit(t, at, end, arms);
   if (near) return readArm(t, near);
@@ -694,7 +718,7 @@ function valueRunArm(t: string, at: number, end: number, arms: ArmName[], unit: 
     // Every number in the run is in the value's unit.
     const nums = [...gap.matchAll(NUM)];
     if (nums.some((k) => UNIT_OF(t, end + k.index! + k[0].length) !== unit)) return null;
-    if (!/^\s*(?:arms?|groups?|cohorts?)?\s*(?:$|[;.)]|,|\band\s+-?\d)/i.test(t.slice(h.e))) return null;
+    if (!/^\s*(?:arms?|groups?|cohorts?)?\s*(?:$|[;.)]|,\s*(?:and\s+)?-?\d|,\s*(?!(?:and\s+|or\s+)?(?:the\s+)?[a-z])|\band\s+-?\d)/i.test(t.slice(h.e)) || inArmList(t, h, arms)) return null;
     return readArm(t, h);
   }
   return null;
@@ -989,15 +1013,18 @@ function orderHeaderBinding(
     const right = inner.slice(hits[1]!.e);
     if (left.trim() || !/^\s*(?:vs\.?|versus|v\.?)\s*$/i.test(mid) || !/^\s*(?:groups?|arms?|cohorts?|patients)?\s*$/i.test(right)) continue;
     const after = t.slice(pe, at);
-    if (/;|\.(?!\d)\s|\.$/.test(after) || armHits(after, arms).length > 0) continue;
-    // The sentence end after the value.
+    if (/;|(?<!\bvs?)\.(?!\d)\s|\.$/.test(after) || armHits(after, arms).length > 0) continue;
+    // The sentence end after the value ("vs." is no sentence end).
     const tail = t.slice(end);
-    const stop = /;|\.(?!\d)(?:\s|$)/.exec(tail);
+    const stop = /;|(?<!\bvs?)\.(?!\d)(?:\s|$)/.exec(tail);
     const sEnd = stop ? end + stop.index : t.length;
     const inBracket = (i: number) => {
       const before = t.slice(pe, i);
       return (before.match(/\(/g) ?? []).length > (before.match(/\)/g) ?? []).length;
     };
+    // An arm named after the bracket in the same sentence ("40% vs 60% in the
+    // observation and SBRT arms, respectively") labels the values itself.
+    if (armHits(t.slice(pe, sEnd), arms).length > 0) return null;
     const vals = valuesWithUnit(pe, sEnd).filter((k) => !inBracket(k.at));
     if (vals.length < 2 || vals.length % 2 !== 0) return null;
     const isVs = (a: number, b: number) => /(?:^|[^a-z])(?:vs\.?|versus|v\.?)(?=[^a-z]|$)/i.test(t.slice(a, b).replace(/\([^()]*\)/g, ' '));
@@ -1186,6 +1213,10 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       const sent = head.slice(s0);
       const noun = [...sent.matchAll(/\b(?:difference|reduction|improvement|benefit|gain)\b/gi)].pop();
       if (!noun) return false;
+      // "(absolute difference, 9.5%)", "the absolute benefit of SBRT in 2-year PFS was 20%":
+      // an absolute / relative difference noun before the value, no other value between.
+      const gap = sent.slice(noun.index!).replace(/\d+[\s-]*(?:years?|yrs?|months?|mos?)\b/gi, ' ');
+      if (/\b(?:absolute|relative)\s+(?:[\w-]+\s+){0,3}$/i.test(sent.slice(0, noun.index!)) && !/\d/.test(gap)) return true;
       const after = sent.slice(noun.index!);
       return armHits(after, an).some((h) => h.canon !== armBeside && COMPARATOR_LEAD.test(after.slice(0, h.s)));
     };
@@ -1226,7 +1257,9 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // Affirmative binding (Codex method review 2): a value the card ties to an
     // arm must be tied to that arm in a quote; bare quotes ("60%", "40%") or a
     // quote that names no arm cannot vouch for which arm got which value.
-    if (!agrees && affirmative && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
+    // A card value beside BOTH arms ("21% in each arm, TOS and DO-IMRT") makes no
+    // one-arm claim: only a quote that gives it to one arm refuses it, as before r16.
+    if (!agrees && affirmative && !armT.startsWith('all:') && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;
 }

@@ -26,8 +26,8 @@
 # after N dates this run: the first-10 checkpoint), RERUN_LOG_DIR,
 # RERUN_PER_DAY=N (start at most N dates a day; a day starts at 02:30, after the
 # 1am cron, so the cap's work runs overnight and leaves the daytime usage
-# window free; the count survives a restart), RERUN_ACCEPT_COUNT="date:n ..."
-# (the curator approved that date's new card count n: e.g. a new talk card).
+# window free; the count survives a restart), RERUN_ACCEPT_COUNT="date:live->n ..."
+# (the curator approved that date's change from the live count to n: e.g. a new talk card).
 #
 # First run: RERUN_NO_PUSH=1 RERUN_MAX_DATES=10 scripts/rerun-corpus.sh, grade
 # those 10 dates, then run again without either variable (done.txt resumes).
@@ -151,10 +151,12 @@ wait_for_day_cap() {
     sleep 600
   done
 }
-# RERUN_ACCEPT_COUNT: is "$1:$2" an approved card count?
+# RERUN_ACCEPT_COUNT: is "$1:$2->$3" (date:live->new) an approved card count change?
 count_approved() {
-  local e
-  for e in ${RERUN_ACCEPT_COUNT:-}; do [ "$e" = "$1:$2" ] && return 0; done
+  # A quoted case match: an entry is never expanded as a glob (r18 S4).
+  local list
+  list=" $(printf '%s' "${RERUN_ACCEPT_COUNT:-}" | tr -s '[:space:]' ' ') "
+  case "$list" in *" $1:$2->$3 "*) return 0 ;; esac
   return 1
 }
 
@@ -224,7 +226,7 @@ for d in $DATES; do
   # be added (Fable checkpoint r4 P2: 05-18 and 05-30 each gained a card).
   git show "origin/main:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
   live=$(cards_in "$LOG_DIR/$d.live.json")
-  if [ "$after" -ne "$live" ] && count_approved "$d" "$after"; then
+  if [ "$after" -ne "$live" ] && count_approved "$d" "$live" "$after"; then
     say "$d: card count $live (live) -> $after approved by RERUN_ACCEPT_COUNT"
   elif [ "$after" -ne "$live" ]; then
     say "$d: card count changed $live (live) -> $after; kept for review, not committed"

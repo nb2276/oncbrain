@@ -64,17 +64,24 @@ describe('rerun-corpus daily cap', () => {
 });
 
 describe('rerun-corpus approved card count', () => {
-  const ok = (d: string, n: string, accept: string) =>
-    run(`count_approved ${d} ${n} && echo yes || echo no`, { RERUN_ACCEPT_COUNT: accept, NOW: '2026-12-13 10:00', NEXT: '' }, '').trim();
+  const ok = (d: string, live: string, n: string, accept: string) =>
+    run(`count_approved ${d} ${live} ${n} && echo yes || echo no`, { RERUN_ACCEPT_COUNT: accept, NOW: '2026-12-13 10:00', NEXT: '' }, '').trim();
 
-  it('only the approved date AND count pass', () => {
-    expect(ok('2026-05-31', '7', '2026-05-31:7')).toBe('yes');
-    expect(ok('2026-05-31', '8', '2026-05-31:7')).toBe('no');
-    expect(ok('2026-06-01', '7', '2026-05-31:7')).toBe('no');
-    expect(ok('2026-05-31', '7', '2026-06-01:7 2026-05-31:7')).toBe('yes');
+  it('only the approved date, live count AND new count pass', () => {
+    expect(ok('2026-05-31', '6', '7', '2026-05-31:6->7')).toBe('yes');
+    expect(ok('2026-05-31', '6', '8', '2026-05-31:6->7')).toBe('no');
+    // A fall from 8 to 7 is not the approved rise from 6 (r18 S1).
+    expect(ok('2026-05-31', '8', '7', '2026-05-31:6->7')).toBe('no');
+    expect(ok('2026-06-01', '6', '7', '2026-05-31:6->7')).toBe('no');
+    expect(ok('2026-05-31', '6', '7', '2026-06-01:6->7  2026-05-31:6->7')).toBe('yes');
+  });
+
+  it('an entry is never a glob (r18 S4)', () => {
+    expect(ok('2026-05-31', '6', '7', '2026-05-3?:6->7')).toBe('no');
+    expect(ok('2026-05-31', '6', '7', '*')).toBe('no');
   });
 
   it('unset approves nothing', () => {
-    expect(run('count_approved 2026-05-31 7 && echo yes || echo no', { NOW: '2026-12-13 10:00', NEXT: '' }, '').trim()).toBe('no');
+    expect(run('count_approved 2026-05-31 6 7 && echo yes || echo no', { NOW: '2026-12-13 10:00', NEXT: '' }, '').trim()).toBe('no');
   });
 });
