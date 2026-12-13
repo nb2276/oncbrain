@@ -169,7 +169,7 @@ const CROSSOVER_BEFORE = /\b(?:cross(?:ed|es|ing)?[\s-]*over\s+(?:to|onto)|cross
 // r16: not a population's prior course ("SBRT after progression on
 // osimertinib", "after failure of first-line therapy") and not "SBRT on
 // progression-free survival": those name the arm itself.
-const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence)(?![\w-])(?!\s+(?:on|of|after|with|during|while|despite|to|under)\b)/i;
+const CROSSOVER_AFTER = /^\s+(?:at|on|after|upon|following)\s+(?:disease\s+)?(?:progression|relapse|recurrence|failure)(?![\w-])(?!\s+(?:on|of(?!\s+(?:the\s+)?disease\b)|after|with|during(?!\s+follow)|while|despite|to|under)\b)/i;
 const armCrossover = (t: string, h: ArmHit) => CROSSOVER_BEFORE.test(t.slice(Math.max(0, h.s - 40), h.s)) || CROSSOVER_AFTER.test(t.slice(h.e, h.e + 40));
 const readArm = (t: string, h: ArmHit) => (armNegated(t, h) ? `¬${h.canon}` : armCrossover(t, h) ? `↻${h.canon}` : h.canon);
 
@@ -208,7 +208,8 @@ function bareVsRun(t: string, at: number, end: number, arms: ArmName[]): boolean
 // A bare comma is no join ("Compared with placebo, durvalumab ..." is a
 // comparator and a subject), and nor is a list whose first arm follows a
 // comparator word.
-const ARM_LIST_JOIN = /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and|or)|and|or|vs\.?|versus|v\.?|\/|&|compared\s+(?:with|to))\s*(?:the\s+)?$/i;
+const ARM_LIST_JOIN = /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and|or)?|and|or|vs\.?|versus|v\.?|\/|&|compared\s+(?:with|to))\s*(?:the\s+)?$/i;
+const BARE_COMMA = /^\s*(?:arms?|groups?|cohorts?)?\s*,\s*(?:the\s+)?$/i;
 function armList(t: string, h: ArmHit, arms: ArmName[]): ArmHit[] | null {
   const hits = armHits(t, arms);
   const i = hits.findIndex((x) => x.s === h.s);
@@ -218,6 +219,10 @@ function armList(t: string, h: ArmHit, arms: ArmName[]): ArmHit[] | null {
   while (a > 0 && ARM_LIST_JOIN.test(t.slice(hits[a - 1]!.e, hits[a]!.s))) a--;
   while (b < hits.length - 1 && ARM_LIST_JOIN.test(t.slice(hits[b]!.e, hits[b + 1]!.s))) b++;
   const list = hits.slice(a, b + 1);
+  // A bare comma joins only inside a list closed by and / or / vs ("A, B, and C").
+  const joinsOf = list.slice(1).map((x, k) => t.slice(list[k]!.e, x.s));
+  if (joinsOf.length > 0 && joinsOf.every((j) => BARE_COMMA.test(j))) return null;
+  if (joinsOf.length > 0 && BARE_COMMA.test(joinsOf[joinsOf.length - 1]!)) return null;
   const sStart = Math.max(0, ...[...t.slice(0, list[0]!.s).matchAll(/(?<!\d)\.(?!\d)|;|\n\n/g)].map((m) => m.index! + 1));
   if (COMPARATOR_LEAD.test(t.slice(sStart, list[0]!.s))) return null;
   return list.length >= 2 && new Set(list.map((x) => x.canon)).size === list.length ? list : null;
@@ -267,11 +272,43 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // and 94.1%"), not on separate lines or endpoints.
   const RUN_GAP = /^\s*(?:%|months?|mos?|years?|yrs?|gy)?\s*(?:,\s*(?:and|or)?|and|or|vs\.?|versus|v\.?|\/|compared\s+(?:with|to))\s*$/i;
   for (let k = 1; k < vals.length; k++) if (!RUN_GAP.test(region.slice(vals[k - 1]!.end - from, vals[k]!.at - from))) return 'unbound';
+  // "both the SBRT and observation arms", "the SBRT and observation arms
+  // combined": one pooled population, so several values are not one per arm.
+  // Values after the list that a coordinated noun comes first for ("acute and
+  // late toxicity were 60% and 40%", "PFS and OS were ...") pair with it.
+  const sStart = Math.max(0, ...ends.filter((e) => e < ls).map((e) => e + 1));
+  const pooled =
+    /\b(?:both|either|neither|each\s+of|across|pooled|combined)\s+(?:(?:the|of|patients?|in)\s+)*$/i.test(t.slice(sStart, ls)) ||
+    /^\s*(?:arms?|groups?|cohorts?)?\s*(?:combined|pooled|together|overall(?!\s+(?:survival|response|rates?)\b))\b/i.test(t.slice(le));
+  // Only the values' own line counts: a title "A vs B" over lines of
+  // "mPFS NR vs 5.7m" / "ORR 70.2% vs 42.0%" (an X post) keeps its order.
+  const gapToVals = t.slice(le, vals[0]!.at);
+  const valLine = gapToVals.slice(gapToVals.lastIndexOf('\n') + 1);
+  // A conjunction inside one endpoint ("grade 3 or higher", "progression or
+  // death", "grade 3 and above") is not a second endpoint (Codex r18b).
+  // A conjunction between two numbers ("grade 3 or 4") or a fixed phrase
+  // ("head and neck", "progression or death") is one endpoint (Codex r18c).
+  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b|\bhead\s+and\s+neck\b|\bnausea\s+and\s+vomiting\b|\bskin\s+and\s+subcutaneous\b|\bpneumonitis\s+or\s+radiation\s+pneumonitis\b|\b(?:local|loco-?regional)\s+(?:and|or)\s+distant\s+(?:progression|recurrence|failure|relapse)\b/gi, ' ');
+  // A numbered timepoint is a noun too: "1-year and 2-year survival were 60% and
+  // 40%" is two endpoints (Codex r19). A bare number ("grade 3 or 4") is not.
+  const TP = String.raw`\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b`;
+  const nounPair = !before && new RegExp(String.raw`(?:[a-z][\w-]*|${TP})\s+(?:and|or|vs\.?|versus|&)\s+(?:the\s+)?(?:[a-z]|${TP})`, 'i').test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
+  if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
   // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
   // and 48Gy stays below 5%"): it agrees only with the same list.
   const joins = list.slice(1).map((h, k) => t.slice(list[k]!.e, h.s));
   if (vals.length === 1 && joins.every((j) => /^\s*(?:arms?|groups?|cohorts?)?\s*(?:,\s*(?:and)?|and|&)\s*(?:the\s+)?$/i.test(j))) return `all:${list.map((h) => readArm(t, h)).sort().join('+')}`;
+  // One value labelled by the first arm of "A vs / compared with B" ("60% with
+  // SBRT compared with observation") is that arm's: B is the comparator.
+  // Not "60% in the SBRT vs observation arms / trial" (the pair names one
+  // population) and not a difference ("the PFS difference was 20% with SBRT
+  // compared with observation") (r19).
+  // A singular "arm / group / cohort" after B is B's own label ("compared with
+  // the observation group"); only the plural names both arms (Codex r19).
+  const collective = /^\s*(?:arms|groups|cohorts|trials?|stud(?:y|ies)|comparisons?|analys[ie]s|randomi[sz]ations?|populations?|settings?)\b/i.test(t.slice(le));
+  const diffNoun = /\b(?:difference|reduction|improvement|benefit|gain|delta)\b/i.test(t.slice(sStart, at));
+  if (vals.length === 1 && list.length === 2 && before && !pooled && !collective && !diffNoun && /^\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*(?:the\s+)?$/i.test(joins[0]!) && /^[\s%]*(?:months?|mos?|years?|yrs?|gy)?\s*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, ls))) return readArm(t, list[0]!);
   return 'unbound';
 }
 
@@ -630,7 +667,11 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
     // r16: not when the arm labels the value right after it ("60% with SBRT
     // vs 40% in observation-arm patients"): that label is the value's own.
     const labelled = armHits(t, arms).some((h) => h.s >= end && /^[\s%]*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, h.s)) && !inArmList(t, h, arms));
-    if (!labelled && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
+    // ...and only when each hyphenated arm word itself labels a value ("vs 40% in observation-arm patients").
+    // A bracket after the value ("40% (95% CI 30-50) in observation-arm
+    // patients") does not break the label (Codex r18b).
+    const hyphLabelsValue = hyph.every((a) => a.names.some((n) => new RegExp(`\\d\\s*%?\\s*(?:(?:months?|mos?|years?|yrs?)\\s+)?(?:\\([^()]*\\)\\s*)?(?:in|with|for|among)\\s+(?:the\\s+)?${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
+    if (!(labelled && hyphLabelsValue) && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
   }
   const near = nearestArmHit(t, at, end, arms);
   if (near) return readArm(t, near);
@@ -694,7 +735,7 @@ function valueRunArm(t: string, at: number, end: number, arms: ArmName[], unit: 
     // Every number in the run is in the value's unit.
     const nums = [...gap.matchAll(NUM)];
     if (nums.some((k) => UNIT_OF(t, end + k.index! + k[0].length) !== unit)) return null;
-    if (!/^\s*(?:arms?|groups?|cohorts?)?\s*(?:$|[;.)]|,|\band\s+-?\d)/i.test(t.slice(h.e))) return null;
+    if (!/^\s*(?:arms?|groups?|cohorts?)?\s*(?:$|[;.)]|,\s*(?:and\s+)?-?\d|,\s*(?!(?:and\s+|or\s+)?(?:the\s+)?[a-z])|\band\s+-?\d)/i.test(t.slice(h.e)) || inArmList(t, h, arms)) return null;
     return readArm(t, h);
   }
   return null;
@@ -989,15 +1030,26 @@ function orderHeaderBinding(
     const right = inner.slice(hits[1]!.e);
     if (left.trim() || !/^\s*(?:vs\.?|versus|v\.?)\s*$/i.test(mid) || !/^\s*(?:groups?|arms?|cohorts?|patients)?\s*$/i.test(right)) continue;
     const after = t.slice(pe, at);
-    if (/;|\.(?!\d)\s|\.$/.test(after) || armHits(after, arms).length > 0) continue;
-    // The sentence end after the value.
+    if (/;|(?<!\bvs?)\.(?!\d)\s|\.$/.test(after) || armHits(after, arms).length > 0) continue;
+    // The sentence end after the value ("vs." is no sentence end).
     const tail = t.slice(end);
-    const stop = /;|\.(?!\d)(?:\s|$)/.exec(tail);
+    const stop = /;|(?<!\bvs?)\.(?!\d)(?:\s|$)/.exec(tail);
     const sEnd = stop ? end + stop.index : t.length;
     const inBracket = (i: number) => {
       const before = t.slice(pe, i);
       return (before.match(/\(/g) ?? []).length > (before.match(/\)/g) ?? []).length;
     };
+    // An arm named after the bracket in the same sentence ("40% vs 60% in the
+    // observation and SBRT arms, respectively") labels the values itself.
+    // Only an arm that labels the values: before the last value, right after it
+    // ("... 60% in the observation and SBRT arms"), or a "respectively" list.
+    // "..., and toxicity was low with SBRT" does not (r19).
+    {
+      const later = armHits(t.slice(pe, sEnd), arms).map((h) => ({ ...h, s: h.s + pe, e: h.e + pe }));
+      const all = valuesWithUnit(pe, sEnd);
+      const lastEnd = all.length > 0 ? all[all.length - 1]!.end : pe;
+      if (/\brespectively\b/i.test(t.slice(pe, sEnd)) || later.some((h) => h.s < lastEnd || /^[\s%]*(?:(?:months?|mos?|years?|yrs?)\s+)?(?:\([^()]*\)\s*)?(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(lastEnd, h.s)))) return null;
+    }
     const vals = valuesWithUnit(pe, sEnd).filter((k) => !inBracket(k.at));
     if (vals.length < 2 || vals.length % 2 !== 0) return null;
     const isVs = (a: number, b: number) => /(?:^|[^a-z])(?:vs\.?|versus|v\.?)(?=[^a-z]|$)/i.test(t.slice(a, b).replace(/\([^()]*\)/g, ' '));
@@ -1018,6 +1070,13 @@ function isTimepoint(t: string, at: number, end: number): boolean {
   if (/^\s*-\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?|y|m)\b/i.test(after)) return true;
   if (!/^\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/i.test(after)) return false;
   const before = t.slice(Math.max(0, at - 30), at);
+  // "stabilised from 12 months" is a timepoint; "from 12 months to 18 months"
+  // is a change of value, read by the from-to rule (r18b).
+  // Only a from-phrase that names when something starts ("stabilised from 12
+  // months", "from 12 months onwards"): "up from 12 months with observation"
+  // is a value and is checked (r19).
+  const startsFrom = /\b(?:stabili[sz]\w*|plateau\w*|persist\w*|sustain\w*|maintain\w*|start\w*|begin\w*|emerg\w*|apparent|evident)\s+(?:\w+\s+){0,2}?from\s*$/i.test(before) || /^\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\s+on(?:wards?)?\b/i.test(t.slice(end, end + 24));
+  if (/\bfrom\s*$/i.test(before) && startsFrom && !/\bto\s+-?\d/i.test(t.slice(end).split(/;|\.(?!\d)/)[0] ?? '')) return true;
   return /\b(?:at|by|within|after|beyond|over|through|to|until|up to|first|of follow-?up|follow-?up(?: of)?|f\/u|followed(?: up)? for)\s*(?:a\s+)?(?:median\s+(?:of\s+)?)?$/i.test(before) || /\bfollow-?up\b|\bf\/u\b/i.test(before);
 }
 
@@ -1186,6 +1245,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       const sent = head.slice(s0);
       const noun = [...sent.matchAll(/\b(?:difference|reduction|improvement|benefit|gain)\b/gi)].pop();
       if (!noun) return false;
+      // "(absolute difference, 9.5%)", "the absolute benefit of SBRT in 2-year PFS was 20%":
+      // an absolute / relative difference noun before the value, no other value between.
+      const gap = sent.slice(noun.index!).replace(/\d+[\s-]*(?:years?|yrs?|months?|mos?)\b/gi, ' ');
+      // The value must close the noun phrase ("absolute benefit of SBRT in PFS was 20%"), not
+      // sit in a later clause ("absolute difference ... favoured SBRT (60% with SBRT vs ...)") (r19).
+      const NP = /^(?:difference|reduction|improvement|benefit|gain)s?\b(?:\s+(?:in|of|for|with|at)\s+(?:(?!\b(?:was|were|is|are|seen|observed|favou?r\w*|large|small|significant)\b)[^,;:()]){1,60}?)?\s*(?:[,:=]|\bwas\b|\bwere\b|\bis\b|\bof\b)?\s*(?:an?\s+|about\s+|approximately\s+)?$/i;
+      if (/\b(?:absolute|relative)\s+(?:[\w-]+\s+){0,3}$/i.test(sent.slice(0, noun.index!)) && !/\d/.test(gap) && NP.test(gap)) return true;
       const after = sent.slice(noun.index!);
       return armHits(after, an).some((h) => h.canon !== armBeside && COMPARATOR_LEAD.test(after.slice(0, h.s)));
     };
@@ -1226,7 +1292,50 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // Affirmative binding (Codex method review 2): a value the card ties to an
     // arm must be tied to that arm in a quote; bare quotes ("60%", "40%") or a
     // quote that names no arm cannot vouch for which arm got which value.
-    if (!agrees && affirmative && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
+    // A card value beside BOTH arms ("21% in each arm, TOS and DO-IMRT") is
+    // vouched for by a quote that says the value is each arm's ("21% each",
+    // "in both arms"). An overall rate ("overall grade 3 toxicity was 21%")
+    // does not say each arm had it (Codex r18b).
+    // The value itself is distributed: "21% each", "21% in each arm", "21% in
+    // both arms", "21% per arm". "Across both arms, overall toxicity was 21%"
+    // is a pooled rate, not each arm's (Codex r18c).
+    // The unit may come first: "12 months in each arm" (Codex r19).
+    const EACH = /^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:each\b|(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b|per\s+(?:arm|group|cohort)\b)/i;
+    // Or the phrase opens the sentence: "In each arm, toxicity was 21%", with no
+    // other number and no pool word between it and the value (Codex r19).
+    const EACH_BEFORE = /(?:^|[.;:]\s*)(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b(?![^.;\d]*\b(?:combined|pooled|together|overall|total|across)\b)[^.;\d]*$/i;
+    const POOLED_AFTER = /^\s*(?:combined|pooled|together|overall)\b/i;
+    // Same unit as the card's value ("21 each" is a count, not 21%), and not a pooled rate ("21% in both arms combined") (r19).
+    const cardUnit = UNIT_OF(masked, m.index! + m[0].length);
+    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => {
+      if (Math.abs(Number(k[0])) !== v || UNIT_OF(q, k.index! + k[0].length) !== cardUnit) return false;
+      const tail = q.slice(k.index! + k[0].length);
+      const e = EACH.exec(tail);
+      if (e) return !POOLED_AFTER.test(tail.slice(e[0].length));
+      // The lookahead in EACH_BEFORE refuses a pool word anywhere up to the value;
+      // a pool word that modifies the value itself cancels it too ("21% overall",
+      // "21% in total") (Codex r19b), but not one in a later phrase ("21% after a
+      // total dose of 60 Gy") (Codex r19c).
+      // Later in the clause, a pool word that pools the ARMS still counts ("21%
+      // when both arms were pooled", "in the pooled analysis") (Codex r19d).
+      // Fail closed: an arm-pooling phrase ANYWHERE in the rest of the sentence,
+      // brackets included, cancels the exemption. Three rounds of trying to scope
+      // it to this value (next value, CI, timepoint) each let a pooled rate
+      // through (Codex r19e-r19g). The cost is a rare withheld true card ("21%
+      // and survival was 80% in the pooled analysis"), never a published wrong one.
+      // The sentence ends at a ";" or a full stop before a word or the end,
+      // never inside a bracket ("(95% CI: 18-24%; n=100)", "(Fig. 2)") and not
+      // after an abbreviation (Codex r19h). Bracket words stay in the scan.
+      // Quotes arrive lower-cased here, so no capital-letter test.
+      let flat = tail;
+      for (let n = 0; n < 3; n++) flat = flat.replace(/\(([^()]*)\)|\[([^[\]]*)\]/g, (_s, a, b) => ` ${String(a ?? b).replace(/[.;]/g, ' ')} `);
+      // A sentence may start with a number or a citation too ("21%. 2-year
+      // survival was ...", "21%. [12] ...") (Codex r19i); a decimal has no space.
+      const clause = flat.split(/;|(?<!\b(?:fig|figs|tab|al|vs|approx|no|ref|e\.g|i\.e|cf|p))\.(?=\s+[a-z0-9([]|\s*$)/i)[0] ?? '';
+      const poolsArms = /\b(?:arms?|groups?|cohorts?|populations?|patients|data)\s+(?:were\s+|was\s+|are\s+|is\s+)?(?:pooled|combined|taken\s+together)\b|\b(?:pooled|combined)\s+(?:arms?|groups?|cohorts?|analys[ie]s|populations?|data|cohort)\b|\bacross\s+(?:both|all|the)\s+(?:arms?|groups?|cohorts?)\b/i.test(clause);
+      return EACH_BEFORE.test(q.slice(0, k.index!)) && !poolsArms && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
+    }));
+    if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;
 }
@@ -1318,8 +1427,14 @@ function quoteNotSignificant(q: string): boolean {
   return false;
 }
 
+// A benefit verb the sentence itself negates is not a benefit claim: "SBRT
+// failed to improve OS", "OS was not improved", "no improvement in PFS"
+// (Codex r18). Only the negated verb is removed; another benefit verb in the
+// same sentence is still checked.
+const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|benefit)\w*|\b(?:not\s+(?:been\s+|be\s+)?|never\s+(?!been\b)(?:be\s+)?)(?:significantly\s+)?lower\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
+
 export function nonSigFailure(text: string, quotes: string[]): string | null {
-  if (!BENEFIT.test(text) || HEDGE.test(text) || quotes.length === 0) return null;
+  if (!BENEFIT.test(text.replace(NEGATED_BENEFIT, ' ')) || HEDGE.test(text) || quotes.length === 0) return null;
   // Only quotes that carry a statistic decide; a rate quote alone says nothing
   // about significance.
   // A table cell "OS 0.85 (0.70-1.03)" is a ratio with its interval too.

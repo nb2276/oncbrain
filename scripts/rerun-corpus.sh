@@ -26,8 +26,10 @@
 # after N dates this run: the first-10 checkpoint), RERUN_LOG_DIR,
 # RERUN_PER_DAY=N (start at most N dates a day; a day starts at 02:30, after the
 # 1am cron, so the cap's work runs overnight and leaves the daytime usage
-# window free; the count survives a restart), RERUN_ACCEPT_COUNT="date:n ..."
-# (the curator approved that date's new card count n: e.g. a new talk card).
+# window free; the count survives a restart), RERUN_EVERY_DAYS=N (start a date
+# only when N run days have passed since the last date started: N=2 builds one
+# date every other day; it also survives a restart), RERUN_ACCEPT_COUNT="date:live->n ..."
+# (the curator approved that date's change from the live count to n: e.g. a new talk card).
 #
 # First run: RERUN_NO_PUSH=1 RERUN_MAX_DATES=10 scripts/rerun-corpus.sh, grade
 # those 10 dates, then run again without either variable (done.txt resumes).
@@ -46,6 +48,10 @@ PER_DAY_LOG="$LOG_DIR/per-day.txt"
 touch "$PER_DAY_LOG"
 if [ -n "${RERUN_PER_DAY:-}" ] && ! [[ "$RERUN_PER_DAY" =~ ^[1-9][0-9]*$ ]]; then
   echo "RERUN_PER_DAY must be a positive integer" >&2
+  exit 2
+fi
+if [ -n "${RERUN_EVERY_DAYS:-}" ] && ! [[ "$RERUN_EVERY_DAYS" =~ ^[1-9][0-9]*$ ]]; then
+  echo "RERUN_EVERY_DAYS must be a positive integer" >&2
   exit 2
 fi
 DATES="${RERUN_DATES:-$(ls data/digests/*.json | sed 's#.*/##; s#\.json$##' | sort)}"
@@ -151,10 +157,35 @@ wait_for_day_cap() {
     sleep 600
   done
 }
-# RERUN_ACCEPT_COUNT: is "$1:$2" an approved card count?
+# Whole days from run day $1 to run day $2 (YYYY-MM-DD). Both are read at noon
+# UTC, so a DST change or the time of day never moves the count.
+days_from() {
+  local a b
+  a=$(date -j -u -f '%F %H:%M:%S' "$1 12:00:00" +%s 2>/dev/null || date -u -d "$1 12:00:00" +%s) || return 1
+  b=$(date -j -u -f '%F %H:%M:%S' "$2 12:00:00" +%s 2>/dev/null || date -u -d "$2 12:00:00" +%s) || return 1
+  echo $(( (b - a) / 86400 ))
+}
+# RERUN_EVERY_DAYS: wait until N run days have passed since the last date started
+# (the last line of per-day.txt).
+wait_for_spacing() {
+  [ -n "${RERUN_EVERY_DAYS:-}" ] || return 0
+  local last gap said=""
+  last=$(tail -n 1 "$PER_DAY_LOG" | cut -d' ' -f1)
+  [ -n "$last" ] || return 0
+  while :; do
+    # An unreadable day waits too: a spacing that fails open would build every day.
+    gap=$(days_from "$last" "$(run_day)") || gap=-1
+    [ "$gap" -ge "$RERUN_EVERY_DAYS" ] && break
+    [ -n "$said" ] || { say "spacing: last date started on run day $last; next start $RERUN_EVERY_DAYS run days later, at 02:30"; said=1; }
+    sleep 600
+  done
+}
+# RERUN_ACCEPT_COUNT: is "$1:$2->$3" (date:live->new) an approved card count change?
 count_approved() {
-  local e
-  for e in ${RERUN_ACCEPT_COUNT:-}; do [ "$e" = "$1:$2" ] && return 0; done
+  # A quoted case match: an entry is never expanded as a glob (r18 S4).
+  local list
+  list=" $(printf '%s' "${RERUN_ACCEPT_COUNT:-}" | tr -s '[:space:]' ' ') "
+  case "$list" in *" $1:$2->$3 "*) return 0 ;; esac
   return 1
 }
 
@@ -182,6 +213,7 @@ for d in $DATES; do
   fi
   processed=$((processed + 1))
   wait_for_day_cap
+  wait_for_spacing
   wait_for_cron
   echo "$(run_day) $d" >> "$PER_DAY_LOG"
   before=$(cards_in "data/digests/$d.json")
@@ -224,7 +256,7 @@ for d in $DATES; do
   # be added (Fable checkpoint r4 P2: 05-18 and 05-30 each gained a card).
   git show "origin/main:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || git show "HEAD:data/digests/$d.json" > "$LOG_DIR/$d.live.json" 2>/dev/null || : > "$LOG_DIR/$d.live.json"
   live=$(cards_in "$LOG_DIR/$d.live.json")
-  if [ "$after" -ne "$live" ] && count_approved "$d" "$after"; then
+  if [ "$after" -ne "$live" ] && count_approved "$d" "$live" "$after"; then
     say "$d: card count $live (live) -> $after approved by RERUN_ACCEPT_COUNT"
   elif [ "$after" -ne "$live" ]; then
     say "$d: card count changed $live (live) -> $after; kept for review, not committed"
@@ -250,8 +282,23 @@ for d in $DATES; do
   if git diff --cached --quiet; then
     say "$d: no change"
   else
-    git commit -q -m "content: v0.66 re-run $d ($after cards)" && say "$d: committed ($before -> $after cards)"
-    since_push=$((since_push + 1))
+    if git commit -q -m "content: v0.66 re-run $d ($after cards)"; then
+      say "$d: committed ($before -> $after cards)"
+      since_push=$((since_push + 1))
+    else
+      # A failed commit (a hook, signing) is not done: unstage, restore the
+      # live files and hold the date, so no later commit carries it (Codex r18).
+      say "$d: commit failed; held"
+      echo "$d commit-failed" >> "$FAILED"
+      # If the index cannot be reset (a held index.lock, a full disk), the
+      # staged date would ride on the next date's commit: stop instead (r19).
+      if ! git reset -q -- "data/digests/$d.json" data/obsidian || ! git diff --cached --quiet; then
+        say "$d: commit failed and the index could not be reset; stopping"
+        exit 2
+      fi
+      reset_date
+      continue
+    fi
   fi
   echo "$d" >> "$DONE"
   if [ $since_push -ge "$PUSH_EVERY" ]; then

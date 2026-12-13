@@ -32,14 +32,16 @@ export function statedPrimaryPhrases(sourceText: string): string[] {
   const out: string[] = [];
   const t = sourceText.replace(/[•·▪●]/g, ' ');
   const res = [
-    /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?)\s+(?:was|were|is|:|of\s+the\s+(?:study|trial)\s+was)\s*([^.;\n]{3,90})/gi,
+    // "Primary endpoint: OS" has no space before the colon (Codex r18).
+    /\bprimary\s+(?:efficacy\s+)?(?:end\s?-?points?|outcomes?|objectives?)(?:\s+(?:was|were|is|of\s+the\s+(?:study|trial)\s+was)|\s*:)\s*([^.;\n]{3,90})/gi,
     /(?<!\b(?:site|sites|origin|unknown)\s+of\s+)\bprimary\s*:\s*\n?\s*([^\n.;]{3,80})/gi,
     /1°\s?(?:EP|end\s?point|outcome)\s*[:=]?\s*([^\n.;]{3,80})/gi,
     // A slide list: "Primary" (or "Primary endpoint") alone on a line, the
     // endpoint on the next.
     /(?:^|\n)\s*primary(?:\s+(?:end\s?-?points?|outcomes?|objectives?))?\s*:?\s*\n\s*([^\n]{3,60})/gi,
   ];
-  for (const re of res) for (const m of t.matchAll(re)) out.push(m[1]!.trim());
+  // "Primary endpoint: OS, key secondary endpoint PFS": the phrase stops where a secondary one starts (r19).
+  for (const re of res) for (const m of t.matchAll(re)) out.push(m[1]!.split(/[,(]?\s*\b(?:(?:key|main|other)\s+)?(?:secondary|exploratory|tertiary)\b/i)[0]!.trim());
   return out;
 }
 
@@ -61,6 +63,20 @@ const EP_WORDS: Array<[RegExp, string]> = [
   [/\bquality\s+of\s+life\b|\bqol\b|\bepic\b/i, 'qol'],
 ];
 export const epKeys = (x: string) => new Set(EP_WORDS.filter(([re]) => re.test(x)).map(([, k]) => k));
+
+/**
+ * Does an endpoint shown on the card agree with one the sources call primary?
+ * A generic "PFS" agrees with a stated rPFS / mPFS / icPFS (the source's own
+ * shorthand; Opus r6), unless the shown text qualifies it as another PFS
+ * ("extracranial PFS"; Opus r7).
+ */
+export function endpointAgrees(shown: Set<string>, stated: Set<string>, shownText: string, lead = false): boolean {
+  const otherPfs = /\b(?:extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\b/i.test(shownText) || (lead && /\b(?:overall|psa|biochemical|clinical)\s+(?:pfs|progression)/i.test(shownText));
+  // A Result line's generic "PFS" is not a stated icPFS: brain-metastasis
+  // sources report overall PFS beside it as its own endpoint (r19).
+  const qualified = lead ? ['rpfs', 'mpfs'] : ['rpfs', 'mpfs', 'icpfs'];
+  return [...shown].some((k) => stated.has(k) || (k === 'pfs' && !otherPfs && qualified.some((q) => stated.has(q))));
+}
 
 /**
  * Does the card's primary endpoint name match an endpoint the sources call
