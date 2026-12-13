@@ -54,13 +54,20 @@ describe('CONSORT diagram rendering', () => {
     expect(structured.length).toBeGreaterThan(0);
   });
 
-  it('never draws an impossible flow already in the corpus (arms over the randomized total)', () => {
-    const star = listStudyPages().find((e) => e.study.slug === 'star-trec');
-    expect(star, 'STAR-TREC fixture card').toBeTruthy();
-    expect(renderable(star!.study.consort as ConsortLike)).toBe(false);
-    if (existsSync(pageFor(star!.param))) {
-      expect(readFileSync(pageFor(star!.param), 'utf8')).not.toMatch(/class="consort-flow/);
-    }
+  it('never draws an impossible flow (arms over the randomized total)', () => {
+    // The pre-v0.66 STAR-TREC card (2026-08-24) carried this flow: three arms
+    // allocating 426 of a printed 384. The v0.66 rerun rebuilt that card with a
+    // coherent two-arm flow, so the case is pinned here instead of read from the
+    // corpus; the next test still checks every incoherent corpus flow on its page.
+    const oldStarTrec: ConsortLike = {
+      randomized: 384,
+      arms: [
+        { label: 'LCCRT-OP', allocated: 172 },
+        { label: 'SCRT-OP', allocated: 172 },
+        { label: 'Primary TME (40 randomised + 42 by preference)', allocated: 82 },
+      ],
+    };
+    expect(renderable(oldStarTrec)).toBe(false);
   });
 
   it('never renders a one-arm "flow"', () => {
