@@ -284,7 +284,10 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // "mPFS NR vs 5.7m" / "ORR 70.2% vs 42.0%" (an X post) keeps its order.
   const gapToVals = t.slice(le, vals[0]!.at);
   const valLine = gapToVals.slice(gapToVals.lastIndexOf('\n') + 1);
-  const nounPair = !before && /\b(?:and|or|vs\.?|versus|&)\b/i.test(valLine.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
+  // A conjunction inside one endpoint ("grade 3 or higher", "progression or
+  // death", "grade 3 and above") is not a second endpoint (Codex r18b).
+  const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b/gi, ' ');
+  const nounPair = !before && /\b(?:and|or|vs\.?|versus|&)\b/i.test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
   if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
   // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
@@ -653,7 +656,9 @@ function bindInText(t: string, at: number, end: number, arms: ArmName[], sent?: 
     // vs 40% in observation-arm patients"): that label is the value's own.
     const labelled = armHits(t, arms).some((h) => h.s >= end && /^[\s%]*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, h.s)) && !inArmList(t, h, arms));
     // ...and only when each hyphenated arm word itself labels a value ("vs 40% in observation-arm patients").
-    const hyphLabelsValue = hyph.every((a) => a.names.some((n) => new RegExp(`\\d\\s*%?\\s*(?:months?\\s+)?(?:in|with|for|among)\\s+(?:the\\s+)?${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
+    // A bracket after the value ("40% (95% CI 30-50) in observation-arm
+    // patients") does not break the label (Codex r18b).
+    const hyphLabelsValue = hyph.every((a) => a.names.some((n) => new RegExp(`\\d\\s*%?\\s*(?:(?:months?|mos?|years?|yrs?)\\s+)?(?:\\([^()]*\\)\\s*)?(?:in|with|for|among)\\s+(?:the\\s+)?${namePattern(n)}-(?:arms?|groups?|cohorts?|treated|managed|assigned|randomi[sz]ed)\\b`, 'i').test(sentence)));
     if (!(labelled && hyphLabelsValue) && hyph.some((a) => !plain.has(a.canon))) return 'unbound';
   }
   const near = nearestArmHit(t, at, end, arms);
@@ -1045,6 +1050,9 @@ function isTimepoint(t: string, at: number, end: number): boolean {
   if (/^\s*-\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?|y|m)\b/i.test(after)) return true;
   if (!/^\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b/i.test(after)) return false;
   const before = t.slice(Math.max(0, at - 30), at);
+  // "stabilised from 12 months" is a timepoint; "from 12 months to 18 months"
+  // is a change of value, read by the from-to rule (r18b).
+  if (/\bfrom\s*$/i.test(before) && !/\bto\s+-?\d/i.test(t.slice(end).split(/[.;]/)[0] ?? '')) return true;
   return /\b(?:at|by|within|after|beyond|over|through|to|until|up to|first|of follow-?up|follow-?up(?: of)?|f\/u|followed(?: up)? for)\s*(?:a\s+)?(?:median\s+(?:of\s+)?)?$/i.test(before) || /\bfollow-?up\b|\bf\/u\b/i.test(before);
 }
 
@@ -1257,9 +1265,13 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // Affirmative binding (Codex method review 2): a value the card ties to an
     // arm must be tied to that arm in a quote; bare quotes ("60%", "40%") or a
     // quote that names no arm cannot vouch for which arm got which value.
-    // A card value beside BOTH arms ("21% in each arm, TOS and DO-IMRT") makes no
-    // one-arm claim: only a quote that gives it to one arm refuses it, as before r16.
-    if (!agrees && affirmative && !armT.startsWith('all:') && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
+    // A card value beside BOTH arms ("21% in each arm, TOS and DO-IMRT") is
+    // vouched for by a quote that says the value is each arm's ("21% each",
+    // "in both arms"). An overall rate ("overall grade 3 toxicity was 21%")
+    // does not say each arm had it (Codex r18b).
+    const EACH = /\b(?:each|both|either)\b|\ball\s+(?:the\s+)?(?:arms|groups|cohorts)\b|\bacross\s+(?:the\s+)?(?:arms|groups|cohorts)\b|\bper\s+(?:arm|group)\b/i;
+    const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => Math.abs(Number(k[0])) === v && EACH.test(q.slice(Math.max(0, k.index! - 40), k.index! + k[0].length + 40))));
+    if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
   return null;
 }

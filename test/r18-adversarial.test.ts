@@ -66,3 +66,34 @@ describe('r18 F1 scope: a noun pair counts only on the values\' own line', () =>
     expect(run('Per the post, ORR was 42.0% with Sac-TMT + Pembro vs 70.2% with Pembro.', ['ORR 70.2% vs 42.0%'], OPTI, post)).not.toBeNull();
   });
 });
+
+describe('r18b (Codex review of the r18 fixes)', () => {
+  it('an overall rate does not vouch for "in each arm"; "21% each" does', () => {
+    const src = 'Patients were randomized to SBRT or observation. Overall grade 3 toxicity was 21%.';
+    expect(run('Grade 3 toxicity was 21% in each arm, SBRT and observation.', [src], SO, src)).not.toBeNull();
+    const each = 'Grade 3 toxicity was 21% each with SBRT and observation.';
+    expect(run('Grade 3 toxicity was 21% in each arm, SBRT and observation.', [each], SO, each)).toBeNull();
+  });
+  it('"grade 3 or higher" is one endpoint: the arm list keeps its order', () => {
+    const q = ['In the SBRT and observation arms, grade 3 or higher toxicity was 60% and 40%.'];
+    expect(run('Grade 3 or higher toxicity was 60% with SBRT and 40% with observation.', q, SO)).toBeNull();
+    expect(run('Grade 3 or higher toxicity was 40% with SBRT and 60% with observation.', q, SO)).not.toBeNull();
+    // A real endpoint pair on the values' line still reads nothing.
+    expect(run('PFS was 60% with SBRT and 40% with observation.', ['In the SBRT and observation arms, PFS and OS were 60% and 40%.'], SO)).not.toBeNull();
+  });
+  it('a CI bracket before "in observation-arm patients" keeps the label', () => {
+    const q = ['Toxicity was 60% with SBRT vs 40% (95% CI 30-50) in observation-arm patients.'];
+    expect(run('Toxicity was 60% with SBRT.', q, SO)).toBeNull();
+    expect(run('Toxicity was 40% with SBRT.', q, SO)).not.toBeNull();
+  });
+});
+
+describe('r18b: "from N months"', () => {
+  it('"from 12 months to 18 months" is still a value change, not a timepoint: the swap is refused', () => {
+    const q = ['Median OS improved from 12 months with observation to 18 months with SBRT.'];
+    expect(run('Median OS was 12 months with SBRT vs 18 months with observation.', q, SO)).not.toBeNull();
+  });
+  // Pre-existing (55f5f62 too): the true card on this from-to wording is refused
+  // ("its quote gives it to observation"). Not this batch.
+  it.todo('"from X with A to Y with B" keeps the true card');
+});
