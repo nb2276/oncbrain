@@ -1596,9 +1596,20 @@ export function groundCardBrief(brief: CardBrief | null | undefined, opts: CardG
     // The words before each quote in the source too: a card that drops "PSA" from "PSA PFS" (r19).
     // Only the quote's own sentence: "Clinical PFS was also assessed." before
     // "Radiographic PFS was 60%" is another endpoint (Codex r19).
-    // A single newline is a PDF line wrap ("PSA\nPFS was 60%"), not a sentence
-    // end; a blank line is (Codex r19b).
-    const before = quotes.map((q) => { const i = o.sourceText.indexOf(q); if (i <= 0) return ''; const w = o.sourceText.slice(Math.max(0, i - 40), i).replace(/\n\s*\n/g, '. ').replace(/\n/g, ' '); return w.slice(w.search(/[^.;]*$/)); }).join(' ');
+    // The quote's own line, from its sentence start. A line break joins only
+    // where it splits a qualifier from its endpoint ("PSA\nPFS was 60%", a PDF
+    // wrap) (Codex r19b); a list line before it ("Secondary: clinical PFS\n")
+    // is another entry (Codex r19c).
+    const QUAL = /\b(?:overall|psa|biochemical|clinical|radiographic|intracranial|extra-?cranial|systemic|distant|extra-?hepatic|non-?cns)\s*$/i;
+    const before = quotes.map((q) => {
+      const i = o.sourceText.indexOf(q);
+      if (i <= 0) return '';
+      const lines = o.sourceText.slice(Math.max(0, i - 40), i).split('\n');
+      const own = lines[lines.length - 1]!;
+      const prev = lines.length > 1 ? lines[lines.length - 2]! : '';
+      const w = own.trim() === '' && QUAL.test(prev) ? prev.match(QUAL)![0] : own;
+      return w.slice(w.search(/[^.;]*$/));
+    }).join(' ');
     if (stated.size === 0 || first.size === 0 || endpointAgrees(first, stated, `${before} ${lead}`, true)) return null;
     return `it leads with ${[...first].join('/')}, but the sources' primary endpoint is ${[...stated].join('/')} (lead with the primary result)`;
   };

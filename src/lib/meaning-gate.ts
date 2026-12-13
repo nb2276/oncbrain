@@ -1313,9 +1313,10 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
       const e = EACH.exec(tail);
       if (e) return !POOLED_AFTER.test(tail.slice(e[0].length));
       // The lookahead in EACH_BEFORE refuses a pool word anywhere up to the value;
-      // the rest of the value's clause must not pool it either ("21% overall") (Codex r19b).
-      const clause = tail.split(/[.;,]/)[0] ?? '';
-      return EACH_BEFORE.test(q.slice(0, k.index!)) && !/\b(?:combined|pooled|together|overall(?!\s+(?:survival|response)\b)|total|across)\b/i.test(clause);
+      // a pool word that modifies the value itself cancels it too ("21% overall",
+      // "21% in total") (Codex r19b), but not one in a later phrase ("21% after a
+      // total dose of 60 Gy") (Codex r19c).
+      return EACH_BEFORE.test(q.slice(0, k.index!)) && !/^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:overall|combined|pooled|together|in\s+total|in\s+aggregate|across\s+(?:both|all|the)\b)/i.test(tail);
     }));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }

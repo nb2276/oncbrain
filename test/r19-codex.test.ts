@@ -43,6 +43,10 @@ describe('Codex P2: a shared result in other units and with the phrase first', (
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% overall.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% in total.'], SO)).not.toBeNull();
     expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21%, and overall survival was similar.'], SO)).toBeNull();
+    // r19c: a pool word in a later phrase does not pool the value.
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% after a total dose of 60 Gy.'], SO)).toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In each arm, toxicity was 21% after combined chemotherapy and radiotherapy.'], SO)).toBeNull();
+    expect(run('Toxicity was 21% with SBRT and observation.', ['In both arms, toxicity was 21% across both arms.'], SO)).not.toBeNull();
     expect(run('Grade 3 toxicity was 21% with SBRT and observation.', ['We randomised 21 each to SBRT and observation; grade 3 toxicity was 30%'], SO)).not.toBeNull();
     expect(run('Median OS was 12 months with SBRT and observation.', ['Median OS was 12% in each arm.'], SO)).not.toBeNull();
   });
@@ -64,6 +68,12 @@ describe('Codex P2: only the quoted endpoint\'s own qualifier counts', () => {
     expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['PFS was 60% with SBRT and 40% with observation']), o(wrap)).brief?.share_line ?? null).toBeNull();
     const para = 'The primary endpoint was radiographic progression-free survival. Secondary: clinical PFS\n\nRadiographic PFS was 60% with SBRT and 40% with observation.';
     expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['Radiographic PFS was 60% with SBRT and 40% with observation']), o(para)).brief?.share_line ?? null).not.toBeNull();
+  });
+  it('r19c: a list line before the quote is another entry (slide OCR)', () => {
+    const list = 'The primary endpoint was radiographic progression-free survival.\nSecondary: clinical PFS\nRadiographic PFS was 60% with SBRT and 40% with observation';
+    expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['Radiographic PFS was 60% with SBRT and 40% with observation']), o(list)).brief?.share_line ?? null).not.toBeNull();
+    const list2 = 'The primary endpoint was radiographic progression-free survival.\nSecondary: clinical PFS\nPFS was 60% with SBRT and 40% with observation';
+    expect(groundCardBrief(b('PFS was 60% with SBRT vs 40% with observation.', ['PFS was 60% with SBRT and 40% with observation']), o(list2)).brief?.share_line ?? null).not.toBeNull();
   });
 });
 
