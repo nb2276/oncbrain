@@ -289,7 +289,10 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // A conjunction between two numbers ("grade 3 or 4") or a fixed phrase
   // ("head and neck", "progression or death") is one endpoint (Codex r18c).
   const oneEndpoint = valLine.replace(/\b(?:or|and)\s+(?:higher|greater|above|more|worse|death)\b|\bor\s+(?:any\s+)?(?:cause\s+)?death\b|\bhead\s+and\s+neck\b|\bnausea\s+and\s+vomiting\b|\bskin\s+and\s+subcutaneous\b|\bpneumonitis\s+or\s+radiation\s+pneumonitis\b|\b(?:local|loco-?regional)\s+(?:and|or)\s+distant\s+(?:progression|recurrence|failure|relapse)\b/gi, ' ');
-  const nounPair = !before && /[a-z][\w-]*\s+(?:and|or|vs\.?|versus|&)\s+(?:the\s+)?[a-z]/i.test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
+  // A numbered timepoint is a noun too: "1-year and 2-year survival were 60% and
+  // 40%" is two endpoints (Codex r19). A bare number ("grade 3 or 4") is not.
+  const TP = String.raw`\d+(?:\.\d+)?\s*-?\s*(?:years?|yrs?|months?|mos?|weeks?|wks?|days?)\b`;
+  const nounPair = !before && new RegExp(String.raw`(?:[a-z][\w-]*|${TP})\s+(?:and|or|vs\.?|versus|&)\s+(?:the\s+)?(?:[a-z]|${TP})`, 'i').test(oneEndpoint.replace(/^\s*(?:arms?|groups?|cohorts?)\b/i, ''));
   if (vals.length === list.length && (pooled || nounPair)) return 'unbound';
   if (vals.length === list.length) return readArm(t, list[i]!);
   // One value beside an "A and B" list is every listed arm's ("IBTR with 40+16Gy
@@ -301,7 +304,9 @@ function listOrder(t: string, at: number, end: number, h: ArmHit, arms: ArmName[
   // Not "60% in the SBRT vs observation arms / trial" (the pair names one
   // population) and not a difference ("the PFS difference was 20% with SBRT
   // compared with observation") (r19).
-  const collective = /^\s*(?:arms?|groups?|cohorts?|trials?|stud(?:y|ies)|comparisons?|analys[ie]s|randomi[sz]ations?|populations?|settings?)\b/i.test(t.slice(le));
+  // A singular "arm / group / cohort" after B is B's own label ("compared with
+  // the observation group"); only the plural names both arms (Codex r19).
+  const collective = /^\s*(?:arms|groups|cohorts|trials?|stud(?:y|ies)|comparisons?|analys[ie]s|randomi[sz]ations?|populations?|settings?)\b/i.test(t.slice(le));
   const diffNoun = /\b(?:difference|reduction|improvement|benefit|gain|delta)\b/i.test(t.slice(sStart, at));
   if (vals.length === 1 && list.length === 2 && before && !pooled && !collective && !diffNoun && /^\s*(?:vs\.?|versus|v\.?|compared\s+(?:with|to))\s*(?:the\s+)?$/i.test(joins[0]!) && /^[\s%]*(?:months?|mos?|years?|yrs?|gy)?\s*(?:in|with|for|among)\s+(?:the\s+)?$/i.test(t.slice(end, ls))) return readArm(t, list[0]!);
   return 'unbound';
@@ -1294,13 +1299,21 @@ export function armFailure(text: string, quotes: string[], arms: Array<{ name: s
     // The value itself is distributed: "21% each", "21% in each arm", "21% in
     // both arms", "21% per arm". "Across both arms, overall toxicity was 21%"
     // is a pooled rate, not each arm's (Codex r18c).
-    const EACH = /^\s*%?\s*(?:each\b|(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b|per\s+(?:arm|group|cohort)\b)/i;
+    // The unit may come first: "12 months in each arm" (Codex r19).
+    const EACH = /^\s*(?:%|months?|mos?|years?|yrs?|weeks?|wks?|days?|gy)?\s*(?:each\b|(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b|per\s+(?:arm|group|cohort)\b)/i;
+    // Or the phrase opens the sentence: "In each arm, toxicity was 21%", with no
+    // other number and no pool word between it and the value (Codex r19).
+    const EACH_BEFORE = /(?:^|[.;:]\s*)(?:in|for|with)\s+(?:each|both|either)\s+(?:of\s+the\s+)?(?:arms?|groups?|cohorts?)\b(?![^.;\d]*\b(?:combined|pooled|together|overall|total|across)\b)[^.;\d]*$/i;
+    const POOLED_AFTER = /^\s*(?:combined|pooled|together|overall)\b/i;
     // Same unit as the card's value ("21 each" is a count, not 21%), and not a pooled rate ("21% in both arms combined") (r19).
     const cardUnit = UNIT_OF(masked, m.index! + m[0].length);
     const shared = armT.startsWith('all:') && qs.some((q) => [...q.matchAll(NUM)].some((k) => {
+      if (Math.abs(Number(k[0])) !== v || UNIT_OF(q, k.index! + k[0].length) !== cardUnit) return false;
       const tail = q.slice(k.index! + k[0].length);
       const e = EACH.exec(tail);
-      return Math.abs(Number(k[0])) === v && !!e && UNIT_OF(q, k.index! + k[0].length) === cardUnit && !/^\s*(?:combined|pooled|together|overall)\b/i.test(tail.slice(e[0].length));
+      if (e) return !POOLED_AFTER.test(tail.slice(e[0].length));
+      // The lookahead in EACH_BEFORE refuses a pool word anywhere up to the value.
+      return EACH_BEFORE.test(q.slice(0, k.index!));
     }));
     if (!agrees && affirmative && !shared && isArmResult(masked, m.index!, m.index! + m[0].length)) return `${m[0]} sits beside ${armT} on the card but no quote ties it to that arm`;
   }
@@ -1398,7 +1411,7 @@ function quoteNotSignificant(q: string): boolean {
 // failed to improve OS", "OS was not improved", "no improvement in PFS"
 // (Codex r18). Only the negated verb is removed; another benefit verb in the
 // same sentence is still checked.
-const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|benefit)\w*|\bnot\s+(?:been\s+|be\s+)?(?:significantly\s+)?lower\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
+const NEGATED_BENEFIT = /\bfail(?:ed|s|ing)?\s+to\s+(?:significantly\s+)?\w+|\b(?:not|never)\s+(?:been\s+|be\s+)?(?:significantly\s+)?(?:improv|reduc|prolong|extend|lengthen|benefit)\w*|\b(?:not\s+(?:been\s+|be\s+)?|never\s+(?!been\b)(?:be\s+)?)(?:significantly\s+)?lower\w*|\bno\s+(?:significant\s+|clear\s+|meaningful\s+)?(?:improvement|benefit|reduction|gain)s?\b/gi;
 
 export function nonSigFailure(text: string, quotes: string[]): string | null {
   if (!BENEFIT.test(text.replace(NEGATED_BENEFIT, ' ')) || HEDGE.test(text) || quotes.length === 0) return null;
