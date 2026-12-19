@@ -4,7 +4,7 @@
     "slug": "asco-2026",
     "name": "ASCO Annual Meeting 2026"
   },
-  "generated_at": 1797008691668,
+  "generated_at": 1797676266616,
   "slug_aliases": [
     "breast-rt-systemic-concurrency-review",
     "breast-rt-systemic-concurrent",
@@ -15,9 +15,397 @@
     "rt-systemic-therapy-timing-review"
   ],
   "digest": {
-    "top_line": "mRCAT-III: pCR 61.0% with node-sparing SCRT, CAPOX and tislelizumab vs 28.6% with conventional SCRT and CAPOX (P < 0.0001), randomised phase 3.",
-    "tldr": "All three items address RT given with systemic therapy. Lower GI, mRCAT-III: pCR 61.0% with node-sparing SCRT, CAPOX and tislelizumab vs 28.6% with conventional SCRT and CAPOX, a surrogate. Thoracic, ES-SCLC: mOS 10.0 mo with chemoimmunotherapy plus TRT vs 11.8 mo with chemoimmunotherapy, not significant (p=0.40), seen only via an X post.",
+    "top_line": "mRCAT-III: pCR 61.0% with node-sparing SCRT + CAPOX + tislelizumab vs 28.6% with conventional SCRT + CAPOX, P < 0.0001, in a randomised phase 3.",
+    "tldr": "All three items ask how RT combines with systemic therapy. In lower-GI, mRCAT-III pCR was 61.0% with node-sparing SCRT, CAPOX and tislelizumab vs 28.6% with conventional SCRT and CAPOX. In thoracic ES-SCLC, mOS was 10.0 mo with chemoimmunotherapy plus TRT vs 11.8 mo with chemoimmunotherapy (p=0.40, per the post).",
     "sites": [
+      {
+        "disease_site": "lower-gi",
+        "intro": null,
+        "studies": [
+          {
+            "name": "mRCAT-III",
+            "tldr": "pCR was 61.0% in the Experimental arm (node-sparing SCRT, CAPOX, tislelizumab) vs 28.6% in the Control arm (conventional SCRT, CAPOX), P < 0.0001.",
+            "details": [
+              "🔍 Randomised, open-label phase 3 at 17 hospitals in China, 77 pts per arm",
+              "💊 Experimental: node-sparing SCRT 5Gy*5d + CAPOX + tislelizumab",
+              "💊 Control: conventional SCRT 5Gy*5d + CAPOX",
+              "📊 pCR (ITT) 61.0% in the Experimental arm vs 28.6% in the Control arm, P < 0.0001",
+              "📊 MPR 77.9% in the Experimental arm vs 50.6% in the Control arm, P < 0.0001",
+              "⚠️ Nodal omission and tislelizumab bundled in one arm",
+              "⚠️ pCR is a surrogate. No EFS or OS on the slides shown"
+            ],
+            "figures": [
+              {
+                "url": "https://pbs.twimg.com/media/HJ13rE-XwAERv45.jpg",
+                "caption": {
+                  "columns": [
+                    "Endpoint",
+                    "Experimental (N=77)",
+                    "Control (N=77)",
+                    "P"
+                  ],
+                  "rows": [
+                    [
+                      "pCR rate",
+                      "61.0 (47/77)",
+                      "28.6 (22/77)",
+                      "<0.001"
+                    ],
+                    [
+                      "MPR rate",
+                      "77.9 (60/77)",
+                      "50.6 (39/77)",
+                      "<0.001"
+                    ]
+                  ]
+                }
+              },
+              {
+                "url": "https://pbs.twimg.com/media/HJ13qZ3W8AII7TS.jpg",
+                "caption": "Experimental (n=77) vs Control (n=77), both short-course RT 5Gy*5d. Primary endpoint: pCR rate (ITT)."
+              },
+              {
+                "url": "https://pbs.twimg.com/media/HJ13rvhXUAAuoAp.jpg",
+                "caption": "pCR 61.0% vs 28.6%, P<0.001"
+              }
+            ],
+            "nct": "NCT06507371",
+            "doi": null,
+            "tweet_ids": [
+              70
+            ],
+            "slug": "mrcat-iii",
+            "verdict": {
+              "soc_implication": "early-signal",
+              "rationale": "Randomised phase 3 seen only as slides in an X post. pCR is a surrogate, no survival data are shown, and two changes are bundled in one arm.",
+              "audience": "pMMR/MSS LARC, cT3-4N0/+M0, no positive lateral nodes"
+            },
+            "significance": "Both arms got the same short-course RT dose. Only the target volume differed: the Experimental arm treated the tumour bed and left the draining nodes out. Locoregional failure by arm is not on the slides shown.",
+            "monday_clinic": "Shows a higher pCR with tumour-bed-only short-course RT plus a PD-1 drug in pMMR rectal cancer. It does not show survival, organ preservation or what nodal omission alone does.",
+            "primary_endpoint": {
+              "name": "pCR rate (ITT)",
+              "klass": "surrogate",
+              "stat_value": "61.0% vs 28.6% (Experimental vs Control)",
+              "stat_detail": "P < 0.0001, met"
+            },
+            "design_brief": {
+              "size": "17 hospitals",
+              "arms": [
+                {
+                  "name": "Experimental",
+                  "regimen": {
+                    "text": "Node-sparing SCRT 5Gy*5d, tislelizumab 200 mg, CAPOX"
+                  },
+                  "n": {
+                    "text": "77"
+                  },
+                  "n_label": null,
+                  "aliases": [
+                    "Experimental group"
+                  ]
+                },
+                {
+                  "name": "Control",
+                  "regimen": {
+                    "text": "Conventional SCRT 5Gy*5d, CAPOX"
+                  },
+                  "n": {
+                    "text": "77"
+                  },
+                  "n_label": null,
+                  "aliases": [
+                    "Control group",
+                    "Conventional short-course radiotherapy"
+                  ]
+                }
+              ]
+            },
+            "card_brief": {
+              "card_kind": "trial",
+              "label_reason": {
+                "text": "Surrogate endpoint, slides only"
+              },
+              "topic_subject": "node-sparing short-course RT plus tislelizumab",
+              "question": "Does node-sparing SCRT plus tislelizumab and CAPOX raise pCR over conventional SCRT?",
+              "key_point": null,
+              "who": null,
+              "primary": {
+                "text": "Primary: pCR rate (ITT), met (61.0% in the Experimental arm vs 28.6% in the Control arm, P < 0.0001)"
+              },
+              "follow_up": null,
+              "safety": null,
+              "who_withheld": false,
+              "result_from_tldr": true,
+              "fits": [
+                {
+                  "text": "pMMR/MSS locally advanced rectal cancer"
+                },
+                {
+                  "text": "Clinical stage cT3-4N0/+M0"
+                }
+              ],
+              "not_for": [
+                {
+                  "text": "Outside “No positive lateral lymph node”"
+                },
+                {
+                  "text": "Outside “ECOG PS 0-1”"
+                }
+              ],
+              "not_yet": [],
+              "not_yet_label": null,
+              "chart": {
+                "kind": "arm_bars",
+                "title": "pCR and MPR rates by arm, ITT population",
+                "caption": {
+                  "text": "Read from the slide. Blinded central review."
+                },
+                "groups": [
+                  {
+                    "label": {
+                      "text": "pCR rate (ITT)"
+                    },
+                    "stat": {
+                      "text": "P < 0.0001"
+                    },
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "Experimental",
+                        "value": 61,
+                        "display": "61.0%"
+                      },
+                      {
+                        "arm": "Control",
+                        "value": 28.6,
+                        "display": "28.6%"
+                      }
+                    ]
+                  },
+                  {
+                    "label": {
+                      "text": "Major pathological response rate (ITT)"
+                    },
+                    "stat": {
+                      "text": "P < 0.0001"
+                    },
+                    "note": null,
+                    "rows": [
+                      {
+                        "arm": "Experimental",
+                        "value": 77.9,
+                        "display": "77.9%"
+                      },
+                      {
+                        "arm": "Control",
+                        "value": 50.6,
+                        "display": "50.6%"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "share_line": {
+                "text": "pCR was 61.0% in the Experimental arm vs 28.6% in the Control arm (P < 0.0001). The Experimental arm also omitted nodal RT and added tislelizumab, so neither effect can be isolated."
+              },
+              "folds": {
+                "more": [
+                  {
+                    "text": "MPR (TRG0+TRG1) counts: 60/77 in the Experimental arm vs 39/77 in the Control arm."
+                  }
+                ],
+                "sure": [
+                  {
+                    "text": "The trial was open-label."
+                  },
+                  {
+                    "text": "pCR and MPR were assessed by blinded independent central review."
+                  },
+                  {
+                    "text": "The takeaway slide says severe GI adverse events fell, but the slides shown give no rates."
+                  },
+                  {
+                    "text": "The slides shown list organ preservation, EFS and OS as secondary endpoints but give no results for them."
+                  }
+                ],
+                "compare": [],
+                "methods": [
+                  {
+                    "text": "Node-sparing RT targeted only the tumour bed, without the tumour-draining lymph nodes."
+                  },
+                  {
+                    "text": "Randomisation was stratified by clinical N stage."
+                  },
+                  {
+                    "text": "Both arms then went to TME, adjuvant therapy and follow-up."
+                  },
+                  {
+                    "text": "The trial ran at 17 hospitals in China."
+                  }
+                ]
+              },
+              "not_for_status": "listed"
+            },
+            "analysis_sections": [
+              {
+                "label": "Design",
+                "body": "The slides call it a multicentre, randomised, open-label phase 3 trial. Pathology was read by blinded independent central review."
+              },
+              {
+                "label": "Radiotherapy",
+                "body": "Both arms got short-course RT at the same dose. The Experimental arm treated only the tumour bed, without the tumour-draining lymph nodes."
+              }
+            ],
+            "interpretation": null,
+            "relevant_specialties": [
+              "radonc",
+              "medonc"
+            ],
+            "significance_by_specialty": {
+              "radonc": "The trial kept the short-course dose fixed and dropped the elective nodes from the field. Because tislelizumab was added at the same time, the effect of the smaller volume alone is not known. Regional failure data will decide whether nodal omission is safe.",
+              "medonc": "Tislelizumab with CAPOX was given only in the Experimental arm, in pMMR/MSS disease. The PD-1 contribution cannot be separated from the change in RT volume. Immune-related adverse event rates are not on the slides shown."
+            },
+            "open_questions": [
+              "Does nodal omission raise regional failure in the Experimental arm?",
+              "Does the pCR gain carry through to EFS, OS or organ preservation?",
+              "Does tislelizumab with conventional nodal SCRT give the same pCR?"
+            ],
+            "consort": {
+              "enrolled": null,
+              "excluded": null,
+              "randomized": null,
+              "arms": [
+                {
+                  "label": "Experimental",
+                  "allocated": 77,
+                  "analyzed": null,
+                  "outcome": "pCR 61.0%"
+                },
+                {
+                  "label": "Control",
+                  "allocated": 77,
+                  "analyzed": null,
+                  "outcome": "pCR 28.6%"
+                }
+              ]
+            },
+            "modality": "combined",
+            "intent": "curative",
+            "methodology": "phase-3-rct",
+            "significance_perspective": "Radiation oncology",
+            "related_trials": [
+              {
+                "nct": "NCT06958432",
+                "brief_title": "Node-Sparing Short-Course Radiotherapy Sequential Chemotherapy and PD-1 Inhibitor for Mid/Low pMMR/MSS Rectal Cancer (MODIFI-RC-II)",
+                "overall_status": "RECRUITING",
+                "phase": [
+                  "PHASE2",
+                  "PHASE3"
+                ],
+                "enrollment_count": 430,
+                "primary_completion_date": "2030-12",
+                "brief_summary": "Most rectal cancers are microsatellite stable (MSS) or mismatch repair-proficient (pMMR) and respond poorly to PD-1 inhibitors. Radiotherapy can enhance tumor antigen release and improve responsiveness to PD-1 blockade in MSS/pMMR rectal cancer. Tumor-draining lymph nodes (TDLNs) are critical sites for anti-tumor immune activation, but radiation-induced damage and fibrosis may impair lymphatic drainage and immune responses. Previous studies have reported a remarkable pathologic complete…",
+                "conditions": [
+                  "Rectal Cancer",
+                  "Neoadjuvant Therapies",
+                  "Immune Checkpoint Therapy",
+                  "Radiotherapy"
+                ],
+                "interventions": [
+                  {
+                    "name": "Node-Sparing Radiotherapy plus Chemotherapy and PD-1 inhibitor",
+                    "type": "COMBINATION_PRODUCT"
+                  },
+                  {
+                    "name": "Conventional Radiotherapy plus Chemotherapy",
+                    "type": "COMBINATION_PRODUCT"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* • Voluntarily signs a written informed consent form.\n\n  * Aged between 18 and 75 years at the time of enrollment.\n  * Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.\n  * Expected survival of more than 2 years.\n  * Histologically confirmed rectal…",
+                "answers_question": "Does nodal omission raise regional failure in the Experimental arm?",
+                "relevance_phrase": "phase 2/3 node-sparing vs conventional RT, n=430"
+              },
+              {
+                "nct": "NCT07900061",
+                "brief_title": "Modified Short-Course Radiotherapy Combined With Tislelizumab and CAPOX for pMMR/MSS Rectal Cancer",
+                "overall_status": "NOT_YET_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 210,
+                "primary_completion_date": "2031-12",
+                "brief_summary": "The goal of this clinical trial is to learn if node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX works to treat pMMR/MSS locally advanced mid-to-low rectal cancer. It will also learn about the safety of this treatment. The main question it aims to answer is: Does node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX prolong survival and improve the quality of life of participants? Researchers will compare node-sparing modified…",
+                "conditions": [
+                  "Rectal Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "node-sparing modified short-course radiotherapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "standard short-course radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* 1\\. Participants aged 18 years or older, regardless of gender.\n* 2\\. Tumor located in the rectum, ≤10 cm from the anal verge.\n* 3\\. Histologically confirmed adenocarcinoma, with pMMR by immunohistochemistry or MSS by genetic testing.\n* 4\\. Clinical stage cT3-4N0/+M0.\n* 5\\.…",
+                "answers_question": "Does nodal omission raise regional failure in the Experimental arm?",
+                "relevance_phrase": "phase 3 node-sparing vs standard SCRT, n=210"
+              },
+              {
+                "nct": "NCT07900061",
+                "brief_title": "Modified Short-Course Radiotherapy Combined With Tislelizumab and CAPOX for pMMR/MSS Rectal Cancer",
+                "overall_status": "NOT_YET_RECRUITING",
+                "phase": [
+                  "PHASE3"
+                ],
+                "enrollment_count": 210,
+                "primary_completion_date": "2031-12",
+                "brief_summary": "The goal of this clinical trial is to learn if node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX works to treat pMMR/MSS locally advanced mid-to-low rectal cancer. It will also learn about the safety of this treatment. The main question it aims to answer is: Does node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX prolong survival and improve the quality of life of participants? Researchers will compare node-sparing modified…",
+                "conditions": [
+                  "Rectal Cancer"
+                ],
+                "interventions": [
+                  {
+                    "name": "node-sparing modified short-course radiotherapy",
+                    "type": "RADIATION"
+                  },
+                  {
+                    "name": "standard short-course radiotherapy",
+                    "type": "RADIATION"
+                  }
+                ],
+                "eligibility_brief": "Inclusion Criteria:\n\n* 1\\. Participants aged 18 years or older, regardless of gender.\n* 2\\. Tumor located in the rectum, ≤10 cm from the anal verge.\n* 3\\. Histologically confirmed adenocarcinoma, with pMMR by immunohistochemistry or MSS by genetic testing.\n* 4\\. Clinical stage cT3-4N0/+M0.\n* 5\\.…",
+                "answers_question": "Does the pCR gain carry through to EFS, OS or organ preservation?",
+                "relevance_phrase": "phase 3 testing survival with node-sparing mSCRT"
+              }
+            ],
+            "related_trials_provenance": {
+              "queries_fired": [
+                "rectal tislelizumab radiotherapy",
+                "rectal node-sparing radiotherapy"
+              ],
+              "queries_failed": [],
+              "candidates_returned": 32,
+              "fetched_at": "2026-12-11T17:03:44.516Z",
+              "rerank_outcome": "picked_N"
+            },
+            "source_basis": "post_slides",
+            "source_slides": 4,
+            "source_ids": [
+              {
+                "type": "tweet",
+                "id": 70
+              }
+            ],
+            "meeting": {
+              "slug": "asco-2026",
+              "name": "ASCO Annual Meeting 2026"
+            }
+          }
+        ],
+        "open_questions": null
+      },
       {
         "disease_site": "breast",
         "intro": null,
@@ -263,400 +651,6 @@
               {
                 "type": "tweet",
                 "id": 69
-              }
-            ],
-            "meeting": {
-              "slug": "asco-2026",
-              "name": "ASCO Annual Meeting 2026"
-            }
-          }
-        ],
-        "open_questions": null
-      },
-      {
-        "disease_site": "lower-gi",
-        "intro": null,
-        "studies": [
-          {
-            "name": "mRCAT-III",
-            "tldr": "pCR was 61.0% in the Experimental arm (node-sparing SCRT, CAPOX, tislelizumab) vs 28.6% in the Control arm (conventional SCRT, CAPOX), P < 0.0001.",
-            "details": [
-              "🔍 Randomised, open-label phase 3 at 17 hospitals in China, 77 pts per arm",
-              "💊 Experimental: node-sparing SCRT 5Gy*5d + CAPOX + tislelizumab",
-              "💊 Control: conventional SCRT 5Gy*5d + CAPOX",
-              "📊 pCR (ITT) 61.0% in the Experimental arm vs 28.6% in the Control arm, P < 0.0001",
-              "📊 MPR 77.9% in the Experimental arm vs 50.6% in the Control arm, P < 0.0001",
-              "⚠️ Nodal omission and tislelizumab bundled in one arm",
-              "⚠️ pCR is a surrogate. No EFS or OS on the slides shown"
-            ],
-            "figures": [
-              {
-                "url": "https://pbs.twimg.com/media/HJ13rE-XwAERv45.jpg",
-                "caption": {
-                  "columns": [
-                    "Endpoint",
-                    "Experimental (N=77)",
-                    "Control (N=77)",
-                    "P"
-                  ],
-                  "rows": [
-                    [
-                      "pCR rate",
-                      "61.0 (47/77)",
-                      "28.6 (22/77)",
-                      "<0.001"
-                    ],
-                    [
-                      "MPR rate",
-                      "77.9 (60/77)",
-                      "50.6 (39/77)",
-                      "<0.001"
-                    ]
-                  ]
-                }
-              },
-              {
-                "url": "https://pbs.twimg.com/media/HJ13qZ3W8AII7TS.jpg",
-                "caption": "Experimental (n=77) vs Control (n=77), both short-course RT 5Gy*5d. Primary endpoint: pCR rate (ITT)."
-              },
-              {
-                "url": "https://pbs.twimg.com/media/HJ13rvhXUAAuoAp.jpg",
-                "caption": "pCR 61.0% vs 28.6%, P<0.001"
-              }
-            ],
-            "nct": "NCT06507371",
-            "doi": null,
-            "tweet_ids": [
-              70
-            ],
-            "slug": "mrcat-iii",
-            "verdict": {
-              "soc_implication": "early-signal",
-              "rationale": "Randomised phase 3 seen only as slides in an X post. pCR is a surrogate, no survival data are shown, and two changes are bundled in one arm.",
-              "audience": "pMMR/MSS LARC, cT3-4N0/+M0, no positive lateral nodes"
-            },
-            "significance": "Both arms got the same short-course RT dose. Only the target volume differed: the Experimental arm treated the tumour bed and left the draining nodes out. Locoregional failure by arm is not on the slides shown.",
-            "monday_clinic": "Shows a higher pCR with tumour-bed-only short-course RT plus a PD-1 drug in pMMR rectal cancer. It does not show survival, organ preservation or what nodal omission alone does.",
-            "primary_endpoint": {
-              "name": "pCR rate (ITT)",
-              "klass": "surrogate",
-              "stat_value": "61.0% vs 28.6% (Experimental vs Control)",
-              "stat_detail": "P < 0.0001, met"
-            },
-            "design_brief": {
-              "size": "17 hospitals",
-              "arms": [
-                {
-                  "name": "Experimental",
-                  "regimen": {
-                    "text": "Node-sparing SCRT 5Gy*5d, tislelizumab 200 mg, CAPOX"
-                  },
-                  "n": {
-                    "text": "77"
-                  },
-                  "n_label": null,
-                  "aliases": [
-                    "Experimental group"
-                  ]
-                },
-                {
-                  "name": "Control",
-                  "regimen": {
-                    "text": "Conventional SCRT 5Gy*5d, CAPOX"
-                  },
-                  "n": {
-                    "text": "77"
-                  },
-                  "n_label": null,
-                  "aliases": [
-                    "Control group",
-                    "Conventional short-course radiotherapy"
-                  ]
-                }
-              ]
-            },
-            "card_brief": {
-              "card_kind": "trial",
-              "label_reason": {
-                "text": "Surrogate endpoint, slides only"
-              },
-              "topic_subject": "node-sparing short-course RT plus tislelizumab",
-              "question": "Does node-sparing SCRT plus tislelizumab and CAPOX raise pCR over conventional SCRT?",
-              "key_point": null,
-              "who": null,
-              "primary": {
-                "text": "Primary: pCR rate (ITT), met (61.0% in the Experimental arm vs 28.6% in the Control arm, P < 0.0001)"
-              },
-              "follow_up": null,
-              "safety": null,
-              "who_withheld": false,
-              "result_from_tldr": true,
-              "fits": [
-                {
-                  "text": "pMMR/MSS locally advanced rectal cancer"
-                },
-                {
-                  "text": "Clinical stage cT3-4N0/+M0"
-                }
-              ],
-              "not_for": [
-                {
-                  "text": "Outside “No positive lateral lymph node”"
-                },
-                {
-                  "text": "Outside “Tumor lower edge ≤10 cm from the anal verge”"
-                },
-                {
-                  "text": "Outside “ECOG PS 0-1”"
-                }
-              ],
-              "not_yet": [],
-              "not_yet_label": null,
-              "chart": {
-                "kind": "arm_bars",
-                "title": "pCR and MPR rates by arm, ITT population",
-                "caption": {
-                  "text": "Read from the slide. Blinded central review."
-                },
-                "groups": [
-                  {
-                    "label": {
-                      "text": "pCR rate (ITT)"
-                    },
-                    "stat": {
-                      "text": "P < 0.0001"
-                    },
-                    "note": null,
-                    "rows": [
-                      {
-                        "arm": "Experimental",
-                        "value": 61,
-                        "display": "61.0%"
-                      },
-                      {
-                        "arm": "Control",
-                        "value": 28.6,
-                        "display": "28.6%"
-                      }
-                    ]
-                  },
-                  {
-                    "label": {
-                      "text": "MPR (TRG0+TRG1)"
-                    },
-                    "stat": {
-                      "text": "P < 0.0001"
-                    },
-                    "note": null,
-                    "rows": [
-                      {
-                        "arm": "Experimental",
-                        "value": 77.9,
-                        "display": "77.9%"
-                      },
-                      {
-                        "arm": "Control",
-                        "value": 50.6,
-                        "display": "50.6%"
-                      }
-                    ]
-                  }
-                ]
-              },
-              "share_line": {
-                "text": "pCR was 61.0% in the Experimental arm vs 28.6% in the Control arm (P < 0.0001). The Experimental arm also omitted nodal RT and added tislelizumab, so neither effect can be isolated."
-              },
-              "folds": {
-                "more": [
-                  {
-                    "text": "pCR counts: 47/77 in the Experimental arm vs 22/77 in the Control arm."
-                  },
-                  {
-                    "text": "MPR (TRG0+TRG1) counts: 60/77 in the Experimental arm vs 39/77 in the Control arm."
-                  }
-                ],
-                "sure": [
-                  {
-                    "text": "The trial was open-label."
-                  },
-                  {
-                    "text": "pCR and MPR were assessed by blinded independent central review."
-                  },
-                  {
-                    "text": "The takeaway slide says severe GI adverse events fell, but the slides shown give no rates."
-                  },
-                  {
-                    "text": "The slides shown list organ preservation, EFS and OS as secondary endpoints but give no results for them."
-                  }
-                ],
-                "compare": [],
-                "methods": [
-                  {
-                    "text": "Node-sparing RT targeted only the tumour bed, without the tumour-draining lymph nodes."
-                  },
-                  {
-                    "text": "Randomisation was stratified by clinical N stage."
-                  },
-                  {
-                    "text": "Both arms then went to TME, adjuvant therapy and follow-up."
-                  },
-                  {
-                    "text": "The trial ran at 17 hospitals in China."
-                  }
-                ]
-              },
-              "not_for_status": "listed"
-            },
-            "analysis_sections": [
-              {
-                "label": "Design",
-                "body": "The slides call it a multicentre, randomised, open-label phase 3 trial. Pathology was read by blinded independent central review."
-              },
-              {
-                "label": "Radiotherapy",
-                "body": "Both arms got short-course RT at the same dose. The Experimental arm treated only the tumour bed, without the tumour-draining lymph nodes."
-              }
-            ],
-            "interpretation": null,
-            "relevant_specialties": [
-              "radonc",
-              "medonc"
-            ],
-            "significance_by_specialty": {
-              "radonc": "The trial kept the short-course dose fixed and dropped the elective nodes from the field. Because tislelizumab was added at the same time, the effect of the smaller volume alone is not known. Regional failure data will decide whether nodal omission is safe.",
-              "medonc": "Tislelizumab with CAPOX was given only in the Experimental arm, in pMMR/MSS disease. The PD-1 contribution cannot be separated from the change in RT volume. Immune-related adverse event rates are not on the slides shown."
-            },
-            "open_questions": [
-              "Does nodal omission raise regional failure in the Experimental arm?",
-              "Does the pCR gain carry through to EFS, OS or organ preservation?",
-              "Does tislelizumab with conventional nodal SCRT give the same pCR?"
-            ],
-            "consort": {
-              "enrolled": null,
-              "excluded": null,
-              "randomized": null,
-              "arms": [
-                {
-                  "label": "Experimental",
-                  "allocated": 77,
-                  "analyzed": null,
-                  "outcome": "pCR 61.0%"
-                },
-                {
-                  "label": "Control",
-                  "allocated": 77,
-                  "analyzed": null,
-                  "outcome": "pCR 28.6%"
-                }
-              ]
-            },
-            "modality": "combined",
-            "intent": "curative",
-            "methodology": "phase-3-rct",
-            "significance_perspective": "Radiation oncology",
-            "related_trials": [
-              {
-                "nct": "NCT06958432",
-                "brief_title": "Node-Sparing Short-Course Radiotherapy Sequential Chemotherapy and PD-1 Inhibitor for Mid/Low pMMR/MSS Rectal Cancer (MODIFI-RC-II)",
-                "overall_status": "RECRUITING",
-                "phase": [
-                  "PHASE2",
-                  "PHASE3"
-                ],
-                "enrollment_count": 430,
-                "primary_completion_date": "2030-12",
-                "brief_summary": "Most rectal cancers are microsatellite stable (MSS) or mismatch repair-proficient (pMMR) and respond poorly to PD-1 inhibitors. Radiotherapy can enhance tumor antigen release and improve responsiveness to PD-1 blockade in MSS/pMMR rectal cancer. Tumor-draining lymph nodes (TDLNs) are critical sites for anti-tumor immune activation, but radiation-induced damage and fibrosis may impair lymphatic drainage and immune responses. Previous studies have reported a remarkable pathologic complete…",
-                "conditions": [
-                  "Rectal Cancer",
-                  "Neoadjuvant Therapies",
-                  "Immune Checkpoint Therapy",
-                  "Radiotherapy"
-                ],
-                "interventions": [
-                  {
-                    "name": "Node-Sparing Radiotherapy plus Chemotherapy and PD-1 inhibitor",
-                    "type": "COMBINATION_PRODUCT"
-                  },
-                  {
-                    "name": "Conventional Radiotherapy plus Chemotherapy",
-                    "type": "COMBINATION_PRODUCT"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* • Voluntarily signs a written informed consent form.\n\n  * Aged between 18 and 75 years at the time of enrollment.\n  * Eastern Cooperative Oncology Group (ECOG) performance status of 0 or 1.\n  * Expected survival of more than 2 years.\n  * Histologically confirmed rectal…",
-                "answers_question": "Does nodal omission raise regional failure in the Experimental arm?",
-                "relevance_phrase": "phase 2/3 node-sparing vs conventional RT, n=430"
-              },
-              {
-                "nct": "NCT07900061",
-                "brief_title": "Modified Short-Course Radiotherapy Combined With Tislelizumab and CAPOX for pMMR/MSS Rectal Cancer",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 210,
-                "primary_completion_date": "2031-12",
-                "brief_summary": "The goal of this clinical trial is to learn if node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX works to treat pMMR/MSS locally advanced mid-to-low rectal cancer. It will also learn about the safety of this treatment. The main question it aims to answer is: Does node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX prolong survival and improve the quality of life of participants? Researchers will compare node-sparing modified…",
-                "conditions": [
-                  "Rectal Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "node-sparing modified short-course radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "standard short-course radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* 1\\. Participants aged 18 years or older, regardless of gender.\n* 2\\. Tumor located in the rectum, ≤10 cm from the anal verge.\n* 3\\. Histologically confirmed adenocarcinoma, with pMMR by immunohistochemistry or MSS by genetic testing.\n* 4\\. Clinical stage cT3-4N0/+M0.\n* 5\\.…",
-                "answers_question": "Does nodal omission raise regional failure in the Experimental arm?",
-                "relevance_phrase": "phase 3 node-sparing vs standard SCRT, n=210"
-              },
-              {
-                "nct": "NCT07900061",
-                "brief_title": "Modified Short-Course Radiotherapy Combined With Tislelizumab and CAPOX for pMMR/MSS Rectal Cancer",
-                "overall_status": "NOT_YET_RECRUITING",
-                "phase": [
-                  "PHASE3"
-                ],
-                "enrollment_count": 210,
-                "primary_completion_date": "2031-12",
-                "brief_summary": "The goal of this clinical trial is to learn if node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX works to treat pMMR/MSS locally advanced mid-to-low rectal cancer. It will also learn about the safety of this treatment. The main question it aims to answer is: Does node-sparing modified short-course radiotherapy combined with tislelizumab and CAPOX prolong survival and improve the quality of life of participants? Researchers will compare node-sparing modified…",
-                "conditions": [
-                  "Rectal Cancer"
-                ],
-                "interventions": [
-                  {
-                    "name": "node-sparing modified short-course radiotherapy",
-                    "type": "RADIATION"
-                  },
-                  {
-                    "name": "standard short-course radiotherapy",
-                    "type": "RADIATION"
-                  }
-                ],
-                "eligibility_brief": "Inclusion Criteria:\n\n* 1\\. Participants aged 18 years or older, regardless of gender.\n* 2\\. Tumor located in the rectum, ≤10 cm from the anal verge.\n* 3\\. Histologically confirmed adenocarcinoma, with pMMR by immunohistochemistry or MSS by genetic testing.\n* 4\\. Clinical stage cT3-4N0/+M0.\n* 5\\.…",
-                "answers_question": "Does the pCR gain carry through to EFS, OS or organ preservation?",
-                "relevance_phrase": "phase 3 testing survival with node-sparing mSCRT"
-              }
-            ],
-            "related_trials_provenance": {
-              "queries_fired": [
-                "rectal tislelizumab radiotherapy",
-                "rectal node-sparing radiotherapy"
-              ],
-              "queries_failed": [],
-              "candidates_returned": 32,
-              "fetched_at": "2026-12-11T17:03:44.516Z",
-              "rerank_outcome": "picked_N"
-            },
-            "source_basis": "post_slides",
-            "source_slides": 4,
-            "source_ids": [
-              {
-                "type": "tweet",
-                "id": 70
               }
             ],
             "meeting": {
