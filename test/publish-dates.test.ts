@@ -11,7 +11,7 @@
 // a reimplementation. Git's own semantics (what "ahead of origin" means after a
 // fetch, after a ff-merge, on a fresh clone) are most of what could go wrong.
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -240,5 +240,207 @@ describe('the stranded-publish scenario', () => {
     git(clone, 'push');
     git(clone, 'fetch', 'origin', 'main');
     expect(sh('unpushed_digest_dates', clone, 'origin/main')).toBe('');
+  });
+});
+
+// 2026-12-16 and 12-20: the corpus rerun pushes to main from its own worktree.
+// The 1am checkout was BEHIND origin, its fast-forward failed, and the two-dot
+// diff counted the rerun's dates as this checkout's "unpushed backlog". The
+// push of a behind branch was rejected and the run was marked failed.
+function shRc(fn: string, ...args: string[]): { rc: number; out: string } {
+  const quoted = args.map((a) => `'${a.replace(/'/g, "'\\''")}'`).join(' ');
+  const r = spawnSync('bash', ['-c', `set -uo pipefail; FF_RETRY_SLEEP=0; . "${LIB}"; ${fn} ${quoted}`], {
+    encoding: 'utf-8',
+    env: { ...process.env, GIT_AUTHOR_NAME: 'T', GIT_AUTHOR_EMAIL: 't@e', GIT_COMMITTER_NAME: 'T', GIT_COMMITTER_EMAIL: 't@e' },
+  });
+  return { rc: r.status ?? -1, out: `${r.stdout}${r.stderr}` };
+}
+
+/** A second clone that pushes to main, like the rerun worktree does. */
+function otherPusher(): string {
+  const other = join(root, 'rerun');
+  git(root, 'clone', origin, other);
+  return other;
+}
+
+describe('a checkout behind origin (the corpus rerun pushed)', () => {
+  it('has no unpushed dates: the rerun\'s dates are not its backlog', () => {
+    // The rerun REWRITES dates that are already published (two dots listed a
+    // modified file; an added one was dropped by --diff-filter=AM anyway).
+    commitDigest(clone, '2026-06-02', '{"v":"0.65"}');
+    git(clone, 'push', 'origin', 'main');
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02', '{"v":"0.66"}');
+    commitDigest(other, '2026-06-04');
+    git(other, 'push', 'origin', 'main');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('');
+  });
+
+  it('a diverged checkout counts only its own dates', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('2026-12-20');
+  });
+
+  it('ff_from_origin moves a behind checkout forward', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    expect(shRc('ff_from_origin', clone).rc).toBe(0);
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(git(other, 'rev-parse', 'HEAD'));
+  });
+
+  it('ff_from_origin on a diverged checkout fails at once with git\'s reason', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    const head = git(clone, 'rev-parse', 'HEAD');
+    const r = shRc('ff_from_origin', clone);
+    expect(r.rc).toBe(1);
+    expect(r.out).toMatch(/git: .*fast-forward/i);
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+  });
+});
+
+describe('push_main_with_catchup', () => {
+  it('pushes directly when origin has not moved', () => {
+    commitDigest(clone, '2026-12-20');
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).toBe(0);
+    expect(r.out).not.toContain('moved on');
+    expect(git(origin, 'rev-parse', 'main')).toBe(git(clone, 'rev-parse', 'HEAD'));
+  });
+
+  it('merges origin when it moved on, then pushes both (a merge, not a rebase)', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    const rerunTip = git(other, 'rev-parse', 'HEAD');
+    commitDigest(clone, '2026-12-20');
+    const ownTip = git(clone, 'rev-parse', 'HEAD');
+
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).toBe(0);
+    expect(r.out).toContain('origin/main moved on; merging it and pushing again');
+    const tip = git(origin, 'rev-parse', 'main');
+    expect(tip).toBe(git(clone, 'rev-parse', 'HEAD'));
+    // both commits kept as they were: the tip is a merge of the two
+    expect(git(clone, 'rev-list', '--parents', '-n', '1', 'HEAD').split(' ').slice(1)).toEqual([ownTip, rerunTip]);
+    expect(git(clone, 'ls-tree', '--name-only', 'HEAD', 'data/digests/').split('\n').sort())
+      .toEqual(['data/digests/2026-06-02.json', 'data/digests/2026-12-20.json']);
+  });
+
+  it('a conflict aborts the merge, pushes nothing and fails', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-12-20', '{"from":"rerun"}');
+    git(other, 'push', 'origin', 'main');
+    const originTip = git(origin, 'rev-parse', 'main');
+    commitDigest(clone, '2026-12-20', '{"from":"cron"}');
+    const head = git(clone, 'rev-parse', 'HEAD');
+
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).not.toBe(0);
+    expect(r.out).toContain('merge undone, nothing pushed (conflicts: data/digests/2026-12-20.json)');
+    expect(r.out).toMatch(/git: .*(CONFLICT|conflict)/);
+    expect(git(origin, 'rev-parse', 'main')).toBe(originTip);
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+    expect(git(clone, 'status', '--porcelain')).toBe('');
+  });
+
+  it('a pre-push hook refusal fails without a merge', () => {
+    commitDigest(clone, '2026-12-20');
+    const head = git(clone, 'rev-parse', 'HEAD');
+    mkdirSync(join(clone, '.git/hooks'), { recursive: true });
+    writeFileSync(join(clone, '.git/hooks/pre-push'), '#!/bin/sh\necho "hook says no" >&2\nexit 1\n', { mode: 0o755 });
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).not.toBe(0);
+    expect(r.out).toContain('hook says no');
+    expect(r.out).not.toContain('moved on');
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+  });
+});
+
+// Adversarial review of afbe859 (2026-12-20).
+describe('push_main_with_catchup: review fixes', () => {
+  it('leaves a merge someone left half done alone', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    // a half-done merge of a side branch, conflicts resolved but not committed
+    git(clone, 'checkout', '-q', '-b', 'side', 'HEAD~1');
+    writeFileSync(join(clone, 'README.md'), 'side\n');
+    git(clone, 'commit', '-qam', 'side');
+    git(clone, 'checkout', '-q', 'main');
+    writeFileSync(join(clone, 'README.md'), 'main\n');
+    git(clone, 'commit', '-qam', 'main readme');
+    spawnSync('git', ['merge', 'side'], { cwd: clone });
+    writeFileSync(join(clone, 'README.md'), 'resolved by hand\n');
+    git(clone, 'add', 'README.md');
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).not.toBe(0);
+    expect(r.out).toContain('a git operation is in progress (MERGE_HEAD)');
+    expect(git(clone, 'rev-parse', '-q', '--verify', 'MERGE_HEAD')).not.toBe('');
+    expect(git(clone, 'show', ':README.md')).toBe('resolved by hand');
+  });
+
+  it('origin brought code: builds the merged tree, and a failed build undoes the merge', () => {
+    const other = otherPusher();
+    writeFileSync(join(other, 'lib.ts'), 'export const v = 2;\n');
+    git(other, 'add', 'lib.ts');
+    git(other, 'commit', '-qm', 'code');
+    git(other, 'push', 'origin', 'main');
+    const originTip = git(origin, 'rev-parse', 'main');
+    commitDigest(clone, '2026-12-20');
+    const head = git(clone, 'rev-parse', 'HEAD');
+
+    const bad = shRc('CATCHUP_BUILD_CMD="echo boom >&2; exit 1" push_main_with_catchup', clone);
+    expect(bad.rc).not.toBe(0);
+    expect(bad.out).toContain('origin/main brought code; building the merged tree before the push');
+    expect(bad.out).toContain('build: boom');
+    expect(bad.out).toContain('build of the merged tree failed; merge undone, nothing pushed');
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+    expect(git(origin, 'rev-parse', 'main')).toBe(originTip);
+    expect(git(clone, 'status', '--porcelain')).toBe('');
+
+    const good = shRc('CATCHUP_BUILD_CMD=true push_main_with_catchup', clone);
+    expect(good.rc).toBe(0);
+    expect(git(origin, 'rev-parse', 'main')).toBe(git(clone, 'rev-parse', 'HEAD'));
+  });
+
+  it('data-only changes from origin need no build', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    const r = shRc('CATCHUP_BUILD_CMD=false push_main_with_catchup', clone);
+    expect(r.rc).toBe(0);
+    expect(r.out).not.toContain('brought code');
+  });
+});
+
+describe('unpushed_digest_dates: no second announcement', () => {
+  it('a stranded date that reached origin by a hand cherry-pick is not announced again', () => {
+    commitDigest(clone, '2026-12-19', '{"cards":3}');
+    const other = otherPusher();
+    commitDigest(other, '2026-12-19', '{"cards":3}');
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('');
+  });
+
+  it('a stranded date that origin lacks is still announced', () => {
+    commitDigest(clone, '2026-12-19');
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('2026-12-19');
   });
 });

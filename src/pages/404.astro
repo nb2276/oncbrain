@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+
+// Served with HTTP 404 by DigitalOcean (error_document in .do/app.yaml). Until
+// 2026-12-20 the site used catchall_document: index.html, so every unknown URL
+// (and /robots.txt, /sitemap.xml) answered 200 with the home page, which search
+// engines read as duplicate pages.
+---
+
+<Base title="Page not found" description="This page does not exist on oncbrain." noindex={true}>
+  <h2 style="margin-top:0">Page not found</h2>
+
+  <p>This page does not exist. A study may have moved to a later date when its trial reported again.</p>
+
+  <nav class="notfound-actions">
+    <a href="/">&rarr; Latest digests</a>
+    <a href="/studies/">&rarr; All studies</a>
+    <a href="/sites/">&rarr; Browse by disease site</a>
+  </nav>
+</Base>
+
+<style>
+  .notfound-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 1.05rem;
+  }
+</style>
