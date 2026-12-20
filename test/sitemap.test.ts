@@ -74,7 +74,13 @@ describe('built search files', () => {
 
   it('dist/404.html exists and the DO spec serves it as the error page, with no catchall', () => {
     expect(existsSync(join(dist, '404.html'))).toBe(true);
-    expect(readFileSync(join(dist, '404.html'), 'utf8')).toContain('Page not found');
+    const notFound = readFileSync(join(dist, '404.html'), 'utf8');
+    expect(notFound).toContain('Page not found');
+    // its own URL does not exist: noindex, no canonical
+    expect(notFound).toMatch(/<meta name="robots" content="noindex">/);
+    expect(notFound).not.toMatch(/rel="canonical"/);
+    // never precached: Workbox fails the whole install on a >= 400 response
+    expect(readFileSync(join(dist, 'pwa-sw.js'), 'utf8')).not.toMatch(/"url":"404(\.html)?"/);
     const spec = readFileSync(resolve(process.cwd(), '.do/app.yaml'), 'utf8');
     expect(spec).toMatch(/^\s+error_document: 404\.html$/m);
     expect(spec).not.toMatch(/catchall_document/);

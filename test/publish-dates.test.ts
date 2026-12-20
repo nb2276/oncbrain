@@ -345,7 +345,8 @@ describe('push_main_with_catchup', () => {
 
     const r = shRc('push_main_with_catchup', clone);
     expect(r.rc).not.toBe(0);
-    expect(r.out).toContain('merge aborted, nothing pushed');
+    expect(r.out).toContain('merge undone, nothing pushed (conflicts: data/digests/2026-12-20.json)');
+    expect(r.out).toMatch(/git: .*(CONFLICT|conflict)/);
     expect(git(origin, 'rev-parse', 'main')).toBe(originTip);
     expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
     expect(git(clone, 'status', '--porcelain')).toBe('');
@@ -361,5 +362,85 @@ describe('push_main_with_catchup', () => {
     expect(r.out).toContain('hook says no');
     expect(r.out).not.toContain('moved on');
     expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+  });
+});
+
+// Adversarial review of afbe859 (2026-12-20).
+describe('push_main_with_catchup: review fixes', () => {
+  it('leaves a merge someone left half done alone', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    // a half-done merge of a side branch, conflicts resolved but not committed
+    git(clone, 'checkout', '-q', '-b', 'side', 'HEAD~1');
+    writeFileSync(join(clone, 'README.md'), 'side\n');
+    git(clone, 'commit', '-qam', 'side');
+    git(clone, 'checkout', '-q', 'main');
+    writeFileSync(join(clone, 'README.md'), 'main\n');
+    git(clone, 'commit', '-qam', 'main readme');
+    spawnSync('git', ['merge', 'side'], { cwd: clone });
+    writeFileSync(join(clone, 'README.md'), 'resolved by hand\n');
+    git(clone, 'add', 'README.md');
+    const r = shRc('push_main_with_catchup', clone);
+    expect(r.rc).not.toBe(0);
+    expect(r.out).toContain('a git operation is in progress (MERGE_HEAD)');
+    expect(git(clone, 'rev-parse', '-q', '--verify', 'MERGE_HEAD')).not.toBe('');
+    expect(git(clone, 'show', ':README.md')).toBe('resolved by hand');
+  });
+
+  it('origin brought code: builds the merged tree, and a failed build undoes the merge', () => {
+    const other = otherPusher();
+    writeFileSync(join(other, 'lib.ts'), 'export const v = 2;\n');
+    git(other, 'add', 'lib.ts');
+    git(other, 'commit', '-qm', 'code');
+    git(other, 'push', 'origin', 'main');
+    const originTip = git(origin, 'rev-parse', 'main');
+    commitDigest(clone, '2026-12-20');
+    const head = git(clone, 'rev-parse', 'HEAD');
+
+    const bad = shRc('CATCHUP_BUILD_CMD="echo boom >&2; exit 1" push_main_with_catchup', clone);
+    expect(bad.rc).not.toBe(0);
+    expect(bad.out).toContain('origin/main brought code; building the merged tree before the push');
+    expect(bad.out).toContain('build: boom');
+    expect(bad.out).toContain('build of the merged tree failed; merge undone, nothing pushed');
+    expect(git(clone, 'rev-parse', 'HEAD')).toBe(head);
+    expect(git(origin, 'rev-parse', 'main')).toBe(originTip);
+    expect(git(clone, 'status', '--porcelain')).toBe('');
+
+    const good = shRc('CATCHUP_BUILD_CMD=true push_main_with_catchup', clone);
+    expect(good.rc).toBe(0);
+    expect(git(origin, 'rev-parse', 'main')).toBe(git(clone, 'rev-parse', 'HEAD'));
+  });
+
+  it('data-only changes from origin need no build', () => {
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    commitDigest(clone, '2026-12-20');
+    const r = shRc('CATCHUP_BUILD_CMD=false push_main_with_catchup', clone);
+    expect(r.rc).toBe(0);
+    expect(r.out).not.toContain('brought code');
+  });
+});
+
+describe('unpushed_digest_dates: no second announcement', () => {
+  it('a stranded date that reached origin by a hand cherry-pick is not announced again', () => {
+    commitDigest(clone, '2026-12-19', '{"cards":3}');
+    const other = otherPusher();
+    commitDigest(other, '2026-12-19', '{"cards":3}');
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('');
+  });
+
+  it('a stranded date that origin lacks is still announced', () => {
+    commitDigest(clone, '2026-12-19');
+    const other = otherPusher();
+    commitDigest(other, '2026-06-02');
+    git(other, 'push', 'origin', 'main');
+    git(clone, 'fetch', 'origin', 'main');
+    expect(sh('unpushed_digest_dates', clone, 'FETCH_HEAD')).toBe('2026-12-19');
   });
 });

@@ -13,6 +13,8 @@ import { jsonForScriptTag } from '../lib/json-script.ts';
 interface Props {
   title: string;
   description?: string;
+  // The 404 page: robots noindex and no canonical (its own URL does not exist).
+  noindex?: boolean;
   // v0.10: study-bearing pages (date, by-site) widen the reading column on
   // desktop so each card can carry a figure column on the right. Content pages
   // (home, about) leave this off and stay at the 700px reading width.
@@ -28,7 +30,7 @@ interface Props {
   // build that produced it.
   buildStamp?: string | number;
 }
-const { title, description, wide = false, ogImage = '/og/default.png', buildStamp } = Astro.props;
+const { title, description, wide = false, ogImage = '/og/default.png', buildStamp, noindex = false } = Astro.props;
 const siteName = import.meta.env.PUBLIC_SITE_NAME || 'onc brain';
 const curatorName = import.meta.env.PUBLIC_CURATOR_NAME || '';
 const curatorHandle = import.meta.env.PUBLIC_CURATOR_HANDLE || '';
@@ -86,7 +88,7 @@ const { namespaceMap, intersectionAllowlist } = tagFoundations();
     {description && <meta name="description" content={description} />}
     {/* v0.11 PR-1a: canonical strips ?tag= filter params so search engines
         index one URL per content page, not one per filter combination. */}
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     {buildStamp && <meta name="oncbrain:build" content={String(buildStamp)} />}
     {/* v0.14 T4: Open Graph + Twitter card so a shared link renders a branded
         preview image instead of a bare URL. og:image is a build-time PNG. */}
