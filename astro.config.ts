@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { latestDigestDateFromFiles } from './src/lib/pwa-routes.ts';
 import slugUniqueness from './src/integrations/slug-uniqueness.ts';
+import sitemap from './src/integrations/sitemap.ts';
 
 // Build-time precache of the SINGLE latest digest page. NetworkFirst alone would
 // only cache a digest after the reader visited that exact dated page online; this
@@ -90,6 +91,8 @@ export default defineConfig({
     // ship a colliding slug and silently mis-route the /tags/<slug>/
     // landing. This integration closes that gap.
     slugUniqueness(),
+    // /sitemap.xml from the emitted HTML (src/integrations/sitemap.ts).
+    sitemap(),
     AstroPWA({
       strategies: 'injectManifest',
       srcDir: 'src',

@@ -138,10 +138,10 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
   if [ "$(git symbolic-ref --short -q HEAD)" = main ]; then
     echo ""
     echo "→ Fast-forwarding main from origin"
-    if git fetch origin main >/dev/null 2>&1 && git merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
+    if ff_from_origin .; then
       echo "  main at $(git log --oneline -1 | cut -c1-70)"
     else
-      echo "  ⚠ could not fast-forward main from origin (continuing with local main)"
+      echo "  ⚠ could not fast-forward main from origin (continuing with local main; the push merges it)"
     fi
   fi
 
@@ -263,7 +263,7 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
         # stranded date sits there until some future run happens to have content.
         if [ -n "$BACKLOG_DATES" ]; then
           echo "  → pushing the unpushed backlog"
-          if git push origin main 2>&1; then
+          if push_main_with_catchup .; then
             echo "  pushed → DigitalOcean will auto-deploy"
           else
             echo "  ✗ git push FAILED — see git's error just above (a failing pre-push hook, a missing tool on PATH, or auth)"
@@ -287,7 +287,7 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
           echo "  ✗ git commit FAILED — nothing published"
           FAILED=1
           CHANGED_DATES=""
-        elif git push origin main 2>&1; then
+        elif push_main_with_catchup .; then
           echo "  pushed → DigitalOcean will auto-deploy"
         else
           echo "  ✗ git push FAILED — see git's error just above (a failing pre-push hook, a missing tool on PATH, or auth)"
@@ -313,9 +313,8 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
         # fail non-FF just because a hand-fix was pushed from elsewhere. If the
         # fetch fails (offline) or main diverged, continue — the push below still
         # reports loudly on failure.
-        if ! git -C "$PUBLISH_WT" fetch origin main >/dev/null 2>&1 \
-          || ! git -C "$PUBLISH_WT" merge --ff-only FETCH_HEAD >/dev/null 2>&1; then
-          echo "  ⚠ could not fast-forward main from origin (continuing with local main)"
+        if ! ff_from_origin "$PUBLISH_WT"; then
+          echo "  ⚠ could not fast-forward main from origin (continuing with local main; the push merges it)"
         fi
         # Copy into the worktree ONLY what this pipeline can vouch for:
         #   (a) data/ files modified or created in this working tree — the fresh
@@ -379,7 +378,7 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
           echo "  (no new digest content vs main — nothing to commit)"
           if [ -n "$BACKLOG_DATES" ]; then
             echo "  → pushing the unpushed backlog"
-            if git -C "$PUBLISH_WT" push origin main 2>&1; then
+            if push_main_with_catchup "$PUBLISH_WT"; then
               echo "  pushed main → DigitalOcean will auto-deploy"
             else
               echo "  ✗ git push FAILED — see git's error just above (a failing pre-push hook, a missing tool on PATH, or auth)"
@@ -394,7 +393,7 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
             echo "  ✗ git commit FAILED — nothing published"
             FAILED=1
             CHANGED_DATES=""
-          elif git -C "$PUBLISH_WT" push origin main 2>&1; then
+          elif push_main_with_catchup "$PUBLISH_WT"; then
             echo "  pushed main → DigitalOcean will auto-deploy"
           else
             echo "  ✗ git push FAILED — see git's error just above (a failing pre-push hook, a missing tool on PATH, or auth)"

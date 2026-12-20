@@ -227,3 +227,55 @@ describe('rerun-corpus auth preflight', () => {
     expect(pushFn).toMatch(/git merge -q --no-ff --no-commit FETCH_HEAD/);
   });
 });
+
+// 2026-12-16: the night's last date (05-19, 02:42) waited 24 h for its push,
+// because RERUN_PUSH_EVERY counts dates and the daily cap stopped the night
+// first. The runner now pushes before any wait of a day.
+describe('rerun-corpus push before the daily wait', () => {
+  const fnFrom = (name: string) => {
+    const i = script.indexOf(`${name}() {`);
+    return script.slice(i, script.indexOf('\n}\n', i) + 3);
+  };
+  const fns = ['push_before_wait', 'run_day', 'wait_for_day_cap', 'days_from', 'wait_for_spacing'].map(fnFrom).join('\n');
+
+  function run(sincePush: number, env: string): string {
+    const root = mkdtempSync(join(tmpdir(), 'rerun-wait-'));
+    dirs.push(root);
+    const log = join(root, 'per-day.txt');
+    return sh(root, `set -uo pipefail
+PER_DAY_LOG='${log}'
+say() { echo "say: $*"; }
+push_main() { echo "pushed since_push=$since_push"; return 0; }
+sleep() { echo "slept since_push=$since_push"; exit 0; }
+${fns}
+d0=$(run_day); for i in 1 2 3 4; do echo "$d0 2026-06-0$i" >> "$PER_DAY_LOG"; done
+since_push=${sincePush}
+${env}
+`);
+  }
+
+  it('the daily cap pushes the unpushed date first, then waits', () => {
+    const out = run(1, 'RERUN_PER_DAY=4; wait_for_day_cap');
+    expect(out.indexOf('pushed since_push=1')).toBeGreaterThan(-1);
+    expect(out.indexOf('pushed')).toBeLessThan(out.indexOf('say: daily cap'));
+    expect(out).toContain('slept since_push=0');
+  });
+
+  it('nothing unpushed: no push before the wait', () => {
+    const out = run(0, 'RERUN_PER_DAY=4; wait_for_day_cap');
+    expect(out).not.toContain('pushed');
+    expect(out).toContain('say: daily cap');
+  });
+
+  it('the spacing wait pushes first too', () => {
+    const out = run(2, 'RERUN_EVERY_DAYS=2; wait_for_spacing');
+    expect(out.indexOf('pushed since_push=2')).toBeLessThan(out.indexOf('say: spacing'));
+    expect(out).toContain('slept since_push=0');
+  });
+
+  it('a failed push keeps the count, so the next push point retries', () => {
+    const out = run(1, 'push_main() { echo push-failed; return 1; }; RERUN_PER_DAY=4; wait_for_day_cap');
+    expect(out).toContain('push-failed');
+    expect(out).toContain('slept since_push=1');
+  });
+});

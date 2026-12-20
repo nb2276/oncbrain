@@ -60,7 +60,7 @@ const tagChipRow = Array.from(tagSummaries.entries())
   .slice(0, TAG_CHIP_ROW_CAP);
 ---
 
-<Base title={siteName} description="Curated AI-summarized digests of oncology updates." wide={true}>
+<Base title={`${siteName}: oncology trials and meeting abstracts by disease site`} description="Curated summaries of new oncology trials and meeting abstracts (ASTRO, ASCO, ESMO, ESTRO), grouped by disease site, with effect sizes as reported and a practice-impact read." wide={true}>
   {digests.length > 0 && <SiteNav />}
 
   <div class="home-grid">

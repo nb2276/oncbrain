@@ -220,6 +220,16 @@ if [ "${RERUN_NO_PUSH:-}" != "1" ] && [ "$(git rev-list --count origin/main..HEA
   push_main || exit 2
 fi
 
+# Before a wait of a day or more, push what is committed: with RERUN_PUSH_EVERY
+# above the daily cap, the night's last date sat unpushed until the next night
+# (2026-12-16: 05-19 committed at 02:42, pushed 24 h later). A failed push is
+# retried at the next push point, as before.
+push_before_wait() {
+  [ "${since_push:-0}" -gt 0 ] || return 0
+  push_main && since_push=0
+  return 0
+}
+
 # The run day: the calendar date 2 h 30 min ago, so a day starts at 02:30.
 run_day() { date -v-150M +%F 2>/dev/null || date -d '-150 min' +%F; }
 # RERUN_PER_DAY: wait for the next run day when today's dates are used up.
@@ -227,7 +237,7 @@ wait_for_day_cap() {
   [ -n "${RERUN_PER_DAY:-}" ] || return 0
   local said=""
   while [ "$(grep -c "^$(run_day) " "$PER_DAY_LOG")" -ge "$RERUN_PER_DAY" ]; do
-    [ -n "$said" ] || { say "daily cap: $RERUN_PER_DAY dates started on run day $(run_day); waiting for 02:30"; said=1; }
+    [ -n "$said" ] || { push_before_wait; say "daily cap: $RERUN_PER_DAY dates started on run day $(run_day); waiting for 02:30"; said=1; }
     sleep 600
   done
 }
@@ -250,7 +260,7 @@ wait_for_spacing() {
     # An unreadable day waits too: a spacing that fails open would build every day.
     gap=$(days_from "$last" "$(run_day)") || gap=-1
     [ "$gap" -ge "$RERUN_EVERY_DAYS" ] && break
-    [ -n "$said" ] || { say "spacing: last date started on run day $last; next start $RERUN_EVERY_DAYS run days later, at 02:30"; said=1; }
+    [ -n "$said" ] || { push_before_wait; say "spacing: last date started on run day $last; next start $RERUN_EVERY_DAYS run days later, at 02:30"; said=1; }
     sleep 600
   done
 }

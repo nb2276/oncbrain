@@ -12,6 +12,9 @@ import { afterEach, describe, expect, it } from 'vitest';
 const script = readFileSync(resolve(process.cwd(), 'scripts/daily-build.sh'), 'utf8');
 const start = script.indexOf('  # A run on main fast-forwards to origin first.');
 const block = script.slice(start, script.indexOf('\n  fi\n', start) + 6);
+const LIB = resolve(process.cwd(), 'scripts/lib/publish-dates.sh');
+// The block calls ff_from_origin from the sourced library, as daily-build.sh does.
+const run = (cwd: string) => sh(cwd, `set -uo pipefail; FF_RETRY_SLEEP=0; . "${LIB}"\n${block}`);
 
 const dirs: string[] = [];
 afterEach(() => { while (dirs.length) rmSync(dirs.pop()!, { recursive: true, force: true }); });
@@ -43,14 +46,14 @@ function setup(): { cron: string; rerun: string } {
 describe('daily-build fast-forward on main', () => {
   it('the block is found in the script', () => {
     expect(start).toBeGreaterThan(0);
-    expect(block).toContain('git merge --ff-only FETCH_HEAD');
+    expect(block).toContain('ff_from_origin .');
     // before the first build step, so the run builds on the pushed code
     expect(start).toBeLessThan(script.indexOf('critical "pull:telegram"'));
   });
 
   it('a checkout behind origin moves forward and builds on the pushed code', () => {
     const { cron } = setup();
-    const out = sh(cron, block);
+    const out = run(cron);
     expect(out).toContain('→ Fast-forwarding main from origin');
     expect(out).not.toContain('⚠');
     expect(sh(cron, 'cat code.txt').trim()).toBe('v2');
@@ -59,7 +62,7 @@ describe('daily-build fast-forward on main', () => {
   it('an untracked file does not stop it', () => {
     const { cron } = setup();
     sh(cron, 'echo x > notes.txt');
-    sh(cron, block);
+    run(cron);
     expect(sh(cron, 'cat code.txt').trim()).toBe('v2');
   });
 
@@ -67,16 +70,28 @@ describe('daily-build fast-forward on main', () => {
     const { cron } = setup();
     sh(cron, 'echo local > local.txt && git add local.txt && git commit -qm local');
     const head = sh(cron, 'git rev-parse HEAD').trim();
-    const out = sh(cron, block);
+    const out = run(cron);
     expect(out).toContain('⚠ could not fast-forward main from origin');
+    // git's own reason is in the log, so a failure names its cause
+    expect(out).toMatch(/git: .*fast-forward/i);
     expect(sh(cron, 'git rev-parse HEAD').trim()).toBe(head);
   });
 
   it('a run on another branch does nothing', () => {
     const { cron } = setup();
     sh(cron, 'git checkout -q -b feature');
-    const out = sh(cron, block);
+    const out = run(cron);
     expect(out).toBe('');
     expect(sh(cron, 'cat code.txt').trim()).toBe('v1');
+  });
+
+  it('a failed fetch prints git\'s error and leaves main alone', () => {
+    const { cron } = setup();
+    sh(cron, 'git remote set-url origin ../missing.git');
+    const head = sh(cron, 'git rev-parse HEAD').trim();
+    const out = run(cron);
+    expect(out).toContain('⚠ could not fast-forward main from origin');
+    expect(out).toMatch(/git: .*(does not appear|not a git repository|Could not read)/i);
+    expect(sh(cron, 'git rev-parse HEAD').trim()).toBe(head);
   });
 });

@@ -2,6 +2,26 @@
 
 All notable changes to oncbrain are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.66.1] - 2026-12-20
+
+### Fixed
+- **The 1am run failed when the corpus rerun had pushed to main** (2026-12-16,
+  12-20). Its fast-forward failed with git's message thrown away, then a
+  two-dot diff counted the rerun's dates as this checkout's unpushed backlog,
+  and the push of a branch that was only behind was rejected. Now the
+  fast-forward tries 3 times and prints git's error; only this checkout's own
+  commits count as unpushed; and a push that origin rejects as not a
+  fast-forward merges origin/main (never a rebase) and pushes once more. A
+  conflict aborts the merge and fails the run as before.
+- **The corpus rerun left the night's last date unpushed for a day.** It now
+  pushes before it waits for the next run day.
+
+### Added
+- **Search basics.** `/sitemap.xml` (every indexable page, from the built HTML),
+  `/robots.txt`, a real 404 page served with HTTP 404 (the DO spec now uses
+  `error_document`, not `catchall_document`), a descriptive home page title
+  and description, and a footer link to the Oncology Toolkit calculators.
+
 ## [0.66.0] - 2026-12-10
 
 Method release for the corpus rerun: the card says how strong its source is,
