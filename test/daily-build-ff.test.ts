@@ -94,4 +94,14 @@ describe('daily-build fast-forward on main', () => {
     expect(out).toMatch(/git: .*(does not appear|not a git repository|Could not read)/i);
     expect(sh(cron, 'git rev-parse HEAD').trim()).toBe(head);
   });
+
+  it('the temp publish worktree gets node_modules before any push (the catch-up build needs it)', () => {
+    const add = script.indexOf('git worktree add --force "$PUBLISH_WT" main');
+    const link = script.indexOf('ln -s "$PROJECT_DIR/node_modules" "$PUBLISH_WT/node_modules"');
+    const push = script.indexOf('push_main_with_catchup "$PUBLISH_WT"');
+    expect(add).toBeGreaterThan(0);
+    expect(link).toBeGreaterThan(add);
+    expect(link).toBeLessThan(push);
+  });
 });
+

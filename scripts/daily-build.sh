@@ -309,6 +309,10 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
       # mktemp already created the dir; worktree add needs it absent (or empty —
       # it is), so --force only covers the pre-existing-empty-dir case.
       if git worktree add --force "$PUBLISH_WT" main >/dev/null 2>&1; then
+        # The catch-up push (push_main_with_catchup) builds the merged tree when
+        # origin brought code; a fresh worktree has no dependencies, so it uses
+        # this checkout's. The link is untracked and outside the data/ commit.
+        [ -e "$PUBLISH_WT/node_modules" ] || ln -s "$PROJECT_DIR/node_modules" "$PUBLISH_WT/node_modules"
         # Best-effort: fast-forward local main to origin first so the push can't
         # fail non-FF just because a hand-fix was pushed from elsewhere. If the
         # fetch fails (offline) or main diverged, continue — the push below still
