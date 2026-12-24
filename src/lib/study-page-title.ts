@@ -35,5 +35,16 @@ export function studyPageTitles(entries: readonly TitledStudyPage[]): Map<string
     }
     titles.set(e.param, title);
   }
+  // A name can already end in "(date)" and meet another page's suffixed title.
+  // Any title still shared falls back to the page param, which is unique.
+  const byTitle = new Map<string, string[]>();
+  for (const [param, title] of titles) byTitle.set(title, [...(byTitle.get(title) ?? []), param]);
+  for (const [, params] of byTitle) {
+    if (params.length < 2) continue;
+    for (const param of params) {
+      const e = entries.find((x) => x.param === param)!;
+      titles.set(param, `${e.study.name} (${param})${SUFFIX}`);
+    }
+  }
   return titles;
 }

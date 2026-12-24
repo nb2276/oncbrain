@@ -34,6 +34,16 @@ describe('studyPageTitles', () => {
     expect(t.get('2026-10-01-a-2')).toBe('Same (2026-10-01-a-2) — oncbrain');
     expect(t.get('2026-11-01-a')).toBe('Same (2026-11-01) — oncbrain');
   });
+
+  it('a name that already ends in "(date)" never meets a suffixed title', () => {
+    const t = studyPageTitles([
+      p('2026-05-30-x', '2026-05-30', 'X'),
+      p('2026-09-28-x', '2026-09-28', 'X'),
+      p('2026-10-01-x-2026-05-30', '2026-10-01', 'X (2026-05-30)'),
+    ]);
+    expect(new Set(t.values()).size).toBe(3);
+    expect(t.get('2026-09-28-x')).toBe('X (2026-09-28) — oncbrain');
+  });
 });
 
 // The built site (test/global-setup.ts builds dist/ before collection).
