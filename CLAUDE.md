@@ -286,7 +286,7 @@ src/
     tags/index.astro       v0.10: tag namespace browse
     tags/[...slug].astro   v0.10: one tag (or built intersection) → matching studies
     offline.astro          v0.6 PWA offline fallback page
-    study/[slug].astro     v0.21: standalone per-study page at /study/<date>-<slug>/ — the share-button target; og:title is the study name (+ " — oncbrain") and og:image is the per-study card, so a shared link unfurls with the study, not the site card. Renders the same StudyCard the date/site pages use
+    study/[slug].astro     v0.21: standalone per-study page at /study/<date>-<slug>/ — the share-button target; og:title is the study name (+ " — oncbrain"; a name on more than one page also carries its date, `src/lib/study-page-title.ts`) and og:image is the per-study card, so a shared link unfurls with the study, not the site card. Renders the same StudyCard the date/site pages use
     conferences/[slug]/    conference index (all days tagged with a conference)
     og/study/[slug].png.ts v0.21: per-study OG card at /og/study/<date>-<slug>.png (share-image.ts studyCard: study name + headline number + verdict pill); og:image for the standalone study page. v0.36: also carries the effect-size mark (ratio form only), resolved through digest-data domainForMark() so the share card and the web card share one ruler. Wrapped in a per-study try/catch: a satori throw falls back to the markless card and names the study in the build log, because astro build renders every card and one throw would fail the whole 1am publish
     search-index.json.ts   v0.6: build-time search index (one entry per study)

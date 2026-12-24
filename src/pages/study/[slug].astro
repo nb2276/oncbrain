@@ -17,6 +17,7 @@ import { getDiseaseSite } from '../../lib/disease-sites.ts';
 import { linkifyCitations } from '../../lib/extract.ts';
 import { studyDataTags } from '../../lib/study-data-tags.ts';
 import { studyMeeting } from '../../lib/study-meeting.ts';
+import { studyPageTitles } from '../../lib/study-page-title.ts';
 import {
   buildSiblingPreviews,
   buildTrialHistory,
@@ -42,18 +43,23 @@ export async function getStaticPaths() {
     props: {
       redirectTo: `/${r.date}/`,
       entry: null,
+      pageTitle: '',
       siblings: [],
       trialHistory: [],
       tagChips: [],
       dataTags: '',
     },
   }));
-  return [...retiredPaths, ...listStudyPages().map((entry) => {
+  const pages = listStudyPages();
+  // A trial on two dates gets the date in both titles (study-page-title.ts).
+  const titles = studyPageTitles(pages);
+  return [...retiredPaths, ...pages.map((entry) => {
     const siblingKey = studyKeyString({ date: entry.date, resolvedSlug: entry.resolvedSlug });
     return {
       params: { slug: entry.param },
       props: {
         entry,
+        pageTitle: titles.get(entry.param)!,
         siblings: siblingPreviews.get(siblingKey) ?? [],
         trialHistory: trialHistory.get(siblingKey) ?? [],
         tagChips: studyTagChips(entry.study, entry.conference),
@@ -67,6 +73,7 @@ export async function getStaticPaths() {
 interface Props {
   // null on a retired-slug redirect page, which has no study to render.
   entry: StudyPageEntry | null;
+  pageTitle: string;
   redirectTo?: string | null;
   siblings: SiblingPreview[];
   trialHistory: TrialAppearance[];
@@ -74,7 +81,7 @@ interface Props {
   dataTags: string;
 }
 
-const { entry, siblings, trialHistory, tagChips, dataTags, redirectTo } = Astro.props as Props;
+const { entry, pageTitle, siblings, trialHistory, tagChips, dataTags, redirectTo } = Astro.props as Props;
 const meta = entry ? getDiseaseSite(entry.disease_site) : null;
 // v0.45: the long-form interpretive read. This page is the ONLY surface that
 // renders it — the date and site pages stay a 90-second scan, and this page
@@ -122,7 +129,7 @@ const crumbMeeting = entry ? studyMeeting(entry.study, entry.conference) : null;
     </html>
   ) : (
 <Base
-  title={`${entry!.study.name} — oncbrain`}
+  title={pageTitle}
   description={description}
   wide={true}
   ogImage={`/og/study/${entry!.param}.png`}
