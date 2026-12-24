@@ -44,6 +44,30 @@ describe('studyPageTitles', () => {
     expect(new Set(t.values()).size).toBe(3);
     expect(t.get('2026-09-28-x')).toBe('X (2026-09-28) — oncbrain');
   });
+
+  it('the fallback title never meets a name that already ends in "(param)" (Codex)', () => {
+    const pages = [
+      p('2026-05-30-x', '2026-05-30', 'X'),
+      p('2026-09-28-x', '2026-09-28', 'X'),
+      p('2026-10-01-x-2026-05-30', '2026-10-01', 'X (2026-05-30)'),
+      p('2026-11-01-x-2026-05-30-x', '2026-11-01', 'X (2026-05-30-x)'),
+    ];
+    const t = studyPageTitles(pages);
+    expect(new Set(t.values()).size).toBe(4);
+    expect(t.get('2026-11-01-x-2026-05-30-x')).toBe('X (2026-05-30-x) — oncbrain');
+    expect(t.get('2026-05-30-x')).toBe('X (2026-05-30-x, 2) — oncbrain');
+  });
+
+  it('every title is unique for many colliding names', () => {
+    const pages = [];
+    for (let i = 0; i < 6; i++) {
+      pages.push(p(`d${i}-x`, `d${i}`, 'X'));
+      pages.push(p(`e${i}`, `e${i}`, `X (d${i})`));
+      pages.push(p(`f${i}`, `f${i}`, `X (d${i}-x)`));
+      pages.push(p(`g${i}`, `g${i}`, `X (d${i}-x, 2)`));
+    }
+    expect(new Set(studyPageTitles(pages).values()).size).toBe(pages.length);
+  });
 });
 
 // The built site (test/global-setup.ts builds dist/ before collection).

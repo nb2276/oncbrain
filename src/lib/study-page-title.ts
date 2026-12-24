@@ -35,16 +35,19 @@ export function studyPageTitles(entries: readonly TitledStudyPage[]): Map<string
     }
     titles.set(e.param, title);
   }
-  // A name can already end in "(date)" and meet another page's suffixed title.
-  // Any title still shared falls back to the page param, which is unique.
-  const byTitle = new Map<string, string[]>();
-  for (const [param, title] of titles) byTitle.set(title, [...(byTitle.get(title) ?? []), param]);
-  for (const [, params] of byTitle) {
-    if (params.length < 2) continue;
-    for (const param of params) {
-      const e = entries.find((x) => x.param === param)!;
-      titles.set(param, `${e.study.name} (${param})${SUFFIX}`);
-    }
+  // A name can already end in "(date)" or "(param)" and meet another page's
+  // suffixed title. Titles shared after the first pass are replaced, in page
+  // order, by "name (param)", with a counter if even that is taken, checked
+  // against every title already given out: unique by construction.
+  const count2 = new Map<string, number>();
+  for (const t of titles.values()) count2.set(t, (count2.get(t) ?? 0) + 1);
+  const used = new Set([...titles.values()].filter((t) => count2.get(t) === 1));
+  for (const e of entries) {
+    if (count2.get(titles.get(e.param)!) === 1) continue;
+    let title = `${e.study.name} (${e.param})${SUFFIX}`;
+    for (let n = 2; used.has(title); n++) title = `${e.study.name} (${e.param}, ${n})${SUFFIX}`;
+    used.add(title);
+    titles.set(e.param, title);
   }
   return titles;
 }
