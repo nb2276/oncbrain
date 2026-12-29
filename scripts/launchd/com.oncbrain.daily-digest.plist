@@ -51,6 +51,14 @@
         <string>__CLAUDE_BIN__</string>
     </dict>
 
+    <!-- Dropbox can make files in this checkout online-only (dataless) to free
+         disk space. By default a launchd job may not download such a file: the
+         read fails with EDEADLK ("Unknown system error -11"), and every step of
+         the 2026-12-28 and 12-29 runs died on it. This lets the job download
+         the file, as a terminal does. -->
+    <key>MaterializeDatalessFiles</key>
+    <true/>
+
     <key>RunAtLoad</key>
     <false/>
 
