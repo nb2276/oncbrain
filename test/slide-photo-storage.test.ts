@@ -1,13 +1,15 @@
-import { describe, it, expect, vi } from 'vitest';
+import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
 import { rmSync, existsSync, readFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
   bytesTimeoutFor,
   downloadTelegramFile,
+  resetDownloadRetryState,
   saveSlidePhotoBytes,
   isSafeSlidePath,
   TelegramFileError,
+  type DownloadResult,
 } from '../src/lib/slide-photo-storage.ts';
 
 function makeFetchMock(
@@ -27,13 +29,7 @@ function makeFetchMock(
     return {
       ok: bytesResponse.ok ?? true,
       status: bytesResponse.status ?? 200,
-      arrayBuffer: async () =>
-        typeof bytesResponse.body === 'string'
-          ? Buffer.from(bytesResponse.body).buffer
-          : bytesResponse.body.buffer.slice(
-              bytesResponse.body.byteOffset,
-              bytesResponse.body.byteOffset + bytesResponse.body.byteLength,
-            ),
+      body: new Response(bytesResponse.body as BodyInit).body,
     } as unknown as Response;
   });
 }
@@ -156,61 +152,117 @@ describe('downloadTelegramFile', () => {
   });
 });
 
-describe('downloadTelegramFile time limit and retries (2026-12-30)', () => {
-  const PDF = Buffer.from('%PDF-1.7 body');
-  // A scripted Telegram: each entry answers one file download; getFile always works.
-  function telegram(downloads: (((signal: AbortSignal) => Promise<ArrayBuffer>) | Error)[]) {
+describe('downloadTelegramFile time limits and retries (2026-12-30)', () => {
+  // Fake clock and no option overrides unless a test says so: these assert the
+  // limits the nightly job really uses.
+  beforeEach(() => { vi.useFakeTimers(); resetDownloadRetryState(); });
+  afterEach(() => vi.useRealTimers());
+
+  const SIZE = 14_557_619;
+  const sleep = (ms: number, signal: AbortSignal) =>
+    new Promise<void>((res, rej) => {
+      const t = setTimeout(res, ms);
+      signal.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('This operation was aborted', 'AbortError')); });
+    });
+  /** `chunks` pieces, one every `gapMs`; then the connection hangs if `hang`. */
+  const stream = (chunks: number, gapMs: number, hang = false) => async function* (signal: AbortSignal) {
+    for (let i = 0; i < chunks; i++) { await sleep(gapMs, signal); yield Buffer.from('%PDF-'); }
+    if (hang) await sleep(1e9, signal);
+  };
+  type Body = (signal: AbortSignal) => AsyncIterable<Uint8Array>;
+  function telegram(next: (n: number) => Body | Error) {
     const calls = { meta: 0, bytes: 0 };
     const impl = async (url: string, init: { signal: AbortSignal }) => {
       if (url.includes('/getFile?')) {
         calls.meta++;
-        return { ok: true, status: 200, json: async () => ({ ok: true, result: { file_path: 'documents/f.pdf', file_size: 14_557_619 } }) };
+        return { ok: true, status: 200, json: async () => ({ ok: true, result: { file_path: 'documents/f.pdf', file_size: SIZE } }) };
       }
-      const d = downloads[calls.bytes++];
+      const d = next(calls.bytes++);
       if (d instanceof Error) throw d;
-      return { ok: true, status: 200, arrayBuffer: () => d(init.signal) };
+      return { ok: true, status: 200, body: d(init.signal) };
     };
     return { calls, fetchImpl: impl as unknown as typeof fetch };
   }
-  const good = async () => new Uint8Array(PDF).buffer;
-  const after = (ms: number) => (signal: AbortSignal) =>
-    new Promise<ArrayBuffer>((res, rej) => {
-      const t = setTimeout(() => res(new Uint8Array(PDF).buffer), ms);
-      signal.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('This operation was aborted', 'AbortError')); });
-    });
+  /** Runs one download to its end on the fake clock: [result or error, seconds]. */
+  async function run(fetchImpl: typeof fetch): Promise<[DownloadResult | TelegramFileError, number]> {
+    const t0 = Date.now();
+    let done: [DownloadResult | TelegramFileError, number] | undefined;
+    void downloadTelegramFile('id', 'SECRET', { fetchImpl }).then(
+      (v) => { done = [v, (Date.now() - t0) / 1000]; },
+      (e) => { done = [e, (Date.now() - t0) / 1000]; },
+    );
+    while (!done) await vi.advanceTimersByTimeAsync(500);
+    return done;
+  }
 
   it('gives a file time for its size, and never under a minute', () => {
     expect(bytesTimeoutFor(200_000)).toBe(60_000);
-    expect(bytesTimeoutFor(14_557_619)).toBe(146_000);
+    expect(bytesTimeoutFor(SIZE)).toBe(146_000);
     expect(bytesTimeoutFor(undefined)).toBeGreaterThanOrEqual(250_000);
   });
 
-  it('a download slower than the getFile limit still arrives', async () => {
-    const t = telegram([after(80)]);
-    const out = await downloadTelegramFile('id', 'tok', { fetchImpl: t.fetchImpl, timeoutMs: 20, retryDelaysMs: [] });
-    expect(out.buffer.equals(PDF)).toBe(true);
+  it('a 14.6 MB file that takes 100 s arrives on the first try', async () => {
+    const t = telegram(() => stream(10, 10_000));
+    const [out] = await run(t.fetchImpl);
+    expect((out as DownloadResult).buffer?.length).toBe(50);
+    expect(t.calls.bytes).toBe(1);
+  });
+
+  it('a file still trickling after its whole-file limit is cut off', async () => {
+    const [err, secs] = await run(telegram(() => stream(1e6, 20_000)).fetchImpl);
+    expect((err as Error).message).toBe('file download timed out after 146 s');
+    expect(secs).toBeLessThan(3 * 146 + 15);
   });
 
   it('tries a network failure again, from getFile', async () => {
-    const t = telegram([new TypeError('fetch failed'), good]);
-    const out = await downloadTelegramFile('id', 'tok', { fetchImpl: t.fetchImpl, retryDelaysMs: [0, 0] });
-    expect(out.buffer.equals(PDF)).toBe(true);
+    const t = telegram((n) => (n === 0 ? new TypeError('fetch failed') : stream(1, 1)));
+    const [out] = await run(t.fetchImpl);
+    expect((out as DownloadResult).buffer?.toString()).toBe('%PDF-');
     expect(t.calls).toEqual({ meta: 2, bytes: 2 });
   });
 
-  it('gives up after the last retry with a retryable error that names the time-out, not the token', async () => {
-    const t = telegram([after(5_000), after(5_000), after(5_000)]);
-    const err = await downloadTelegramFile('id', 'SECRET', { fetchImpl: t.fetchImpl, bytesTimeoutMs: 10, retryDelaysMs: [0, 0] }).catch((e) => e);
+  it('a stalled download ends after 30 s without data, three times, and never names the token', async () => {
+    const t = telegram(() => stream(1, 1, true));
+    const [err, secs] = await run(t.fetchImpl);
     expect(err).toBeInstanceOf(TelegramFileError);
-    expect(err.kind).toBe('network');
-    expect(err.message).toMatch(/file download timed out/);
-    expect(err.message).not.toContain('SECRET');
+    expect((err as TelegramFileError).kind).toBe('network');
+    expect((err as Error).message).toBe('file download timed out after 30 s');
+    expect((err as Error).message).not.toContain('SECRET');
     expect(t.calls.bytes).toBe(3);
+    expect(secs).toBeLessThan(110);
+  });
+
+  it('an outage stops the retries: 13 stalled files take minutes, and a success turns retries back on', async () => {
+    let down = true;
+    const t = telegram(() => (down ? stream(0, 0, true) : stream(1, 1)));
+    let secs = 0;
+    for (let i = 0; i < 13; i++) secs += (await run(t.fetchImpl))[1];
+    expect(t.calls.bytes).toBe(3 + 3 + 11);
+    expect(secs).toBeLessThan(10 * 60);
+    down = false;
+    await run(t.fetchImpl);
+    down = true;
+    const before = t.calls.bytes;
+    await run(t.fetchImpl);
+    expect(t.calls.bytes - before).toBe(3);
+  });
+
+  it('a connection dropped inside the getFile answer is retried; invalid JSON is not', async () => {
+    const meta = (err: Error) => {
+      const f = vi.fn(async () => ({ ok: true, status: 200, json: async () => { throw err; } }));
+      return f as unknown as typeof fetch & typeof f;
+    };
+    const dropped = meta(new TypeError('terminated'));
+    expect((await run(dropped))[0]).toMatchObject({ kind: 'network' });
+    expect(dropped).toHaveBeenCalledTimes(3);
+    const bad = meta(new SyntaxError('Unexpected token'));
+    expect((await run(bad))[0]).toMatchObject({ kind: 'parse' });
+    expect(bad).toHaveBeenCalledTimes(1);
   });
 
   it('does not repeat a permanent refusal', async () => {
     const fetchImpl = vi.fn(async () => ({ ok: false, status: 400, json: async () => ({ description: 'Bad Request: file is too big' }) }));
-    await expect(downloadTelegramFile('id', 'tok', { fetchImpl: fetchImpl as unknown as typeof fetch, retryDelaysMs: [0, 0] })).rejects.toMatchObject({ kind: 'too_large' });
+    expect((await run(fetchImpl as unknown as typeof fetch))[0]).toMatchObject({ kind: 'too_large' });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });

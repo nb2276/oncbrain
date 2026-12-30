@@ -50,8 +50,10 @@ type DownloadOpts = {
   fetchImpl?: typeof fetch;
   /** getFile call. Default 15 s. */
   timeoutMs?: number;
-  /** Byte download. Default from the file size (bytesTimeoutFor). */
+  /** Whole byte download. Default from the file size (bytesTimeoutFor). */
   bytesTimeoutMs?: number;
+  /** Byte download with no data arriving. Default 30 s. */
+  idleTimeoutMs?: number;
   /** Waits before the 2nd, 3rd, ... attempt. */
   retryDelaysMs?: readonly number[];
 };
@@ -60,6 +62,16 @@ type DownloadOpts = {
 // fixed 15 s cut off a 14.6 MB PDF on 2026-12-30, and would have every night.
 export function bytesTimeoutFor(fileSize: number | undefined): number {
   return Math.max(60_000, Math.ceil((fileSize ?? MAX_BYTES) / 100_000) * 1000);
+}
+
+// Downloads in a row that used up their retries. After two, Telegram is down
+// rather than slow: later files get one attempt until one succeeds, so a long
+// queue cannot hold the build, the publish and the audit behind it.
+let exhaustedInARow = 0;
+
+/** Test hook: a process normally handles one enrichment run. */
+export function resetDownloadRetryState(): void {
+  exhaustedInARow = 0;
 }
 
 // Returns the file's bytes + detected extension. Throws TelegramFileError on
@@ -74,10 +86,15 @@ export async function downloadTelegramFile(
   const delays = opts.retryDelaysMs ?? [2_000, 10_000];
   for (let attempt = 0; ; attempt++) {
     try {
-      return await downloadOnce(fileId, token, opts);
+      const out = await downloadOnce(fileId, token, opts);
+      exhaustedInARow = 0;
+      return out;
     } catch (err) {
-      const retryable = err instanceof TelegramFileError && err.kind === 'network';
-      if (!retryable || attempt >= delays.length) throw err;
+      if (!(err instanceof TelegramFileError) || err.kind !== 'network') throw err;
+      if (attempt >= delays.length || exhaustedInARow >= 2) {
+        exhaustedInARow++;
+        throw err;
+      }
       await new Promise((r) => setTimeout(r, delays[attempt]));
     }
   }
@@ -144,12 +161,11 @@ async function downloadOnce(fileId: string, token: string, opts: DownloadOpts): 
     try {
       metaJson = await metaRes.json();
     } catch (err) {
-      // A timeout abort during the body read is TRANSIENT (network), not a
-      // permanent parse failure — classifying it 'parse' would permanently
-      // park the PDF (only 'network' is retried by the enrichment loop).
-      if (metaController.signal.aborted) {
-        throw new TelegramFileError('getFile timed out reading body', 'network');
-      }
+      // Only complete-but-invalid JSON is a permanent parse failure. A timeout
+      // or a dropped connection during the body read is TRANSIENT (network):
+      // 'parse' would permanently park the PDF (only 'network' is retried by
+      // the enrichment loop).
+      if (!(err instanceof SyntaxError) || metaController.signal.aborted) throw err;
       throw new TelegramFileError(`getFile JSON parse: ${(err as Error).message}`, 'parse');
     }
   } catch (err) {
@@ -172,22 +188,39 @@ async function downloadOnce(fileId: string, token: string, opts: DownloadOpts): 
   const bytesTimeoutMs = opts.bytesTimeoutMs ?? bytesTimeoutFor(metaJson.result.file_size);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), bytesTimeoutMs);
+  // A stalled connection ends long before the whole-file limit.
+  const idleMs = opts.idleTimeoutMs ?? 30_000;
+  let stalled = false;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const alive = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      stalled = true;
+      controller.abort();
+    }, idleMs);
+  };
+  alive();
   try {
     const bytesRes = await fetchImpl(bytesUrl, { signal: controller.signal });
     if (!bytesRes.ok) {
       throw new TelegramFileError(`Bytes download HTTP ${bytesRes.status}`, 'network', bytesRes.status);
     }
-    const arrayBuf = await bytesRes.arrayBuffer();
-    if (arrayBuf.byteLength > MAX_BYTES) {
-      throw new TelegramFileError(`Downloaded ${arrayBuf.byteLength} > MAX_BYTES`, 'too_large');
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for await (const chunk of bytesRes.body as unknown as AsyncIterable<Uint8Array>) {
+      alive();
+      total += chunk.byteLength;
+      if (total > MAX_BYTES) throw new TelegramFileError(`Downloaded more than ${MAX_BYTES} bytes`, 'too_large');
+      chunks.push(chunk);
     }
-    const buffer = Buffer.from(arrayBuf);
+    const buffer = Buffer.concat(chunks);
     const { ext, mime_type } = sniffImageType(buffer, metaJson.result.file_path);
     return { buffer, mime_type, ext };
   } catch (err) {
-    throw networkError('file download', err, controller.signal.aborted, bytesTimeoutMs);
+    throw networkError('file download', err, controller.signal.aborted, stalled ? idleMs : bytesTimeoutMs);
   } finally {
     clearTimeout(timer);
+    clearTimeout(idleTimer);
   }
 }
 

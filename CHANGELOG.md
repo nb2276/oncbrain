@@ -15,8 +15,8 @@ All notable changes to oncbrain are documented here. Format follows [Keep a Chan
   notification if Telegram is unreachable (`scripts/lib/audit-alert.sh`).
 - **A large PDF could never download from Telegram.** The time allowed was 15
   seconds for any size. It now follows the file size (100 KB/s, at least a
-  minute), and a network failure is tried twice more in the same run
-  (2026-12-30: two of ten PDFs missed their digest).
+  minute, 30 s with no data), and a network failure is tried twice more in the
+  same run, until two files in a row fail that way (2026-12-30: two of ten PDFs missed their digest).
 
 ## [0.66.1] - 2026-12-20
 
