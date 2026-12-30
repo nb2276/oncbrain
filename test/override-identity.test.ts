@@ -514,3 +514,69 @@ describe('a keyless casualty is judged by name, not by blanket refusal', () => {
     }
   });
 });
+
+// 2026-12-30: the two reviews hidden on 2026-11-10 (papers 241 and 242) came
+// back from Phase 1 as one card on one run and as two on the next.
+describe('hidden cards that Phase 1 merges', () => {
+  type Ref = { type: string; id: number };
+  const paper = (id: number): Ref => ({ type: 'paper', id });
+  const card = (slug: string, refs: Ref[]) =>
+    ({ name: slug, slug, nct: null, tldr: 't', details: [], tweet_ids: [], source_ids: refs }) as never;
+  const hide = (sets: Record<string, unknown>) =>
+    ({
+      suppress: Object.keys(sets),
+      identity: Object.fromEntries(Object.entries(sets).map(([k, source_ids]) => [k, { nct: null, name: k, source_ids }])),
+    }) as never;
+  const both = hide({ tecs: [paper(242)], pentec: [paper(241)] });
+  const left = (r: ReturnType<typeof applyOverrides>) => r.digest.sites.flatMap((x) => x.studies.map((st) => st.slug));
+
+  it('hides the merged card, and also the two separate cards', () => {
+    const merged = applyOverrides(digest(card('reviews', [paper(241), paper(242)]), card('keep', [paper(230)])), both);
+    expect(left(merged)).toEqual(['keep']);
+    expect(merged.summary.suppressMissing).toEqual([]);
+    expect(merged.summary.suppressed).toEqual(['reviews']);
+    expect(merged.summary.resolvedRenames).toEqual(['tecs → reviews', 'pentec → reviews']);
+    const split = applyOverrides(digest(card('x', [paper(241)]), card('y', [paper(242)]), card('keep', [paper(230)])), both);
+    expect(left(split)).toEqual(['keep']);
+    expect(split.summary.suppressMissing).toEqual([]);
+  });
+
+  it('a late slide on the merged card does not break the match', () => {
+    const r = applyOverrides(digest(card('reviews', [paper(241), paper(242), { type: 'slide', id: 7 }])), both);
+    expect(left(r)).toEqual([]);
+  });
+
+  it('never takes down a source the curator did not hide', () => {
+    const r = applyOverrides(digest(card('reviews', [paper(241), paper(242), paper(230)])), both);
+    expect(left(r)).toEqual(['reviews']);
+    expect(r.summary.suppressMissing.sort()).toEqual(['pentec', 'tecs']);
+  });
+
+  it('one hidden card merged with a visible one is still refused', () => {
+    const r = applyOverrides(digest(card('m', [paper(241), paper(230)]), card('y', [paper(242)])), both);
+    expect(left(r)).toEqual(['m']);
+    expect(r.summary.suppressMissing).toEqual(['pentec']);
+  });
+
+  it('reports a hidden card that is in no merged card', () => {
+    const r = applyOverrides(digest(card('m', [paper(241), paper(242)])), hide({ tecs: [paper(242)], pentec: [paper(241)], gone: [paper(9)] }));
+    expect(left(r)).toEqual([]);
+    expect(r.summary.suppressMissing).toEqual(['gone']);
+  });
+
+  it('refuses two cards with the same merged sources', () => {
+    const refs = [paper(241), paper(242)];
+    const r = applyOverrides(digest(card('a', refs), card('b', refs)), both);
+    expect(left(r)).toEqual(['a', 'b']);
+    expect(r.summary.suppressMissing.sort()).toEqual(['pentec', 'tecs']);
+  });
+
+  it.each([['a string id', [{ type: 'paper', id: '242' }]], ['a non-array', 'x'], ['only slides', [{ type: 'slide', id: 1 }]], ['null', null]])(
+    'ignores a recorded identity with %s',
+    (_n, bad) => {
+      const r = applyOverrides(digest(card('m', [paper(241), paper(242)])), hide({ tecs: bad, pentec: [paper(241)] }));
+      expect(left(r)).toEqual(['m']);
+      expect(r.summary.suppressMissing).toContain('pentec');
+    },
+  );
+});

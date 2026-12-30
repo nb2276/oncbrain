@@ -561,6 +561,51 @@ function droppedCouldBe(
   });
 }
 
+/** Recorded sources, slides excluded, as "type:id". Null when absent or malformed. */
+function recordedSources(id: unknown): Set<string> | null {
+  const raw = typeof id === 'object' && id !== null ? (id as { source_ids?: unknown }).source_ids : undefined;
+  if (!Array.isArray(raw)) return null;
+  const out = new Set<string>();
+  for (const s of raw as ({ type?: unknown; id?: unknown } | null)[]) {
+    if (!s || typeof s !== 'object' || typeof s.type !== 'string' || !Number.isInteger(s.id)) return null;
+    if (s.type !== 'slide') out.add(`${s.type}:${s.id}`);
+  }
+  return out.size > 0 ? out : null;
+}
+
+/**
+ * Hidden cards that Phase 1 merged into ONE card (2026-12-30: the two reviews
+ * hidden on 2026-11-10 came back as one, neither override matched, and the
+ * rebuild stopped). Phase 1 groups differently from run to run, so re-writing
+ * the override by hand only fits the last grouping.
+ *
+ * The equality rule stays: a merged card is a match only when its sources are
+ * EXACTLY the recorded sources of two or more hidden cards put together. One
+ * source the curator did not hide, and the card is left alone and the overrides
+ * are reported missing, as before.
+ */
+function matchMergedSuppressions(
+  unresolved: readonly string[],
+  identity: NonNullable<DigestOverrides['identity']>,
+  studies: readonly DigestStudy[],
+): { study: DigestStudy; keys: string[] }[] {
+  const recorded = unresolved
+    .map((key) => ({ key, want: recordedSources(identity[key]) }))
+    .filter((r): r is { key: string; want: Set<string> } => r.want !== null);
+  const found: { study: DigestStudy; keys: string[] }[] = [];
+  for (const study of studies) {
+    const have = recordedSources(study);
+    if (!have) continue;
+    const parts = recorded.filter((r) => [...r.want].every((k) => have.has(k)));
+    const covered = new Set(parts.flatMap((r) => [...r.want]));
+    if (parts.length >= 2 && covered.size === have.size) found.push({ study, keys: parts.map((r) => r.key) });
+  }
+  // Two cards answering to one override is ambiguous: refuse both.
+  const uses = new Map<string, number>();
+  for (const f of found) for (const k of f.keys) uses.set(k, (uses.get(k) ?? 0) + 1);
+  return found.filter((f) => f.keys.every((k) => uses.get(k) === 1));
+}
+
 // Pure: apply overrides to a digest, returning a new digest plus a summary of
 // what changed. Does not mutate the input.
 //
@@ -809,6 +854,15 @@ export function applyOverrides(
     liveSlugs, identity, allStudies, slugFor, noteRename,
   );
   const suppressKeys = new Set(Object.keys(suppressTable));
+  const unresolvedSuppress = [...suppressKeys].filter((k) => k.startsWith(UNRESOLVED)).map(stripUnresolved);
+  for (const { study, keys } of matchMergedSuppressions(unresolvedSuppress, identity, allStudies)) {
+    const to = slugFor(study);
+    suppressKeys.add(to);
+    for (const key of keys) {
+      suppressKeys.delete(`${UNRESOLVED}${key}`);
+      noteRename(key, to);
+    }
+  }
   const editsTable = reindex(edits, liveSlugs, identity, allStudies, slugFor, noteRename);
   const relatedTable = reindex(relatedTrials, liveSlugs, identity, allStudies, slugFor, noteRename);
   summary.resolvedRenames.push(...renamed);
