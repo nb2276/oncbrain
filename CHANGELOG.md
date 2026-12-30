@@ -16,7 +16,8 @@ All notable changes to oncbrain are documented here. Format follows [Keep a Chan
 - **Two hidden cards that a rebuild merged into one stopped the rebuild**
   (2026-11-10). A hide rule matches a card with exactly its recorded sources;
   it now also matches a card whose sources are exactly two or more hidden cards
-  put together. A card with any source that was not hidden is never dropped.
+  put together (slides aside). A card with any other paper or post that was not
+  hidden is never dropped.
 - **A large PDF could never download from Telegram.** The time allowed was 15
   seconds for any size. It now follows the file size (100 KB/s, at least a
   minute, 30 s with no data), and a network failure is tried twice more in the

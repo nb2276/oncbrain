@@ -600,10 +600,10 @@ function matchMergedSuppressions(
     const covered = new Set(parts.flatMap((r) => [...r.want]));
     if (parts.length >= 2 && covered.size === have.size) found.push({ study, keys: parts.map((r) => r.key) });
   }
-  // Two cards answering to one override is ambiguous: refuse both.
+  // A source that is also on another live card makes the match ambiguous: refuse.
   const uses = new Map<string, number>();
-  for (const f of found) for (const k of f.keys) uses.set(k, (uses.get(k) ?? 0) + 1);
-  return found.filter((f) => f.keys.every((k) => uses.get(k) === 1));
+  for (const st of studies) for (const k of recordedSources(st) ?? []) uses.set(k, (uses.get(k) ?? 0) + 1);
+  return found.filter((f) => [...(recordedSources(f.study) ?? [])].every((k) => uses.get(k) === 1));
 }
 
 // Pure: apply overrides to a digest, returning a new digest plus a summary of
@@ -913,9 +913,9 @@ export function applyOverrides(
   // silently no-op.
   for (const slug of suppressKeys)
     if (!seenSlugs.has(slug)) summary.suppressMissing.push(stripUnresolved(slug));
-  for (const slug of Object.keys(editsTable)) if (!seenSlugs.has(slug)) summary.editMissing.push(slug);
+  for (const slug of Object.keys(editsTable)) if (!seenSlugs.has(slug)) summary.editMissing.push(stripUnresolved(slug));
   for (const slug of Object.keys(relatedTable)) {
-    if (!seenSlugs.has(slug)) summary.relatedTrialsMissing.push(slug);
+    if (!seenSlugs.has(slug)) summary.relatedTrialsMissing.push(stripUnresolved(slug));
   }
 
   const meta = {

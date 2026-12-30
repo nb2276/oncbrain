@@ -571,7 +571,25 @@ describe('hidden cards that Phase 1 merges', () => {
     expect(r.summary.suppressMissing.sort()).toEqual(['pentec', 'tecs']);
   });
 
-  it.each([['a string id', [{ type: 'paper', id: '242' }]], ['a non-array', 'x'], ['only slides', [{ type: 'slide', id: 1 }]], ['null', null]])(
+  it('a partial overlap with hidden cards is not a match', () => {
+    const r = applyOverrides(digest(card('m', [paper(1), paper(3), paper(7), paper(8)])), hide({ a: [paper(1), paper(2)], b: [paper(3), paper(4)] }));
+    expect(left(r)).toEqual(['m']);
+    expect(r.summary.suppressMissing.sort()).toEqual(['a', 'b']);
+  });
+
+  it('refuses when a source of the merged card is also on another live card', () => {
+    const r = applyOverrides(digest(card('m', [paper(44), paper(50)]), card('y1', [paper(44)]), card('y2', [paper(44)])), hide({ a: [paper(44)], b: [paper(50)] }));
+    expect(left(r)).toEqual(['m', 'y1', 'y2']);
+    expect(r.summary.suppressMissing.sort()).toEqual(['a', 'b']);
+  });
+
+  it('names an unmatched edit by its own key', () => {
+    const o = { ...(both as object), edits: { tecs: { tldr: 'x' } } } as never;
+    const r = applyOverrides(digest(card('m', [paper(241), paper(242)])), o);
+    expect(r.summary.editMissing).toEqual(['tecs']);
+  });
+
+  it.each([['one valid and one malformed source', [paper(242), { type: 'paper', id: null }]], ['a string id', [{ type: 'paper', id: '242' }]], ['a non-array', 'x'], ['only slides', [{ type: 'slide', id: 1 }]], ['null', null]])(
     'ignores a recorded identity with %s',
     (_n, bad) => {
       const r = applyOverrides(digest(card('m', [paper(241), paper(242)])), hide({ tecs: bad, pentec: [paper(241)] }));
