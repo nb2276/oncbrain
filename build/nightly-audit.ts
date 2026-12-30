@@ -177,6 +177,8 @@ async function main(): Promise<void> {
     else {
       try {
         await sendMessage(token, chatId, text, { disableWebPagePreview: true });
+        // daily-build.sh looks for this exact line; without it the backup alert goes out.
+        console.log('audit: DM sent');
       } catch (e) {
         console.log(`audit: DM failed: ${(e as Error).message}`);
       }

@@ -2,6 +2,18 @@
 
 All notable changes to oncbrain are documented here. Format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
+### Fixed
+- **The 1am run failed on 2026-12-28 and 12-29 because Dropbox had made source
+  files online-only.** A launchd job may not download such a file by default,
+  so every read failed with "Unknown system error -11". The job now sets
+  `MaterializeDatalessFiles`. Re-run `npm run cron:install` to apply it.
+- **A crashed audit was silent.** The audit died in those runs too, and the log
+  said "DM sent" when nothing was sent. When the audit does not confirm its DM,
+  the run now sends a backup alert with bash and curl, with no node, then a Mac
+  notification if Telegram is unreachable (`scripts/lib/audit-alert.sh`).
+
 ## [0.66.1] - 2026-12-20
 
 ### Fixed

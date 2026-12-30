@@ -40,6 +40,9 @@
 # test/publish-dates.test.ts).
 # shellcheck source=scripts/lib/publish-dates.sh
 . "$(dirname "$0")/lib/publish-dates.sh"
+# Backup alert when the nightly audit delivers nothing (test/audit-alert.test.ts).
+# shellcheck source=scripts/lib/audit-alert.sh
+. "$(dirname "$0")/lib/audit-alert.sh"
 
 set -uo pipefail
 
@@ -468,8 +471,20 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
   echo ""
   echo "→ Nightly audit"
   if ! npm run audit:nightly --silent -- --notify --log="$LOG_FILE"; then
-    echo "  audit found failures (see the lines above; DM sent)"
+    echo "  audit found failures or did not finish (see the lines above)"
     FAILED=1
+  fi
+  # The audit prints "audit: DM sent" only after Telegram took its message. No
+  # such line in this run's log (it crashed, or the network was down) means the
+  # curator heard nothing, so the backup alert goes out without node.
+  if ! declare -F send_audit_alert >/dev/null; then
+    echo "  ✗ scripts/lib/audit-alert.sh did not load: cannot tell whether the audit report was delivered"
+    FAILED=1
+    osascript -e 'display notification "The backup alert did not load. See ~/Library/Logs/oncbrain-cron.log" with title "oncbrain 1am run failed"' >/dev/null 2>&1
+  elif ! audit_delivered "$LOG_FILE"; then
+    echo "  the audit report was not delivered"
+    FAILED=1
+    send_audit_alert "$PROJECT_DIR" "$LOG_FILE" "$TODAY"
   fi
 
   echo ""
