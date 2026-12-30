@@ -3,6 +3,7 @@ import { rmSync, existsSync, readFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import {
+  bytesTimeoutFor,
   downloadTelegramFile,
   saveSlidePhotoBytes,
   isSafeSlidePath,
@@ -152,6 +153,65 @@ describe('downloadTelegramFile', () => {
         fetchImpl: fetchImpl as unknown as typeof fetch,
       }),
     ).rejects.toMatchObject({ kind: 'too_large' });
+  });
+});
+
+describe('downloadTelegramFile time limit and retries (2026-12-30)', () => {
+  const PDF = Buffer.from('%PDF-1.7 body');
+  // A scripted Telegram: each entry answers one file download; getFile always works.
+  function telegram(downloads: (((signal: AbortSignal) => Promise<ArrayBuffer>) | Error)[]) {
+    const calls = { meta: 0, bytes: 0 };
+    const impl = async (url: string, init: { signal: AbortSignal }) => {
+      if (url.includes('/getFile?')) {
+        calls.meta++;
+        return { ok: true, status: 200, json: async () => ({ ok: true, result: { file_path: 'documents/f.pdf', file_size: 14_557_619 } }) };
+      }
+      const d = downloads[calls.bytes++];
+      if (d instanceof Error) throw d;
+      return { ok: true, status: 200, arrayBuffer: () => d(init.signal) };
+    };
+    return { calls, fetchImpl: impl as unknown as typeof fetch };
+  }
+  const good = async () => new Uint8Array(PDF).buffer;
+  const after = (ms: number) => (signal: AbortSignal) =>
+    new Promise<ArrayBuffer>((res, rej) => {
+      const t = setTimeout(() => res(new Uint8Array(PDF).buffer), ms);
+      signal.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('This operation was aborted', 'AbortError')); });
+    });
+
+  it('gives a file time for its size, and never under a minute', () => {
+    expect(bytesTimeoutFor(200_000)).toBe(60_000);
+    expect(bytesTimeoutFor(14_557_619)).toBe(146_000);
+    expect(bytesTimeoutFor(undefined)).toBeGreaterThanOrEqual(250_000);
+  });
+
+  it('a download slower than the getFile limit still arrives', async () => {
+    const t = telegram([after(80)]);
+    const out = await downloadTelegramFile('id', 'tok', { fetchImpl: t.fetchImpl, timeoutMs: 20, retryDelaysMs: [] });
+    expect(out.buffer.equals(PDF)).toBe(true);
+  });
+
+  it('tries a network failure again, from getFile', async () => {
+    const t = telegram([new TypeError('fetch failed'), good]);
+    const out = await downloadTelegramFile('id', 'tok', { fetchImpl: t.fetchImpl, retryDelaysMs: [0, 0] });
+    expect(out.buffer.equals(PDF)).toBe(true);
+    expect(t.calls).toEqual({ meta: 2, bytes: 2 });
+  });
+
+  it('gives up after the last retry with a retryable error that names the time-out, not the token', async () => {
+    const t = telegram([after(5_000), after(5_000), after(5_000)]);
+    const err = await downloadTelegramFile('id', 'SECRET', { fetchImpl: t.fetchImpl, bytesTimeoutMs: 10, retryDelaysMs: [0, 0] }).catch((e) => e);
+    expect(err).toBeInstanceOf(TelegramFileError);
+    expect(err.kind).toBe('network');
+    expect(err.message).toMatch(/file download timed out/);
+    expect(err.message).not.toContain('SECRET');
+    expect(t.calls.bytes).toBe(3);
+  });
+
+  it('does not repeat a permanent refusal', async () => {
+    const fetchImpl = vi.fn(async () => ({ ok: false, status: 400, json: async () => ({ description: 'Bad Request: file is too big' }) }));
+    await expect(downloadTelegramFile('id', 'tok', { fetchImpl: fetchImpl as unknown as typeof fetch, retryDelaysMs: [0, 0] })).rejects.toMatchObject({ kind: 'too_large' });
+    expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 });
 

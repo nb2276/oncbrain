@@ -13,6 +13,10 @@ All notable changes to oncbrain are documented here. Format follows [Keep a Chan
   said "DM sent" when nothing was sent. When the audit does not confirm its DM,
   the run now sends a backup alert with bash and curl, with no node, then a Mac
   notification if Telegram is unreachable (`scripts/lib/audit-alert.sh`).
+- **A large PDF could never download from Telegram.** The time allowed was 15
+  seconds for any size. It now follows the file size (100 KB/s, at least a
+  minute), and a network failure is tried twice more in the same run
+  (2026-12-30: two of ten PDFs missed their digest).
 
 ## [0.66.1] - 2026-12-20
 
