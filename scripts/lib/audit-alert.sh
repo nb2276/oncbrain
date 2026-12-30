@@ -7,30 +7,46 @@
 # not read them, and the audit died with the steps it checks: nothing was sent
 # and the log still said "DM sent". This path uses only bash, awk and curl.
 
-# One value from a .env file. Prints nothing when the file or key is missing.
-# Handles surrounding quotes and a trailing CR; the values read here (a bot
-# token, numeric ids) hold no spaces or '#'.
+# One value from a .env file, read as dotenv reads it for the forms this file
+# can hold: an optional `export`, spaces around `=`, quotes, a trailing comment
+# or CR. The values read here (a bot token, numeric ids) hold no spaces.
+# Prints nothing when the file or key is missing.
 env_value() { # <file> <key>
-  awk -v k="$2" '
-    index($0, k "=") == 1 { v = substr($0, length(k) + 2) }
-    END { gsub(/^[ \t"\047]+|[ \t\r"\047]+$/, "", v); printf "%s", v }
+  LC_ALL=C awk -v k="$2" '
+    { l = $0; sub(/^[ \t]*(export[ \t]+)?/, "", l) }
+    index(l, k) == 1 {
+      l = substr(l, length(k) + 1)
+      if (sub(/^[ \t]*=[ \t]*/, "", l)) { sub(/[ \t]+#.*$/, "", l); gsub(/^["\047]+|[ \t\r"\047]+$/, "", l); v = l }
+    }
+    END { printf "%s", v }
   ' "$1" 2>/dev/null
 }
 
-# The failure lines of the current (last) run in the cron log. launchd runs with
-# no UTF-8 locale, so the cut can split a character; Telegram refuses a message
-# with a broken one, and iconv drops it.
+# True when the current (last) run in the cron log says the audit's DM went out.
+audit_delivered() { # <log file>
+  LC_ALL=C awk '
+    /— oncbrain daily build$/ { sent = 0 }
+    $0 == "audit: DM sent" { sent = 1 }
+    END { exit !sent }
+  ' "$1" 2>/dev/null
+}
+
+# The failure lines of the current (last) run in the cron log. "✗ run log:" is
+# the audit repeating a line that is already here. LC_ALL=C: an invalid byte in
+# the log stops awk in a UTF-8 locale. The cut can then split a character, which
+# Telegram refuses, so iconv drops a broken one.
 last_run_failures() { # <log file>
-  awk '
+  LC_ALL=C awk '
     /— oncbrain daily build$/ { n = 0 }
-    /✗/ { sub(/^[ \t]+/, ""); line[++n] = substr($0, 1, 120) }
-    END { for (i = 1; i <= n && i <= 10; i++) print line[i]; if (n > 10) print "(" n - 10 " more)" }
+    /✗/ && !/✗ (\*\*)?run log/ { sub(/^[ \t]+/, ""); line[++n] = substr($0, 1, 120) }
+    END { for (i = 1; i <= n && i <= 20; i++) print line[i]; if (n > 20) print "(" n - 20 " more)" }
   ' "$1" 2>/dev/null | iconv -c -f UTF-8 -t UTF-8
 }
 
 # Tell the curator that the audit did not deliver its report. Telegram first,
 # then a notification on this Mac. The token goes to curl on stdin, never in
-# its arguments, where `ps` would show it. Returns non-zero when Telegram did
+# its arguments, where `ps` would show it; -q (must be first) ignores ~/.curlrc,
+# whose settings could print the URL into the log. Returns non-zero when Telegram did
 # not take the message.
 send_audit_alert() { # <project dir> <log file> <date>
   local token chat text failures
@@ -44,7 +60,7 @@ Log: ~/Library/Logs/oncbrain-cron.log"
 
   if [ -n "$token" ] && [ -n "$chat" ]; then
     if printf 'url = "https://api.telegram.org/bot%s/sendMessage"\n' "$token" \
-      | curl --config - --silent --show-error --fail --output /dev/null \
+      | curl -q --config - --silent --show-error --fail --output /dev/null \
           --max-time 30 --retry 4 --retry-delay "${ALERT_RETRY_DELAY:-30}" --retry-all-errors \
           --data-urlencode "chat_id=$chat" --data-urlencode "text=$text"; then
       echo "  backup alert sent"

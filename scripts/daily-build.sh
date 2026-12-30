@@ -470,20 +470,22 @@ YESTERDAY="$(date -v-1d +%Y-%m-%d)"
   # the whole run's log; never stops the run.
   echo ""
   echo "→ Nightly audit"
-  # The audit prints "audit: DM sent" only after Telegram took its message. No
-  # such line (it crashed, or the network was down) means the curator heard
-  # nothing, so the backup alert goes out without node.
-  AUDIT_OUT="$(mktemp "${TMPDIR:-/tmp}/oncbrain-audit.XXXXXX")"
-  if ! npm run audit:nightly --silent -- --notify --log="$LOG_FILE" 2>&1 | tee "$AUDIT_OUT"; then
+  if ! npm run audit:nightly --silent -- --notify --log="$LOG_FILE"; then
     echo "  audit found failures or did not finish (see the lines above)"
     FAILED=1
   fi
-  if ! grep -q '^audit: DM sent$' "$AUDIT_OUT"; then
+  # The audit prints "audit: DM sent" only after Telegram took its message. No
+  # such line in this run's log (it crashed, or the network was down) means the
+  # curator heard nothing, so the backup alert goes out without node.
+  if ! declare -F send_audit_alert >/dev/null; then
+    echo "  ✗ scripts/lib/audit-alert.sh did not load: cannot tell whether the audit report was delivered"
+    FAILED=1
+    osascript -e 'display notification "The backup alert did not load. See ~/Library/Logs/oncbrain-cron.log" with title "oncbrain 1am run failed"' >/dev/null 2>&1
+  elif ! audit_delivered "$LOG_FILE"; then
     echo "  the audit report was not delivered"
     FAILED=1
     send_audit_alert "$PROJECT_DIR" "$LOG_FILE" "$TODAY"
   fi
-  rm -f "$AUDIT_OUT"
 
   echo ""
   if [ "$FAILED" -ne 0 ]; then

@@ -36,7 +36,8 @@ beforeEach(() => {
       '  ✗ an old failure',
       '2026-12-28 01:00:05 PST — oncbrain daily build',
       '  ✗ pull:telegram FAILED (exit 1)',
-      `  ✗ ${'é'.repeat(200)}`,
+      `  ✗ x${'é'.repeat(200)}`, // the 120-byte cut lands inside a character
+      '✗ run log: ✗ pull:telegram FAILED (exit 1)',
       '',
     ].join('\n'),
   );
@@ -52,7 +53,10 @@ describe('send_audit_alert', () => {
     expect(args).toContain('✗ pull:telegram FAILED (exit 1)');
     expect(args).not.toContain('an old failure');
     expect(args).not.toContain('�'); // a split character would be refused by Telegram
+    expect(args).not.toContain('run log'); // the audit's repeats are dropped
     expect(args).not.toContain(TOKEN);
+    expect(args.startsWith('-q\n--config\n-\n')).toBe(true); // -q first, or ~/.curlrc is read
+    expect(args).toContain('--fail\n'); // a 401 must not count as sent
     expect(read('curl.stdin')).toBe(`url = "https://api.telegram.org/bot${TOKEN}/sendMessage"\n`);
     expect(read('osascript.called')).toBe('');
   });
@@ -70,14 +74,54 @@ describe('send_audit_alert', () => {
   });
 });
 
+it.each([
+  ['TOK=1:a-b_c', '1:a-b_c'],
+  ['TOK = 1:a', '1:a'],
+  ['export TOK="1:a"', '1:a'],
+  ["TOK='1:a' # primary bot", '1:a'],
+  ['TOK=1:a\r', '1:a'],
+  ['TOKEN2=no\n#TOK=no\nTOK=1:a', '1:a'],
+  ['OTHER=1', ''],
+])('env_value reads %j', (line, want) => {
+  writeFileSync(join(dir, 'e'), `${line}\n`);
+  expect(sh(`env_value "${dir}/e" TOK`)).toBe(want);
+});
+
+it('last_run_failures survives an invalid byte and caps the list', () => {
+  const lines = Array.from({ length: 25 }, (_, i) => `✗ f${i}.`).join('\n');
+  writeFileSync(join(dir, 'b.log'), Buffer.concat([Buffer.from('x — oncbrain daily build\n'), Buffer.from([0xff, 0xfe, 10]), Buffer.from(`${lines}\n`)]));
+  const out = sh(`LC_ALL=en_US.UTF-8 last_run_failures "${dir}/b.log"`);
+  expect(out).toContain('✗ f19.');
+  expect(out).not.toContain('✗ f20.');
+  expect(out).toContain('(5 more)');
+});
+
 describe('daily-build.sh audit step', () => {
-  const start = script.indexOf('  AUDIT_OUT="$(mktemp');
-  const end = '  rm -f "$AUDIT_OUT"\n';
-  const block = script.slice(start, script.indexOf(end, start) + end.length);
-  const run = (npm: string) => {
+  const start = script.indexOf('  if ! npm run audit:nightly');
+  const block = script.slice(start, script.indexOf('\n  echo ""\n', start));
+  // As in the real script, the block's output goes to the log it then reads.
+  const run = (npm: string, before = '') => {
     stub('npm', npm);
-    return sh(`FAILED=0; PROJECT_DIR="${dir}"; LOG_FILE="${dir}/cron.log"; TODAY=2026-12-28\n${block}\necho "FAILED=$FAILED"`);
+    sh(`${before}\nFAILED=0; PROJECT_DIR="${dir}"; LOG_FILE="${dir}/cron.log"; TODAY=2026-12-28\n{ ${block}\necho "FAILED=$FAILED"; } >>"$LOG_FILE" 2>&1`);
+    return read('cron.log');
   };
+
+  it('the script loads the library before it uses it', () => {
+    const at = script.indexOf('. "$(dirname "$0")/lib/audit-alert.sh"');
+    expect(at).toBeGreaterThan(0);
+    expect(at).toBeLessThan(start);
+  });
+
+  it('a library that did not load still gives a Mac notification', () => {
+    expect(run('echo "audit: DM sent"', 'unset -f send_audit_alert')).toContain('FAILED=1');
+    expect(read('osascript.called')).toContain('called');
+  });
+
+  it('a DM sent in an earlier run does not count for this one', () => {
+    writeFileSync(join(dir, 'cron.log'), 'a — oncbrain daily build\naudit: DM sent\nb — oncbrain daily build\n');
+    run('exit 1');
+    expect(read('curl.args')).toContain('No ✗ line');
+  });
 
   it('is found in the script', () => expect(start).toBeGreaterThan(0));
 
@@ -93,16 +137,14 @@ describe('daily-build.sh audit step', () => {
     expect(read('curl.args')).not.toBe('');
   });
 
-  it('a delivered report sends no second message, passed or failed', () => {
-    expect(run('echo "audit: DM sent"; exit 0')).toContain('FAILED=0');
-    expect(run('echo "audit: DM sent"; exit 1')).toContain('FAILED=1');
+  it.each([[0, 'FAILED=0'], [1, 'FAILED=1']])('a delivered report (audit exit %i) sends no second message', (rc, want) => {
+    expect(run(`echo "audit: DM sent"; exit ${rc}`)).toContain(want);
     expect(read('curl.args')).toBe('');
   });
 
   it('the audit prints the line the script looks for, after the send', () => {
     const audit = readFileSync(resolve(process.cwd(), 'build/nightly-audit.ts'), 'utf8');
     expect(audit).toMatch(/await sendMessage\([^\n]*\n[^\n]*\n\s*console\.log\('audit: DM sent'\);/);
-    expect(block).toContain("grep -q '^audit: DM sent$'");
   });
 });
 
