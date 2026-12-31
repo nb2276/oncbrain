@@ -46,14 +46,72 @@ export type DownloadResult = {
   ext: string;
 };
 
-// Two-call Telegram getFile pattern. Returns image bytes + detected
-// extension. Throws TelegramFileError on auth/network/oversize failure.
+type DownloadOpts = {
+  fetchImpl?: typeof fetch;
+  /** getFile call. Default 15 s. */
+  timeoutMs?: number;
+  /** Whole byte download. Default from the file size (bytesTimeoutFor). */
+  bytesTimeoutMs?: number;
+  /** Byte download with no data arriving. Default 30 s. */
+  idleTimeoutMs?: number;
+  /** Waits before the 2nd, 3rd, ... attempt. */
+  retryDelaysMs?: readonly number[];
+};
+
+// Time allowed for the byte download: 100 KB/s, and never under a minute. A
+// fixed 15 s cut off a 14.6 MB PDF on 2026-12-30, and would have every night.
+export function bytesTimeoutFor(fileSize: number | undefined): number {
+  return Math.max(60_000, Math.ceil((fileSize ?? MAX_BYTES) / 100_000) * 1000);
+}
+
+// Downloads in a row that used up their retries. After two, Telegram is down
+// rather than slow: later files get one attempt until one succeeds, so a long
+// queue cannot hold the build, the publish and the audit behind it.
+let exhaustedInARow = 0;
+
+/** Test hook: a process normally handles one enrichment run. */
+export function resetDownloadRetryState(): void {
+  exhaustedInARow = 0;
+}
+
+// Returns the file's bytes + detected extension. Throws TelegramFileError on
+// auth/network/oversize failure. A 'network' failure is tried again in the same
+// run: waiting for the next night's run left a paper off its day's digest.
 export async function downloadTelegramFile(
   fileId: string,
   token: string,
-  opts: { fetchImpl?: typeof fetch; timeoutMs?: number } = {},
+  opts: DownloadOpts = {},
 ): Promise<DownloadResult> {
   if (!token) throw new TelegramFileError('Missing TELEGRAM_BOT_TOKEN', 'auth');
+  const delays = opts.retryDelaysMs ?? [2_000, 10_000];
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const out = await downloadOnce(fileId, token, opts);
+      exhaustedInARow = 0;
+      return out;
+    } catch (err) {
+      if (!(err instanceof TelegramFileError) || err.kind !== 'network') throw err;
+      if (attempt >= delays.length || exhaustedInARow >= 2) {
+        exhaustedInARow++;
+        throw err;
+      }
+      await new Promise((r) => setTimeout(r, delays[attempt]));
+    }
+  }
+}
+
+// A failed fetch or body read, as a TelegramFileError. The message never holds
+// the URL, which carries the token.
+function networkError(step: string, err: unknown, timedOut: boolean, timeoutMs: number): TelegramFileError {
+  if (err instanceof TelegramFileError) return err;
+  return new TelegramFileError(
+    timedOut ? `${step} timed out after ${Math.round(timeoutMs / 1000)} s` : `${step}: ${(err as Error).message}`,
+    'network',
+  );
+}
+
+// One attempt at the two-call Telegram getFile pattern.
+async function downloadOnce(fileId: string, token: string, opts: DownloadOpts): Promise<DownloadResult> {
   const fetchImpl = opts.fetchImpl ?? fetch;
   const timeoutMs = opts.timeoutMs ?? 15_000;
 
@@ -103,14 +161,15 @@ export async function downloadTelegramFile(
     try {
       metaJson = await metaRes.json();
     } catch (err) {
-      // A timeout abort during the body read is TRANSIENT (network), not a
-      // permanent parse failure — classifying it 'parse' would permanently
-      // park the PDF (only 'network' is retried by the enrichment loop).
-      if (metaController.signal.aborted) {
-        throw new TelegramFileError('getFile timed out reading body', 'network');
-      }
+      // Only complete-but-invalid JSON is a permanent parse failure. A timeout
+      // or a dropped connection during the body read is TRANSIENT (network):
+      // 'parse' would permanently park the PDF (only 'network' is retried by
+      // the enrichment loop).
+      if (!(err instanceof SyntaxError) || metaController.signal.aborted) throw err;
       throw new TelegramFileError(`getFile JSON parse: ${(err as Error).message}`, 'parse');
     }
+  } catch (err) {
+    throw networkError('getFile', err, metaController.signal.aborted, timeoutMs);
   } finally {
     clearTimeout(metaTimer);
   }
@@ -126,22 +185,42 @@ export async function downloadTelegramFile(
 
   // Step 2: download bytes.
   const bytesUrl = `https://api.telegram.org/file/bot${token}/${metaJson.result.file_path}`;
+  const bytesTimeoutMs = opts.bytesTimeoutMs ?? bytesTimeoutFor(metaJson.result.file_size);
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const timer = setTimeout(() => controller.abort(), bytesTimeoutMs);
+  // A stalled connection ends long before the whole-file limit.
+  const idleMs = opts.idleTimeoutMs ?? 30_000;
+  let stalled = false;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const alive = () => {
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(() => {
+      stalled = true;
+      controller.abort();
+    }, idleMs);
+  };
+  alive();
   try {
     const bytesRes = await fetchImpl(bytesUrl, { signal: controller.signal });
     if (!bytesRes.ok) {
       throw new TelegramFileError(`Bytes download HTTP ${bytesRes.status}`, 'network', bytesRes.status);
     }
-    const arrayBuf = await bytesRes.arrayBuffer();
-    if (arrayBuf.byteLength > MAX_BYTES) {
-      throw new TelegramFileError(`Downloaded ${arrayBuf.byteLength} > MAX_BYTES`, 'too_large');
+    const chunks: Uint8Array[] = [];
+    let total = 0;
+    for await (const chunk of bytesRes.body as unknown as AsyncIterable<Uint8Array>) {
+      alive();
+      total += chunk.byteLength;
+      if (total > MAX_BYTES) throw new TelegramFileError(`Downloaded more than ${MAX_BYTES} bytes`, 'too_large');
+      chunks.push(chunk);
     }
-    const buffer = Buffer.from(arrayBuf);
+    const buffer = Buffer.concat(chunks);
     const { ext, mime_type } = sniffImageType(buffer, metaJson.result.file_path);
     return { buffer, mime_type, ext };
+  } catch (err) {
+    throw networkError('file download', err, controller.signal.aborted, stalled ? idleMs : bytesTimeoutMs);
   } finally {
     clearTimeout(timer);
+    clearTimeout(idleTimer);
   }
 }
 
